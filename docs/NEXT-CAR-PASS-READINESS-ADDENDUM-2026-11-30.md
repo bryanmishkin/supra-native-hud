@@ -2,7 +2,7 @@
 
 Date: 30 November 2026
 
-The parked baseline and explicitly authorized factory TestBmp pattern batch have now been completed. See [the sanitized session results](PARKED-CAR-RESULTS-2026-11-30.md); private packet captures, photographs, machine readbacks, and hashes remain in the local session archive. Do not repeat the completed A102 RGB, grid, or measurement cases.
+The parked baseline and explicitly authorized factory TestBmp pattern batch have now been completed. See [the sanitized session results](PARKED-CAR-RESULTS-2026-11-30.md); private packet captures, photographs, machine readbacks, and hashes remain in the local session archive. Do not repeat the completed A102 RGB, grid, or measurement cases. The next parked read-only sequence is in the [session worksheet](NEXT-CAR-PASS-WORKSHEET-2026-11-30.md).
 
 ## Verified current-pass outcomes
 
