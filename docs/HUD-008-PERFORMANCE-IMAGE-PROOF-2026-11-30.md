@@ -52,6 +52,24 @@ The remaining `StartDisplayAPIXinput` command takes no image payload (native han
 
 Connect externally supplied, owned image bytes to the windshield image consumer using an externally reachable interface. Execute that exact selection path with A then B in the emulator; demonstrate withdrawal and owned cleanup through the same interface, including failure recovery. Only then build the bounded parked car verification. Internal callback invocation, shared cache reset, factory patterns, strip/Hz trials, and mode reads do not satisfy this requirement.
 
+## Scene-loader follow-through
+
+`audit_hud_scene_loader_008.py` adds 15 pinned call-edge checks and two executed native input-adapter slices. The scene loader at `0x1ac0fe` is called by `0x1b10ac`, which is called by the scene-loading state machine `0x1b1166`. Its loading operation at `0x2eb3a4` consumes a stream-list object; the nearby “could not load file” string does not establish an external file-upload command.
+
+The internal asset-list dispatcher calls three adapters: existing stream (`0x1b2784`), memory (`0x1b27bc`), and file path (`0x1b27a0`). The memory adapter reaches `0x2fa718`; the file adapter reaches `0x2fa030`, whose native constructor copies a path string. The new replay executes each of the latter two input adapters up to its constructor boundary and verifies that its source pointer is preserved. OS allocation, TLS and exception-context setup are modeled. It does not execute file opening, an external request parser or rendering.
+
+These paths reconnect to the previously audited internal asset dispatcher at `0x2b70a6`. Their descriptor type numbers are a different namespace from the RIC bitmap resource types. Supplying a numeric upload ID where these routines expect a local pointer is not a valid image-selection command. The current direct-call candidate scan found only the internal dispatcher calling these three adapters; it is not a complete indirect-call reachability proof.
+
+The current main image contains none of the five examined strings `ExternalBitmap`, `SetExternalBitmap`, `ExternalResourceManagerId`, `FileSystemResourceManager`, or `PlatformImageLoader`. This is only a string-search observation, not proof that equivalent functionality is absent. No external scene-loader bridge has been established, and this additional replay is not a car test.
+
+Reproduce independently with the same private main image:
+
+```sh
+python tools/audit_hud_scene_loader_008.py --image /absolute/path/to/5ffc-49800000.bin --output /absolute/path/to/new-scene-loader-report.json
+```
+
+The default six-check performance bundle remains unchanged. This supplementary verifier requires Capstone as well as Unicorn. V1, its installed binaries, and the existing car-test runners are unchanged.
+
 ## Preservation
 
 Private replay archive: `Supra-HUD-008-Performance-Proof-2026-11-30.zip`, 7,827,381 bytes, 109 members. SHA-256: `acf5788d763e2b1d536668c49838e73b501d3f3e8a3555d702ed5ce93e109cd8`. All member hashes were checked after packing. Drive upload succeeded and metadata readback confirmed its name and byte count. The private receipt retains its access link. Source commit: `90de13f926f6d8a21884305cfde86fd1e1e5f449`. The previous private checkpoint remains in the owner’s Drive handoff; private access links are not reproduced here. No installed V1 file, startup wrapper, or Gold tag is changed.
