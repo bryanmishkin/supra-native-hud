@@ -18,14 +18,13 @@ def main():
     tools = Path(__file__).resolve().parent
     image = a.decoded / '5ffc-49800000.bin'
     data = a.decoded / '5ffc-4a450000.bin'
-    aux = a.decoded / '5ffb-01000000-flash.bin'
     jobs = [
         ('verify_hud_asset_package_008.py', ['--image', image, '--output', a.output / 'package']),
         ('verify_hud_perf_bitmap_008.py', ['--image', image, '--output', a.output / 'perf']),
         ('verify_hud_perf_numeric_008.py', ['--image', image, '--output', a.output / 'numeric']),
         ('verify_hud_perf_command_008.py', ['--image', image, '--data', data, '--output', a.output / 'command.json']),
-        ('verify_hud_ingress_boundaries_008.py', ['--image', image, '--data', data, '--aux', aux, '--output', a.output / 'ingress.json']),
-        ('verify_hud_mode_writes_008.py', ['--aux', aux, '--output', a.output / 'mode-writes.json']),
+        ('verify_hud_perf_resource_008.py', ['--image', image, '--output', a.output / 'resource']),
+        ('verify_hud_perf_message_008.py', ['--image', image, '--output', a.output / 'message']),
     ]
     checks = []
     for tool, arguments in jobs:
@@ -47,7 +46,8 @@ def main():
                    'exact A/B pixels and named-provider cache removal',
                    'list aggregation cache and RLE decode of full A/B images',
                    'native command rejection despite registered custom package',
-                   'mode-byte writes/readback/restoration in emulated storage'],
+                   'native method-3 image body parsing and exact resource storage',
+                   'native method-8 per-ID removal preserving adjacent resource'],
         'car_ready': False,
         'missing': ['externally reachable owned upload-to-windshield binding',
                     'selection and withdrawal of that binding through the same external interface',

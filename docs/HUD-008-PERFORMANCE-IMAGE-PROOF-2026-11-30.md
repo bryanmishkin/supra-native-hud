@@ -4,6 +4,16 @@ The original 408 × 132 performance HUD images A and B pass complete native bitm
 
 This supersedes the constructor-boundary-only limitation in the earlier [008 checkpoint](HUD-008-DRIVE-RECOVERY-AND-EXTERNAL-COMMAND-2026-11-30.md). That checkpoint and its private archive remain valid historical evidence.
 
+## Native image-message follow-through
+
+The current replay also executes the actual 008 method-3 body parser at `0x1634ca`, variant reader, registered callback, application lookup, resource validation, slot selection, copying and registry publication. Both 408 × 132 performance-image bodies retain their exact RLE bytes and dimensions. A then B replaces the same registry entry. Native method-8 parsing and the resource-removal callback remove only the requested ID; an adjacent resource survives. The removed ID can be reused and removed again.
+
+`verify_hud_perf_resource_008.py` separately checks the decoded-request handler and rejects an incorrect application handle for upload and removal. `verify_hud_perf_message_008.py` covers seven valid message bodies through native parsing and application callbacks. These checks use synthetic admitted connection/listener/application state and initialized empty resource slots. The outer TCP/SOME-IP header parser and client admission do not execute; execution stops after the application callback, before response transmission. No transport ACK, renderer commit, downstream cache refresh or windshield selection is inferred. The registry replacement result does not overturn the separately measured first-image behavior of the list aggregation cache.
+
+The current bundle runner runs six image-focused verifiers: package, full bitmap, numeric cache, command selection, resource handler and message bodies. It no longer runs mode-storage or auxiliary-mode experiments by default. Their earlier results below are historical evidence, not steps required to replay the image work.
+
+The larger windshield consumer remains the missing link. These are offline replay bodies, not an executable car test, and the fixture IDs are not live resource allocations. No new car experiment, repeated factory pattern, strip test or Hz test is added.
+
 ## What now passes
 
 - Owned named-package registration, decompression, complete bitmap construction, exact 215,424 RGBA bytes for each image, repeated lookup, named-provider cache eviction, package removal, and subsequent lookup miss. A is removed before B.
@@ -17,7 +27,7 @@ The two original fixtures show simulated 4,250 and 6,200 RPM, unavailable PSI, a
 
 ## Reproduce offline
 
-Use Python with Unicorn and Pillow installed, plus the three private hash-pinned decoded 008 files:
+Use Python with Unicorn and Pillow installed, plus the private hash-pinned decoded 008 main image and initialized-data file:
 
 ```sh
 python tools/prepare_perf_hud_proof_008.py --decoded /absolute/path/to/decoded008 --output /absolute/path/to/new-proof-directory
@@ -30,7 +40,7 @@ The optional `read_hud_mode_008.py` is read-only and defaults to an offline plan
 
 ## Evidence boundaries
 
-The emulator supplies synthetic owners, provider/cache objects and OS allocation, synchronization, logging and response-transmission services. Native parser/decoder/selection instructions are not patched. Numeric-cache read/write pointers share synthetic storage; external resource admission and buffer publication are not proved. GPU scanout, factory-warning priority, persistent storage and a full live runtime are not emulated.
+The emulator supplies synthetic owners, provider/cache objects and OS allocation, synchronization, logging and response-transmission services. Native parser/decoder/selection instructions are not patched. Numeric-cache read/write pointers share synthetic storage. The new message replay executes application-level resource validation/publication in synthetic service state; outer client admission and renderer-buffer publication remain unproved. GPU scanout, factory-warning priority, persistent storage and a full live runtime are not emulated.
 
 `imgviewHUD` selects 45 fixed names through 0x156378, independently of named-package lookup. The PiP destination callback at 0x2b7ecc consumes internal data event 0x1ee; an external publisher of that event is not established. Equal numeric IDs in IPC, FSM and data-event namespaces are not interchangeable. The remaining runtime IPC callback slots cannot be assumed empty merely because their initial firmware storage is empty.
 

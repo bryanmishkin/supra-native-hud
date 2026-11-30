@@ -1,3 +1,7 @@
+## Native 008 image-message replay — 30 November
+
+[Image-message proof](HUD-008-PERFORMANCE-IMAGE-PROOF-2026-11-30.md) now covers native method-3 parsing of full performance HUD A/B images into the resource registry and method-8 per-ID cleanup, preserving an adjacent resource. Connection/application state is synthetic; outer client admission, response transmission and larger-windshield selection remain unproved. The default replay now contains only image-focused checks. V1 is unchanged; no car execution kit is claimed.
+
 [Outside engineering review: collaborator setup](COLLABORATOR-SETUP.md) defines public source vs. restricted firmware/runtime data, reproducible local build and test stages, and the parked-car acceptance boundary. Actual firmware access is restricted to named collaborators; no binaries or licensed tools are included in GitHub.
 
 ## Complete 008 performance-image emulation — 30 November
