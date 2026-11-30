@@ -1,3 +1,5 @@
+> **Scope correction:** The demonstrated performance text occupies the factory menu popup. It does **not** satisfy the requested full windshield area shown by the 408×132 grid. The popup runner is retained research, not the next car test for that goal. Full-area custom rendering and complete visual cleanup remain required, with V1 and receiver firmware unchanged.
+
 > Current native-text result: [three-row windshield test](HUD-NATIVE-TEXT-CAR-TEST-2026-11-30.md) now proves normal menu selection and custom RPM updates in the full emulator. The image/video failures below remain valid for those routes.
 
 # Booted 008 receiver: external upload and actual custom rendering

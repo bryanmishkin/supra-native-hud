@@ -1,0 +1,25 @@
+# Full windshield area: acceptance and renderer correction
+
+The owner's RGB, grid and measurement photographs establish successful rendering in the larger windshield rectangle during the car session. This is completed evidence, not an open visibility question. The outer grid border and measurement marker rows define the requested area. The associated factory surface is 408×132. A factory menu popup is not an acceptable substitute.
+
+Completion requires our performance content in that area through an external interface, reproducible in the paired 008 emulator, followed by complete withdrawal and owned-resource cleanup. V1 and receiver firmware must remain unchanged. Do not propose another factory-pattern, narrow-strip or rate test to establish area availability.
+
+The existing popup runner is retained solely as research. It is not the next car test for this goal.
+
+## Renderer correction verified
+
+The captured GPU stream contains direct fills with destination multi-pipe tiling enabled and source multi-pipe tiling disabled. The renderer applied only the first pipe's rectangle, leaving stale pixels in the other part of the merged surface. Both rendering back ends now apply the destination pipe rectangles, preserving pixels outside them. This changes emulator rendering only, not the receiver's widget geometry or selection.
+
+Replaying the same recorded command stream (3,139 draws, 305 display frames) with the correction returns the final HUD frame exactly to an earlier clean normal-speed frame: zero differing pixels. The old renderer leaves 11,343 differing pixels against that same reference. This is a replay proof of popup cleanup, not proof of a larger custom surface. The original trace and both renderings are preserved privately.
+
+The HMIEmu suite passes 329 tests with three skips, including generated-surface software and OpenGL tests for independent destination-pipe selection and preservation outside the clear rectangles.
+
+Patch: `tools/emulator-patches/vivante-destination-clear.patch`, based on HMIEmu commit `4323d0bd9c0cc57b5239618a5ed2f24f325939c6`. Apply only to the emulator checkout. No vehicle executable or installed V1 file changes.
+
+A fresh paired boot with the corrected renderer also accepted and cleaned up the existing 408×132 B006 image trial, but its held HUD capture shows only the normal speed display. Correcting the renderer therefore does not establish the missing full-area attachment. The trial is offline evidence and is not promoted to a car test.
+
+## Successful factory path and remaining distinction
+
+The successful A102 RGB/grid/measurement control selects the factory TestBmp node. In exact008, its control callback consumes selector, RGB and enable; its fixed-name lookup selects the factory image. The custom numeric upload registry is separately demonstrated. No external operation connecting our numeric resource to the TestBmp node has been demonstrated. The factory path's success must not be reclassified as unknown; the missing proof is substitution of our content through an allowed external interface.
+
+Private originals: IMG_2252.jpeg (RGB), IMG_2256.jpeg (grid), and the clearer FullSizeRender.jpeg (measurement). They are preserved with hashes in the private evidence bundle rather than committed as firmware artwork.

@@ -1,3 +1,7 @@
+> Current acceptance and renderer proof: [full-area requirement](HUD-FULL-AREA-ACCEPTANCE-2026-11-30.md). Factory larger-area visibility is already proven; popup output is not completion.
+
+> **Scope correction:** The demonstrated performance text occupies the factory menu popup. It does **not** satisfy the requested full windshield area shown by the 408×132 grid. The popup runner is retained research, not the next car test for that goal. Full-area custom rendering and complete visual cleanup remain required, with V1 and receiver firmware unchanged.
+
 ## Running performance HUD — current emulator result
 
 [Two-minute performance demonstration](HUD-RUNNING-PERFORMANCE-DEMO-2026-11-30.md) runs the unchanged production HUD core with 40 simulated samples through the normal external factory-list interface in the paired008 emulator. Actual windshield captures show tach/shift ticks, changing RPM and simulated PSI, including unavailable-pressure dashes. All450 requests acknowledged; exact models restored and six owned resources verified absent. Partial-frame artifacts and faded post-withdrawal remnants remain unresolved, so visual cleanup and driving readiness are not claimed. V1 and receiver application remain unchanged. The parked car test remains the shorter gated text verification below.

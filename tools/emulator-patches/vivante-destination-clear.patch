@@ -1,0 +1,128 @@
+diff --git a/docs/INTERFACE.md b/docs/INTERFACE.md
+index b3e7926..6c7a0c8 100644
+--- a/docs/INTERFACE.md
++++ b/docs/INTERFACE.md
+@@ -56,6 +56,14 @@ Work folder: `~/.hmiemu/` by default (`--work DIR` or `HMIEMU_WORK`). Per family
+ | `bmw-i8` | BMW i8 full digital cluster `KOMBI-FPK_BO02` (Fujitsu Emerald graphics SoC; not running a picture yet, support `none`) |
+ | `ct-halo` | "Halo" single-chip clusters (`KOMBI-CT_M_RD1`, `KOMBI-CT_B_RD1`, `IC_BASIS-CT`); set-up only, no `run` yet |
+ 
++## Renderer resolve clears
++
++Both Vivante back ends apply direct surface clears to each destination pipe rectangle.
++The destination stride MULTI flag determines whether the second pipe participates;
++the source stride is irrelevant to a fill. Pipe offsets locate the rectangles in
++the merged surface. Pixels outside those rectangles remain unchanged. This does
++not change the firmware, display routing, or the dimensions of any HMI widget.
++
+ ## Commands
+ 
+ All commands: `python -m hmiemu <command> ... --json`. With `--json`, standard output carries only JSON lines (one object per
+diff --git a/docs/families/supra-mid.md b/docs/families/supra-mid.md
+index 49086ff..2111feb 100644
+--- a/docs/families/supra-mid.md
++++ b/docs/families/supra-mid.md
+@@ -160,3 +160,10 @@ display although the set-up codes "navigation in the HUD". **With the HUD on, th
+ 2. The rev counter's needle and the missing numbers of its scale; fuel level, gear and the other contents (no CAN messages tried beyond ignition, speed and engine speed).
+ 3. The distance unit in the guidance panel (section 8); why the cluster answers twice; the meaning of the two coding bits on this unit.
+ 4. Older versions of the units (the database names nine; none is in the data).
++
++The renderer's direct resolve fills must honor destination multi-pipe tiling.
++Each pipe contributes its window at its pipe offset in the merged surface;
++using only the source stride flag leaves part of a cleared surface unchanged.
++Both rendering back ends implement these rectangles. Register reference:
++[etnaviv RS definitions](https://github.com/etnaviv/etna_viv/blob/master/rnndb/state_3d.xml).
++This corrects stale pixels, not HMI routing or widget size.
+diff --git a/hmiemu/run/vivgl.py b/hmiemu/run/vivgl.py
+index 25aab3c..bc531a8 100644
+--- a/hmiemu/run/vivgl.py
++++ b/hmiemu/run/vivgl.py
+@@ -161,7 +161,7 @@ class GlGpu(Gpu):
+ 
+     def clear(s, f, v, rect=None):
+         gl = s.gl; gl.glBindFramebuffer(GL_FB, f['fbo']); s.plain()
+-        if rect: gl.glEnable(0x0C11); gl.glScissor(0, 0, rect[0], rect[1])
++        if rect: gl.glEnable(0x0C11); gl.glScissor(*rect)
+         gl.glClearColor((v >> 16 & 255) / 255.0, (v >> 8 & 255) / 255.0, (v & 255) / 255.0, (v >> 24) / 255.0); gl.glClear(0x4000)
+ 
+     def resolve(s):
+@@ -174,7 +174,8 @@ class GlGpu(Gpu):
+             if dst and dst == s.S(0x1658): s.clear(s.target(s.S(0x165C), max(s.S(0x1434) & 0x3FFFF, 4) // 4), s.S(0x1660))
+             elif dst and dst == s.S(0x1664):                          # tile status of the depth buffer: depth counts as cleared
+                 s.depth[s.S(0x1668)] = None
+-            elif dst in s.tg: s.clear(s.tg[dst], s.S(0x1640), (w, h))
++            elif dst in s.tg:
++                for rect in s.clear_rects(w, h): s.clear(s.tg[dst], s.S(0x1640), rect)
+             elif dst: s.tsclr.add(dst & 0x0FFFFFFF)
+             return
+         if src not in s.tg: return
+diff --git a/hmiemu/run/vivrender.py b/hmiemu/run/vivrender.py
+index fa13e65..84f66f0 100644
+--- a/hmiemu/run/vivrender.py
++++ b/hmiemu/run/vivrender.py
+@@ -314,6 +314,14 @@ class Gpu:
+         if d in s.tsclr: s.tsclr.discard(d); dep = True
+         return col, dep
+ 
++    def clear_rects(s, w, h):
++        """Destination pipe rectangles in the merged surface; a fill ignores source stride.
++
++        Register reference: etnaviv rnndb/state_3d.xml, RS DEST_STRIDE and PIPE_OFFSET.
++        """
++        if not (s.S(0x1614) >> 30 & 1): return [(0, 0, w, h)]
++        return [(s.S(a) & 0xFFFF, s.S(a) >> 16, w, h) for a in (0x1700, 0x1704)]
++
+     def resolve(s):
+         if s.S(0x1678) & 1: return                                   # the YUV 4:2:0 tiler's job (a video picture into a texture): done by the board, in the texture's memory
+         cfg = s.S(0x1604); clr = s.S(0x163C); win = s.S(0x1620); w = win & 0xFFFF; h = win >> 16
+@@ -324,7 +332,9 @@ class Gpu:
+                 v = s.S(0x1660); f = s.surface(s.S(0x165C), max(s.S(0x1434) & 0x3FFFF, 4) // 4)
+                 f[...] = [(v >> 16 & 255) / 255.0, (v >> 8 & 255) / 255.0, (v & 255) / 255.0, (v >> 24) / 255.0]
+             elif dst in s.surf:
+-                v = s.S(0x1640); s.surf[dst][:h, :w] = [(v >> 16 & 255) / 255.0, (v >> 8 & 255) / 255.0, (v & 255) / 255.0, (v >> 24) / 255.0]
++                v = s.S(0x1640)
++                for x, y, rw, rh in s.clear_rects(w, h):
++                    s.surf[dst][y:y + rh, x:x + rw] = [(v >> 16 & 255) / 255.0, (v >> 8 & 255) / 255.0, (v & 255) / 255.0, (v >> 24) / 255.0]
+             elif dst: s.tsclr.add(dst & 0x0FFFFFFF)                   # a tile status not known yet, or named by its other address
+             return
+         if src not in s.surf: return
+diff --git a/tests/test_viv_resolve_clear.py b/tests/test_viv_resolve_clear.py
+new file mode 100644
+index 0000000..24b55bd
+--- /dev/null
++++ b/tests/test_viv_resolve_clear.py
+@@ -0,0 +1,35 @@
++"""Generated surfaces exercise destination-pipe fill coverage without firmware."""
++import sys
++from pathlib import Path
++import pytest
++np = pytest.importorskip('numpy')
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'hmiemu/run'))
++from vivrender import Gpu
++
++@pytest.mark.parametrize('backend', ['software', 'opengl'])
++@pytest.mark.parametrize('multi', [False, True])
++def test_destination_clear_rectangles_preserve_surroundings(backend, multi):
++    if backend == 'opengl':
++        if sys.platform != 'darwin': pytest.skip('OpenGL backend requires macOS')
++        from vivgl import GlGpu
++        g = GlGpu({})
++        f = g.target(0x2000, 16, 64)
++        g.clear(f, 0xFFFFFFFF)
++    else:
++        g = Gpu({})
++        g.surface(0x2000, 16, 64)[...] = 1
++    # The source is deliberately single-pipe: it must not govern a fill.
++    for a, v in {0x1610: 0x2000, 0x1614: (int(multi) << 30),
++                 0x160C: 64, 0x1620: (4 << 16) | 5,
++                 0x163C: 0x1000F, 0x1640: 0,
++                 0x1700: (2 << 16) | 1, 0x1704: (10 << 16) | 3}.items():
++        g.st[a >> 2] = v
++    g.resolve()
++    got = g.readback(0x2000, 16, 64) if backend == 'opengl' else g.surf[0x2000]
++    expected = np.ones((64, 16, 4), np.float32)
++    if multi:
++        expected[2:6, 1:6] = 0
++        expected[10:14, 3:8] = 0
++    else:
++        expected[:4, :5] = 0
++    np.testing.assert_array_equal(got, expected)

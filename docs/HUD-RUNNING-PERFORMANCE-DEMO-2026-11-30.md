@@ -1,3 +1,5 @@
+> **Scope correction:** The demonstrated performance text occupies the factory menu popup. It does **not** satisfy the requested full windshield area shown by the 408×132 grid. The popup runner is retained research, not the next car test for that goal. Full-area custom rendering and complete visual cleanup remain required, with V1 and receiver firmware unchanged.
+
 # Running performance HUD in the paired 008 emulator
 
 The normal external list interface now displays a changing three-row performance HUD on the emulator's windshield output. The exact receiver application is unchanged. This is a functional text-based prototype, not arbitrary bitmap selection or a persistent driving release.

@@ -1,3 +1,5 @@
+> **Scope correction:** The demonstrated performance text occupies the factory menu popup. It does **not** satisfy the requested full windshield area shown by the 408×132 grid. The popup runner is retained research, not the next car test for that goal. Full-area custom rendering and complete visual cleanup remain required, with V1 and receiver firmware unchanged.
+
 # Three-row performance HUD: parked verification test
 
 The full paired 008 emulator now draws our own performance text on its **windshield output**, through ordinary external B00E messages and the factory list renderer. The three visible rows are `TEST - PARKED`, `RPM - 4250`, and `BOOST - -- PSI`. An external text update changes RPM to6200. No image upload is needed for this layout. This is a normal list with factory styling, not arbitrary408×132 image placement or a persistent replacement for V1.
