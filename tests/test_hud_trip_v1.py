@@ -17,6 +17,7 @@ class Fake:
         elif c==m.STOP:
             data=b'CLEAN' if self.clean else b'UNKNOWN';self.stopped=self.clean
         elif c.endswith('/enabled'):data=b'SUPRA-PERSISTENT-1\n'
+        elif c=='test ! -e '+m.STATE+'/resident.status':rc=1
         elif c.endswith('/resident.status'):data=b'STOPPED\n' if self.stopped else b'RUNNING\n'
         elif c.endswith('/acceptance.json'):data=b'{"worker_running":true,"quarantined":false}'
         elif c.endswith('/active.jsonl'):
@@ -34,6 +35,23 @@ class Checks(unittest.TestCase):
         self.assertFalse(any(' > ' in c or c.startswith(('rm ','chmod ','mkdir ')) for c in f.commands))
     def test_already_stopped_no_stop(self):
         f=Fake(stopped=True);self.run_phase(f);self.assertNotIn(m.STOP,f.commands)
+    def test_running_terminal_file_absent(self):
+        class Missing(Fake):
+            def run(self,c,**kw):
+                r=super().run(c,**kw)
+                if not self.stopped and c=='test ! -e '+m.STATE+'/resident.status':r.returncode=0
+                if not self.stopped and c=='cat '+m.STATE+'/resident.status':r.returncode=1;r.stdout=b''
+                return r
+        f=Missing();self.assertTrue(self.run_phase(f)['passed']);self.assertEqual(f.commands.count(m.STOP),1)
+    def test_existing_unreadable_terminal_file_blocks_stop(self):
+        class Unreadable(Fake):
+            def run(self,c,**kw):
+                r=super().run(c,**kw)
+                if c=='cat '+m.STATE+'/resident.status':r.returncode=1
+                return r
+        f=Unreadable()
+        with self.assertRaises(RuntimeError):self.run_phase(f)
+        self.assertNotIn(m.STOP,f.commands)
     def test_unclean_stop_fails(self):
         with self.assertRaises(ValueError):self.run_phase(Fake(clean=False))
     def test_capture_never_stops(self):

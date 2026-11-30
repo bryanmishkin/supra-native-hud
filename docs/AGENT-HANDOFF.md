@@ -1,3 +1,7 @@
+# Latest live larger-surface result — 30 November 2026
+
+[All three factory surface cases ran](HUD-DIAGNOSTIC-SURFACE-LIVE-2026-11-30.md): RGB, grid and five-row measurement visibly reached the larger windshield area. All starts/stops acknowledged; owner confirmed visual removal after each. One grid repeat was explicitly requested after a missed window. V1 installed files remain unchanged; runtime restoration is pending at this checkpoint. This establishes factory surface reachability, not arbitrary uploaded-image access.
+
 # Latest live baseline — 30 November 2026
 
 See [parked baseline results](PARKED-BASELINE-RESULT-2026-11-30.md). Both 15-file V1 checks passed and the same healthy worker continued advancing. The missing QNX loader is now captured privately; compatibility analysis is still pending. One ordinary D031 read returned `62 D0 31 FF 00`; gear semantics remain uncorrelated. No display test, V1 pause or candidate execution occurred. Historical missing-loader and no-D031-response statements below are superseded by this dated evidence.

@@ -53,7 +53,12 @@ def execute(remote,phase,output,closed=False,visible=False,sleep=time.sleep):
             if r.returncode!=1 or not pid.isdigit():raise ValueError('Factory process identity differs')
             if b'ff-experimental.so' not in run('pidin -p '+pid.decode()+' mem').stdout:raise ValueError('Factory hook missing')
         if phase=='pause':
-            if read(STATE+'/resident.status')!=b'STOPPED\n':
+            # The resident writes this terminal file on exit, not while running.
+            # Only proven absence is acceptable; unreadable existing files fail.
+            missing=run('test ! -e '+STATE+'/resident.status',optional=True)
+            if missing.returncode not in (0,1):raise ValueError('Cannot determine resident status presence')
+            status=None if missing.returncode==0 else read(STATE+'/resident.status')
+            if status!=b'STOPPED\n':
                 healthy()
                 if b'CLEAN' not in run(STOP).stdout:raise ValueError('No CLEAN stop acknowledgement')
                 for _ in range(40):
