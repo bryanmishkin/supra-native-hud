@@ -1,3 +1,7 @@
+## Booted 008 receiver — current evidence
+
+[Full-system emulator results](docs/HUD-BOOTED-008-LAB-2026-11-30.md) now establish external TCP upload/replacement/removal and actual custom 6200 tachometer pixels on the emulator HUD after correcting its synthetic navigation coding. The graphics application is unchanged. The 408×132 performance image has not rendered there, B009 still selects the cluster, and visual clearing remains unproved. The larger-canvas car test is not ready. V1 and installed receiver firmware are unchanged. Older isolated-replay limitations below are historical.
+
 ## Unchanged receiver firmware — 30 November
 
 [Stock video alternative audit](docs/HUD-STOCK-VIDEO-ALTERNATIVE-2026-11-30.md) covers the newer G30 HUD implementation and exact008 metadata/commit checks. Receiver modifications are excluded by the owner. No custom larger-canvas car kit is admitted; stock Supra HUD video selection remains unproved. V1 is unchanged.
