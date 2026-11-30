@@ -1,3 +1,7 @@
+# 30 November pre-trip audit
+
+Start with [the consolidated runbook](HUD-ONE-TRIP-2026-11-30.md). The three A102 cases remain the meaningful admitted batch. Current V1 capture/pause/return now uses `hud_trip_v1.py`, with the corrected19 November supervisor hash; no V2 kit or staging is required. All historical archive source trees are evidence only. No vehicle contact in this audit.
+
 # Current prepared car batch — 408×132 diagnostic surface
 
 Read [HUD diagnostic surface test](HUD-DIAGNOSTIC-SURFACE-TEST-2026-11-20.md) first. A102 external registration and start/stop path now execute offline in auxiliary004 firmware. Three30-second cases are prepared: dim RGB, factory grid/circles and conditional five-row measurement (0x5d). See [expanded offline research](HUD-EXPANDED-RESEARCH-2026-11-20.md) for exact asset references, additional native checks and excluded routes. Installed008 compatibility remains a live hypothesis; require pinned identity, V1 stopped and exact stop ACK before activation. Do not repeat strip/Hz cases. Uploaded arbitrary-image access remains unproved. V1 files unchanged; owner deferred runtime restoration at the last session. No vehicle contacted during this preparation.

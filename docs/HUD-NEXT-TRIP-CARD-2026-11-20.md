@@ -2,13 +2,14 @@
 
 Three prepared cases, 30 seconds each; the third is conditional on a taller result. This is the unrun A102 batch, not another road-icon upload, strip-width test or Hz test. The goal is to establish whether the installed008 windshield receiver activates the larger TestBmp surface traced in004. Arbitrary uploaded-image access remains a separate, unfinished integration.
 
+**30 November audit:** use [the consolidated trip runbook](HUD-ONE-TRIP-2026-11-30.md) for current V1 capture/pause/return commands. Do not use the older V2 kit preflight for this batch.
+
 Use the exact commands and preflight in [the diagnostic-surface procedure](HUD-DIAGNOSTIC-SURFACE-TEST-2026-11-20.md). Keep the car parked, ignition state stable, navigation stopped and radio selector closed. Cooperatively pause V1; verify all15 preserved installed files and STOPPED state. No installation or firmware patch is part of this batch.
 
 | Order | What runs | What it answers | Record separately for windshield and cluster |
 |---|---|---|---|
 |1|Dim solid RGB, selector0|Does the separate full-size node activate at all, and is its physical height greater than the familiar strip?|Visible/absent; position; width and height relative to normal HUD speed text; photograph showing both pattern and speed text|
 |2|Factory grid and circles, selector0x5c|Does the bitmap path occupy the same taller region, and are its edges/circles visible?|Visible/absent; grid/circles vs substituted symbol; upper/lower/left/right edges; apparent crop; photograph with speed text|
-
 |3, conditional|Five-row/thirteen-column measurement pattern, selector0x5d|Which outer rows/columns survive, and is the center cross in the expected location?|Compare against the exact private reference; record top/bottom rows, side markers, cross and spacing. Skip if the earlier tests show only the strip.|
 
 Before each start, the runner requires the exact recorded ECU identity, a positive stop acknowledgement, a verified V1 file capture and a live stopped-state check. Announce the viewing window only after start acknowledgement. Run one case at a time. Require stop acknowledgement AND owner-observed normal displays after each case; do not infer visual cleanup from the acknowledgement. Any rejection or uncleared pattern ends the batch. Do not change session, unlock, reset or substitute another routine.
