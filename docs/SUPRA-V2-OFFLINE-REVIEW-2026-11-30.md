@@ -19,6 +19,8 @@ Direct dependencies are `libsocket.so.3`, `libstdc++.so.6`, `libm.so.2`, and `li
 
 The loader `/usr/lib/ldqnx.so.2` was not present in the captured runtime archive. Therefore the static import/dependency gate passes, but loader bytes, actual QNX loader behavior, full runtime ABI, and on-device compatibility remain unverified. Neither binary was run.
 
+After Docker Desktop was confirmed running, the existing host-reproduction container was restarted and exited with status 0. A fresh filename scan of the existing local output tree and its ZIP members found zero `ldqnx.so.2` copies; no loader was recovered. The Docker CLI socket remains inaccessible to this sandbox, so the rerun was initiated and observed through Docker Desktop.
+
 ## Reproduced offline evidence
 
 - The checkpoint's 818 guard assertions passed. The five-capture factory coverage corpus comprises 90,355 packet records, 124 streams, and 29,912 SOME/IP messages. The expanded differential replay across available historical ZIP inputs processed 385,223 complete packet records from 54 distinct PCAPs, with zero weakened classifications.
@@ -54,7 +56,7 @@ No current network configuration, V1 running/paused state, installed hashes, fac
 | --- | --- | --- |
 | Repository reconciliation | Checkpoint and review committed on GitHub; local clone has uncommitted audit files | Checkpoint source kept separate from older worker tree; parser fix and this review retained; local Git network fetch remains unavailable |
 | QNX audit-only compile | Done | Two ARM32/EABI5 hashes above; no execution |
-| Import/dependency audit | Pass, runtime gate incomplete | 152/152 strong imports resolve; exact loader absent |
+| Import/dependency audit | Pass, runtime gate incomplete | 152/152 strong imports resolve; local file and archive scan found no exact loader |
 | Host checkpoint regressions | Pass | 818 assertions, 62 scenarios, 30 entrypoint tests, monitor corpus, optics |
 | Gear / telemetry | Partially validated offline | Gear source and live candidate correlation still require read-only labeled vehicle data |
 | Full HUD surface | Not established | No arbitrary custom 408×132/full-width surface binding |
