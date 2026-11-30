@@ -1,3 +1,7 @@
+## Unchanged receiver firmware — 30 November
+
+[Stock video alternative audit](docs/HUD-STOCK-VIDEO-ALTERNATIVE-2026-11-30.md) covers the newer G30 HUD implementation and exact008 metadata/commit checks. Receiver modifications are excluded by the owner. No custom larger-canvas car kit is admitted; stock Supra HUD video selection remains unproved. V1 is unchanged.
+
 ## Native 008 image-message replay — 30 November
 
 [Image-message proof](docs/HUD-008-PERFORMANCE-IMAGE-PROOF-2026-11-30.md) now covers native method-3 parsing of full performance HUD A/B images into the resource registry and method-8 per-ID cleanup, preserving an adjacent resource. Connection/application state is synthetic; outer client admission, response transmission and larger-windshield selection remain unproved. The default replay now contains only image-focused checks. V1 is unchanged; no car execution kit is claimed.

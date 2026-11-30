@@ -79,3 +79,7 @@ Image-message follow-through archive: `Supra-HUD-008-Image-Message-Proof-2026-11
 ## Full archive and distinct-buffer follow-through
 
 [Full local archive audit](HUD-FULL-ARCHIVE-AUDIT-2026-11-30.md) verifies all eight receiver inputs against the owner’s local full archive and inventories its supplied diagnostic definitions. A separate native two-state replay now publishes performance image A then B under the same numeric ID through the native pointer swap. The earlier first-image result applies within one cache state; it is not an across-buffer update prohibition. External scheduling and binding to the larger widget remain unproved. The default six-check runner is unchanged; the new publication check is an additional offline replay.
+
+## Unchanged-firmware alternative
+
+[Stock video investigation](HUD-STOCK-VIDEO-ALTERNATIVE-2026-11-30.md) audits the newer G30 HUD producer and independently replays 24 metadata combinations in exact008. The destination gate remains separate from frame configuration/context. Eight additional native commit cases pass. Neither result establishes external larger-windshield binding; receiver firmware and V1 remain unchanged.
