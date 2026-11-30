@@ -1,6 +1,6 @@
 # Latest live larger-surface result — 30 November 2026
 
-[All three factory surface cases ran](HUD-DIAGNOSTIC-SURFACE-LIVE-2026-11-30.md): RGB, grid and five-row measurement visibly reached the larger windshield area. All starts/stops acknowledged; owner confirmed visual removal after each. One grid repeat was explicitly requested after a missed window. V1 installed files remain unchanged; runtime restoration is pending at this checkpoint. This establishes factory surface reachability, not arbitrary uploaded-image access.
+[All three factory surface cases ran](HUD-DIAGNOSTIC-SURFACE-LIVE-2026-11-30.md): RGB, grid and five-row measurement visibly reached the larger windshield area. All starts/stops acknowledged; owner confirmed visual removal after each. One grid repeat was explicitly requested after a missed window. V1 installed files remain unchanged; owner restart and machine verify-return both passed; V1 is restored and left running. This establishes factory surface reachability, not arbitrary uploaded-image access.
 
 # Latest live baseline — 30 November 2026
 
