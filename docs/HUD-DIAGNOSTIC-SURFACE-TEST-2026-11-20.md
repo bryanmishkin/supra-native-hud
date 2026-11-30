@@ -1,5 +1,7 @@
 # New car batch: activate the 408×132 windshield test surface
 
+> **Current readiness override (30 November):** Read [the next-car readiness addendum](NEXT-CAR-PASS-READINESS-ADDENDUM-2026-11-30.md) first. The next pass starts with read-only baseline capture. The display commands below are retained preparation, not authorization to execute; V2 and factory TestBmp experiments remain gated as specified in the addendum. D031 is pending, with no archived positive or negative reply.
+
 Three bounded experiments are prepared: a dim RGB surface, the factory grid/circles pattern, and a conditional five-row measurement pattern. Run the third only after a taller region and successful cleanup are observed. These activate `hud_TestBmp`, not V1's road-icon strip. No car connection occurred during preparation. Installed V1 files are untouched; the owner deferred runtime restoration at the last session.
 
 **What this batch can establish:** whether the installed receiver exposes the traced larger HUD test surface through diagnostic routine A102, and whether it visibly occupies greater height than V1. **What it cannot establish:** arbitrary uploaded-image access, an enlarged road-icon viewport, or persistent application use of that area. Do not call a factory pattern a completed custom-canvas unlock.

@@ -1,5 +1,7 @@
 # Audited one-trip HUD batch — 30 November 2026
 
+> **Current readiness override (30 November):** Read [the next-car readiness addendum](NEXT-CAR-PASS-READINESS-ADDENDUM-2026-11-30.md) first. The next pass starts with read-only baseline capture. The display commands below are retained preparation, not authorization to execute; V2 and factory TestBmp experiments remain gated as specified in the addendum. D031 is pending, with no archived positive or negative reply.
+
 This is the current entry point. Run only from the package's `source/` directory. Historical runners under `evidence/` are evidence, not alternate instructions. No firmware build, V2 kit, compiler, Unicorn or Internet connection is needed at the car; the live tools use Python3 standard libraries and the existing verified SSH master. Research reproduction separately requires Unicorn and the private pinned firmware inputs included in the evidence archive.
 
 ## Scope and decisions

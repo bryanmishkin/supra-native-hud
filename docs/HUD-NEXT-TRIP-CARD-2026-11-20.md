@@ -1,5 +1,7 @@
 # Ready next-trip batch — full HUD surface activation
 
+> **Current readiness override (30 November):** Read [the next-car readiness addendum](NEXT-CAR-PASS-READINESS-ADDENDUM-2026-11-30.md) first. The next pass starts with read-only baseline capture. The display commands below are retained preparation, not authorization to execute; V2 and factory TestBmp experiments remain gated as specified in the addendum. D031 is pending, with no archived positive or negative reply.
+
 Three prepared cases, 30 seconds each; the third is conditional on a taller result. This is the unrun A102 batch, not another road-icon upload, strip-width test or Hz test. The goal is to establish whether the installed008 windshield receiver activates the larger TestBmp surface traced in004. Arbitrary uploaded-image access remains a separate, unfinished integration.
 
 **30 November audit:** use [the consolidated trip runbook](HUD-ONE-TRIP-2026-11-30.md) for current V1 capture/pause/return commands. Do not use the older V2 kit preflight for this batch.

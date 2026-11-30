@@ -1,5 +1,7 @@
 # 30 November pre-trip audit
 
+> **Current readiness override (30 November):** Read [the next-car readiness addendum](NEXT-CAR-PASS-READINESS-ADDENDUM-2026-11-30.md) first. The next pass starts with read-only baseline capture. The display commands below are retained preparation, not authorization to execute; V2 and factory TestBmp experiments remain gated as specified in the addendum. D031 is pending, with no archived positive or negative reply.
+
 ## Latest V2 offline review — 30 November 2026
 
 See [the V2 offline review and task ledger](SUPRA-V2-OFFLINE-REVIEW-2026-11-30.md). The November 25 consolidated worker is retained in `candidate/v2-consolidated-2026-11-25/worker`; do not overwrite the older `src/` worker. Both 64/68 audit-only QNX ARM candidates compile, and all strong imports resolve against captured target libraries, but the exact QNX loader is missing. Audit-only binaries must not be run or deployed. Warning-safe removal, independently owned custom resources, current V1 state, actual manual gear, and a full-width custom surface remain unverified. Continue offline work; do not start vehicle drawing until those gates pass and the owner authorizes the specific parked test.
