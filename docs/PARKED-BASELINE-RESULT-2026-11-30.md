@@ -17,3 +17,20 @@ Owner confirmed parked outdoors, engine running, V1 updating, and explicitly rep
 No new drawing was introduced, so no experimental resource cleanup or V1 restoration was needed. Post-capture verifies preservation and running health, not universal warning coexistence or drive endurance. The larger-canvas resource ownership, withdrawal and warning-coexistence gates remain in force.
 
 Raw captures, installed files and the recovered proprietary loader remain private in the session archive, not Git. Session identifier: `car-baseline-2026-11-30-103955`.
+
+## Additional parked checks before departure
+
+The initial closeout omitted the prepared DME support-page checks. These were subsequently completed through the existing ordinary read-only transport while V1 remained running. Support pages 00/20/40/60/80/A0 were read in order, each continuation gated by the preceding support bitmap. Supported fields returned:
+
+| Field | Raw response | Standard decoded value |
+| --- | --- | --- |
+| RPM | `41 0C 0A 5E` | 663.5 rpm |
+| Coolant | `41 05 88` | 96°C |
+| Road speed | `41 0D 00` | 0 km/h |
+| Oil temperature | `41 5C 8F` | 103°C |
+| Module voltage | `41 42 39 F8` | 14.840 V |
+| Barometric pressure | `41 33 63` | 99 kPa |
+
+PID A4 was not advertised and was not queried. Positive standard readings establish availability in this parked sample, not sensor calibration, road validation or permission to enable an experimental display. No unverified manufacturer-field batch was sent.
+
+Receiver ECU60 F101 was freshly captured and exactly matches the diagnostic runner's pinned reply hash, including SWFL 5FFB/5FFC/5FFD/5FFE at 8.0.0. F197 returns the same pinned negative NRC31; that negative reply is not itself an identifying system name. No A102 start or stop routine was sent. Firmware identity is now checked; warning coexistence and safe withdrawal remain unresolved.
