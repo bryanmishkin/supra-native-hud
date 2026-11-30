@@ -1,3 +1,7 @@
+## Exact 008 firmware recovered from Drive — 30 November
+
+All four exact 008 firmware binaries/XML and seven holiday research archives are recovered locally. Do not request them again. [New native 008 package and external-command results](docs/HUD-008-DRIVE-RECOVERY-AND-EXTERNAL-COMMAND-2026-11-30.md) supersede the 004-only limitation. Custom package registration/decompression/removal passes offline; external owned upload and full-surface selection remain unproved. No new car command is admitted; V1 is unchanged.
+
 # Verified application status
 
 **30 November update:** V1 was restored after the completed parked factory-surface tests. Owner confirmed visible updating; machine verify-return passed all15 installed file hashes and advancing runtime counters. The owner disconnected. [Larger-surface live result](docs/HUD-DIAGNOSTIC-SURFACE-LIVE-2026-11-30.md) and [new offline custom-package proof](docs/HUD-UPLOAD-PACKAGE-BRIDGE-2026-11-30.md) do not change the V1 installation or establish an externally writable larger canvas.

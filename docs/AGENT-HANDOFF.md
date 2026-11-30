@@ -1,8 +1,12 @@
+## Exact 008 firmware recovered from Drive — 30 November
+
+All four exact 008 firmware binaries/XML and seven holiday research archives are recovered locally. Do not request them again. [New native 008 package and external-command results](HUD-008-DRIVE-RECOVERY-AND-EXTERNAL-COMMAND-2026-11-30.md) supersede the 004-only limitation. Custom package registration/decompression/removal passes offline; external owned upload and full-surface selection remain unproved. No new car command is admitted; V1 is unchanged.
+
 # Current handoff — 30 November 2026
 
 The parked session on 30 November is complete. Read [the sanitized car results](PARKED-CAR-RESULTS-2026-11-30.md) and [the updated next-pass gates](NEXT-CAR-PASS-READINESS-ADDENDUM-2026-11-30.md) first. V1 passed 15/15 installed-file checks before and after, then was restored by a normal iDrive restart and verified healthy with advancing heartbeat and RPM/frame data. The authorized factory A102 RGB/grid/measurement patterns rendered and were removed with acknowledged cleanup. No V2 binary was run. D031 returned `62 D0 31 FF 00`, but its bytes are not decoded as gear. Standard parked DME RPM/coolant/speed/oil-temperature/voltage/barometric reads are recorded. The target QNX loader is recovered privately; runtime compatibility remains unverified.
 
-The next car visit must not repeat the completed A102 patterns. Actual selected/manual gear correlation, HUD geometry/settings, and factory-function/warning observations remain relevant. Any custom graphic stays blocked until revision-008 custom ownership, warning-safe withdrawal, and candidate runtime gates pass. The Receiver004 native package/provider emulator is an offline lead only; it does not establish uploaded custom imagery on the installed receiver.
+The next car visit must not repeat the completed A102 patterns. Actual selected/manual gear correlation, HUD geometry/settings, and factory-function/warning observations remain relevant. Any custom graphic stays blocked until revision-008 custom ownership, warning-safe withdrawal, and candidate runtime gates pass. The native package/provider emulator now also passes on recovered Receiver008; it remains offline evidence and does not establish external uploaded imagery on the installed receiver.
 
 ---
 

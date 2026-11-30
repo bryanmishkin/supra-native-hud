@@ -1,0 +1,43 @@
+# Exact 008 recovery and external-command investigation — 30 November 2026
+
+The owner's holiday files were present in Drive. The initial text search omitted binary files; a root file listing recovered all four SWFL 00005ffb/5ffc/5ffd/5ffe **008.000.000** binaries and XML companions. Do not ask the owner to acquire them again. The earlier 004-only investigation is historical. V1 was restored and verified before disconnect; all work here is offline and changes no V1 component.
+
+## Recovered holiday work
+
+Seven private archives were recovered and read: receiver compatibility/binding, ingress validation, native registry, stock-interface decision, composition/IPC, asset-binding lab, and custom-binding proof kit. The first five contain the exact 008 investigations. They cover 244 external-event mappings, fixed selectors, named versus numeric image registries, guidance/list model predicates, scene composition, and the 502-descriptor IPC table. Those results are prior work, not newly executed car tests. The November 30 factory RGB/grid/measurement observations supersede the old pending-factory-test status, but do not establish arbitrary uploaded-image access.
+
+Private originals, their Drive IDs and SHA-256 values, recovered reports and decoder outputs are retained together. Decoding checks layout and coverage; it does not authenticate OEM signatures or prove byte equality to the installed ECU.
+
+## New exact-008 execution
+
+`tools/verify_hud_asset_package_008.py` executes the actual package registration, parser, name resolution, zlib decompression, owner checks, duplicate-name priority and removal. Two original 408×132 packages decode exactly (215424 pixel bytes each). A separate actual provider call reaches the bitmap-constructor boundary with the correct bytes. Registration is `0x2e5bf8`, lookup `0x2e5b10`, removal `0x2e5c88`, provider `0x2e9de4`; execution stops before constructor `0x2ed480`.
+
+The harness supplies synthetic owner/empty globals and bounded OS allocation/free/TLS/mutex and UI-notification substitutes. It does not stub parser, resolver, decompressor or owner checks, and does not patch firmware instructions. GPU construction, provider-cache teardown, external upload, warning arbitration and live rendering remain outside its scope. The CE51 packages are offline fixtures, **not vehicle payloads**. Duplicate registration still resolves the first package; it cannot safely replace a factory asset.
+
+`tools/verify_hud_external_dispatch_008.py` executes all 36 native command-name lookups with actual string comparison, rejects four absent names, checks eight diagnostic routing cases, and executes an internal mode transition. Each effectful command stops at its handler entry. Thread/graphics initialization, status and notifications are intercepted for the internal mode fixture. The observed debug table includes the fixed image viewers, but no package registration/select command. This is a statement about this table, not every conceivable receiver interface.
+
+The internal module-1/command-3 mode request is **not a demonstrated Ethernet operation**. Neither it nor register/memory writers are proposed car tests. The outer FE60/FE61 versus FE80/FE81 route changes with mode; an internal parser accepting bytes does not establish external admission.
+
+Both new native tools passed twice in separate processes. They require the exact image hashes below; receiver004 is not accepted.
+
+## Additional upstream tracing
+
+The second package-loader path is a startup preload thread: `0x10d6be → 0x17cf7e`, thread entry `0x17cf70 → 0x17cf9c`. The normal startup caller also feeds the asset-list setter `0x193f24`, which publishes internal asset-list events. No external producer follows from these references.
+
+The independent 16-slot IPC fallback at `0xd5cd38` remains an unresolved runtime registration path. New immediate-construction scans did not identify a setter. The nearby `0xd5cd30` pointer belongs to a structured metadata table, not a demonstrated callback registration. Nearby MOVT candidates refer to other globals (`0xd5ba64/68`), not this slot array. Candidate scans include code and data and do not prove global unreachability or live slot contents. Preserve this uncertainty rather than sending unknown records.
+
+## Reproduction
+
+Requires Python with Unicorn. Main image SHA-256:
+`4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e`.
+Data image SHA-256:
+`bb8aa02a0523f1e1e68c0dbba9ce8e2e4ec9d73903e38c8d9ce27027088da996`.
+
+```sh
+python tools/verify_hud_asset_package_008.py --image /private/decoded008/5ffc-49800000.bin --output /private/package008
+python tools/verify_hud_external_dispatch_008.py --image /private/decoded008/5ffc-49800000.bin --data /private/decoded008/5ffc-4a450000.bin --output /private/dispatch008.json
+```
+
+## Current decision
+
+The exact-version mismatch is resolved. The internal custom-package path is now demonstrated on the recovered 008 image. An externally reachable owned upload and a full-surface custom selector with inverse cleanup are still not established. No new car command is admitted by this checkpoint. Do not repeat completed factory-pattern, strip or Hz cases. Continue the external ownership/registration and selection trace; keep the recovered custom A/B visual proof kit for use only after a verified sender exists. V1 stays intact.
