@@ -12,7 +12,7 @@ The current readiness addendum governed this pass. No V1 pause, replacement, can
 
 ## Human observations and limits
 
-Owner confirmed parked outdoors, engine running, V1 updating, and explicitly reported “Normal displays; no warning message or overlay.” Selected gear, recommendation, HUD mode and brightness were requested separately and remain pending in this checkpoint.
+Owner confirmed parked outdoors, engine running, V1 updating, and explicitly reported “Normal displays; no warning message or overlay.” After the D031 read, owner reported **neutral**, **no recommendation shown**, and estimated brightness **66–75%**. Exact brightness and HUD mode remain unknown. This is one owner-labelled parked observation, not a multi-state gear correlation.
 
 No new drawing was introduced, so no experimental resource cleanup or V1 restoration was needed. Post-capture verifies preservation and running health, not universal warning coexistence or drive endurance. The larger-canvas resource ownership, withdrawal and warning-coexistence gates remain in force.
 
