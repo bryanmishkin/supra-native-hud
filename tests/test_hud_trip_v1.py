@@ -6,19 +6,21 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
 import hud_trip_v1 as m
 
 class Fake:
-    def __init__(self,stopped=False,clean=True,advance=True):
-        self.commands=[];self.stopped=stopped;self.clean=clean;self.advance=advance;self.n=0
+    def __init__(self,stopped=False,clean=True,advance=True,status_readable=True):
+        self.commands=[];self.stopped=stopped;self.clean=clean;self.advance=advance;self.status_readable=status_readable;self.n=0
     def run(self,c,**kw):
         self.commands.append(c);data=b'';rc=0
         if c=='uname -a':data=b'QNX hu-omap 6.5.0'
         elif c=='df -g /fs/sda0':data=b'rdonly'
         elif c.startswith('slay -p '):data=b'123\n';rc=1
         elif c.startswith('pidin '):data=b'ff-experimental.so'
+        elif c=='test ! -e '+m.STATE+'/resident.status':rc=0 if not self.stopped else 1
         elif c==m.STOP:
             data=b'CLEAN' if self.clean else b'UNKNOWN';self.stopped=self.clean
         elif c.endswith('/enabled'):data=b'SUPRA-PERSISTENT-1\n'
-        elif c=='test ! -e '+m.STATE+'/resident.status':rc=1
-        elif c.endswith('/resident.status'):data=b'STOPPED\n' if self.stopped else b'RUNNING\n'
+        elif c.endswith('/resident.status'):
+            data=b'STOPPED\n' if self.stopped else b'RUNNING\n'
+            if not self.status_readable:rc=1
         elif c.endswith('/acceptance.json'):data=b'{"worker_running":true,"quarantined":false}'
         elif c.endswith('/active.jsonl'):
             self.n+=int(self.advance);data=json.dumps(dict(frame=self.n,sample_ms=self.n,rpm=800)).encode()
@@ -35,21 +37,8 @@ class Checks(unittest.TestCase):
         self.assertFalse(any(' > ' in c or c.startswith(('rm ','chmod ','mkdir ')) for c in f.commands))
     def test_already_stopped_no_stop(self):
         f=Fake(stopped=True);self.run_phase(f);self.assertNotIn(m.STOP,f.commands)
-    def test_running_terminal_file_absent(self):
-        class Missing(Fake):
-            def run(self,c,**kw):
-                r=super().run(c,**kw)
-                if not self.stopped and c=='test ! -e '+m.STATE+'/resident.status':r.returncode=0
-                if not self.stopped and c=='cat '+m.STATE+'/resident.status':r.returncode=1;r.stdout=b''
-                return r
-        f=Missing();self.assertTrue(self.run_phase(f)['passed']);self.assertEqual(f.commands.count(m.STOP),1)
-    def test_existing_unreadable_terminal_file_blocks_stop(self):
-        class Unreadable(Fake):
-            def run(self,c,**kw):
-                r=super().run(c,**kw)
-                if c=='cat '+m.STATE+'/resident.status':r.returncode=1
-                return r
-        f=Unreadable()
+    def test_unreadable_existing_status_blocks_stop(self):
+        f=Fake(stopped=True,status_readable=False)
         with self.assertRaises(RuntimeError):self.run_phase(f)
         self.assertNotIn(m.STOP,f.commands)
     def test_unclean_stop_fails(self):
