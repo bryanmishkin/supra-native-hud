@@ -1,4 +1,10 @@
-[Outside engineering review: collaborator setup](COLLABORATOR-SETUP.md) defines public source vs. restricted firmware/runtime data, reproducible local build and test stages, and the parked-car acceptance boundary. Actual firmware access is restricted to named collaborators; no binaries or licensed tools are included in GitHub.\n\n## Exact 008 firmware recovered from Drive — 30 November
+[Outside engineering review: collaborator setup](COLLABORATOR-SETUP.md) defines public source vs. restricted firmware/runtime data, reproducible local build and test stages, and the parked-car acceptance boundary. Actual firmware access is restricted to named collaborators; no binaries or licensed tools are included in GitHub.
+
+## Complete 008 performance-image emulation — 30 November
+
+[Full native A/B performance-image proof](HUD-008-PERFORMANCE-IMAGE-PROOF-2026-11-30.md) now covers complete bitmap construction, exact pixels, named cleanup, and numeric cache/RLE decoding. The native command chain rejects custom selection even with the image registered. External upload-to-windshield binding remains open; the replay bundle is not a car execution kit. V1 is unchanged.
+
+## Exact 008 firmware recovered from Drive — 30 November
 
 All four exact 008 firmware binaries/XML and seven holiday research archives are recovered locally. Do not request them again. [New native 008 package and external-command results](HUD-008-DRIVE-RECOVERY-AND-EXTERNAL-COMMAND-2026-11-30.md) supersede the 004-only limitation. Custom package registration/decompression/removal passes offline; external owned upload and full-surface selection remain unproved. No new car command is admitted; V1 is unchanged.
 

@@ -1,0 +1,45 @@
+# Exact 008 performance-image proof — 30 November 2026
+
+The original 408 × 132 performance HUD images A and B pass complete native bitmap construction and pixel comparison in the 008 emulator. External upload-to-windshield selection is still unproved; this checkpoint does not authorize a car display experiment. V1 is unchanged and the vehicle is disconnected.
+
+This supersedes the constructor-boundary-only limitation in the earlier [008 checkpoint](HUD-008-DRIVE-RECOVERY-AND-EXTERNAL-COMMAND-2026-11-30.md). That checkpoint and its private archive remain valid historical evidence.
+
+## What now passes
+
+- Owned named-package registration, decompression, complete bitmap construction, exact 215,424 RGBA bytes for each image, repeated lookup, named-provider cache eviction, package removal, and subsequent lookup miss. A is removed before B.
+- Native list aggregation cache insertion and lookup for the complete A/B images, followed by the actual RLE decoder and exact BGRA comparison. Output guards remain unchanged. Duplicate IDs retain the first image; a payload above 81,920 bytes is rejected.
+- Native shared list reset invalidates its ten slots and permits ID reuse in synthetic state. This is **not resource-only cleanup** and is explicitly excluded from a proposed car test.
+- With the original performance package registered and readable, the full debug-parser → tokenizer → command registry → imgviewHUD → fixed-name resolver chain rejects the custom package name, a PNG path, and a numeric ID. The error response is decisive; a zero handler return is not selection success. Session close and owned-package removal pass.
+- 135 built-in resolver lookups, four missing/null cases, fourteen parser cases, six auxiliary mode payload cases, all 256 mode-byte reads/predicates, and three storage-status cases pass offline.
+- All 256 native mode-byte writes/readbacks/restorations pass in emulated storage. Pending and failed completion are distinguished: a failed completion can occur after the byte changes. This supplies no live write authorization or durable-storage proof.
+
+The two original fixtures show simulated 4,250 and 6,200 RPM, unavailable PSI, a 24-segment tach, five shift lights, and edge markers. They are not live telemetry.
+
+## Reproduce offline
+
+Use Python with Unicorn and Pillow installed, plus the three private hash-pinned decoded 008 files:
+
+```sh
+python tools/prepare_perf_hud_proof_008.py --decoded /absolute/path/to/decoded008 --output /absolute/path/to/new-proof-directory
+python -m unittest discover -s tests -p test_read_hud_mode_008.py -v
+```
+
+The output directory must be new. Six native verifier logs, original images and packages, reports, dependency versions, a readiness verdict, and SHA-256 inventory are retained. `READINESS.json` deliberately sets `car_ready` to false. Firmware and generated private evidence are excluded from Git.
+
+The optional `read_hud_mode_008.py` is read-only and defaults to an offline plan. It is a prerequisite diagnostic, not the requested larger-canvas test.
+
+## Evidence boundaries
+
+The emulator supplies synthetic owners, provider/cache objects and OS allocation, synchronization, logging and response-transmission services. Native parser/decoder/selection instructions are not patched. Numeric-cache read/write pointers share synthetic storage; external resource admission and buffer publication are not proved. GPU scanout, factory-warning priority, persistent storage and a full live runtime are not emulated.
+
+`imgviewHUD` selects 45 fixed names through 0x156378, independently of named-package lookup. The PiP destination callback at 0x2b7ecc consumes internal data event 0x1ee; an external publisher of that event is not established. Equal numeric IDs in IPC, FSM and data-event namespaces are not interchangeable. The remaining runtime IPC callback slots cannot be assumed empty merely because their initial firmware storage is empty.
+
+Further tracing of generic diagnostic routing reached 0x13e856 → 0x3b0e70. Its F016 branch reaches 0x1832ec, which consumes four big-endian rectangle fields with 1280 × 480 bounds. That is not evidence of uploading pixels or selecting the windshield. No car command is derived from this static observation.
+
+## Required next proof
+
+Connect externally supplied, owned image bytes to the windshield image consumer using an externally reachable interface. Execute that exact selection path with A then B in the emulator; demonstrate withdrawal and owned cleanup through the same interface, including failure recovery. Only then build the bounded parked car verification. Internal callback invocation, shared cache reset, factory patterns, strip/Hz trials, and mode reads do not satisfy this requirement.
+
+## Preservation
+
+Current private replay archive and verified Drive receipt are recorded below after upload. The previous private checkpoint remains in the owner’s Drive handoff; private access links are not reproduced here. No installed V1 file, startup wrapper, or Gold tag is changed.

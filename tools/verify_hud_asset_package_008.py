@@ -20,12 +20,14 @@ NAME = b'Imports#hud#hud_TestBmp#offline_uploaded_probe'
 WIDTH, HEIGHT = 408, 132
 
 
-def make_package(variant):
+def make_package(variant, pixels=None):
     """Minimal 26-kind package with one original, compressed RGBA bitmap."""
     pixels = bytes(v for y in range(HEIGHT) for x in range(WIDTH)
                    for v in ((32 if (x < WIDTH // 2) ^ bool(variant) else 0),
                              (32 if y < HEIGHT // 2 else 0),
-                             (32 if (x // 16 + y // 16) % 2 else 0), 255))
+                             (32 if (x // 16 + y // 16) % 2 else 0), 255)) if pixels is None else bytes(pixels)
+    if len(pixels) != WIDTH * HEIGHT * 4:
+        raise ValueError("Expected exactly 408 x 132 RGBA bytes")
     # The nine fields match the decoded factory RGBA bitmap header structure.
     raw = struct.pack('<9I', 44, WIDTH, HEIGHT, 1, 0, 1, 0xffffffff, 0, len(pixels)) + pixels
     compressed = zlib.compress(raw)
