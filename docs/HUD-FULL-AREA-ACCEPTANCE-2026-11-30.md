@@ -6,6 +6,8 @@ Completion requires our performance content in that area through an external int
 
 The existing popup runner is retained solely as research. It is not the next car test for this goal.
 
+[Navigation image limit proof](HUD-ROAD-IMAGE-LIMITS-2026-11-30.md): a fresh 204×132 external upload reaches the live road-image state byte-for-byte but does not render. Native dimension narrowing and row-fit checks explain why upload acceptance cannot be treated as permission to enlarge the navigation widget. A 150×36 control renders; full-area custom output remains unproved.
+
 ## Renderer correction verified
 
 The captured GPU stream contains direct fills with destination multi-pipe tiling enabled and source multi-pipe tiling disabled. The renderer applied only the first pipe's rectangle, leaving stale pixels in the other part of the merged surface. Both rendering back ends now apply the destination pipe rectangles, preserving pixels outside them. This changes emulator rendering only, not the receiver's widget geometry or selection.

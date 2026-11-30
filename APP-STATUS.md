@@ -2,15 +2,13 @@
 
 > **Scope correction:** The demonstrated performance text occupies the factory menu popup. It does **not** satisfy the requested full windshield area shown by the 408×132 grid. The popup runner is retained research, not the next car test for that goal. Full-area custom rendering and complete visual cleanup remain required, with V1 and receiver firmware unchanged.
 
-## Running performance HUD — current emulator result
+## Emulator result and car readiness
 
-[Two-minute performance demonstration](docs/HUD-RUNNING-PERFORMANCE-DEMO-2026-11-30.md) runs the unchanged production HUD core with 40 simulated samples through the normal external factory-list interface in the paired008 emulator. Actual windshield captures show tach/shift ticks, changing RPM and simulated PSI, including unavailable-pressure dashes. All450 requests acknowledged; exact models restored and six owned resources verified absent. Partial-frame artifacts and faded post-withdrawal remnants remain unresolved, so visual cleanup and driving readiness are not claimed. V1 and receiver application remain unchanged. The parked car test remains the shorter gated text verification below.
+Full-area custom rendering is not yet demonstrated, and there is no admitted car test for that target. The earlier three-row text and performance demonstration use the factory menu popup; they are research only and must not be promoted as the requested larger-area result.
 
-## Three-row windshield performance text — current result
+The emulator renderer's destination-pipe clear bug is fixed and covered by tests. Replaying the retained popup trace now returns exactly to its clean normal-speed reference. A fresh 408×132 image trial still shows no performance artwork. See [full-area acceptance and evidence](docs/HUD-FULL-AREA-ACCEPTANCE-2026-11-30.md).
 
-[Native text test and cleanup](docs/HUD-NATIVE-TEXT-CAR-TEST-2026-11-30.md) now has full paired008 emulator evidence: ordinary external messages show TEST/PARKED, RPM4250 changing to6200, and BOOST unavailable on the windshield. The missing table selection models0x70/0x71 are supplied through their normal factory sequence. A bounded parked car verification runner and exact table/selection restoration plus owned-resource removal are prepared. Current-session identity, V1 pause, fresh snapshots and six free text slots remain mandatory. Emulator visual clearing remains incomplete despite hidden/off state and verified resource absence; the car must verify disappearance and V1 recovery. No driving/persistent release or unrestricted408×132 image canvas is claimed. V1 and installed receiver firmware remain unchanged.
-
-Earlier image-only limitations below remain applicable to those routes, not a denial of this newly proved native-text route.
+The [popup demonstration](docs/HUD-RUNNING-PERFORMANCE-DEMO-2026-11-30.md) and [short text runner](docs/HUD-NATIVE-TEXT-CAR-TEST-2026-11-30.md) remain historical implementation references. They do not establish full-area rendering or authorize an installation. V1 and receiver firmware remain unchanged.
 
 ## Unchanged receiver firmware — 30 November
 
