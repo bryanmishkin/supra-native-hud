@@ -19,6 +19,8 @@ Direct dependencies are `libsocket.so.3`, `libstdc++.so.6`, `libm.so.2`, and `li
 
 At the time of this initial offline review, the loader `/usr/lib/ldqnx.so.2` was not present in the captured runtime archive. During the parked session it was read from the vehicle twice, byte-identically: 490,310 bytes, SHA-256 `7d1199d75bd1187dc3e1842fa89320e9eb82d7215ccf4ce251edcf033cf46baf`, ARM ELF32 EABI5. The bytes are retained privately. This resolves loader-file availability but does not establish that either candidate loads, has complete runtime ABI compatibility, or executes on the target. Neither candidate was run.
 
+Follow-up static inspection verified the two recovered reads have identical hashes. A focused ELF32 parser confirmed the loader is little-endian ARM, `ET_DYN`, EABI5 (`e_flags=0x05000002`), with five program headers and no `DT_NEEDED` dependencies. Both candidates retain the pinned hashes and ARM/EABI5 metadata, `/usr/lib/ldqnx.so.2` interpreter, and four direct dependencies listed above. The prior 152/152 strong-import audit remains applicable to those unchanged candidate bytes. The full repository auditor was not rerun with the loader because this execution shell has no GNU `readelf`, while the Docker API socket is denied; this does not invalidate the header/hash checks but leaves the actual loader/runtime gate open.
+
 After Docker Desktop was confirmed running, the existing host-reproduction container was restarted and exited with status 0. At that time a filename scan of the existing local output tree and ZIP members found no loader; the later parked read recovered it directly from the vehicle. The Docker CLI socket remained inaccessible to this sandbox, so the rerun was initiated and observed through Docker Desktop.
 
 ## Reproduced offline evidence
@@ -56,7 +58,7 @@ The 30 November live interface/routes and HU/receiver identity were captured, an
 | --- | --- | --- |
 | Repository reconciliation | Checkpoint and review committed on GitHub; local clone has uncommitted audit files | Checkpoint source kept separate from older worker tree; parser fix and this review retained; local Git network fetch remains unavailable |
 | QNX audit-only compile | Done | Two ARM32/EABI5 hashes above; no execution |
-| Import/dependency audit | Static pass; loader recovered; target runtime still unverified | 152/152 strong imports resolve; private loader hash recorded above; rerun static audit including loader before selecting a candidate |
+| Import/dependency audit | Candidate imports pass; loader file/ELF metadata pass; target runtime still unverified | 152/152 strong imports resolve; private loader hash and ELF32/EABI5/ET_DYN metadata verified above; full loader execution and on-target compatibility remain unproven |
 | Host checkpoint regressions | Pass | 818 assertions, 62 scenarios, 30 entrypoint tests, monitor corpus, optics |
 | Gear / telemetry | Partially validated with parked read-only sample | Standard PIDs confirmed; D031 available but `FF 00` semantics and labeled manual/recommended-gear correlation remain open |
 | Factory larger-area rendering | Confirmed for fixed factory patterns | A102 RGB/grid/measurement rendered on the windshield; photos do not prove arbitrary pixel control or calibrated bounds |
