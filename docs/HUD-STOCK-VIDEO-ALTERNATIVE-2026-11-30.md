@@ -26,7 +26,7 @@ HMIEmu's setup patches boot behavior and supplies coding stand-ins. It was not e
 
 ## Targeted verification
 
-First establish whether this Supra's stock navigation ever shows an actual map/junction picture on the windshield. Arrows and distance alone do not establish video. No new trip is requested solely for this question.
+The owner does not use stock navigation and cannot supply this observation from memory. That is not a blocker on offline work. No new trip is requested for it. The investigation is now focused on the already demonstrated A102 TestBmp surface, rather than additional navigation observations.
 
 If stock windshield video exists, capture its startup/transition with the existing bounded passive capture tooling, while parked and using normal factory controls. Record sink selection, dimensions, matching completion, metadata and both displays. Start capture before the transition; silence after an established route is inconclusive. Do not create a custom producer, send a guessed destination, change coding or repeat factory patterns. Restore normal navigation/HUD settings, stop navigation, verify normal displays, verify unchanged V1 files and visible updates, and collect the capture runner's cleanup receipt.
 
@@ -42,3 +42,11 @@ python tools/verify_hud_perf_commit_008.py --image /absolute/path/5ffc-49800000.
 ```
 
 Both tools hash-check input and perform no network operations or firmware edits. Private generated tables, captures, firmware and archives stay outside GitHub. Installed V1 remains unchanged.
+
+## Follow-through and focus correction
+
+`verify_hud_sink_lifecycle_008.py` executes the native destination callback, real vtable/thunk, sink request sender, acknowledgment validation and return to cluster. A synthetic local HUD request produces 277×160 selection 0; wrong/failed acknowledgments leave the pending request unchanged; the matching acknowledgment completes it. Returning through the local policy produces 460×237 selection 1. Unsolicited acknowledgments do not request a new sink. Transport/publication/OS boundaries are intercepted. This closes a downstream protocol question, not the external activation gap.
+
+A port-filtered audit of 54 distinct retained PCAPs preserves original packets and avoids discarding B009 evidence because another TCP flow has gaps. All observed selections remain cluster selection 1; no windshield selection was found. Sources and derived captures are retained explicitly; counts are not independent trips. The result does not prove stock HUD video impossible.
+
+The owner correctly redirected the work to the morning's successful path. Exact008 TestBmp resolves the grid selector 0x5c and measurement selector 0x5d to factory names in its 25-entry table. Its bitmap branch calls the named provider at object+0x10, lookup slot+0x6c and release slot+0x74, then assigns the bitmap brush at 0x2141e2. This is the relevant larger-surface consumer. Numeric uploads are a different registry. The remaining target is an external, owned load into this named provider—not another video header, factory pattern or canvas visibility check. The internal asset list is populated by the startup asset loader and published through local events; these local pointer-bearing records are not external upload commands. No car command or custom-image readiness is inferred.
