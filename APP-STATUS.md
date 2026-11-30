@@ -1,5 +1,7 @@
 # Verified application status
 
+**30 November update:** V1 was restored after the completed parked factory-surface tests. Owner confirmed visible updating; machine verify-return passed all15 installed file hashes and advancing runtime counters. The owner disconnected. [Larger-surface live result](docs/HUD-DIAGNOSTIC-SURFACE-LIVE-2026-11-30.md) and [new offline custom-package proof](docs/HUD-UPLOAD-PACKAGE-BRIDGE-2026-11-30.md) do not change the V1 installation or establish an externally writable larger canvas.
+
 **19 November update:** the extended drive exposed a clean pre-drawing factory-event lockout. A corrected supervisor is installed; owner confirmed V1 visible and updating after the second restart. The worker and startup wrappers remain the 18 November versions. See [recovery evidence](docs/V1-ADMISSION-RECOVERY-2026-11-19.md). The earlier drive below remains historical evidence.
 
 Current V1: **`v1-baseline-2026-11-18`**, installed and enabled on the reference Supra. [Exact component hashes, private package and limits](docs/V1-BASELINE.md) are authoritative.

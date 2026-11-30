@@ -1,3 +1,7 @@
+# Latest offline custom-package result — 30 November 2026
+
+The owner is disconnected. [Native custom package proof](HUD-UPLOAD-PACKAGE-BRIDGE-2026-11-30.md) now covers actual registration, parsing, exact pixel decompression, duplicate-name priority, owner guards, removal and delivery to the named-provider bitmap-construction boundary. OS services and downstream notifications are bounded emulator substitutes; no rendering or external package-upload endpoint is claimed. No new car command is admitted. Continue transport plus full-surface selection tracing; do not repeat completed factory, strip or Hz cases. V1 remains unchanged and was restored/verified before disconnect.
+
 # Latest live larger-surface result — 30 November 2026
 
 [All three factory surface cases ran](HUD-DIAGNOSTIC-SURFACE-LIVE-2026-11-30.md): RGB, grid and five-row measurement visibly reached the larger windshield area. All starts/stops acknowledged; owner confirmed visual removal after each. One grid repeat was explicitly requested after a missed window. V1 installed files remain unchanged; owner restart and machine verify-return both passed; V1 is restored and left running. This establishes factory surface reachability, not arbitrary uploaded-image access.
