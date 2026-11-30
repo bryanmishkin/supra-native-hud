@@ -15,6 +15,8 @@ The car reported receiver SWFL 00005FFB, 00005FFC, 00005FFD, and 00005FFE at 008
 
 The full Toyota S18T PSdZData 4.51.24 archive is retained privately by the owner. A separately extracted `swfl_00005ffb.008_000_000.decompressed.bin` is present in the owner's ChatGPT Library. As of this guide's date, this pass has not independently re-listed and hashed all four decompressed 008 members from the full archive. Before analysis, record for every member: exact archive path, byte count, SHA-256, SWFL identifier/version, extraction tool/version, and source archive hash. Fail closed on a missing or mismatched revision. Keep that manifest in the access-controlled handoff; publish only a sanitized statement of which exact hashes were used when redistribution is not authorized.
 
+Subsequent work recovered all four exact-008 SWFL binaries/XML and ran hash-pinned native tests; see [the current performance-image proof](HUD-008-PERFORMANCE-IMAGE-PROOF-2026-11-30.md). The earlier standalone-only verification scope above is historical. No full-system emulation or external custom windshield binding is claimed.
+
 ## Reproduce offline work
 
 From the repository root, first run the host regression suite:

@@ -34,7 +34,9 @@ The emulator supplies synthetic owners, provider/cache objects and OS allocation
 
 `imgviewHUD` selects 45 fixed names through 0x156378, independently of named-package lookup. The PiP destination callback at 0x2b7ecc consumes internal data event 0x1ee; an external publisher of that event is not established. Equal numeric IDs in IPC, FSM and data-event namespaces are not interchangeable. The remaining runtime IPC callback slots cannot be assumed empty merely because their initial firmware storage is empty.
 
-Further tracing of generic diagnostic routing reached 0x13e856 → 0x3b0e70. Its F016 branch reaches 0x1832ec, which consumes four big-endian rectangle fields with 1280 × 480 bounds. That is not evidence of uploading pixels or selecting the windshield. No car command is derived from this static observation.
+Further tracing of generic diagnostic routing reached 0x13e856 → 0x3b0e70. Its F016 branch reaches 0x1832ec, which consumes four big-endian rectangle fields with 1280 × 480 bounds. The downstream consumer at 0x183384 invokes the screen-read path with pixel format 0x1908/type 0x1401, and adjacent native strings explicitly identify screenshot conversion to PNG and transmission through DLT. This is screen capture, not evidence of uploading pixels or selecting the windshield. No car command is derived from this static observation.
+
+The remaining `StartDisplayAPIXinput` command takes no image payload (native handler 0x1540f0 requires only the command argument). It enters mode 2 through 0x154c5a → 0x1556ca, obtains display dimensions through 0x154c34, and initializes video capture through 0x10e890/0x10e92e. The referenced native driver is `vci_imx_ipu1`, with a `companion` capture channel. This establishes a hardware video-capture route, not an Ethernet uploaded-file selector. No APIX or display-mode command was sent to the car. Hardware routing and windshield destination are not established by these static traces.
 
 ## Required next proof
 
@@ -42,4 +44,4 @@ Connect externally supplied, owned image bytes to the windshield image consumer 
 
 ## Preservation
 
-Current private replay archive and verified Drive receipt are recorded below after upload. The previous private checkpoint remains in the owner’s Drive handoff; private access links are not reproduced here. No installed V1 file, startup wrapper, or Gold tag is changed.
+Private replay archive: `Supra-HUD-008-Performance-Proof-2026-11-30.zip`, 7,827,381 bytes, 109 members. SHA-256: `acf5788d763e2b1d536668c49838e73b501d3f3e8a3555d702ed5ce93e109cd8`. All member hashes were checked after packing. Drive upload succeeded and metadata readback confirmed its name and byte count. The private receipt retains its access link. Source commit: `90de13f926f6d8a21884305cfde86fd1e1e5f449`. The previous private checkpoint remains in the owner’s Drive handoff; private access links are not reproduced here. No installed V1 file, startup wrapper, or Gold tag is changed.
