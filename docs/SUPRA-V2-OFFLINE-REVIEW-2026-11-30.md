@@ -34,7 +34,7 @@ Detailed raw packet outputs, synthetic bitmap frames, audit binaries, and privat
 
 The local recovered `HmiMain3D` is 59,792,948 bytes, ELF32 ARM EABI5, SHA-256 `fe770d1957fdfcd250d1f8cf7fba0e9a7c25e8c053e59f04f3274055fedda935`. Its digest matches the historical manifest. One exact-size standalone member with that digest was found in the 230 ZIP archives scanned locally. Existing cross-reference work in `docs/HUD-CAPABILITY-MAP.md`, `docs/HMI-RIC-RECEIVING-BACKEND.md`, `docs/HUD-ROOT-TRANSPORT-2026-11-20.md`, and `docs/MAIN-HUD-RENDERER-STATUS.md` traces factory resource creation, text/bitmap consumers, and head-unit display candidates. It does not prove an independent full-width windshield surface, arbitrary pixel access, layer priority, or native animation access for this custom worker.
 
-The two ten-byte gear records remain separate. The receiver consumer selects local event 172 or 383 using coding at offset `0x23`, bit 3; event 172 has the fixed external-event mapping, but the upstream producer of 383 and the car's coding value remain unknown. Synthetic native selector behavior does not identify actual selected gear. The head-unit D031 current-gear candidate has no positive reply in the archived probe set, and generic forward status is not selected gear.
+The two ten-byte gear records remain separate. The receiver consumer selects local event 172 or 383 using coding at offset `0x23`, bit 3; event 172 has the fixed external-event mapping, but the upstream producer of 383 and the car's coding value remain unknown. Synthetic native selector behavior does not identify actual selected gear. D031 is listed as a pending request in the diagnostic evidence package; the captured probe arrays contain no D031 reply, positive or negative. Generic forward status is not selected gear.
 
 Archived telemetry shows RPM and coolant replies. The charge-pressure and barometric community candidates have positive replies, and the pressure conversion was previously replayed against 560 raw replies and 120 logged frames. The evidence validates arithmetic, not sensor identity or calibration. High-resolution speed, standard oil temperature, battery voltage, rev limit, manual gear, and several other fields remain unvalidated or untested. No candidate is enabled for display.
 
@@ -52,7 +52,7 @@ No current network configuration, V1 running/paused state, installed hashes, fac
 
 | Workstream | State | Evidence / remaining dependency |
 | --- | --- | --- |
-| Repository reconciliation | Done locally; ready to push | Checkpoint source kept separate from older worker tree; parser fix and this review included |
+| Repository reconciliation | Checkpoint and review committed on GitHub; local clone has uncommitted audit files | Checkpoint source kept separate from older worker tree; parser fix and this review retained; local Git network fetch remains unavailable |
 | QNX audit-only compile | Done | Two ARM32/EABI5 hashes above; no execution |
 | Import/dependency audit | Pass, runtime gate incomplete | 152/152 strong imports resolve; exact loader absent |
 | Host checkpoint regressions | Pass | 818 assertions, 62 scenarios, 30 entrypoint tests, monitor corpus, optics |
