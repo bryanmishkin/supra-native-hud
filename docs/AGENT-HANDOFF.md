@@ -1,3 +1,7 @@
+# Latest live baseline — 30 November 2026
+
+See [parked baseline results](PARKED-BASELINE-RESULT-2026-11-30.md). Both 15-file V1 checks passed and the same healthy worker continued advancing. The missing QNX loader is now captured privately; compatibility analysis is still pending. One ordinary D031 read returned `62 D0 31 FF 00`; gear semantics remain uncorrelated. No display test, V1 pause or candidate execution occurred. Historical missing-loader and no-D031-response statements below are superseded by this dated evidence.
+
 # 30 November pre-trip audit
 
 > **Current readiness override (30 November):** Read [the next-car readiness addendum](NEXT-CAR-PASS-READINESS-ADDENDUM-2026-11-30.md) first. The next pass starts with read-only baseline capture. The display commands below are retained preparation, not authorization to execute; V2 and factory TestBmp experiments remain gated as specified in the addendum. D031 is pending, with no archived positive or negative reply.
