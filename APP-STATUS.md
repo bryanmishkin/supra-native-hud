@@ -1,6 +1,8 @@
-## Booted 008 receiver — current evidence
+## Three-row windshield performance text — current result
 
-[Full-system emulator results](docs/HUD-BOOTED-008-LAB-2026-11-30.md) now establish external TCP upload/replacement/removal and actual custom 6200 tachometer pixels on the emulator HUD after correcting its synthetic navigation coding. The graphics application is unchanged. The 408×132 performance image has not rendered there, B009 still selects the cluster, and visual clearing remains unproved. The larger-canvas car test is not ready. V1 and installed receiver firmware are unchanged. Older isolated-replay limitations below are historical.
+[Native text test and cleanup](docs/HUD-NATIVE-TEXT-CAR-TEST-2026-11-30.md) now has full paired008 emulator evidence: ordinary external messages show TEST/PARKED, RPM4250 changing to6200, and BOOST unavailable on the windshield. The missing table selection models0x70/0x71 are supplied through their normal factory sequence. A bounded parked car verification runner and exact table/selection restoration plus owned-resource removal are prepared. Current-session identity, V1 pause, fresh snapshots and six free text slots remain mandatory. Emulator visual clearing remains incomplete despite hidden/off state and verified resource absence; the car must verify disappearance and V1 recovery. No driving/persistent release or unrestricted408×132 image canvas is claimed. V1 and installed receiver firmware remain unchanged.
+
+Earlier image-only limitations below remain applicable to those routes, not a denial of this newly proved native-text route.
 
 ## Unchanged receiver firmware — 30 November
 

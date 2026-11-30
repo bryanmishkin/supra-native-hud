@@ -1,3 +1,5 @@
+> New separate parked candidate: [three-row native performance text](HUD-NATIVE-TEXT-CAR-TEST-2026-11-30.md), with full008 emulator display evidence, exact protocol cleanup and explicit on-car visual-clearance/V1 restoration gates. This does not release the V2 persistent build or admit image/video experiments.
+
 # Next Supra car pass — current readiness
 
 Date: 30 November 2026

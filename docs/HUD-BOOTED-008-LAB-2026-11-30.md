@@ -1,3 +1,5 @@
+> Current native-text result: [three-row windshield test](HUD-NATIVE-TEXT-CAR-TEST-2026-11-30.md) now proves normal menu selection and custom RPM updates in the full emulator. The image/video failures below remain valid for those routes.
+
 # Booted 008 receiver: external upload and actual custom rendering
 
 The full paired receiver now boots in QEMU and renders its cluster and windshield outputs. This supersedes the limitation that all available execution evidence came from isolated native-function replays. It does not establish a larger custom windshield canvas or car-test readiness.
