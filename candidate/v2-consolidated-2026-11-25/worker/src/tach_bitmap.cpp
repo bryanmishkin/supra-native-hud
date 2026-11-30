@@ -1,0 +1,172 @@
+#include "tach_bitmap.hpp"
+#include <cstdio>
+namespace supra {
+namespace {
+const unsigned W=150,H=36;
+void pixel(std::vector<unsigned char>& p,int x,int y,unsigned char v) {
+    if(x<0 || y<0 || x>=(int)W || y>=(int)H)return;
+    unsigned n=4*(y*W+x);p[n]=p[n+1]=p[n+2]=v;
+}
+void rect(std::vector<unsigned char>& p,int x,int y,int w,int h,unsigned char v) {
+    for(int j=y;j<y+h;++j)for(int i=x;i<x+w;++i)pixel(p,i,j,v);
+}
+const char* digits[]={"111101101101111","010110010010111","111001111100111",
+ "111001111001111","101101111001001","111100111001111","111100111101111",
+ "111001001001001","111101111101111","111101111001111"};
+}
+std::vector<unsigned char> tachBitmap(const Frame& f) {
+    std::vector<unsigned char> p(W*H*4,0);
+    for(unsigned i=3;i<p.size();i+=4)p[i]=255;
+    if(!f.visible || !(f.rpm>=0 && f.rpm<=22000))return p;
+    // The existing core owns thresholds, freshness, cadence and segment state.
+    for(unsigned i=0;i<24;++i)rect(p,3+6*i,3,4,8,f.tach[i].lit?255:40);
+    unsigned n=(unsigned)(f.rpm+0.5); unsigned d[5];
+    for(int i=4;i>=0;--i){d[i]=n%10;n/=10;}
+    bool started=false;
+    for(unsigned i=0;i<5;++i){
+        if(d[i] || i==4)started=true;
+        if(!started)continue;
+        for(unsigned y=0;y<5;++y)for(unsigned x=0;x<3;++x)
+            if(digits[d[i]][y*3+x]=='1')rect(p,4+8*i+2*x,17+2*y,2,2,255);
+    }
+    for(unsigned i=0;i<5;++i)rect(p,83+12*i,19,8,6,i<f.shiftLights?255:40);
+    return p;
+}
+std::vector<unsigned char> tachBitmapSport(const Frame& f) {
+    std::vector<unsigned char> p(W*H*4,0);
+    for(unsigned i=3;i<p.size();i+=4)p[i]=255;
+    if(!f.visible || !(f.rpm>=0 && f.rpm<=22000))return p;
+    // Rising shoulder followed by a level sweep, within negotiated 150x36.
+    for(unsigned i=0;i<24;++i) {
+        int y=i<6?6-(int)i:0;
+        rect(p,3+6*i,y,5,8,f.tach[i].lit?255:24);
+        if(f.tach[i].lit && i>=18) {
+            for(int yy=y;yy<y+8;++yy)for(int xx=3+6*i;xx<8+6*(int)i;++xx) {
+                unsigned n=4*(yy*W+xx);p[n]=0;p[n+1]=i>=22?40:150;p[n+2]=255;
+            }
+        }
+    }
+    unsigned n=(unsigned)(f.rpm+0.5), d[5];
+    for(int i=4;i>=0;--i){d[i]=n%10;n/=10;}
+    bool started=false;
+    for(unsigned i=0;i<5;++i){
+        if(d[i] || i==4)started=true;
+        if(!started)continue;
+        for(unsigned y=0;y<5;++y)for(unsigned x=0;x<3;++x)
+            if(digits[d[i]][y*3+x]=='1')rect(p,2+15*i+4*x,15+4*y,4,4,255);
+    }
+    // Five steady progressive shift lights; no time-based flashing.
+    for(unsigned i=0;i<5;++i) {
+        bool lit=i<f.shiftLights;
+        for(int y=19;y<32;++y)for(int x=82+14*i;x<93+14*(int)i;++x){
+            unsigned n=4*(y*W+x);p[n]=lit?0:24;
+            p[n+1]=lit?((f.shiftLights>=5 || i>=3)?40:150):24;
+            p[n+2]=lit?255:24;
+        }
+    }
+    return p;
+}
+
+namespace {
+void colorRect(std::vector<unsigned char>& p,int x,int y,int w,int h,
+               unsigned char r,unsigned char g,unsigned char b) {
+    for(int yy=y;yy<y+h;++yy)for(int xx=x;xx<x+w;++xx) {
+        if(xx<0||yy<0||xx>=(int)W||yy>=(int)H)continue;
+        unsigned n=4*(yy*W+xx);p[n]=b;p[n+1]=g;p[n+2]=r;
+    }
+}
+const char* glyph(char c) {
+    if(c>='0'&&c<='9')return digits[c-'0'];
+    switch(c) {
+    case 'R':return "110101110101101";
+    case 'P':return "110101110100100";
+    case 'M':return "101111111101101";
+    case 'S':return "111100111001111";
+    case 'I':return "111010010010111";
+    case '+':return "000010111010000";
+    case '-':return "000000111000000";
+    case '.':return "000000000000010";
+    case ',':return "000000000010100";
+    default:return "000000000000000";
+    }
+}
+void textV2(std::vector<unsigned char>& p,const char* s,int center,int y,
+            int sx,int sy,unsigned char value,bool italic) {
+    unsigned len=0;while(s[len])++len;
+    int width=len?int(len)*(3*sx+sx)-sx:0;
+    int x=center-(width+(italic?2:0))/2;
+    for(unsigned i=0;i<len;++i)for(int row=0;row<5;++row)for(int col=0;col<3;++col)
+        if(glyph(s[i])[row*3+col]=='1')
+            rect(p,x+int(i)*4*sx+col*sx+(italic?(4-row)/2:0),y+row*sy,sx,sy,value);
+}
+// Coverage sampling stays inside the native canvas; it adds edge shades, not
+// output resolution. Opaque pixels preserve the existing RLE32 contract.
+void roundedV2(std::vector<unsigned char>& p,double x,double y,double w,double h,
+               double radius,unsigned char r,unsigned char g,unsigned char b) {
+    for(int yy=int(y);yy<y+h&&yy<(int)H;++yy)for(int xx=int(x);xx<x+w&&xx<(int)W;++xx) {
+        if(xx<0||yy<0)continue;
+        unsigned hits=0;
+        for(unsigned sy=0;sy<4;++sy)for(unsigned sx=0;sx<4;++sx) {
+            double px=xx+(sx+0.5)/4,py=yy+(sy+0.5)/4;
+            if(px<x||px>x+w||py<y||py>y+h)continue;
+            double cx=px<x+radius?x+radius:(px>x+w-radius?x+w-radius:px);
+            double cy=py<y+radius?y+radius:(py>y+h-radius?y+h-radius:py);
+            double dx=px-cx,dy=py-cy;
+            if(dx*dx+dy*dy<=radius*radius)++hits;
+        }
+        unsigned n=4*(yy*W+xx);
+        const unsigned char c[]={b,g,r};
+        for(unsigned k=0;k<3;++k)p[n+k]=(c[k]*hits+p[n+k]*(16-hits)+8)/16;
+    }
+}
+void rpmV2(std::vector<unsigned char>& p,unsigned rpm) {
+    // Upright rounded seven-segment digits, 14 px tall; narrow grouping comma.
+    static const unsigned masks[]={0x3f,0x06,0x5b,0x4f,0x66,0x6d,0x7d,0x07,0x7f,0x6f};
+    char number[12];::snprintf(number,sizeof(number),"%u",rpm);
+    unsigned len=0;while(number[len])++len;
+    double width=len*11-1.9+(len>3?3:0),x=38-width/2;
+    for(unsigned i=0;i<len;++i) {
+        if(len>3&&i==len-3){roundedV2(p,x,32,1.5,3,0.6,210,210,210);x+=3;}
+        unsigned m=masks[number[i]-'0'];
+        const double segments[7][4]={{2,0,9,2.4},{10.6,1.5,2.4,8},
+            {10.6,10.5,2.4,8},{2,17.6,9,2.4},{0,10.5,2.4,8},
+            {0,1.5,2.4,8},{2,8.8,9,2.4}};
+        for(unsigned s=0;s<7;++s)if(m&(1U<<s))
+            roundedV2(p,x+0.7*segments[s][0],21+0.7*segments[s][1],0.7*segments[s][2],0.7*segments[s][3],0.7,255,255,255);
+        x+=11;
+    }
+}
+}
+std::vector<unsigned char> tachBitmapV2(const Frame& f) {
+    std::vector<unsigned char> p(W*H*4,0);
+    for(unsigned i=3;i<p.size();i+=4)p[i]=255;
+    if(!f.visible||!(f.rpm>=0&&f.rpm<=7700))return p;
+    // Shallow arch: fit the reference's silhouette without claiming more pixels.
+    for(unsigned i=0;i<24;++i) {
+        double d=double(i)-11.5,y=0.25+d*d/56;
+        unsigned char r=90,g=210,b=255;
+        if(i>=18){r=255;g=i>=22?40:(i>=20?100:170);b=0;}
+        if(!f.tach[i].lit){r/=7;g/=7;b/=7;}
+        roundedV2(p,3+6*i,y,5,8,0.6,r,g,b);
+    }
+    unsigned lights=f.shiftLights>5?5:f.shiftLights;
+    for(unsigned i=0;i<5;++i) {
+        bool on=i<lights;
+        roundedV2(p,20+23*i,13,18,5,0.9,on?255:28,
+                  on?((lights==5||i>=3)?40:170):12,on?0:8);
+    }
+    char number[16];unsigned rpm=(unsigned)(f.rpm+0.5);
+    rpmV2(p,rpm);
+    colorRect(p,78,22,1,13,75,75,75);
+    // boostVisible must come from a freshness-validated source. The standalone
+    // V1 worker never sets it; only the offline demo supplies synthetic values.
+    bool boost=f.boostVisible&&f.boostPsi>=-30&&f.boostPsi<=60;
+    if(boost)::snprintf(number,sizeof(number),"%+.1f",f.boostPsi);
+    else ::snprintf(number,sizeof(number),"--.-");
+    textV2(p,number,113,23,2,2,boost?255:90,false);
+    textV2(p,"RPM",70,29,1,1,110,false);
+    textV2(p,"PSI",143,29,1,1,boost?110:70,false);
+    return p;
+}
+
+}

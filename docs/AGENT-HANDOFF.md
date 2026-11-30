@@ -1,5 +1,9 @@
 # 30 November pre-trip audit
 
+## Latest V2 offline review — 30 November 2026
+
+See [the V2 offline review and task ledger](SUPRA-V2-OFFLINE-REVIEW-2026-11-30.md). The November 25 consolidated worker is retained in `candidate/v2-consolidated-2026-11-25/worker`; do not overwrite the older `src/` worker. Both 64/68 audit-only QNX ARM candidates compile, and all strong imports resolve against captured target libraries, but the exact QNX loader is missing. Audit-only binaries must not be run or deployed. Warning-safe removal, independently owned custom resources, current V1 state, actual manual gear, and a full-width custom surface remain unverified. Continue offline work; do not start vehicle drawing until those gates pass and the owner authorizes the specific parked test.
+
 Start with [the consolidated runbook](HUD-ONE-TRIP-2026-11-30.md). The three A102 cases remain the meaningful admitted batch. Current V1 capture/pause/return now uses `hud_trip_v1.py`, with the corrected19 November supervisor hash; no V2 kit or staging is required. All historical archive source trees are evidence only. No vehicle contact in this audit.
 
 # Current prepared car batch — 408×132 diagnostic surface

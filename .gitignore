@@ -20,3 +20,9 @@ __pycache__/
 .env.*
 .DS_Store
 source-manifest.json
+
+build-v2-*/
+private-reference-runtime/
+
+/candidate/v2-consolidated-2026-11-25/runtime-audit-private/
+/evidence/v2-consolidated-2026-11-25/
