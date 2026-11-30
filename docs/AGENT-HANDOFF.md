@@ -1,3 +1,11 @@
+# Current handoff — 30 November 2026
+
+The parked session on 30 November is complete. Read [the sanitized car results](PARKED-CAR-RESULTS-2026-11-30.md) and [the updated next-pass gates](NEXT-CAR-PASS-READINESS-ADDENDUM-2026-11-30.md) first. V1 passed 15/15 installed-file checks before and after, then was restored by a normal iDrive restart and verified healthy with advancing heartbeat and RPM/frame data. The authorized factory A102 RGB/grid/measurement patterns rendered and were removed with acknowledged cleanup. No V2 binary was run. D031 returned `62 D0 31 FF 00`, but its bytes are not decoded as gear. Standard parked DME RPM/coolant/speed/oil-temperature/voltage/barometric reads are recorded. The target QNX loader is recovered privately; runtime compatibility remains unverified.
+
+The next car visit must not repeat the completed A102 patterns. Actual selected/manual gear correlation, HUD geometry/settings, and factory-function/warning observations remain relevant. Any custom graphic stays blocked until revision-008 custom ownership, warning-safe withdrawal, and candidate runtime gates pass. The Receiver004 native package/provider emulator is an offline lead only; it does not establish uploaded custom imagery on the installed receiver.
+
+---
+
 # Latest offline custom-package result — 30 November 2026
 
 The owner is disconnected. [Native custom package proof](HUD-UPLOAD-PACKAGE-BRIDGE-2026-11-30.md) now covers actual registration, parsing, exact pixel decompression, duplicate-name priority, owner guards, removal and delivery to the named-provider bitmap-construction boundary. OS services and downstream notifications are bounded emulator substitutes; no rendering or external package-upload endpoint is claimed. No new car command is admitted. Continue transport plus full-surface selection tracing; do not repeat completed factory, strip or Hz cases. V1 remains unchanged and was restored/verified before disconnect.
