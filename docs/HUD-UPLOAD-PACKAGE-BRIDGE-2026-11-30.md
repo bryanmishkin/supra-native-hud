@@ -52,3 +52,7 @@ python tools/verify_hud_asset_package.py --image /absolute/private/5ffc-49800000
 ```
 
 The tool emits both original packages, raw RGBA buffers and `native-package-report.json`. The private checkpoint includes the exact firmware dependency, script, static traces and report. The firmware and generated package files remain outside Git. This work does not claim all possible research areas are exhausted.
+
+## Saved checkpoint
+
+Source/proof commit: `2900f576838adbddc71e2393aa8b0c3230bdc4a6` on `v2-ux`. [Private reproducible archive on Drive](https://drive.google.com/file/d/1L2smt9CbANu39ziCkXCDovBYdNpU0DiU/view): 4806646 bytes, SHA-256 `3c24e686a222e161e935d12eb4a12a56f3afdfb47675e4d48017fd1cee09c7cc`. All33 archived file hashes were checked locally; Drive metadata readback confirmed the ID/name/size. The archive contains the source at that commit; this receipt was added afterward.
