@@ -39,3 +39,7 @@ Next vehicle work should not repeat the A102 patterns. It should be limited to a
 - Detailed pattern outcomes: private session `HUD-DIAGNOSTIC-SURFACE-LIVE-2026-11-30.md`.
 - Private archive: `car-baseline-2026-11-30-103955`, with `archive-manifest.json`.
 - Offline package/provider exploration: private `hud-upload-binding-2026-11-30` directory; it contains analysis fixtures and is not a deployment package.
+
+## Revision-008 source package location
+
+The full Toyota S18T PSdZData archive is in Google Drive **My Drive** as [`Toyota S18T_PSdZData 4.51.24 Full.7z`](https://drive.google.com/file/d/1JkBIxcY_Ar7m-0ezRl2Al6pAZXE4vUfS/view?usp=drivesdk), 7,816,282,066 bytes, modified 24 November 2026. The ChatGPT Library root also contains the separately extracted [`swfl_00005ffb.008_000_000.decompressed.bin`](https://chatgpt.com/library?file_id=libfile_8ef594f9bf8c8191ae6c342e2beb7bd6&account_id=personal), 1,572,864 bytes. The Drive archive is the full source package; the four individual 5FFB–5FFE revision-008 members have not all been re-listed from that 7.8 GB archive in this verification pass, so only the standalone 5FFB extracted file is individually confirmed here.
