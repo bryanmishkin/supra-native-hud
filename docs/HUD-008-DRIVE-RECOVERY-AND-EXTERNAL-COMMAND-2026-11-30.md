@@ -41,3 +41,7 @@ python tools/verify_hud_external_dispatch_008.py --image /private/decoded008/5ff
 ## Current decision
 
 The exact-version mismatch is resolved. The internal custom-package path is now demonstrated on the recovered 008 image. An externally reachable owned upload and a full-surface custom selector with inverse cleanup are still not established. No new car command is admitted by this checkpoint. Do not repeat completed factory-pattern, strip or Hz cases. Continue the external ownership/registration and selection trace; keep the recovered custom A/B visual proof kit for use only after a verified sender exists. V1 stays intact.
+
+## Saved checkpoint
+
+Source commit `d2fe345376a691356e739019ceae285850e668d9` is pushed on `v2-ux`, incorporating the concurrent parked-results and next-pass updates without dropping them. [Private archive on Drive](https://drive.google.com/file/d/1jhKCtdU6v44BIjPCkMtXXxfLW2xSt6PI/view) contains 190 files, including original firmware, recovered holiday archives, decoded images, both native runs, static traces and source. Size: 45840695 bytes. SHA-256: `49427ac5029ef977410df3cd9f468bb631d38611345f75a39a24b8bc146ccb4e`. Every manifested file hash was verified after ZIP creation; Drive metadata readback confirmed the same name and size. This receipt is later than the archived source commit.
