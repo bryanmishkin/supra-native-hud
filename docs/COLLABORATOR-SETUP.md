@@ -29,6 +29,8 @@ For an ARM build, follow [the QNX build and audit instructions](../environment/R
 
 Firmware emulation and static analysis should pin the exact input SWFL hashes and name the processor/runtime assumptions. Distinguish decoded code, emulated code paths, synthetic fixtures, captured live messages, and owner-observed vehicle results. Acknowledgements, resolution metadata, factory TestBmp patterns, and cluster results do not prove arbitrary windshield pixel control.
 
+The SWFL images are firmware inputs for static analysis and selected-function emulation; they are not a locally runnable HUD application. Current reproducible work covers host-side worker tests, packet replay, selected ARM-function emulation, QNX ARM cross-compilation, and static ABI/dependency audits. A full-system emulator for the NBTevo T24081I head unit has not been established. Do not claim the complete head-unit firmware runs locally unless that environment is separately demonstrated. The application still runs on the vehicle's head unit; no firmware flash is part of this workflow.
+
 ## Current evidence boundary
 
 - The 30 November parked session verified receiver identity, the installed V1 hashes and healthy return after restart, ordinary read-only D031 and standard DME samples, and fixed factory A102 surface patterns.
