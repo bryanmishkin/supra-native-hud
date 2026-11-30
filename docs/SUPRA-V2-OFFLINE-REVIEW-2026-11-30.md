@@ -2,7 +2,7 @@
 
 ## Scope and disposition
 
-This review reconciles the 25 November consolidated checkpoint into the existing `v2-ux` checkout, builds its two audit-only target candidates with the already-installed QNX SDP 6.5 image, reruns the checkpoint host evidence and reviews the nested gear/telemetry audits. No vehicle connection, software deployment, V1 change, firmware write, or target execution occurred. The candidate remains compile-only and is not authorized for installation or vehicle use.
+This review reconciles the 25 November consolidated checkpoint into the existing `v2-ux` checkout, builds its two audit-only target candidates with the already-installed QNX SDP 6.5 image, reruns the checkpoint host evidence and reviews the nested gear/telemetry audits. The 30 November parked-car results below supersede this review's original “no vehicle connection” and “baseline not checked” statements. No software deployment, V1 file change, firmware write, or V2 target execution occurred. The candidates remain compile-only and are not authorized for installation or vehicle use.
 
 The checkpoint worker is retained at [`candidate/v2-consolidated-2026-11-25/worker`](../candidate/v2-consolidated-2026-11-25/worker). It is kept as a separately versioned candidate instead of replacing the older `src/` path: the two branches have different worker architecture and the checkpoint README explicitly names this worker as authoritative for that package. The V1 source and historical rollback material remain untouched.
 
@@ -17,9 +17,9 @@ The existing local Docker image `supra-qnx650-build:local` contains QNX SDP 6.5 
 
 Direct dependencies are `libsocket.so.3`, `libstdc++.so.6`, `libm.so.2`, and `libc.so.3`. Their exact ARM32/EABI5 copies were recovered from the existing November 16 runtime capture and hash-pinned locally. A defect in the static audit parser treated GNU readelf's QNX `bad section index[ N ]` export notation as an unknown single token, which falsely left ordinary libc symbols unresolved. The parser now recognizes these defined exports; three focused parser regressions pass, and a fresh Docker audit resolves all strong imports for both widths.
 
-The loader `/usr/lib/ldqnx.so.2` was not present in the captured runtime archive. Therefore the static import/dependency gate passes, but loader bytes, actual QNX loader behavior, full runtime ABI, and on-device compatibility remain unverified. Neither binary was run.
+At the time of this initial offline review, the loader `/usr/lib/ldqnx.so.2` was not present in the captured runtime archive. During the parked session it was read from the vehicle twice, byte-identically: 490,310 bytes, SHA-256 `7d1199d75bd1187dc3e1842fa89320e9eb82d7215ccf4ce251edcf033cf46baf`, ARM ELF32 EABI5. The bytes are retained privately. This resolves loader-file availability but does not establish that either candidate loads, has complete runtime ABI compatibility, or executes on the target. Neither candidate was run.
 
-After Docker Desktop was confirmed running, the existing host-reproduction container was restarted and exited with status 0. A fresh filename scan of the existing local output tree and its ZIP members found zero `ldqnx.so.2` copies; no loader was recovered. The Docker CLI socket remains inaccessible to this sandbox, so the rerun was initiated and observed through Docker Desktop.
+After Docker Desktop was confirmed running, the existing host-reproduction container was restarted and exited with status 0. At that time a filename scan of the existing local output tree and ZIP members found no loader; the later parked read recovered it directly from the vehicle. The Docker CLI socket remained inaccessible to this sandbox, so the rerun was initiated and observed through Docker Desktop.
 
 ## Reproduced offline evidence
 
@@ -36,9 +36,9 @@ Detailed raw packet outputs, synthetic bitmap frames, audit binaries, and privat
 
 The local recovered `HmiMain3D` is 59,792,948 bytes, ELF32 ARM EABI5, SHA-256 `fe770d1957fdfcd250d1f8cf7fba0e9a7c25e8c053e59f04f3274055fedda935`. Its digest matches the historical manifest. One exact-size standalone member with that digest was found in the 230 ZIP archives scanned locally. Existing cross-reference work in `docs/HUD-CAPABILITY-MAP.md`, `docs/HMI-RIC-RECEIVING-BACKEND.md`, `docs/HUD-ROOT-TRANSPORT-2026-11-20.md`, and `docs/MAIN-HUD-RENDERER-STATUS.md` traces factory resource creation, text/bitmap consumers, and head-unit display candidates. It does not prove an independent full-width windshield surface, arbitrary pixel access, layer priority, or native animation access for this custom worker.
 
-The two ten-byte gear records remain separate. The receiver consumer selects local event 172 or 383 using coding at offset `0x23`, bit 3; event 172 has the fixed external-event mapping, but the upstream producer of 383 and the car's coding value remain unknown. Synthetic native selector behavior does not identify actual selected gear. D031 is listed as a pending request in the diagnostic evidence package; the captured probe arrays contain no D031 reply, positive or negative. Generic forward status is not selected gear.
+The two ten-byte gear records remain separate. The receiver consumer selects local event 172 or 383 using coding at offset `0x23`, bit 3; event 172 has the fixed external-event mapping, but the upstream producer of 383 and the car's coding value remain unknown. Synthetic native selector behavior does not identify actual selected gear. On 30 November, ordinary `22 D0 31` returned `62 D0 31 FF 00`; D031 is confirmed readable on this car, but neither byte has validated selected/recommended-gear semantics. The owner labeled the stationary state neutral and reported no recommended gear shown; this is not a multi-gear correlation. Generic forward status is not selected gear.
 
-Archived telemetry shows RPM and coolant replies. The charge-pressure and barometric community candidates have positive replies, and the pressure conversion was previously replayed against 560 raw replies and 120 logged frames. The evidence validates arithmetic, not sensor identity or calibration. High-resolution speed, standard oil temperature, battery voltage, rev limit, manual gear, and several other fields remain unvalidated or untested. No candidate is enabled for display.
+Archived telemetry shows RPM and coolant replies. The charge-pressure and barometric community candidates have positive replies, and the pressure conversion was previously replayed against 560 raw replies and 120 logged frames. The evidence validates arithmetic, not sensor identity or calibration. The 30 November read-only parked session additionally confirmed ordinary standard DME replies for RPM (663.5 rpm), coolant (96 °C), road speed (0 km/h), oil temperature (103 °C), module voltage (14.840 V), and barometric pressure (99 kPa), after support-page gating. PID A4 was not advertised or queried. These are one-sample stationary readouts, not calibration or road validation. Manual selected gear, recommended gear, high-resolution speed, rev limit, and pressure under load remain unresolved. No candidate is enabled for display.
 
 ## Warning arbitration and existing-image removal
 
@@ -48,7 +48,7 @@ No code change can safely guarantee removal until the target has an independentl
 
 ## Vehicle state and next evidence gate
 
-No current network configuration, V1 running/paused state, installed hashes, factory warning state, HUD settings, or target identity was re-read this session. The prior address tuple and historical V1 state are not assumed current. Before any draw experiment, first perform the prepared parked read-only baseline and identify current vehicle/HU state. A follow-on custom draw is still NO-GO until the ownership/warning-removal gate above passes and the owner authorizes that exact parked test. Preserve V1 and its private rollback artifacts. Do not flash, downgrade, terminate factory controllers, obscure speed/warnings, or perform moving validation with an experimental overlay.
+The 30 November live interface/routes and HU/receiver identity were captured, and the receiver matched the pinned revision-008 identity. V1 passed 15/15 installed-file checks before and after the authorized fixed factory-pattern batch. After normal iDrive restart, return verification passed all 15 hashes, healthy worker state, advancing heartbeat, and advancing RPM/frame samples; V1 was left running. The owner reported normal displays after each cleanup. The exact network tuple, brightness, and HUD mode are session-specific and must be re-read at a later visit. The larger fixed A102 RGB/grid/measurement patterns rendered on the windshield and were acknowledged cleanly; this does not establish custom-pixel binding, calibrated physical dimensions, or warning-time coexistence. A custom draw remains NO-GO until ownership/warning-removal gates pass and that exact parked test is authorized. Preserve V1 and private rollback artifacts. Do not flash, downgrade, terminate factory controllers, obscure speed/warnings, or perform moving validation with an experimental overlay.
 
 ## Running task ledger
 
@@ -56,11 +56,13 @@ No current network configuration, V1 running/paused state, installed hashes, fac
 | --- | --- | --- |
 | Repository reconciliation | Checkpoint and review committed on GitHub; local clone has uncommitted audit files | Checkpoint source kept separate from older worker tree; parser fix and this review retained; local Git network fetch remains unavailable |
 | QNX audit-only compile | Done | Two ARM32/EABI5 hashes above; no execution |
-| Import/dependency audit | Pass, runtime gate incomplete | 152/152 strong imports resolve; local file and archive scan found no exact loader |
+| Import/dependency audit | Static pass; loader recovered; target runtime still unverified | 152/152 strong imports resolve; private loader hash recorded above; rerun static audit including loader before selecting a candidate |
 | Host checkpoint regressions | Pass | 818 assertions, 62 scenarios, 30 entrypoint tests, monitor corpus, optics |
-| Gear / telemetry | Partially validated offline | Gear source and live candidate correlation still require read-only labeled vehicle data |
-| Full HUD surface | Not established | No arbitrary custom 408×132/full-width surface binding |
+| Gear / telemetry | Partially validated with parked read-only sample | Standard PIDs confirmed; D031 available but `FF 00` semantics and labeled manual/recommended-gear correlation remain open |
+| Factory larger-area rendering | Confirmed for fixed factory patterns | A102 RGB/grid/measurement rendered on the windshield; photos do not prove arbitrary pixel control or calibrated bounds |
+| Full custom HUD surface | Not established | No revision-008 arbitrary custom 408×132/full-width surface binding or independent ownership |
 | Safe warning yield/removal | Not established | Ownership reservation and factory-safe removal contract missing |
-| Current V1/vehicle baseline | Not checked this session | Parked read-only connection required |
-| Physical display validation | Not started | Requires closed safety gates, operator presence, and separate explicit test authorization |
+| Current V1/vehicle baseline | Completed for 30 November session | 15/15 installed hashes before/after; owner restart and return checks passed; re-read on a future visit |
+| Physical fixed-pattern validation | Completed for 30 November session | Three A102 factory patterns plus one grid observation repeat; clean stop ACKs and owner-confirmed disappearance |
+| Physical V2/custom display validation | Not started | Requires warning-safe ownership/removal gate, candidate-specific audit, and separate explicit test authorization |
 
