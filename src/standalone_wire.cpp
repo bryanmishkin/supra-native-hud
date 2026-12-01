@@ -25,7 +25,7 @@ Profile readProfile(const char* path){
  require(at==b.size());return p;
 }
 Bytes encodeRle(const Bytes& raw,bool swap){
- require(raw.size()==21600);Bytes pixels(raw),out,literal;
+ require(raw.size()==21600||raw.size()==230*36*4);Bytes pixels(raw),out,literal;
  for(unsigned i=0;i<pixels.size();i+=4){require(pixels[i+3]==255);unsigned char a=pixels[i],b=pixels[i+1],c=pixels[i+2];pixels[i]=255;pixels[i+1]=swap?a:c;pixels[i+2]=b;pixels[i+3]=swap?c:a;}
  unsigned count=pixels.size()/4,i=0;
  while(i<count){unsigned run=1;while(run<127&&i+run<count && pixels[i*4]==pixels[(i+run)*4] && pixels[i*4+1]==pixels[(i+run)*4+1] && pixels[i*4+2]==pixels[(i+run)*4+2] && pixels[i*4+3]==pixels[(i+run)*4+3])++run;
@@ -39,7 +39,7 @@ Bytes encodeRle(const Bytes& raw,bool swap){
 static void resource(unsigned id){require(id==0x01000008||id==0x01000009);}
 Bytes checkBody(unsigned id){require(id>=0x01000000&&id<=0x01000009);Bytes b;put32(b,200);put32(b,id);b.push_back(1);return b;}
 Bytes removeBody(unsigned id){resource(id);Bytes b;put32(b,200);put32(b,id);return b;}
-Bytes bitmapBody(unsigned id,const Bytes& image){resource(id);require(!image.empty()&&image.size()<65500);Bytes b;put32(b,200);put32(b,id);b.push_back(1);put32(b,13+image.size());put32(b,2);put32(b,id);b.push_back(1);put16(b,150);put16(b,36);put32(b,image.size());b.insert(b.end(),image.begin(),image.end());return b;}
+Bytes bitmapBody(unsigned id,const Bytes& image,unsigned width){require(width==150||width==230);resource(id);require(!image.empty()&&image.size()<65500);Bytes b;put32(b,200);put32(b,id);b.push_back(1);put32(b,13+image.size());put32(b,2);put32(b,id);b.push_back(1);put16(b,width);put16(b,36);put32(b,image.size());b.insert(b.end(),image.begin(),image.end());return b;}
 Bytes request(unsigned method,unsigned seq,const Bytes& body){require(seq>=1&&seq<=65535&&body.size()<=65536);Bytes b;put16(b,0xb006);put16(b,method);put32(b,body.size()+8);put16(b,0x5348);put16(b,seq);b.push_back(1);b.push_back(1);b.push_back(0);b.push_back(0);b.insert(b.end(),body.begin(),body.end());return b;}
 Bytes response(unsigned method,unsigned seq,const Bytes& reply){require(reply.size()>=16&&reply.size()<=65552);Bytes expected=request(method,seq,Bytes());require(reply[0]==expected[0]&&reply[1]==expected[1]&&reply[2]==expected[2]&&reply[3]==expected[3]&&read32(reply,4)==reply.size()-8);for(unsigned i=8;i<14;++i)require(reply[i]==expected[i]);require(reply[14]==128&&reply[15]==0);return Bytes(reply.begin()+16,reply.end());}
 }

@@ -55,5 +55,32 @@ int main(){
  for(unsigned i=0;i<p.size();++i)assert(p[i]==(i%4==3?255:0));
  sport.rpm=std::numeric_limits<double>::quiet_NaN();p=supra::tachBitmapV2(sport);
  for(unsigned i=0;i<p.size();++i)assert(p[i]==(i%4==3?255:0));
+ // Wide V2 has a separate geometry and retains missing-data clearing.
+ sport.visible=true;sport.rpm=6500;sport.boostVisible=false;
+ std::vector<unsigned char> wide=supra::tachBitmapV2Wide(sport);
+ assert(wide.size()==230*36*4);
+ for(unsigned i=3;i<wide.size();i+=4)assert(wide[i]==255);
+ sport.boostVisible=true;sport.boostPsi=12.4;p=supra::tachBitmapV2Wide(sport);
+ assert(p!=wide);
+ for(unsigned y=0;y<36;++y)for(unsigned x=0;x<230;++x)
+  if(y<19||x<58||x>=114)for(unsigned k=0;k<4;++k)assert(p[4*(y*230+x)+k]==wide[4*(y*230+x)+k]);
+ sport.boostPsi=std::numeric_limits<double>::quiet_NaN();assert(supra::tachBitmapV2Wide(sport)==wide);
+ supra::V2WideOptions opts;opts.nowMs=1000;opts.performanceValidated=true;
+ opts.horsepower.valid=opts.torqueLbFt.valid=true;opts.horsepower.at=opts.torqueLbFt.at=1000;
+ opts.horsepower.value=400;opts.torqueLbFt.value=350;
+ assert(supra::tachBitmapV2Wide(sport,opts)!=wide);
+ opts.nowMs=1301;assert(supra::tachBitmapV2Wide(sport,opts)==wide);
+ opts.nowMs=999;assert(supra::tachBitmapV2Wide(sport,opts)==wide);
+ opts.performanceValidated=false;opts.nowMs=1000;assert(supra::tachBitmapV2Wide(sport,opts)==wide);
+ sport.shiftLights=5;opts.shiftMode=supra::V2WideOptions::Flash;
+ opts.nowMs=1000;std::vector<unsigned char> flashOn=supra::tachBitmapV2Wide(sport,opts);
+ opts.nowMs=1125;p=supra::tachBitmapV2Wide(sport,opts);assert(p!=flashOn);
+ for(unsigned y=0;y<36;++y)for(unsigned x=0;x<230;++x)
+  if(y>=8||x<202)for(unsigned k=0;k<4;++k)assert(p[4*(y*230+x)+k]==flashOn[4*(y*230+x)+k]);
+ opts.shiftMode=supra::V2WideOptions::Steady;assert(supra::tachBitmapV2Wide(sport,opts)==flashOn);
+ opts.menu=true;p=supra::tachBitmapV2Wide(sport,opts);opts.shiftMode=supra::V2WideOptions::Flash;
+ assert(supra::tachBitmapV2Wide(sport,opts)!=p);
+ sport.visible=false;p=supra::tachBitmapV2Wide(sport);
+ for(unsigned i=0;i<p.size();++i)assert(p[i]==(i%4==3?255:0));
  return 0;
 }

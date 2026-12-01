@@ -1,0 +1,48 @@
+# Compact graphical V2 — 230 × 36
+
+The current V2 uses the largest externally rendered custom bitmap destination demonstrated by this branch: the Guidance road widget at 230 × 36. It contains a 24-segment tach, one shift light, RPM, PSI, HP and torque (lb-ft). The full 408 × 132 custom binding is not claimed. The larger text popup is historical research, not this performance layout.
+
+The shift light is either steady or flashes at 4 Hz after the existing configured shift threshold. Five progressive lights have been removed from this wide layout. The existing 7000 RPM scale and 6500 RPM cue are display settings, not newly validated engine limits. The local settings menu saves steady/flash preferences; the emulator also demonstrates the corresponding graphical menu. Factory controller/button navigation for this settings menu is not implemented.
+
+HP and torque require explicitly validated inputs no older than 300 ms. Invalid, future, missing and stale values show dashes. The native worker currently supplies factory RPM only; PSI/HP/torque remain unavailable. The demonstration marks values SIM and uses synthetic 320 lb-ft, horsepower derived from simulated RPM, and 18 PSI. It does not prove actual engine power or pressure accuracy.
+
+## Timing and rendering
+
+Only the new bounded `--parked-v2-wide-guidance-stopped` mode changes cadence: 100 ms target, matching the existing native RPM producer's 100 ms acquisition interval. It waits for a new source sample and keeps freshness, ACK, ownership and factory-handoff checks. V1 retains its original 250 ms worker cadence and default sport renderer. There is no queued frame backlog or full graph rebuild per update: upload next owned image, select it, remove the old image, verify absence. TCP_NODELAY is enabled for the new mode.
+
+The paired008 emulator completed 85 synthetic frames and 362 successful transactions. Excluding initial setup, update transactions took median 11.67 ms, p95 14.46 ms, maximum 31.03 ms on this host. These are external upload/select/cleanup times, not measured windshield refresh or an assertion of the car's maximum frame rate. Selected screenshots deliberately hold frames for visual inspection. Native-RPM worker loopback produced 21 frames in the two-second case, with nineteen consecutive source gaps of 100 ms. Actual car latency remains unmeasured.
+
+Normal cleanup returns both full emulator displays pixel-exactly to baseline; all seven checked firmware images remain unchanged. A separate interrupted run after flash-off passes318 transactions, exact two-display cleanup, and the same seven firmware hashes. The QNX ARM worker builds and passes the captured-runtime static audit; that is not target execution or installation.
+
+## Reproduce offline
+
+From the workspace root, build the synthetic generator and run the paired receiver:
+
+```sh
+c++ -std=c++98 -Wall -Wextra -Werror -Iwork/supra-native-hud/src \
+  work/supra-native-hud/src/hud_core.cpp work/supra-native-hud/src/tach_bitmap.cpp \
+  work/supra-native-hud/tools/v2_perf_demo.cpp -o work/supra-native-hud/build/v2-perf-demo
+work/analysis-venv/bin/python work/supra-native-hud/tools/emulator_picture_selection_008/v2-graphical/run.py \
+  --workspace . --output outputs/NEW-v2-performance
+work/analysis-venv/bin/python work/supra-native-hud/tools/emulator_picture_selection_008/v2-graphical/analyze.py \
+  --output outputs/NEW-v2-performance
+```
+
+The private exact008 runtime, original profile and emulator dependencies must already be present. This runner connects only to its new local emulator. Use `--cancel-after-frame 72` for interruption after the flashing example. Frames 69, 70, 71 and 72 show steady, settings, flash-on and flash-off; frame84 shows unavailable telemetry. Source-generated assets are not substituted for receiver screenshots.
+
+## Temporary car candidate
+
+Use the existing [bounded V2 procedure](V2-CAR-TEST.md) with the newly audited binary and original pinned V1 reference package. This remains a temporary RAM-only test; never run alongside V1 or replace its installed files. No car was contacted for this work.
+
+Create local preferences:
+
+```sh
+python3 tools/v2_settings_menu.py --output /private/v2/settings.json
+# Noninteractive equivalent: add --shift-mode steady or --shift-mode flash
+```
+
+Pass `--settings /private/v2/settings.json` to `run_v2_validation.py draw` (or `yield`) with the existing required kit/session arguments. Alternatively use `--wide --shift-mode flash`. The first run shows real RPM with unavailable PSI/HP/TQ; synthetic values are never enabled in the native worker. Wide boost mode is explicitly rejected. All original admission, V1 pause, cleanup and return verification steps still apply. A normal owner restart restores unchanged V1. Neither simulator proof nor a completed build means the wide candidate is installed or approved for driving.
+
+## Preservation
+
+Eighteen original classic/sport/150×36 V2 outputs match the prior commit byte-for-byte. Bitmap sanitizer tests cover width, opacity, telemetry isolation, stale/future rejection, single-light flash isolation, settings selection and blank withdrawal. Existing V2 pressure/native-RPM loopback and V1 fault cases pass. The new mode separately passes timed stop, SIGTERM and cooperative factory yield. Original receiver firmware and installed V1 were not written.

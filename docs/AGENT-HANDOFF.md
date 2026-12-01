@@ -1,3 +1,5 @@
+> Current V2: [230×36 graphical performance HUD](V2-PERFORMANCE-WIDE.md) with one steady/flashing shift light, compact RPM/PSI/HP/TQ, and a 100 ms update target. Actual paired008 external rendering is demonstrated with SIM data; native worker supplies RPM with other fields unavailable. V1 and receiver firmware remain unchanged. Earlier full-area/popup status entries below are historical.
+
 > Latest resumed experiment: accepted composite-text resources now render externally supplied PERF HUD TEST / BOOST -- PSI / RPM4250 SIM in paired008. Nine layouts/68 transactions remain272×132; both displays clear exactly and seven image hashes match. This is not full-area acceptance. V1 untouched. See the final acceptance section.
 
 > Latest008 parameter check: A102 rejects short and extended drawing payloads with NRC13; valid RGB/grid controls and all STOPs succeed. Nine transactions, exact display cleanup, seven unchanged images. Full-area custom artwork remains unproved; goal active.

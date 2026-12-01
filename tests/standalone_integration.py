@@ -38,7 +38,7 @@ class Servers:
    if m==2:
     rid=struct.unpack_from('>I',b,4)[0];result=bytes([rid in self.resources or (self.mode=='busy' and rid==0x01000008)])
    if m==3:
-    d=decode_resource_body(b);rid=d['resource_id'];assert rid not in self.resources;raw=decode_bgra(b[30:],5400);self.images.append(raw);self.resources[rid]=raw;self.uploads+=1
+    d=decode_resource_body(b);rid=d['resource_id'];assert rid not in self.resources;raw=decode_bgra(b[30:],getattr(self,"expected_pixels",5400));self.images.append(raw);self.resources[rid]=raw;self.uploads+=1
     if self.mode=='lost-ack' and self.uploads==2:return
    if m==8 and self.mode=='lost-remove-ack':return
    if m==8:

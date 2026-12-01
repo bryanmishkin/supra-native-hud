@@ -13,6 +13,7 @@
 #include <sys/un.h>
 #include <sys/stat.h>
 #include <netinet/in.h>
+#include <netinet/tcp.h>
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <unistd.h>
@@ -181,7 +182,7 @@ struct BoostReader {
   return result;
  }
 };
-static Bytes frame(double rpm,uint64_t stamp,bool v2=false,const BoostCandidate* boost=0,FILE* log=0){Config c;c.maxRpm=7000;c.shiftRpm=6500;c.thresholdsValidated=true;c.boostValidated=boost!=0;Input in;in.connected=in.ownershipConfirmed=in.overlayStateKnown=true;in.rpm.valid=true;in.rpm.value=rpm;in.rpm.at=stamp;if(boost)boost->apply(in);HudCore core(c);Update u=core.update(in,now());if(u.action!=Present)fail("invalid/stale RPM");if(v2&&log){fprintf(log,"{\"v2_frame\":true,\"boost_visible\":%s,\"boost_psi\":",u.frame.boostVisible?"true":"false");if(u.frame.boostVisible)fprintf(log,"%.6f",u.frame.boostPsi);else fputs("null",log);fputs("}\n",log);fflush(log);}return encodeRle(v2?tachBitmapV2(u.frame):tachBitmapSport(u.frame),true);}
+static Bytes frame(double rpm,uint64_t stamp,bool v2=false,const BoostCandidate* boost=0,FILE* log=0,bool wide=false){Config c;c.maxRpm=7000;c.shiftRpm=6500;c.thresholdsValidated=true;c.boostValidated=boost!=0;Input in;in.connected=in.ownershipConfirmed=in.overlayStateKnown=true;in.rpm.valid=true;in.rpm.value=rpm;in.rpm.at=stamp;if(boost)boost->apply(in);HudCore core(c);Update u=core.update(in,now());if(u.action!=Present)fail("invalid/stale RPM");if(v2&&log){fprintf(log,"{\"v2_frame\":true,\"boost_visible\":%s,\"boost_psi\":",u.frame.boostVisible?"true":"false");if(u.frame.boostVisible)fprintf(log,"%.6f",u.frame.boostPsi);else fputs("null",log);fputs("}\n",log);fflush(log);}V2WideOptions options;options.nowMs=now();const char* mode=getenv("SUPRA_V2_SHIFT_MODE");if(mode&&!strcmp(mode,"flash"))options.shiftMode=V2WideOptions::Flash;return encodeRle(wide?tachBitmapV2Wide(u.frame,options):(v2?tachBitmapV2(u.frame):tachBitmapSport(u.frame)),true);}
 static bool disabled(){const char* p=getenv("SUPRA_HUD_DISABLE_FILE");return p&&*p&&access(p,F_OK)==0;}
 static void heartbeatCheck(){
  const char* path=getenv("SUPRA_HUD_HEARTBEAT");if(!path||!*path)return;
@@ -233,7 +234,9 @@ static int workerMain(int argc,char** argv){
   printf("{\"boost_probe_completed\":true,\"valid_pairs\":%u,\"hud_writes\":0,\"conversion_validated\":false}\n",valid);return valid==40?0:2;
  }
 
- bool v2=argc==9&&(!strcmp(argv[1],"--parked-v2-guidance-stopped")||!strcmp(argv[1],"--parked-v2-boost-candidate"));
+ bool wide=argc==9&&!strcmp(argv[1],"--parked-v2-wide-guidance-stopped");
+ bool v2=wide||(argc==9&&(!strcmp(argv[1],"--parked-v2-guidance-stopped")||!strcmp(argv[1],"--parked-v2-boost-candidate")));
+ const char* shiftMode=getenv("SUPRA_V2_SHIFT_MODE");if(wide&&shiftMode&&strcmp(shiftMode,"steady")&&strcmp(shiftMode,"flash"))return 64;
  bool boostMode=v2&&!strcmp(argv[1],"--parked-v2-boost-candidate");
  bool continuous=argc==9&&!strcmp(argv[1],"--continuous-parked-guidance-stopped");
  if(argc!=9 || (!continuous && !v2 && strcmp(argv[1],"--parked-guidance-stopped"))){fprintf(stderr,"No connections made. Parked candidate only:\n%s --parked-guidance-stopped PROFILE LOCAL_IP GATEWAY_IP CLUSTER_IP MONITOR_INTERFACE SECONDS NEW_JOURNAL\nV2 layout: 1..120 seconds; explicit boost candidate: 1..30 seconds.\nNo autostart; navigation activity stops writes without canceling factory state.\n",argv[0]);return 64;}
@@ -245,20 +248,20 @@ static int workerMain(int argc,char** argv){
   const char* beforeControl=getenv("SUPRA_TEST_BEFORE_CONTROL_US");if(beforeControl)usleep((unsigned)strtoul(beforeControl,0,10));
 #endif
   ric.monitor.listenControl(argv[8]);
-  connectTo(ric.connection,argv[5],30502,0,now()+2000);sockaddr_in address;socklen_t len=sizeof(address);if(getsockname(ric.connection.fd,(sockaddr*)&address,&len))fail("local port");ric.monitor.open(argv[6],argv[5],ntohs(address.sin_port),ntohl(address.sin_addr.s_addr));
+  connectTo(ric.connection,argv[5],30502,0,now()+2000);if(wide){int one=1;if(setsockopt(ric.connection.fd,IPPROTO_TCP,TCP_NODELAY,&one,sizeof(one)))fail("TCP_NODELAY unavailable");}sockaddr_in address;socklen_t len=sizeof(address);if(getsockname(ric.connection.fd,(sockaddr*)&address,&len))fail("local port");ric.monitor.open(argv[6],argv[5],ntohs(address.sin_port),ntohl(address.sin_addr.s_addr));
   acquireAdmission(ric.monitor);heartbeatCheck();
   // Only the two resources this worker may create/remove must be free.
   // Factory images in slots 0..7 do not grant or revoke model ownership.
   for(unsigned id=0x01000008;id<=0x01000009;++id)if(ric.check(id,2000)){fprintf(stderr,"occupied tach bitmap: 0x%08x; no images created\n",id);fail("bitmap pool in use");}
   BoostReader boostReader;BoostCandidate boost;if(boostMode)boost=boostReader.sample(argv[3],argv[4],ric.monitor,ric.log);
-  uint64_t stamp;double rpm=rpmSample(argv[3],argv[4],stamp,ric.monitor);Bytes image=frame(rpm,stamp,v2,boostMode?&boost:0,ric.log);checkpoint(ric);owned[1]=true;ric.empty(3,bitmapBody(visible,image),DRAW_ACK_MS);if(!ric.check(visible,DRAW_ACK_MS))fail("upload absent");fresh(stamp);
+  uint64_t stamp;double rpm=rpmSample(argv[3],argv[4],stamp,ric.monitor);Bytes image=frame(rpm,stamp,v2,boostMode?&boost:0,ric.log,wide);checkpoint(ric);owned[1]=true;ric.empty(3,bitmapBody(visible,image,wide?230:150),DRAW_ACK_MS);if(!ric.check(visible,DRAW_ACK_MS))fail("upload absent");fresh(stamp);
   for(unsigned i=0;i<profile.setup.size();++i){fresh(stamp);checkpoint(ric);graph=true;ric.empty(profile.setup[i].method,profile.setup[i].body,DRAW_ACK_MS);}++frames;
   uint64_t deadline=continuous?~uint64_t(0):now()+seconds*1000;
   while(!stopped&&!disabled()&&!ric.monitor.yield&&now()<deadline){
-   uint64_t cycleStart=now();unsigned next=visible==0x01000009?0x01000008:0x01000009;if(boostMode)boost=boostReader.sample(argv[3],argv[4],ric.monitor,ric.log);rpm=rpmSample(argv[3],argv[4],stamp,ric.monitor);image=frame(rpm,stamp,v2,boostMode?&boost:0,ric.log);fresh(stamp);checkpoint(ric);if(ric.check(next,DRAW_ACK_MS))fail("next bitmap in use");checkpoint(ric);owned[next-0x01000008]=true;ric.empty(3,bitmapBody(next,image),DRAW_ACK_MS);if(!ric.check(next,DRAW_ACK_MS))fail("upload absent");fresh(stamp);checkpoint(ric);
+   uint64_t cycleStart=now();unsigned next=visible==0x01000009?0x01000008:0x01000009;if(boostMode)boost=boostReader.sample(argv[3],argv[4],ric.monitor,ric.log);rpm=rpmSample(argv[3],argv[4],stamp,ric.monitor);image=frame(rpm,stamp,v2,boostMode?&boost:0,ric.log,wide);fresh(stamp);checkpoint(ric);if(ric.check(next,DRAW_ACK_MS))fail("next bitmap in use");checkpoint(ric);owned[next-0x01000008]=true;ric.empty(3,bitmapBody(next,image,wide?230:150),DRAW_ACK_MS);if(!ric.check(next,DRAW_ACK_MS))fail("upload absent");fresh(stamp);checkpoint(ric);
    Bytes road=profile.setup[4].body;set32(road,32,next);ric.empty(14,road,DRAW_ACK_MS);fresh(stamp);ric.empty(8,removeBody(visible),DRAW_ACK_MS);if(ric.check(visible,DRAW_ACK_MS))fail("old image retained");owned[visible-0x01000008]=false;visible=next;++frames;
    if(ric.log){fprintf(ric.log,"{\"rpm\":%.2f,\"sample_ms\":%llu,\"frame\":%u}\n",rpm,(unsigned long long)stamp,frames);fflush(ric.log);}
-   while(!stopped&&!disabled()&&!ric.monitor.yield&&now()<deadline&&now()<(boostMode?cycleStart:stamp)+250){ric.monitor.guard();usleep(5000);}
+   while(!stopped&&!disabled()&&!ric.monitor.yield&&now()<deadline&&now()<(wide?cycleStart:(boostMode?cycleStart:stamp))+(wide?100:250)){ric.monitor.guard();usleep(5000);}
   }
   if(disabled())reason="disabled";else if(stopped)reason="signal";else if(ric.monitor.yield)reason="factory_navigation_request";
  }catch(const std::exception& e){reason=e.what();}

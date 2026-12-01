@@ -10,5 +10,14 @@ std::vector<unsigned char> tachBitmapSport(const Frame& frame);
 // V2 offline candidate in the existing 150x36 canvas. No live source selection.
 // Unavailable boost is rendered as dashes, never as a synthetic live value.
 std::vector<unsigned char> tachBitmapV2(const Frame& frame);
+// Externally rendered 230x36 candidate. Values require validated fresh inputs.
+struct V2WideOptions {
+    enum ShiftMode { Steady, Flash };
+    ShiftMode shiftMode; bool menu, simulated, performanceValidated;
+    uint64_t nowMs; Sample horsepower, torqueLbFt;
+    V2WideOptions():shiftMode(Steady),menu(false),simulated(false),performanceValidated(false),nowMs(0){}
+};
+std::vector<unsigned char> tachBitmapV2Wide(const Frame& frame,const V2WideOptions& options);
+std::vector<unsigned char> tachBitmapV2Wide(const Frame& frame);
 }
 #endif

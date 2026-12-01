@@ -170,3 +170,125 @@ std::vector<unsigned char> tachBitmapV2(const Frame& f) {
 }
 
 }
+
+// Separate wider candidate; original V1 and 150x36 renderers above are unchanged.
+namespace supra { namespace wide_v2 {
+namespace {
+const unsigned W=230,H=36;
+void pixel(std::vector<unsigned char>& p,int x,int y,unsigned char v) {
+    if(x<0 || y<0 || x>=(int)W || y>=(int)H)return;
+    unsigned n=4*(y*W+x);p[n]=p[n+1]=p[n+2]=v;
+}
+void rect(std::vector<unsigned char>& p,int x,int y,int w,int h,unsigned char v) {
+    for(int j=y;j<y+h;++j)for(int i=x;i<x+w;++i)pixel(p,i,j,v);
+}
+const char* digits[]={"111101101101111","010110010010111","111001111100111",
+ "111001111001111","101101111001001","111100111001111","111100111101111",
+ "111001001001001","111101111101111","111101111001111"};
+}
+namespace {
+void colorRect(std::vector<unsigned char>& p,int x,int y,int w,int h,
+               unsigned char r,unsigned char g,unsigned char b) {
+    for(int yy=y;yy<y+h;++yy)for(int xx=x;xx<x+w;++xx) {
+        if(xx<0||yy<0||xx>=(int)W||yy>=(int)H)continue;
+        unsigned n=4*(yy*W+xx);p[n]=b;p[n+1]=g;p[n+2]=r;
+    }
+}
+const char* glyph(char c) {
+    if(c>='0'&&c<='9')return digits[c-'0'];
+    switch(c) {
+    case 'G':return "111100101101111";
+    case 'H':return "101101111101101";
+    case 'T':return "111010010010010";
+    case 'Q':return "111101101111001";
+    case 'F':return "111100110100100";
+    case 'L':return "100100100100111";
+    case 'A':return "010101111101101";
+    case 'E':return "111100110100111";
+    case 'D':return "110101101101110";
+    case 'Y':return "101101010010010";
+    case 'R':return "110101110101101";
+    case 'P':return "110101110100100";
+    case 'M':return "101111111101101";
+    case 'S':return "111100111001111";
+    case 'I':return "111010010010111";
+    case '+':return "000010111010000";
+    case '-':return "000000111000000";
+    case '.':return "000000000000010";
+    case ',':return "000000000010100";
+    default:return "000000000000000";
+    }
+}
+void textV2(std::vector<unsigned char>& p,const char* s,int center,int y,
+            int sx,int sy,unsigned char value,bool italic) {
+    unsigned len=0;while(s[len])++len;
+    int width=len?int(len)*(3*sx+sx)-sx:0;
+    int x=center-(width+(italic?2:0))/2;
+    for(unsigned i=0;i<len;++i)for(int row=0;row<5;++row)for(int col=0;col<3;++col)
+        if(glyph(s[i])[row*3+col]=='1')
+            rect(p,x+int(i)*4*sx+col*sx+(italic?(4-row)/2:0),y+row*sy,sx,sy,value);
+}
+// Coverage sampling stays inside the native canvas; it adds edge shades, not
+// output resolution. Opaque pixels preserve the existing RLE32 contract.
+void roundedV2(std::vector<unsigned char>& p,double x,double y,double w,double h,
+               double radius,unsigned char r,unsigned char g,unsigned char b) {
+    for(int yy=int(y);yy<y+h&&yy<(int)H;++yy)for(int xx=int(x);xx<x+w&&xx<(int)W;++xx) {
+        if(xx<0||yy<0)continue;
+        unsigned hits=0;
+        for(unsigned sy=0;sy<4;++sy)for(unsigned sx=0;sx<4;++sx) {
+            double px=xx+(sx+0.5)/4,py=yy+(sy+0.5)/4;
+            if(px<x||px>x+w||py<y||py>y+h)continue;
+            double cx=px<x+radius?x+radius:(px>x+w-radius?x+w-radius:px);
+            double cy=py<y+radius?y+radius:(py>y+h-radius?y+h-radius:py);
+            double dx=px-cx,dy=py-cy;
+            if(dx*dx+dy*dy<=radius*radius)++hits;
+        }
+        unsigned n=4*(yy*W+xx);
+        const unsigned char c[]={b,g,r};
+        for(unsigned k=0;k<3;++k)p[n+k]=(c[k]*hits+p[n+k]*(16-hits)+8)/16;
+    }
+}
+}
+std::vector<unsigned char> render(const Frame& f,const V2WideOptions& o) {
+    std::vector<unsigned char> p(W*H*4,0);
+    for(unsigned i=3;i<p.size();i+=4)p[i]=255;
+    if(!f.visible||!(f.rpm>=0&&f.rpm<=7700))return p;
+    if(o.menu){
+        textV2(p,"SHIFT LIGHT",115,1,2,2,200,false);
+        colorRect(p,o.shiftMode==V2WideOptions::Steady?4:120,17,106,18,25,45,60);
+        textV2(p,"STEADY",57,21,2,2,255,false);
+        textV2(p,"FLASH",173,21,2,2,255,false);
+        return p;
+    }
+    for(unsigned i=0;i<24;++i) {
+        unsigned char r=90,g=210,b=255;
+        if(i>=18){r=255;g=i>=22?40:(i>=20?100:170);b=0;}
+        if(!f.tach[i].lit){r/=7;g/=7;b/=7;}
+        roundedV2(p,2+8*i,0,6,7,0.6,r,g,b);
+    }
+    bool shift=f.shiftLights>=5;
+    bool on=shift&&(o.shiftMode==V2WideOptions::Steady||(o.nowMs/125)%2==0);
+    roundedV2(p,202,0,27,8,2,on?255:30,on?45:12,on?0:8);
+    const char* labels[]={"RPM","PSI","HP","TQ"};
+    const int centers[]={28,85,142,201};
+    char values[4][16];::snprintf(values[0],16,"%.0f",f.rpm);
+    bool boost=f.boostVisible&&f.boostPsi>=-30&&f.boostPsi<=60;
+    if(boost)::snprintf(values[1],16,"%.1f",f.boostPsi);else ::snprintf(values[1],16,"--.-");
+    const Sample samples[]={o.horsepower,o.torqueLbFt};
+    bool valid[4]={true,boost,false,false};
+    for(unsigned i=0;i<2;++i){
+        const Sample& a=samples[i];valid[i+2]=o.performanceValidated&&a.valid&&o.nowMs>=a.at&&o.nowMs-a.at<=300&&a.value>=0&&a.value<=2000;
+        if(valid[i+2])::snprintf(values[i+2],16,"%.0f",a.value);else ::snprintf(values[i+2],16,"---");
+    }
+    for(unsigned i=0;i<4;++i){
+        textV2(p,labels[i],centers[i],11,1,1,150,false);
+        textV2(p,values[i],centers[i],19,2,3,valid[i]?255:90,false);
+        if(i)colorRect(p,57*i,12,1,22,35,35,35);
+    }
+    if(o.simulated)textV2(p,"SIM",181,10,1,1,180,false);
+    return p;
+}
+} // wide_v2
+std::vector<unsigned char> tachBitmapV2Wide(const Frame& f,const V2WideOptions& o) { return wide_v2::render(f,o); }
+std::vector<unsigned char> tachBitmapV2Wide(const Frame& f) { return wide_v2::render(f,V2WideOptions()); }
+}

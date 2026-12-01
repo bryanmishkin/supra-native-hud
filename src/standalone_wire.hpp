@@ -12,7 +12,7 @@ void put32(Bytes&,unsigned);
 void set32(Bytes&,unsigned,unsigned);
 Profile readProfile(const char*);
 Bytes encodeRle(const Bytes&,bool swap);
-Bytes bitmapBody(unsigned,const Bytes&);
+Bytes bitmapBody(unsigned,const Bytes&,unsigned width=150);
 Bytes checkBody(unsigned);
 Bytes removeBody(unsigned);
 Bytes request(unsigned,unsigned,const Bytes&);

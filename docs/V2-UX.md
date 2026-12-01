@@ -1,3 +1,5 @@
+> Current V2: [230×36 graphical performance HUD](V2-PERFORMANCE-WIDE.md) with one steady/flashing shift light, compact RPM/PSI/HP/TQ, and a 100 ms update target. Actual paired008 external rendering is demonstrated with SIM data; native worker supplies RPM with other fields unavailable. V1 and receiver firmware remain unchanged. Earlier full-area/popup status entries below are historical.
+
 # V2 UX development
 
 **1 December scope update:** The full408×132 investigation is paused at the owner’s request. The newest candidate is the [272×132 native popup V2](V2-POPUP.md), with externally rendered RPM/shift/unavailable-boost text and emulator cleanup verification. It is a simulated preview, not installed live telemetry. The bitmap renderer described below remains preserved.
