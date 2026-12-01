@@ -144,6 +144,42 @@ this run is tracing evidence, not an uninstrumented rendering acceptance
 test. No custom video frame, full-area rendering, visual-cleanup result,
 or car readiness is claimed. The car remained disconnected.
 
+### Follow-through on the 669 unresolved publisher sites
+
+The earlier linear scan's 669 unresolved sites are now partitioned, rather
+than treated as 669 independent unknown interfaces:
+
+- 607 sites have a locally checked sequence that passes a stack slot to
+  lookup 0x3fdc66, skips publication on lookup failure, and loads the event
+  number from that same slot before publication. Two sequences branch over
+  literal pools. The existing native audit of all 244 mapping entries
+  applies to these event numbers; the mapping contains neither 0x1ee nor
+  named-asset events 0x12a..0x12e.
+- 59 sites yield constant candidates under a bounded control-flow analysis
+  starting at a candidate Thumb prologue. None of those candidate values
+  is a target event. This heuristic is not a whole-program reachability
+  proof and does not by itself certify every incoming path.
+- Three sites take the event number through a function argument:
+  wrappers 0x2ce85c, 0x2ce874 and 0x2dc6ca. The reference scan finds ten
+  direct calls to the flag wrappers and two to the queue wrapper, with
+  no exact wrapper-pointer literals in the 16 decoded regions.
+
+`verify_hud_dynamic_publishers_008.py` executes those observed callers and
+the three wrappers in unchanged native code. Zero/all-set synthetic flag
+inputs produce ten fixed events; separate and combined queue flags produce
+0x1c1 and 0x1c0. Five cases pass. Publication delivery, queue operations,
+mutexes and unrelated flag side effects are intercepted. These results
+exclude the observed callers as the missing selector; they do not exclude
+undiscovered indirect callers or establish an external command.
+
+```sh
+python tools/verify_hud_dynamic_publishers_008.py --image /absolute/path/5ffc-49800000.bin --output /absolute/path/dynamic-publisher-native.json
+```
+
+The private archive retains the candidate CFG analysis, local-pattern
+classification, caller-reference scan and native results. This is a
+specific reduction of an earlier analysis gap, not full-area completion.
+
 ```sh
 python tools/verify_hud_artwork_event_mapping_008.py --image /private/decoded008/5ffc-49800000.bin --output /private/artwork-event-map.json
 ```
