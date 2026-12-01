@@ -192,3 +192,18 @@ Archive-content search inspected 188 ZIP archives, 139,178 selected entries / 70
 The ordinary Ethernet object's constructor selects its implementation through 0x3479ec (kind 1), then 0x347f38 and 0x347dec. The latter constructs the generated object at 0xbf9eb4; its identifier getter 0xbf84b0 returns 0xc9. Property notification forwarding is observed statically, but graphics destination control has not yet been connected to this path. The similarly named legacy MOST initializer is not substituted for this investigation.
 
 Work remains active. No vehicle writes, installed V1 changes or receiver firmware changes were made. Full-area custom content and its cleanup remain acceptance requirements; no full-area car test is claimed ready.
+
+
+## Ethernet facade classification and nested archive inventory
+
+The concrete CEthernetKombi vtable at 0xee1518 was inspected through offset 0xb8. Most entries forward property reads/subscriptions/notifications, followed by lifecycle methods. The three command-adapter slots 0x20, 0x6c and 0xa8 reach StandardCCMessage, RouteDestinationElectricHybrid and RangeMapInformation respectively. `verify_ethernet_kombi_actions.py` executes these concrete vtable thunks and native adapters for connected and disconnected fixtures (six cases). Each serializes six or eight scalar fields and reaches its expected send boundary only in the connected case. Serializers, send and logging are substituted; this is head-unit control-flow evidence, not receiver rendering. These inspected slots provide no uploaded-image or display-selection command. This facade must not be mistaken for the separate RIC graphics producer, whose session/resource paths are recorded in PIP-SESSION-BINDING-2026-11-18.md and its follow-ups.
+
+Recursive metadata inspection of all 108 distinct retained nested ZIP/TAR archives read 228,742,946 archive bytes, with no read/format/limit errors. No members had the selected interface-document/coding-file suffixes (.prg, .ipo, .pdf, .docx, .odx, .pdx, .arxml, .a2l, .cdd, .idl, .fbs, .xsd, .ncd, .cafd). Numerous source/header/Markdown files are present; extension absence does not rule out interface evidence inside source code or proprietary formats. This closes the nested-archive metadata gap, not arbitrary semantic absence. Private inventories retain extension counts and bounds.
+
+Reproduce the command-adapter check with the pinned captured controller:
+
+```sh
+python tools/verify_ethernet_kombi_actions.py /private/NavNBTEvoController --output /private/ethernet-actions-native.json
+```
+
+No vehicle was contacted. Full-area external rendering remains unproved; the objective remains active.
