@@ -638,3 +638,12 @@ The scope is these immediate callsites, not every indirect caller or possible st
 An aligned exact-pointer search checks both Thumb-bit forms of0x20f328 and0x20f35a in the hash-recorded008 main and auxiliary application images and the retained87,687,168-byte initialized RAM snapshot. It finds no stored pointer to either setter. This is limited to those bytes and exact representations: computed pointers, indirect adapters already bound to objects, and other runtime states remain possible. It is not a complete indirect-call proof.
 
 This follow-through supplies no new externally admitted selector, geometry payload or runnable full-area test. The same external attachment gap remains after the preceding caller-boundary pass. No further evidence-backed input has emerged from this path; repeating its existing emulator sequence would duplicate completed observations. The objective remains incomplete, and this is not a claim of universal impossibility or exhaustion. Installed V1 and receiver application remain unchanged.
+
+
+## Dimension-adapter binding observation
+
+The ten float-vector adapters from the immediate setter-call inventory each resolve to a stored virtual-function slot and RTTI naming HmiLabel2D or HmiLabelFading2D Width/Height property setters. Each corresponding vtable has a literal load in its construction path. The bounded MOVW/MOVT scan alone returned no candidates; the literal-load follow-through identifies the actual sites, so that empty scan is not an absence claim.
+
+A fresh paired008 emulator run verifies executing bytes and arms read-only hardware breakpoints at all ten vtable loads after7.45 seconds. It observes both road-source initializer anchors, including the HUD instance at15.49 seconds, but no hit at any of the ten adapter construction sites during the observed startup interval or84 external custom-resource/selection transactions. This supports only the tested paths and interval; it does not exclude earlier construction, other entry points, reused objects or untested external inputs. It does not supply a new geometry command.
+
+Both clients and parent runner exit zero. Resource cleanup reports no errors, grid STOP is acknowledged, whole HUD and cluster cleanup each have zero differing pixels, and the factory grid is restored exactly after custom-resource removal. The emulator is deliberately terminated after cleanup. Receiver application and installed V1 remain unchanged. Full-area custom output and the corresponding car test remain unproved; the goal remains active.
