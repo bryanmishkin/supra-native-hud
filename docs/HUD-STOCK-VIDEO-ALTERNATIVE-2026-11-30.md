@@ -108,3 +108,30 @@ in this run. No vehicle connection, V1 change, or car-test readiness follows.
 Private evidence directory: `hud-emulator-fidelity-2026-11-30`, including
 current disk audit, active states/signals, external request/reply bodies,
 runner sources, diagnostic output, and screenshots.
+
+## Initial cluster request is a constructor default
+
+`verify_hud_sink_lifecycle_008.py` now constructs a fresh sink with native
+constructor `1a7bcc`, starting from sentinel-filled object memory. The
+constructor sets requested selection to1, completed selection to2, and clears
+the initialization/pending flags. Calling native connection handler `1a7d6e`
+then sends selection1 at460×237 and publishes local completion value2 through
+event2bc when its transport boundary reports success. This case does not call
+the destination callback or prepopulate the sink's requested selection. The
+existing request/change/acknowledgment/return cases continue to pass.
+
+This changes the interpretation of the repeated external cluster requests:
+they are consistent with normal initialization, rather than evidence that an
+active policy evaluated HUD eligibility and explicitly chose against it.
+The connection handler reads the stored requested selection; it does not
+compute it from the navigation-readiness flags checked in the previous run.
+The native constructor/connection test observes a synthetic transport-success
+boundary, not a network handshake or rendered output.
+
+The existing destination callback `2b7ecc` still requires local event1ee with
+value1 to request HUD0 (277×160), or value2 to request cluster1. The active
+external experiment left that local signal at0. The missing causal step is
+therefore an external input that produces the later destination change.
+Metadata-state names must not be assumed to be the upstream selector merely
+because they describe the resulting destination. These findings do not prove
+that every possible writer or configuration has been exhausted.

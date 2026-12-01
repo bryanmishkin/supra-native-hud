@@ -45,6 +45,23 @@ def verify(path):
     code=path.read_bytes()
     if hashlib.sha256(code).hexdigest()!=SHA:raise ValueError('Requires exact008 image')
     rows=[]
+    # Replace all sink fixture bytes, then execute its real constructor.
+    # APP's seeded plane is not part of this constructor/connection assertion.
+    n=SinkReplay(code)
+    n.u.mem_write(SINK, bytes([0xa5])*20)
+    assert n.call(0x1a7bcd,SINK)[0]==SINK
+    constructed={k:v for k,v in n.state().items() if k!='expected_plane'}
+    assert constructed==dict(requested=1,completed=2,pending=0)
+    assert not n.sent and not n.published
+    n.call(0x1a7d6f,SINK)
+    assert n.sent==[dict(aspect=1.0,dimensions=[460,237],selection=1)]
+    assert n.published==[2]
+    connected={k:v for k,v in n.state().items() if k!='expected_plane'}
+    assert connected==dict(requested=1,completed=1,pending=0)
+    rows.append(dict(case='native_constructor_then_connection',constructed=constructed,
+                     connected=connected,requests=list(n.sent),
+                     local_completed_values=list(n.published),intercepts=dict(n.intercepts),
+                     scope='Fresh sink object constructed natively; no destination callback or navigation state seeded into sink. Connection sender acceptance is intercepted as success; not a live external handshake.'))
     for acknowledged,status in [(0,0),(1,0),(0,1)]:
         n=SinkReplay(code)
         before=n.state()
@@ -79,7 +96,7 @@ def verify(path):
                          local_completed_values=n.published,wrong_completion_rejected=True,
                          failed_completion_rejected=True,final=n.state(),intercepts=dict(n.intercepts)))
     return dict(passed=True,image_sha256=SHA,cases=rows,car_ready=False,
-                limits='Synthetic connected objects and local destination event. Native callback, actual vtable/thunk, request sender and completion validation execute. Transport sender, local event delivery, mutex and logging are intercepted. No external trigger of local destination event is proved. The local return is not an external cleanup command. No image binding, physical rendering, warning coexistence or car execution.')
+                limits='Synthetic connected objects and local destination event. Native sink constructor, connection handler, callback, actual vtable/thunk, request sender and completion validation execute. Transport sender, local event delivery, mutex and logging are intercepted. No external trigger of local destination event is proved. The local return is not an external cleanup command. No image binding, physical rendering, warning coexistence or car execution.')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
