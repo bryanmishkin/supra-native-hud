@@ -539,3 +539,8 @@ A separate180-second paired boot records177 queued event dispatches,206 action c
 
 
 The follow-up150-second boot observes the state-engine entry directly during the four external profile values. It records the actual0x3f3 enable event and0x3f2 disable event, closing the dispatch uncertainty from the preceding queued-entry trace. The observer reports no errors and the boot exits zero. These inputs therefore reach both publication and state-engine delivery. This result is limited to selector delivery: it supplies no new image binding, full-area custom output or qualified car test, and does not establish universal avenue exhaustion.
+
+
+## Provider setter reference follow-through
+
+The main-image immediate-branch and bounded MOVW/MOVT scan finds one direct call to the widget-provider setter, at0x20f088, inside a widget-specific wrapper. Its native body delegates to the base setter and continues widget setup. The full-area TestBmp vtable selects the base setter at offset0x14. A separate indirect-call pattern scan includes the previously observed startup call0x3183ec, which reads the provider from loader state. It also returns730 Thumb and132 ARM untyped offset0x14 candidates. These counts include unrelated methods and are not an external-interface inventory, proof of reachability, or evidence of exhaustion. No new external full-area binding or car test follows from this pass. The missing external artwork attachment remains unresolved; no firmware, installed V1 or vehicle changes occurred.
