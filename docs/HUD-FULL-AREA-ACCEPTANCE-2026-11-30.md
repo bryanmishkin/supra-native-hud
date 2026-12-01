@@ -46,3 +46,36 @@ The named belt-warning and rear-seatbelt show/hide actions in this build point t
 ```sh
 python tools/verify_hud_speed_sign_inputs_008.py --image /private/decoded008/5ffc-49800000.bin --output /private/sli-inputs.json
 ```
+
+### Voice-control candidate: native selector traced
+
+The retained voice capture is a separate useful comparison: model 0x6e,
+B00E type 0x2f / variant 10, and icon references 0x07000059 through
+0x0700005c. The exact008 speech HUD implementation has a distinct selector
+at 0x24d68c. Its base consumes local events 0x18f, 0x19a and 0x19e;
+0x24bd0c checks for internal model kind 6 before obtaining the selected row.
+The icon reference is passed to the derived selector through vtable +0x84.
+
+`tools/verify_hud_voice_selector_008.py` executes that unchanged selector
+with eight synthetic inputs. The four captured icon references choose
+transitions among fixed element IDs 0x5c–0x61. A bitmap reference
+0x01000008, text reference 0x0300002c, null and 0xffffffff all take the same
+fallback transition sequence. The downstream transition helper 0x24d86a
+is intercepted and logged; these are local selector results, not rendered
+pixels or external transport evidence. State values are retained numerically
+without assigning unverified show/hide meanings.
+
+This narrows the voice investigation: the icon-selector argument itself
+is not forwarded as an arbitrary bitmap reference by this function.
+It does not establish that every voice content field is restricted, nor
+prove its geometry. Remaining work is the selected row's text/content
+consumer and the actual windshield element bounds. No vehicle, V1, or
+receiver firmware changes were made.
+
+Reproduce from the repository root:
+
+```sh
+python tools/verify_hud_voice_selector_008.py --image /path/to/5ffc-49800000.bin --output /path/to/voice-selector.json
+```
+
+Requires the same Unicorn environment as the other exact008 native verifiers.
