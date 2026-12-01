@@ -243,3 +243,18 @@ A follow-up attached read-only debugger watches only after a fresh HUD frame, th
 The early-attached attempt delayed startup and closed before any successful response; it is retained as a failed harness attempt, not a negative guidance result. The late-attached run's request bytes were unchanged. The debugger changes scheduling, so the separate matching uninstrumented output remains important evidence.
 
 The working factory-guidance sequence therefore supplies no observed new named-artwork registration or video-destination transition. Full-area custom artwork, its A/B updates and its cleanup remain unproved; no corresponding car test is ready. No receiver firmware or installed V1 changes were made.
+
+
+## Native profile dependencies and receiver consumers
+
+The goal remains active. `tools/verify_hud_profile_dependencies_008.py` executes the original hash-pinned 008 function-processor instructions at 0x10eadb0 and 0x10eaeb2, including their native publication store. It uses synthetic coding buffers and mode2, with no instruction hooks or substituted callees. The retained result records 3,072 single-bit cases and 16 type-nibble cases: 6,178 native calls including baseline. Nineteen bit changes affect the baseline outputs. This establishes local dependencies, not exhaustive interactions or a valid vehicle coding profile.
+
+Static follow-through identifies six immediate signal4 subscription sites. Their callbacks consume bits2,4,3,7,5,5 respectively. Observed outputs include 0x164, navigation0x188, menu0x198, 0x1a3, 0x1e9 and 0x205. The last callback also calls 0x2ce648, which still requires transitive tracing. These callback classifications are static instruction evidence, not new runtime rendering proof, and the six-site list does not exclude indirect registrations. No configuration bit is yet demonstrated to select custom full-area content.
+
+Reproduce the native dependency check:
+
+```sh
+python tools/verify_hud_profile_dependencies_008.py --image /private/original-5ffb.bin --output /private/native-dependencies.json
+```
+
+Next work follows the receiver consumers and complete head-unit selection sequence. Neither investigation is exhausted. The acceptance target remains external full-area custom content, A/B updates, and complete cleanup. Installed V1 and receiver firmware are unchanged; no vehicle was contacted.
