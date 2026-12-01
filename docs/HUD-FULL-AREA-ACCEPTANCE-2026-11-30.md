@@ -1,5 +1,13 @@
 # Full windshield area: acceptance and renderer correction
 
+## Application admission follow-through
+
+`tools/verify_hud_application_admission_008.py` executes ten exact008 create-handler cases at0x1a98e2 and two startup bind/rebind cases at0x1a9858. Matching configured profiles accept two distinct client application/vendor pairs and return the same prebound descriptor. A different profile, missing application, or wrong major version is rejected. No create case writes the application's binding pointer. The native binder accepts the first application and refuses a second binding. These are synthetic service fixtures; response serialization is intercepted, and network admission or rendering is not inferred.
+
+An immediate-branch scan finds two binder call sites in initializer0x1a7728: service+4 binds object+0x100; service+0x78 binds the second application offset obtained from the original literal pool. This narrows the alternative-application hypothesis: the client identity strings are not an application factory in this handler. Indirect callers and other service families are not excluded by this bounded scan.
+
+The transitive profile investigation now distinguishes the six registration entry points rather than treating every argument as an event/callback pair. Native execution of initializer0x1a0b4a records all553 statechart registrations at0x1911ee, including mappings obscured by literal pools in linear disassembly. Registration delivery is intercepted; this is not a rendering test. The separate0x1911f6 entry stores a one-byte category with a callback and must not be classified as a signal4 subscription merely because its first argument is4. The remaining work is following the relevant statechart registrations through their actions, without confusing data-event, statechart-event and lifecycle-category namespaces.
+
 The owner's RGB, grid and measurement photographs establish successful rendering in the larger windshield rectangle during the car session. This is completed evidence, not an open visibility question. The outer grid border and measurement marker rows define the requested area. The associated factory surface is 408×132. A factory menu popup is not an acceptable substitute.
 
 Completion requires our performance content in that area through an external interface, reproducible in the paired 008 emulator, followed by complete withdrawal and owned-resource cleanup. V1 and receiver firmware must remain unchanged. Do not propose another factory-pattern, narrow-strip or rate test to establish area availability.
