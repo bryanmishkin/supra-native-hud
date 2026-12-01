@@ -234,3 +234,12 @@ State-change screenshots show ordinary factory navigation on both the HUD and cl
 The initial instrumented attempt at the shorter seven-request transition closed before any response and is not a negative rendering result. A subsequent black-box run accepted all23 startup/transition requests. A maintained35-second connection run confirmed the HUD's temporary fuel warning disappears while that shorter sequence still has no visible guidance. The unmonitored-wait intermediate attempt is not used as connection-liveness evidence.
 
 This establishes a reproducible external factory-guidance baseline for a runtime provider/destination trace during actual active guidance. It does not establish an externally registered full-area artwork package, enlarge a widget, or make the performance-HUD car test ready. V1 and receiver firmware remain unchanged.
+
+
+## Active-guidance package/destination watch
+
+A follow-up attached read-only debugger watches only after a fresh HUD frame, then replayed the same80 accepted requests. The active state2 HUD frame and cleared late HUD frame each match their uninstrumented counterparts pixel-for-pixel. During this accepted active-guidance interval there were zero hits on package registration/removal entries0x2e5bf8/0x2e5c88, destination byte0x2392455, or the64-byte fallback table0xd5cd38. Before/after destination remained00 and all16 fallback slots remained zero. This extends the earlier startup-only observation to actual visible factory HUD guidance. It does not show that every possible external sequence behaves this way.
+
+The early-attached attempt delayed startup and closed before any successful response; it is retained as a failed harness attempt, not a negative guidance result. The late-attached run's request bytes were unchanged. The debugger changes scheduling, so the separate matching uninstrumented output remains important evidence.
+
+The working factory-guidance sequence therefore supplies no observed new named-artwork registration or video-destination transition. Full-area custom artwork, its A/B updates and its cleanup remain unproved; no corresponding car test is ready. No receiver firmware or installed V1 changes were made.
