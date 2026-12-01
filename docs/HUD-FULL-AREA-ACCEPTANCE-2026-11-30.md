@@ -322,3 +322,12 @@ Seven dynamic subscription wrappers were observed during a normal120-second pair
 The navigation aggregator is an additional subscriber to0x1ee through its dynamic wrapper. Its actual vtable callback0x2b60ca ignores that signal:256 native object-flag cases leave the object unchanged, with only mutex operations substituted. It reacts to0x1e1 on its other branch. The ignored subscription must not be mistaken for a new destination publisher.
 
 A second normal boot reads all five data/state subscriber tables after a fresh HUD frame. Counts are281,68,142,41 and552. Their signal4 callbacks are exactly the six already executed;0x1ee has the navigation callback and the known sink callback. No other sampled subscriber family contains either signal. Code mapping is checked before physical reads; no memory writes, internal destination override or firmware changes occur. Probe and100-second boot exit zero. This is ordinary-boot table coverage, not proof about every possible future registration or external input.
+
+
+## Serialized parent geometry and deferred events
+
+The exact008 NAND scene was independently decoded again with its logical-package hash checked. All42 serialized HUD2D groups have unit parent scale. The42 text-label definitions have widths0,34,44,46,58,67,195,204,219 or230; no stored parent enlargement makes these408 pixels wide. The19 HUD3D meshes remain separately inventoried. This is serialized geometry, not a claim about runtime animation, camera projection, optical size, or every dynamic drawing call.
+
+Eight deferred event IDs identified from the earlier action/timer edges were exercised alone, then after each of18 profile events in162 ordered state-engine steps. Those sequences produce22 distinct actions,11 additional to the earlier23-action inventory. The22 actions execute in44 scalar fixtures. Only backlight0xe5 is published and no destination-byte store occurs. Native queue stores run, while scheduling, animation start and scalar reads retain the earlier explicit boundaries. The fixed deferred-event ordering is a synthetic coverage fixture, not proof that all those events are naturally reachable in that order. The combined action inventory now contains34 distinct actions, not a complete state-space exhaustion.
+
+These results do not admit a full-area car test. V1 and receiver firmware remain unchanged; all work was offline.
