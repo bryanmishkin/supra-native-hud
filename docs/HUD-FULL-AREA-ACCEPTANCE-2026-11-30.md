@@ -258,3 +258,23 @@ python tools/verify_hud_profile_dependencies_008.py --image /private/original-5f
 ```
 
 Next work follows the receiver consumers and complete head-unit selection sequence. Neither investigation is exhausted. The acceptance target remains external full-area custom content, A/B updates, and complete cleanup. Installed V1 and receiver firmware are unchanged; no vehicle was contacted.
+
+
+## Executed profile consumers and negotiated video
+
+`tools/verify_hud_profile_consumers_008.py` executes the six identified signal4 callbacks in396 synthetic cases (zero plus32 isolated bits, under two unrelated-signal gate fixtures). The native helper0x2ce648 also executes. Only scalar signal reads and publication delivery are substituted. Published IDs are0x163,0x164,0x187,0x188,0x198,0x1a3,0x1e7,0x1e8,0x1e9,0x1ea,0x1f9,0x205,0x208; none is the independent destination0x1ee. Subscriber delivery is not executed, so transitive selection is not ruled out by this result. Static subscription analysis resolves263 of277 immediate sites; six select signal4, and14 remain dynamic or unresolved. This is not complete indirect-call coverage.
+
+A new uninstrumented paired008 run honors the actual DisplaySink request, including its initial cluster selection, instead of aborting before supplying frames. It sends87 performance frames over the emulator's video input, followed by one transparent frame. Both the native owned-maneuver metadata and the reference map metadata produce the same captured pixels: performance artwork in the cluster, factory guidance on the HUD. The only sink request remains selection1,460×237,scale1. All22 Guidance transactions succeed, including withdrawal and resource absence; both client and boot exit zero.
+
+The cleared cluster matches its pre-test frame exactly. The HUD baseline and cleared frames differ because the factory warning/display state differs; universal pixel-identical cleanup is not claimed. This test closes the missing-running-video condition for this sequence. It does not prove windshield selection, the actual car's physical video wiring, or full-area cleanup. No car test is admitted.
+
+Reproduce the callback slice with the exact pinned008 image:
+
+```sh
+python tools/verify_hud_profile_consumers_008.py --image /private/5ffc-49800000.bin --output /private/native-consumers.json
+```
+
+Private evidence includes the complete local-only video runner, request/reply bodies, source copies, screenshots and comparison report. No vehicle was contacted; V1 and receiver firmware remain unchanged.
+
+
+A second uninstrumented boot applies all13 retained CCPInfo member variants while native-metadata performance video runs, committing each and observing for two seconds. The payloads are copied from the previously native-roundtripped records; this is a composed active-video experiment, not13 independent cold boots or full factory sessions. All48 Guidance requests succeed;121 performance frames and one transparent cleanup frame are sent. The only DisplaySink request remains cluster1,460×237. All13 HUD captures are pixel-identical; the cluster changes after its first captured case while the video settles. Withdrawal and absence checks succeed with no recorded cleanup errors; client and boot both exit zero. These13 captured scalar variants do not produce a windshield selection in this sequence. No inference is made about uncaptured values, different complete startup state, or actual physical video wiring.
