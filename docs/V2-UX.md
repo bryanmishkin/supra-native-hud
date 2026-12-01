@@ -1,5 +1,7 @@
 # V2 UX development
 
+**1 December scope update:** The full408×132 investigation is paused at the owner’s request. The newest candidate is the [272×132 native popup V2](V2-POPUP.md), with externally rendered RPM/shift/unavailable-boost text and emulator cleanup verification. It is a simulated preview, not installed live telemetry. The bitmap renderer described below remains preserved.
+
 Branch: `v2-ux`, recut from the current V1 baseline (`v1-baseline-2026-11-18`). The installed repaired V1 is the exact preservation/return baseline; the original Gold tag remains historical and unchanged. V2 passed a parked layout-only visual test and cleanup; it is not persistently installed. See [the observed results and V1 restoration](V2-LAYOUT-RESULT.md). See [the exact test and V1 recovery procedure](V2-CAR-TEST.md).
 
 ## Design direction
