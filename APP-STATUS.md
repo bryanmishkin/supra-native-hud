@@ -1,3 +1,5 @@
+> Latest targeted result: [Carousel bitmap failure localized in receiver008](docs/HUD-B00E-RECEIVER-BINDING-2026-11-30.md). External upload reaches the image cache through the icon field; this widget still does not draw the custom pixels. Full-area binding remains unproved.
+
 > Current acceptance and renderer proof: [full-area requirement](docs/HUD-FULL-AREA-ACCEPTANCE-2026-11-30.md). Factory larger-area visibility is already proven; popup output is not completion.
 
 > **Scope correction:** The demonstrated performance text occupies the factory menu popup. It does **not** satisfy the requested full windshield area shown by the 408×132 grid. The popup runner is retained research, not the next car test for that goal. Full-area custom rendering and complete visual cleanup remain required, with V1 and receiver firmware unchanged.

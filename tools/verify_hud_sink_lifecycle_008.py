@@ -62,6 +62,28 @@ def verify(path):
                      connected=connected,requests=list(n.sent),
                      local_completed_values=list(n.published),intercepts=dict(n.intercepts),
                      scope='Fresh sink object constructed natively; no destination callback or navigation state seeded into sink. Connection sender acceptance is intercepted as success; not a live external handshake.'))
+    # Execute native registration/publication/dispatch, rather than calling the
+    # destination callback directly. Publication here is an internal fixture.
+    for registered in (False, True):
+        for payload in (0, 1, 2, 255):
+            n=SinkReplay(code)
+            n.u.mem_map(0x2300000,0x100000)
+            if registered:
+                n.call(0x2b7e91)
+            before=n.state()
+            n.u.mem_write(INPUT,bytes((payload,)))
+            n.call(0x1910f1,INPUT,0x1ee,1)
+            assert not n.sent and n.state()==before
+            n.call(0x1aa16f)
+            expected=[dict(aspect=1.0,dimensions=[277,160],selection=0)] if registered and payload==1 else []
+            assert n.sent==expected
+            if expected:
+                assert n.state()==dict(expected_plane=1,requested=0,completed=1,pending=1)
+            else:
+                assert n.state()==before
+            rows.append(dict(case='registered_publication_dispatch',registered=registered,
+                             payload=payload,requests=n.sent,final=n.state(),
+                             intercepts=dict(n.intercepts),external_trigger_proved=False))
     for acknowledged,status in [(0,0),(1,0),(0,1)]:
         n=SinkReplay(code)
         before=n.state()
@@ -96,7 +118,7 @@ def verify(path):
                          local_completed_values=n.published,wrong_completion_rejected=True,
                          failed_completion_rejected=True,final=n.state(),intercepts=dict(n.intercepts)))
     return dict(passed=True,image_sha256=SHA,cases=rows,car_ready=False,
-                limits='Synthetic connected objects and local destination event. Native sink constructor, connection handler, callback, actual vtable/thunk, request sender and completion validation execute. Transport sender, local event delivery, mutex and logging are intercepted. No external trigger of local destination event is proved. The local return is not an external cleanup command. No image binding, physical rendering, warning coexistence or car execution.')
+                limits='Synthetic connected objects and local destination event. Native registration, event copy, dispatch, sink constructor, connection handler, callback, actual vtable/thunk, request sender and completion validation execute. Transport sender, local event delivery, mutex and logging are intercepted. No external trigger of local destination event is proved. The local return is not an external cleanup command. No image binding, physical rendering, warning coexistence or car execution.')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
