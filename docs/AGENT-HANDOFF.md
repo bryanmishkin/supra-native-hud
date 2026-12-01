@@ -1,3 +1,5 @@
+> New native execution: factory sport-display percentage getters and scale conversion pass1,024+16 fixture cases. Vehicle0xC7A/0xC7B provide a concrete alternative to raw0xCD1; wire decoding and physical units remain next. See [torque source](V2-TORQUE-SOURCE.md#factory-sport-display-alternative--native-execution). V1/receiver unchanged.
+
 > Torque progress: reference HMI binds ActualValueTorque2 to Vehicle0x0CD1 with a native0..4095 raw range. Raw-only parser sanitizer checks and a separate bounded QNX read-only probe build/static audit pass. No scale/units/live availability are claimed; the HUD still shows dashes. [Evidence](V2-TORQUE-SOURCE.md).
 
 > Additional V2 proof: the C++ worker now drives paired008 through a byte-preserving relay:634 acknowledged transactions,50 frames per mode, one steady/two flashing states, exact two-display cleanup, and seven unchanged receiver images. Median sample gap100 ms, maximum200 ms. RPM/monitor are explicit host fixtures; QNX-on-car execution and live HP/torque remain unproved. See [V2 performance evidence](V2-PERFORMANCE-WIDE.md#native-worker-through-paired008--additional-proof).
