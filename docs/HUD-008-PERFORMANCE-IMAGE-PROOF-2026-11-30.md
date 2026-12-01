@@ -83,3 +83,16 @@ Image-message follow-through archive: `Supra-HUD-008-Image-Message-Proof-2026-11
 ## Unchanged-firmware alternative
 
 [Stock video investigation](HUD-STOCK-VIDEO-ALTERNATIVE-2026-11-30.md) audits the newer G30 HUD producer and independently replays 24 metadata combinations in exact008. The destination gate remains separate from frame configuration/context. Eight additional native commit cases pass. Neither result establishes external larger-windshield binding; receiver firmware and V1 remain unchanged.
+
+
+## Native verification of table-derived publishers
+
+`verify_hud_artwork_event_mapping_008.py` executes lookup 0x3fdc66 for all 244 unique source IDs in its fixed mapping at 0xb1da24, plus three absent-ID controls. Every mapped result matches the first native table entry; absent IDs leave the output unchanged and return false. None maps to desired video destination event 0x1ee or named-asset events 0x12a through 0x12e. This verifies the previously recorded static mapping with native execution; it is not discovery of a new route.
+
+This closes the table-derived event-number gap for publishers using this lookup. It does not close other indirect publishers, establish universal unreachability, or provide a custom-artwork car test. Firmware instructions and table contents are unmodified, and no callback, transport or display operation runs. The verifier emits counts and target-match results without copying the vendor mapping table to public source.
+
+```sh
+python tools/verify_hud_artwork_event_mapping_008.py --image /private/decoded008/5ffc-49800000.bin --output /private/artwork-event-map.json
+```
+
+A complementary 16-bit Thumb branch scan covers the full relative reach of publication entries 0x1910f0, 0x191178, 0x19117c, 0x1911fe, 0x1aa354 and 0x1aa360. It finds the two already known wrappers at 0x19117a/0x19117e. Its third apparent branch at 0x1aa3e4 is a literal-pool word loaded by 0x1aa360, not a new caller. This supplements the earlier wide-branch candidate scan and supplies no additional external source.
