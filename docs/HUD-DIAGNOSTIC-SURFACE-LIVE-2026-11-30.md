@@ -21,3 +21,15 @@ The first pause attempt stopped before issuing a stop: the helper incorrectly re
 The corrected pause passed all 15 file checks and CLEAN/STOPPED admission. Post-display capture again passed all 15 installed-file checks. Owner performed a normal iDrive restart and confirmed V1 visible and updating. After reopening the existing SSH access and verifying the retained host key, verify-return passed: all 15 files match, healthy running worker, advancing heartbeat and RPM/frame samples. V1 is restored and left running.
 
 Private session: car-baseline-2026-11-30-103955. It retains exact request/reply journals, both pause attempts, post-capture, executed tool copies and four original photos. No proprietary files are committed to Git.
+
+## Original-command provenance checked
+
+Re-reading all four original runner journals confirms exactly five requests per run: two identity reads, preflight STOP, one START, and cleanup STOP. Each START is seven bytes:
+
+| Display | START request | Meaning established by the native 008 path |
+| --- | --- | --- |
+| Cyan rectangle | `3101a10200102030` | Selector zero, solid brush with three supplied color bytes |
+| Grid, both runs | `3101a1025c000000` | Selector 0x5c, stored grid-and-circles bitmap |
+| Measurement dots | `3101a1025d000000` | Selector 0x5d, stored five-row/thirteen-column measurement bitmap |
+
+Every run records a positive start acknowledgment and cleanup acknowledgment. The complete application request journals contain no artwork upload. These are runner journals, not a bus-wide claim that no unrelated traffic existed. Together with the exact008 native selector trace, they establish that the photographed patterns were selected by our commands but were not custom uploaded performance artwork. This distinction does not diminish the proven larger-area visibility; it identifies the missing custom-content operation precisely. Private audit `hud-morning-provenance-2026-11-30/report.json` records the hashes of all four original journals.
