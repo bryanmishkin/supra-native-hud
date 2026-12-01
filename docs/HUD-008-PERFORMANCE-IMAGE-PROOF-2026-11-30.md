@@ -190,9 +190,10 @@ delivery. It checks the native size table before supplying each synthetic
 read. Private comparison matches each of the 35 call-site/event pairs to
 the earlier CFG candidates. This does not cover every input combination.
 
-Twenty-four constant candidates in the other nine functions still have
-only static evidence. The new replay supplies no windshield selector,
-external upload binding, or full-area rendering result.
+At this stage, twenty-four candidates in the other nine functions had
+only static evidence. The subsequent native follow-through below reaches
+those sites and corrects the single-constant assumption. Neither replay
+supplies external full-area rendering.
 
 ```sh
 python tools/verify_hud_gate_publishers_008.py --image /absolute/path/5ffc-49800000.bin --output /absolute/path/gate-publishers.json
@@ -203,3 +204,13 @@ python tools/verify_hud_artwork_event_mapping_008.py --image /private/decoded008
 ```
 
 A complementary 16-bit Thumb branch scan covers the full relative reach of publication entries 0x1910f0, 0x191178, 0x19117c, 0x1911fe, 0x1aa354 and 0x1aa360. It finds the two already known wrappers at 0x19117a/0x19117e. Its third apparent branch at 0x1aa3e4 is part of the literal pool skipped by the branch at 0x1aa3bc, not a new caller. This supplements the earlier wide-branch candidate scan and supplies no additional external source.
+
+### Native follow-through on the remaining 24 candidate sites
+
+`verify_hud_remaining_publishers_008.py` reaches all24 previously static-only call sites across1140 cases in the exact008 executable. The fixtures cover nine function entries; they include all256 byte-valued dispatcher inputs with payload bytes0/1/2/255, all16 low-nibble configuration modes for the display-selection aggregator with those four event-read fills, and repeated status calls to exercise unchanged-state branches.
+
+This corrects the earlier single-constant characterization: site0x2cc980 emits0x1bb,0x1bd or0x1be according to the incoming branch. None of the observed events is0x1ee or0x12a..0x12e. The native observations therefore reduce the remaining candidate gap, but the heuristic report must not be treated as a complete list of each site's possible values.
+
+The main executable is hash-checked and unchanged. RAM, configuration bytes and event reads are synthetic. Event delivery, diagnostic logging and three configuration callback wrappers are intercepted; no network admission, selection delivery or graphics operation is verified. Initial exploratory calls without those configuration callbacks failed at their uninitialized dispatch tables; those host-fixture failures were corrected, not counted as receiver rejection. This is bounded branch coverage, not universal input coverage or proof of impossibility. No car kit is admitted.
+
+Private reproduction and packet-independent native evidence are retained in `hud-publisher-remainder-2026-11-30`. V1 and receiver firmware remain unchanged.
