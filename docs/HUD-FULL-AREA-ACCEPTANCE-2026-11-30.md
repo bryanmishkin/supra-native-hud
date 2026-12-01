@@ -33,3 +33,16 @@ A fresh paired exact008 boot provided a read-only inspection of the live `NaviCo
 The native `drawCrossline` command was also checked as a possible way to draw original content without uploading an image. Two handler executions covered one full-area cross and three independent coordinate groups. Decimal/hex argument conversion and dispatch ran as native instructions; display initialization and surface acquisition were intercepted. Every draw and background-clear request selected surface 0, and initialization selected display mode 0. The native HUD image command instead selects mode 1. The coordinate command supplies no destination argument; it does not establish a custom windshield drawing path. No graphics execution, external command admission, or car readiness is claimed by this handler test.
 
 Private reproducible evidence: `hud-vector-route-2026-11-30/probe.py`, `report.json`, `live-road-widgets.json`, and `read_road_widget.py` in the saved evidence archive. The initial narrower heap scan found no object; the successful scan covered virtual addresses `0xc60000..0x6000000` and validated the firmware's physical mapping against its first 64 code bytes before inspection.
+
+
+## Speed-limit and warning comparison in progress
+
+Exact008's SliTsm widget registers named render properties at 0x2948c8. The input callback at 0x294b3a handles event 0x206 as a nine-byte structure: digits, units, shape, crossed-out, unsure, darkened, yellow, red and ISA outline. Event 0x20a supplies an outline float. Native execution with three distinct structures in each of display modes 0 and 1 confirms conversion into the corresponding float fields; the native property-registration calls associate those fields with their names. The ordinary input branch does not take an image identity, pixels, position or dimensions. This is evidence about this callback, not proof that every speed-sign interface is closed to custom content.
+
+`tools/verify_hud_speed_sign_inputs_008.py` requires the exact main-image hash and supplies a synthetic object. Property registration is intercepted; parsing, copying, comparisons and float conversion execute native instructions. No external admission, rendered geometry, complete shader behavior or live warning changes are claimed. Full paired-emulator rendering and the upstream input mapping remain to be traced.
+
+The named belt-warning and rear-seatbelt show/hide actions in this build point to return-only stubs (0x1a7560/0x1a7562 and 0x1a751c/0x1a751e). These names cannot establish the source of the owner's visible seatbelt graphic. The separate check-control HUD selector at 0x2c91b2 handles a message identity and publishes internal events; its image lookup and the correspondence to the captured seatbelt observation remain unverified. Do not equate the inactive named actions with absence of a factory seatbelt graphic.
+
+```sh
+python tools/verify_hud_speed_sign_inputs_008.py --image /private/decoded008/5ffc-49800000.bin --output /private/sli-inputs.json
+```
