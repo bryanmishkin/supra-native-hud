@@ -153,3 +153,13 @@ Reproduce with the existing Unicorn environment:
 ```sh
 python tools/verify_hud_checkcontrol_provider_008.py --image /path/to/5ffc-49800000.bin --output /private/path/checkcontrol-descriptors.json
 ```
+
+## Completion audit after receiver follow-through
+
+The full408×132 goal is not complete. Current evidence proves the factory area, externally uploaded custom pixels in a28×28 table icon, and pixel-exact cleanup for three stabilized table cases. It does not prove externally selected full-area custom content, readable full-area performance information, full-area A/B updates, or cleanup of such a full-area sequence. Therefore no corresponding car installation/test is ready.
+
+The missing external binding has persisted through the table destination measurement, execution of all24 previously static-only publisher sites, and two running-emulator IPC fallback-table snapshots. Those checks narrow specific hypotheses but do not establish universal impossibility. The known native named-package loader and internal video selector remain insufficient: invoking them from an emulator fixture is not an external interface.
+
+At this checkpoint there is no remaining evidence-backed experiment identified from the inspected artifacts. Resumption requires new interface evidence: for example a trace of an actual factory transition selecting full-area content, receiver-specific interface documentation, or a demonstrated stock custom-content command. Such evidence may or may not exist; another factory grid, the same icon upload, or forced emulator selection would not supply it. Existing firmware, captures and archives need not be supplied again.
+
+The objective remains unchanged. This is a blocked implementation checkpoint, not a claim that the stock receiver can never do it and not permission to modify receiver firmware or installedV1. No vehicle commands were issued during this audit.
