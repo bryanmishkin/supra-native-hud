@@ -368,3 +368,20 @@ A second120-second boot adds read-only native observations. Ten type30 conversio
 An uninstrumented150-second paired008 boot exercises advertised branch type3 and tunnel type13 model slots with150×36 and408×132 performance bitmap resources. The native-verified high-guidance payload replaces the detailed model in the ordinary Guidance graph. All72 transactions complete, including withdrawal, deletion and verified absence; client and boot exit zero. All four held HUD frames are pixel-identical and show the factory right-turn arrow, not the performance pixels. The source408×132 exceeds the advertised bitmap maximum and remains offline only. The synthetic maneuver context is not exhaustive phase coverage.
 
 Static follow-through identifies the common detailed-model selector0x2b68ce and picture-presence evaluator0x2b6916. The latter reads picture IDs at offsets0x10,0x38,0x14,0x70,0x14 for model types3,7,10,13,49 respectively, then records only whether the ID is absent at aggregator offset0x7c. Stage calculation0x2b6220 reads that flag when considering detailed stages. Runtime observation is required to distinguish failed selection from later rendering restrictions; these static reads alone do not prove a bitmap draw.
+
+
+## Selected picture confirmed in the running receiver
+
+A second150-second paired008 run observes the branch/tunnel selector with read-only hardware breakpoints. All four uploaded-picture cases select the expected advertised model and picture ID; the presence evaluator returns1. All four withdrawal cases retain the selected model, read the absent picture ID and return0. The pre-withdrawal aggregator snapshots retain stage13 and the preceding picture-present flag. This establishes successful detailed-model selection in these cases, not a bitmap draw or continuous stage trace. All72 transactions complete and both processes exit zero. The remaining failure is downstream of selecting the uploaded picture.
+
+A separate uninstrumented150-second boot tests advertised roundabout type10 with both drive-direction values and150×36/408×132 resources. All72 transactions and cleanup checks succeed. All four held HUD captures are pixel-identical, including comparison with the branch trial's factory-arrow frame. These synthetic cases do not show performance artwork and do not exhaust every maneuver context. The larger upload remains offline only.
+
+The advertised warning-event model37 is not another arbitrary-picture field: the retained native serializer inventory identifies its final field as a bounded predefined event enum. The different TrafficInfoEvent variant carries an EventIconID but is not advertised in the retained Supra profile. This distinction prevents treating a common-library resource field as an available windshield interface.
+
+## Other bounded checks on 1 December
+
+Five exact008 runtime diagnostic handlers for services23,28,2E,2F and3D execute as unimplemented logging stubs. Synthetic request markers remain unchanged; only logging is substituted. This excludes a working data-write operation in those specific runtime handlers. It does not characterize bootloaders, other processors or every diagnostic service, and no vehicle write was attempted.
+
+The expanded retained-nested-archive text search covers108 distinct archives and1,514 unique text contents, with no read errors. Its artwork/provider/PiP/drawing terms match271 contents, substantially including our own archived notes and code. Such self-references are not new independent interface evidence. The scan has explicit extension, member-size and recursion limits; proprietary binary contents are not semantically exhausted.
+
+Upstream checks find HMIEmu still at the local4323d0b snapshot. The BMW-iDrive6-CarPlay-HUD example supplies navigation semantics and reports G30 testing. Supra-iDrive6-Android-Auto's custom HUDTerminal drawing is the MOST6WA route; its issue255 explicitly separates that work from unchanged J29 support. These are not demonstrated custom full-area Supra windshield implementations. No new full-area car test follows from these checks; installed V1 and receiver firmware remain unchanged.
