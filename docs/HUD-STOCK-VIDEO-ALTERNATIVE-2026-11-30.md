@@ -22,7 +22,7 @@ Additional exact-008 state-machine replay, archived privately, runs six APIX/OAB
 
 [HMIEmu](https://github.com/st1ng/HMIEmu), inspected at `4323d0bd9c0cc57b5239618a5ed2f24f325939c6`, reports G30's HUD switch but only cluster PiP on its Supra 006 model. Supra HUD navigation/PiP remains unresolved there. Our 008 symbol audit also did not find the named G30 switch; that does not prove all equivalent implementations absent.
 
-HMIEmu's setup patches boot behavior and supplies coding stand-ins. It was not executed. Those changes cannot substitute for unchanged receiver behavior, and its 006 addresses are not 008 evidence.
+The original upstream review concerned the006 model. Subsequent work runs paired008 with an unchanged graphics application, but emulator boot adaptations, a function-processor timing adaptation, synthetic coding and synthetic projector memory remain present. Its negative results do not establish identical behavior on the car. See the current fidelity audit below.
 
 ## Targeted verification
 
@@ -66,3 +66,45 @@ That queue's callback resolves to `0x774568`, which forwards to `0x946c04`, the 
 The existing [MOST observation](MOST-CANVAS-LIVE-2026-11-19.md) found no advertised 82/00 terminal in its bounded registry/header window. This does not prove universal absence, but it supplies no admitted Supra endpoint for this initializer. The HUD-only label is therefore not evidence of a missing Ethernet activation command. No car probe or coding change follows from this branch. The separate RIC producer path and the receiver's external asset binding remain the relevant unresolved routes.
 
 The owner correctly redirected the work to the morning's successful path. Exact008 TestBmp resolves the grid selector 0x5c and measurement selector 0x5d to factory names in its 25-entry table. Its bitmap branch calls the named provider at object+0x10, lookup slot+0x6c and release slot+0x74, then assigns the bitmap brush at 0x2141e2. This is the relevant larger-surface consumer. Numeric uploads are a different registry. The remaining target is an external, owned load into this named provider—not another video header, factory pattern or canvas visibility check. The internal asset list is populated by the startup asset loader and published through local events; these local pointer-bearing records are not external upload commands. No car command or custom-image readiness is inferred.
+
+
+## Current emulator fidelity and active selection snapshot
+
+A read-only disk audit confirms that both008 boot copies of the graphics
+application match the pinned input. The function-processor image does not:
+its emulator setup changes timing and coding data. The older setup report
+is stale and omits the current menu-availability setting at offset12d935
+and the later navigation-setting value at12d939. Current values and complete
+differences are preserved privately; no emulator image was changed by this audit.
+The projector memory remains generated stand-in data. No matching captured
+vehicle coding block was identified in the searched local artifact filenames;
+that filename search is not proof of absence from all archives.
+
+A new bounded paired boot used the current disk configuration, explicitly
+removed developer patch/forced-navigation environment switches, and sent one
+external69m Guidance/DisplaySink sequence. A read-only debugger snapshot was
+taken after activation and before withdrawal. The snapshot establishes:
+
+- Guidance active, guidance level3, control and PiP readiness true.
+- HUD navigation selected on, PiP control on and PiP status OK.
+- Video metadata destination state remains Kombi; link type is APIX.
+- Local destination signal1ee remains zero; the external request remains
+  selection1,460×237,scale1. No performance video was transmitted.
+
+This rules out the listed readiness flags being simply off in this case.
+It does not identify the producer of a HUD destination request, establish
+that APIX is wrong, or show which car configuration differs. The next trace
+should connect destination policy and metadata state to their upstream
+inputs, using this active snapshot rather than historical idle snapshots.
+Do not toggle coding or force a destination to manufacture a positive result.
+
+The diagnostic pause changes timing; this is not a black-box rendering
+acceptance run. All21 transactions were acknowledged, the owned resource
+was removed and checked absent, and cleanup recorded no errors. The emulator
+exited normally after an explicit stop within its240-second watchdog.
+Screenshots are retained, but pixel-identical visual cleanup was not checked
+in this run. No vehicle connection, V1 change, or car-test readiness follows.
+
+Private evidence directory: `hud-emulator-fidelity-2026-11-30`, including
+current disk audit, active states/signals, external request/reply bodies,
+runner sources, diagnostic output, and screenshots.
