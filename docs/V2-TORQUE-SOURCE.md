@@ -37,3 +37,16 @@ work/analysis-venv/bin/python work/supra-native-hud/tools/emulate_factory_sport_
 ```
 
 Next: establish0xC7A/0xC7B wire decoding and unit selection before composing physical performance values. No live fields are enabled by this evidence, and no worker, V1 or receiver image was changed.
+
+## Sport-property wire decoding — native execution
+
+The constructor/GOT mapping identifies `CVehicleDynamicEngine` (vtable0x39da798, Status handler0x2463518) at Vehicle+0x37a4 /0xC7B and `CVehicleDynamicEngineScaling` (vtable0x39da7e0, Status handler0x24839a0) at Vehicle+0x3718 /0xC7A.
+
+- 0xC7B consumes two bytes: torque percentage, then power percentage. Native property parsing accepts every byte; the previously executed consumer marks values above100 unavailable independently.
+- 0xC7A consumes eight bytes: two scale codes0..15, two unrestricted byte fields, and two big-endian16-bit fields. The remaining fields' semantics are not yet established.
+
+`tools/emulate_factory_sport_wire.py` executes both original Status handlers, their native range readers, and the captured libhmibase native UInt16 conversion. Only the in-memory stream callback, validity/notification plumbing and error recording are fixtures. All527 cases pass: varied percentage bytes, short payloads, distinct metadata values/endian order and rejected scale codes. Both HMI and library hashes are pinned. This does not verify outer transport routing, live availability or physical units.
+
+`src/factory_sport_values.hpp` adds a separate decoder with strict provider/destination/block/instance/function checks, exact payload lengths, independent percentage validity and raw metadata storage. Matching errors/malformed frames invalidate the affected property; unrelated frames leave it unchanged. Exact-length checks are intentionally stricter than the native incremental reader; trailing-byte compatibility is not claimed. The decoder is not wired into V1 or the V2 worker and does not manufacture HP or physical torque.
+
+Sanitizer tests in `tests/test_factory_sport_values.cpp` pass all65,536 percentage pairs plus malformed and unrelated-message checks. Native evidence is in the private sport-wire archive. Next work remains metadata semantics/unit selection and bounded acquisition, using these verified parsers.

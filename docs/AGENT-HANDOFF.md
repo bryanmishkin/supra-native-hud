@@ -1,3 +1,5 @@
+> Sport wire progress: original HMI0xC7A/0xC7B Status decoders and native UInt16 conversion pass527 cases. Separate C++ decoder passes65,536 percentage pairs under sanitizers. Metadata semantics/units remain unresolved; live worker and V1 unchanged. See [source evidence](V2-TORQUE-SOURCE.md#sport-property-wire-decoding--native-execution).
+
 > New native execution: factory sport-display percentage getters and scale conversion pass1,024+16 fixture cases. Vehicle0xC7A/0xC7B provide a concrete alternative to raw0xCD1; wire decoding and physical units remain next. See [torque source](V2-TORQUE-SOURCE.md#factory-sport-display-alternative--native-execution). V1/receiver unchanged.
 
 > Torque progress: reference HMI binds ActualValueTorque2 to Vehicle0x0CD1 with a native0..4095 raw range. Raw-only parser sanitizer checks and a separate bounded QNX read-only probe build/static audit pass. No scale/units/live availability are claimed; the HUD still shows dashes. [Evidence](V2-TORQUE-SOURCE.md).
