@@ -79,3 +79,43 @@ python tools/verify_hud_voice_selector_008.py --image /path/to/5ffc-49800000.bin
 ```
 
 Requires the same Unicorn environment as the other exact008 native verifiers.
+
+### Voice content lookup and external rendering follow-through
+
+The selector's downstream IDs 0x5c–0x61 resolve to animation entries. They
+control the voice graphic's color, unfolding, waiting and wave animations;
+they are not six independently addressable bitmap surfaces.
+
+The base voice update at 0x24bd76 takes the selected row's title reference
+and calls 0x2b3370. That lookup searches 30 text-cache entries with stride
+68, returning the cached text after the matching ID. The title consumer
+at 0x24bf08 hands it to the text-node update at 0x20f208. The reproducible
+`tools/verify_hud_voice_text_lookup_008.py` executes the lookup with a
+synthetic cache: the populated text ID resolves; an unpopulated bitmap ID
+and the absent sentinel do not. This tests this cache only, not every
+resource route or a blanket resource-type prohibition.
+
+A fresh paired008 boot accepted ordinary external B00E messages for voice
+model 0x6e and two text resources. Its windshield output visibly showed
+`RPM 4250` under the microphone on the right. The second row content field
+contained `BOOST -- PSI`, which was not visible in that capture. Replacing the text resource alone did not refresh the displayed RPM: it
+remained 4250 despite the replacement acknowledgment. The run then withdrew
+the model and removed both resources with absence checks. The private visual
+report records observations separately from the acknowledgments.
+This is a voice-widget text route, not proof of custom artwork filling the
+408×132 grid area, and is not an admitted full-area car kit.
+
+An earlier 240-second boot produced no frames and logged message-queue
+allocation failures before display initialization. Its voice test sent no
+requests. It is retained as a failed boot, not a negative content result.
+The subsequent normal boot produced frames and accepted the external test.
+
+The follow-up voice run repeated the model notification after replacing the
+text resource. It still displayed 4250, so dynamic text replacement is not
+proven by either acknowledgment sequence. Its stable normal baseline allows
+an exact cleanup comparison: zero changed pixels on both HUD and cluster
+after withdrawal and verified removal of both resources. While visible,
+the HUD difference occupied x=284..375, y=78..168 (92×91 in the 480×240
+emulator frame); the cluster had zero changed pixels throughout. This is
+an observed footprint for this content, not a proven maximum widget bound.
+The test finished before the 240-second emulator watchdog exited normally.
