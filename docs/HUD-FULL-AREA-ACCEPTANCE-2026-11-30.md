@@ -304,3 +304,12 @@ The all-client TCP review now covers105 unique retained captures. It finds24 B00
 Four additional independent paired008 boots replay the layout, shortened-startup, extra-request and binding-startup capture variants (18,11,21,20 requests respectively). All70 requests return success; clients and boots exit zero. Their held HUD screenshots are byte-identical. No debugger or forced destination was used. These runs replay factory setup only, with no custom video producer, and are not custom-content or cleanup proofs. An initial layout attempt was rejected by the boot runner's duration bound before startup and transmitted nothing.
 
 The wider method inventory includes all clients and framed directions, not just client1 creation-led sessions:102 service/method/kind/client signatures and19 B006/B00E model-envelope shapes. This adds coverage without turning unknown byte fields into coordinates. The private inventory preserves source hashes, examples and excluded stream ranges.
+
+
+## Healthy video and alternate diagnostic display route
+
+A fresh paired008 performance-video run reports PiPStatus_OK, PiP_Ready and PIP_On while the negotiated destination remains cluster1. Read-only snapshots show normal HUD navigation visibility and destination0x1ee still00. The client, probe and120-second boot each exit zero. Debugger pauses can affect timing; this is a status observation alongside the earlier uninstrumented video proof, not a new full-area rendering result.
+
+The separate StartDisplayAPIXinput command was executed in native slices to the display-driver boundary. It passes mode2 to0x1556ca, which selects `imx6_lvds_dual_60hz_ipu1`. Native0x155844 passes that driver to the open boundary. Mode1 uses the distinct `imx6_rgb_ipu2` driver. Five cases retain all arguments and support substitutions. No driver initialization or external diagnostic admission is claimed. This resolves the earlier uncertainty about this command's selected driver; it does not supply the missing HUD selector.
+
+The23 actions returned by the retained profile state-engine experiments now execute in46 scalar fixtures. Their only intercepted data publication is backlight0xe5; none writes destination0x2392455. Native flag and queue stores execute. Event delivery, timer/task scheduling, animation start and a scalar getter remain explicit support boundaries, so these results are not a complete transitive closure. No car command was issued, and receiver firmware and installed V1 remain unchanged.
