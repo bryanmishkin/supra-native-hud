@@ -41,7 +41,7 @@ def verify(image, output):
     code = image.read_bytes()
     assert hashlib.sha256(code).hexdigest() == SHA
     cases = []
-    for service_name in ('BMW.IC.Guidance', 'BMW.HMI.Roadbook'):
+    for service_name in ('BMW.IC.Guidance', 'BMW.IC.List'):
         for requested_name, application, vendor, version, present in (
             (service_name, 'OfflinePerf', 'OfflineFixture', 1, True),
             (service_name, 'AlternateArtwork', 'AlternateFixture', 1, True),
@@ -74,7 +74,7 @@ def verify(image, output):
                               binding_writes=n.binding_writes,
                               descriptor_serializations=len(n.serialized), intercepts=dict(n.intercepts)))
     binding_cases = []
-    for name in ('BMW.IC.Guidance', 'BMW.HMI.Roadbook'):
+    for name in ('BMW.IC.Guidance', 'BMW.IC.List'):
         n = Admission(code)
         n.u.mem_write(APP + 8, len(name).to_bytes(2, 'little') + name.encode('utf-16-le') + b'\0\0')
         n.words(APP + 0x110, DESCRIPTOR)
