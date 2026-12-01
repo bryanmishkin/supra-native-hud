@@ -24,7 +24,7 @@ Both new native tools passed twice in separate processes. They require the exact
 
 The second package-loader path is a startup preload thread: `0x10d6be → 0x17cf7e`, thread entry `0x17cf70 → 0x17cf9c`. The normal startup caller also feeds the asset-list setter `0x193f24`, which publishes internal asset-list events. No external producer follows from these references.
 
-The independent 16-slot IPC fallback at `0xd5cd38` remains an unresolved runtime registration path. New immediate-construction scans did not identify a setter. The nearby `0xd5cd30` pointer belongs to a structured metadata table, not a demonstrated callback registration. Nearby MOVT candidates refer to other globals (`0xd5ba64/68`), not this slot array. Candidate scans include code and data and do not prove global unreachability or live slot contents. Preserve this uncertainty rather than sending unknown records.
+The independent 16-slot IPC fallback at `0xd5cd38` has no registered callbacks in the observed normally booted exact-008 paired-emulator configuration: a read-only snapshot after both displays produced frames found all 16 slots zero. This does not rule out registration in other configurations or later states. New immediate-construction scans did not identify a setter. The nearby `0xd5cd30` pointer belongs to a structured metadata table, not a demonstrated callback registration. Nearby MOVT candidates refer to other globals (`0xd5ba64/68`), not this slot array. Candidate scans include code and data and do not prove global unreachability or live slot contents. Preserve this uncertainty rather than sending unknown records.
 
 ## Reproduction
 
@@ -45,3 +45,17 @@ The exact-version mismatch is resolved. The internal custom-package path is now 
 ## Saved checkpoint
 
 Source commit `d2fe345376a691356e739019ceae285850e668d9` is pushed on `v2-ux`, incorporating the concurrent parked-results and next-pass updates without dropping them. [Private archive on Drive](https://drive.google.com/file/d/1jhKCtdU6v44BIjPCkMtXXxfLW2xSt6PI/view) contains 190 files, including original firmware, recovered holiday archives, decoded images, both native runs, static traces and source. Size: 45840695 bytes. SHA-256: `49427ac5029ef977410df3cd9f468bb631d38611345f75a39a24b8bc146ccb4e`. Every manifested file hash was verified after ZIP creation; Drive metadata readback confirmed the same name and size. This receipt is later than the archived source commit.
+
+## Outer-to-inner diagnostic execution
+
+`tools/verify_hud_debug_request_route_008.py` executes the normal initialized-mode outer request parser and both selected downstream branches together. Eight cases cover FE60, FE61, FE80 and FE81, each with no suffix and with an original custom-name image-viewer suffix. FE60/FE61 reach the ordinary routine dispatcher at 0x3b0e70 and produce the negative reply 7F 31 11. FE80/FE81 reach 0x153ecc but never reach command-name lookup. All cases retain initialized mode 1. This closes the earlier gap where the ordinary dispatcher was intercepted at entry.
+
+The fixture supplies zero-initialized response storage and the existing bounded allocation/TLS substitutes. Reply delivery and logging are intercepted; the routing and ordinary routine decision execute actual 008 instructions. This is an offline parser result, not an Ethernet or car test, and not a universal claim about every receiver interface. No register writes or graphics handlers execute. The custom-artwork goal remains open.
+
+Reproduce with the previously recorded exact images:
+
+```sh
+python tools/verify_hud_debug_request_route_008.py --images /private/decoded008 --output /private/debug-ingress.json
+```
+
+The fallback snapshot was read through the developer inspection port, validating the application physical mapping against the first 64 bytes of the exact image. No memory writes, breakpoints or internal function calls were used. The emulator run had a 240-second watchdog and was stopped after inspection. This observation closes the normal-boot slot-content question; it does not prove an external artwork vector.
