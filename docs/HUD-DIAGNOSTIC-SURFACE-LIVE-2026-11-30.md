@@ -24,7 +24,7 @@ Private session: car-baseline-2026-11-30-103955. It retains exact request/reply 
 
 ## Original-command provenance checked
 
-Re-reading all four original runner journals confirms exactly five requests per run: two identity reads, preflight STOP, one START, and cleanup STOP. Each START is seven bytes:
+Re-reading all four original runner journals confirms exactly five requests per run: two identity reads, preflight STOP, one START, and cleanup STOP. Each START is eight bytes:
 
 | Display | START request | Meaning established by the native 008 path |
 | --- | --- | --- |
