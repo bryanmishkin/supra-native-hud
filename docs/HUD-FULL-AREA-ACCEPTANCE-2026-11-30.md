@@ -385,3 +385,10 @@ Five exact008 runtime diagnostic handlers for services23,28,2E,2F and3D execute 
 The expanded retained-nested-archive text search covers108 distinct archives and1,514 unique text contents, with no read errors. Its artwork/provider/PiP/drawing terms match271 contents, substantially including our own archived notes and code. Such self-references are not new independent interface evidence. The scan has explicit extension, member-size and recursion limits; proprietary binary contents are not semantically exhausted.
 
 Upstream checks find HMIEmu still at the local4323d0b snapshot. The BMW-iDrive6-CarPlay-HUD example supplies navigation semantics and reports G30 testing. Supra-iDrive6-Android-Auto's custom HUDTerminal drawing is the MOST6WA route; its issue255 explicitly separates that work from unchanged J29 support. These are not demonstrated custom full-area Supra windshield implementations. No new full-area car test follows from these checks; installed V1 and receiver firmware remain unchanged.
+
+
+## Maneuver-direction coverage with an uploaded roundabout picture
+
+An external emulator sequence supplies the same accepted150×36 performance bitmap to advertised roundabout model10 while stepping all59 accepted description direction values0..58. It captures each after1.5seconds. All82 request/reply transactions succeed, including graph withdrawal, resource deletion and verified absence; cleanup reports no errors. The59 HUD frames contain55 distinct pixel images, visibly selecting factory arrows, roundabouts, junction/toll symbols or no symbol. None visibly renders the performance artwork. Startup animation contributes to some early-frame differences, so55 is not asserted to be the number of distinct factory symbols.
+
+This closes the single-direction limitation for this one fixed roundabout graph, distance and phase. It does not establish all combinations as factory-valid or exhaust timing/state combinations. The experiment makes no target memory or firmware changes and does not qualify as the requested full-area car test.
