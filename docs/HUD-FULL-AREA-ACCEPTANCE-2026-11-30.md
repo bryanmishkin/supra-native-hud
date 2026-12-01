@@ -119,3 +119,37 @@ the HUD difference occupied x=284..375, y=78..168 (92×91 in the 480×240
 emulator frame); the cluster had zero changed pixels throughout. This is
 an observed footprint for this content, not a proven maximum widget bound.
 The test finished before the 240-second emulator watchdog exited normally.
+
+### Check-control warning artwork: provider and descriptor trace
+
+The warning path is distinct from the voice animation selector. The CcHUD
+widget callback at 0x22fcc0 consumes internal event 0x2b3 and passes its text
+and bitmap descriptor pointers to the CcBase setters. The bitmap consumer
+at 0x2d75fc reads width, height, format and data from the descriptor before
+constructing its graphics resource. This is an internal pointer interface,
+not an external upload command.
+
+The stock check-control provider is installed by 0x2d2108 through
+0x2def68; its function table is at 0x688f38. Its bitmap getter at 0x2df09e
+resolves a message ID through 0x2defa0 and selects descriptors from compiled
+asset tables. `tools/verify_hud_checkcontrol_provider_008.py` executes this
+unchanged getter for message IDs 0..2999, item 0, locale 0x81. There were
+768 non-null results, covering 95 distinct descriptors. Every returned
+descriptor was 64×64, with format 16 or 32 and its pixel-data pointer inside
+the firmware image. No uploaded-resource registry was populated by the test.
+The verifier asserts the dimensions, formats and descriptor/data address
+ranges; generated per-message details remain private.
+
+This establishes the source and size of those warning assets, not the
+identity of a particular seatbelt warning, all locale/item combinations,
+maximum widget geometry, or an exhaustive absence of an external route.
+The producer at 0x2d1112 publishes event 0x2b3 at 0x2d1562 after its
+check-control selection and asset lookup. An external command binding our
+uploaded performance artwork to that descriptor is still unproven. No
+internal pointer manipulation is proposed as a car test.
+
+Reproduce with the existing Unicorn environment:
+
+```sh
+python tools/verify_hud_checkcontrol_provider_008.py --image /path/to/5ffc-49800000.bin --output /private/path/checkcontrol-descriptors.json
+```
