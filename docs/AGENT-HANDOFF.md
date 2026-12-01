@@ -1,3 +1,5 @@
+> Current work is active: corrected external lane-guidance replay (model27, not37) passed56 transactions and exact two-display cleanup but has not yet drawn lanes. Distance-range and navigation-event text follow-ups are running. Phone popup control remains inconclusive. See the latest acceptance record. V1 and receiver firmware unchanged. Earlier impasse statements below are historical.
+
 > Latest resumed work: tested all13 captured CCP configurations with two uploaded bitmap sizes in the paired008 emulator. All26 cases failed to select full-area custom content;215 transactions and exact two-display cleanup passed. See [the latest acceptance record](HUD-FULL-AREA-ACCEPTANCE-2026-11-30.md). V1 and receiver firmware are unchanged. This does not establish universal avenue exhaustion.
 
 > Current full-area status: incomplete and at an external attachment impasse after the dimension-binding follow-through. No full-area car test is ready. See the latest section of [the acceptance record](HUD-FULL-AREA-ACCEPTANCE-2026-11-30.md). V1 and receiver firmware remain unchanged. Earlier active-status entries below are historical.
