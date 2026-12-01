@@ -46,3 +46,25 @@ Pass `--settings /private/v2/settings.json` to `run_v2_validation.py draw` (or `
 ## Preservation
 
 Eighteen original classic/sport/150×36 V2 outputs match the prior commit byte-for-byte. Bitmap sanitizer tests cover width, opacity, telemetry isolation, stale/future rejection, single-light flash isolation, settings selection and blank withdrawal. Existing V2 pressure/native-RPM loopback and V1 fault cases pass. The new mode separately passes timed stop, SIGTERM and cooperative factory yield. Original receiver firmware and installed V1 were not written.
+
+## Native worker through paired008 — additional proof
+
+The `v2-worker` runner now connects the actual host-built C++ worker to paired008 through a byte-preserving local TCP relay. Python creates the ordinary Guidance instance and records traffic/screenshots; it does not render, encode, select, or clean the worker's images. The existing host fixtures replace only the native RPM source and passive monitor boundary. This is stronger sender-path evidence than the earlier Python-driven synthetic demonstration, but still not execution of the QNX ARM binary or a live vehicle measurement.
+
+The completed run has634 successful transactions,50 frames per five-second steady/flash run, and zero changed pixels on both full displays after each cleanup and at final exit. Median RPM sample gap is100 ms; maximum is200 ms in both modes. Steady mode has one settled visible frame; flashing has exactly two, differing only in216 pixels of the27×8 shift light. All seven receiver image hashes match. PSI/HP/TQ remain dashes, as expected from the native worker's RPM-only input.
+
+Host worker SHA256: `2e4f17f33cb5f9bb96c924536e42a757e049e9c133f7ad6502c12f2b01d9dd1a`.
+
+An initial harness attempt rejected an overly long UNIX socket path before drawing. The next comparison was invalidated by a factory low-fuel warning timing out; the custom gauge was gone, but baseline/final factory content differed. The final harness uses a short temporary journal path, waits for an observed normal-speed reference, and allows factory animations to settle. It does not invent a fuel input or suppress a receiver warning. Failed and passing evidence are retained privately.
+
+Reproduce with the previously built host worker and private normal reference available:
+
+```sh
+work/analysis-venv/bin/python work/supra-native-hud/tools/emulator_picture_selection_008/v2-worker/run.py \
+  --workspace . --worker outputs/v2-perf-worker-tests-2026-12-01/worker-final \
+  --output outputs/NEW-native-worker-proof
+work/analysis-venv/bin/python work/supra-native-hud/tools/emulator_picture_selection_008/v2-worker/analyze.py \
+  --output outputs/NEW-native-worker-proof
+```
+
+The current reference image dependency is `outputs/v2-native-worker-emulator-pass-2026-12-01/normal/graphical-cleared-hud.png`, an observed normal display from the earlier run. Its pixels, not only an acknowledgement, gate the new baseline. Runs remain serialized because the emulator work directory and loopback30502 are shared.

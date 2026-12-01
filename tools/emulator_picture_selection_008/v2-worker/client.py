@@ -1,0 +1,87 @@
+"""Execute the host-built native worker against paired008 over a byte-preserving relay.
+Only RPM acquisition and passive monitoring use existing SUPRA_TEST host fixtures.
+The worker itself renders, encodes, swaps and cleans its images; no Python drawing.
+"""
+import os,sys,json,socket,struct,threading,subprocess,time,shutil,hashlib,tempfile
+from pathlib import Path
+root=Path(os.environ['HUD_WORKSPACE']);out=Path(os.environ['HUD_REPLAY_EVIDENCE']);runtime=root/'outputs/hud-full-emulator-008/supra-mid'
+sys.path.insert(0,str(root/'work/hmiemu-reference'))
+from hmiemu.ports.someip_gate import ric_string
+ports=json.loads((runtime/'run/ports.json').read_text());remote=socket.create_connection(('127.0.0.1',ports['someip']['tcp']['30502']),timeout=8);remote.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1);remote.settimeout(8)
+def exact(s,n):
+ b=b''
+ while len(b)<n:
+  more=s.recv(n-len(b))
+  if not more:raise EOFError()
+  b+=more
+ return b
+def packet(s):
+ h=exact(s,16);n=struct.unpack_from('>I',h,4)[0];assert 8<=n<=65544
+ return h+exact(s,n-8)
+def init(method,body,seq):
+ remote.sendall(struct.pack('>HHIHHBBBB',0xb006,method,8+len(body),0x5348,seq,1,1,0,0)+body)
+ while True:
+  p=packet(remote)
+  if p[:2]==b'\xff\xff':continue
+  assert p[14:16]==b'\x80\0';return p[16:]
+assert init(1,ric_string('BMW.IC.Guidance')+ric_string('ICGuidanceControl')+ric_string('')+struct.pack('>III',3,3,1),1)[:4]==struct.pack('>I',200)
+assert init(4,struct.pack('>I',200),2)==b''
+def snap(label):
+ for display in ('hud','cluster'):shutil.copyfile(runtime/f'out/{display}.png',out/f'graphical-{label}-{display}.png')
+# No invented fuel CAN mapping: wait for the observed normal factory display.
+from PIL import Image
+reference=Image.open(root/'outputs/v2-native-worker-emulator-pass-2026-12-01/normal/graphical-cleared-hud.png').convert('RGB').tobytes()
+deadline=time.monotonic()+50;stable=0
+while time.monotonic()<deadline:
+ time.sleep(.5)
+ current=Image.open(runtime/'out/hud.png').convert('RGB').tobytes()
+ stable=stable+1 if current==reference else 0
+ if stable>=6:break
+assert stable>=6,'Normal factory baseline did not settle; no worker launched'
+time.sleep(15)
+assert Image.open(runtime/'out/hud.png').convert('RGB').tobytes()==reference
+snap('baseline');transactions=[];cases=[];errors=[]
+profile=root/'outputs/hud-receiver-inputs-2026-11-19/supra-profile.bin'
+assert hashlib.sha256(profile.read_bytes()).hexdigest()=='f621e800338a3225f9fecf20f98b6938034aafb4f6bebb208e1ea156b89f4791'
+exe=Path(os.environ.get('HUD_WORKER',str(root/'outputs/v2-perf-worker-tests-2026-12-01/worker-final')))
+temporary=tempfile.TemporaryDirectory(prefix='v2-worker-');short=Path(temporary.name)
+for mode in ('steady','flash'):
+ listener=socket.socket();listener.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1);listener.bind(('127.0.0.1',30502));listener.listen(1);listener.settimeout(5)
+ def relay():
+  try:
+   client,_=listener.accept()
+   with client:
+    client.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1);client.settimeout(8)
+    while True:
+     try:q=packet(client)
+     except EOFError:return
+     ident=len(transactions);(out/f'{mode}-worker-request-{ident:04d}.bin').write_bytes(q)
+     start=time.monotonic();remote.sendall(q)
+     while True:
+      response=packet(remote);client.sendall(response)
+      if response[:2]==b'\xff\xff':continue
+      assert response[:4]==q[:4] and response[8:12]==q[8:12]
+      (out/f'{mode}-worker-response-{ident:04d}.bin').write_bytes(response)
+      transactions.append(dict(mode=mode,method=int.from_bytes(q[2:4],'big'),ms=(time.monotonic()-start)*1000,return_code=response[15]));break
+  except Exception as e:errors.append(repr(e))
+ th=threading.Thread(target=relay,daemon=True);th.start()
+ env=dict(os.environ,SUPRA_V2_SHIFT_MODE=mode)
+ proc=subprocess.Popen([str(exe),'--parked-v2-wide-guidance-stopped',str(profile),'127.0.0.1','127.0.0.1','127.0.0.1','test-only','5',str(short/(mode+'.jsonl'))],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+ try:
+  start=time.monotonic();i=0
+  while proc.poll() is None and time.monotonic()-start<12:
+   time.sleep(.1);snap(f'{mode}-{i:03d}');i+=1
+  stdout,stderr=proc.communicate(timeout=3)
+  (out/(mode+'-stdout.json')).write_text(stdout);(out/(mode+'-stderr.txt')).write_text(stderr)
+  report=json.loads(stdout);assert proc.returncode==0 and report['cleanup_verified'],(report,stderr)
+  cases.append(dict(mode=mode,worker=report))
+ finally:
+  if proc.poll() is None:proc.terminate();proc.wait(timeout=5)
+  th.join(5);listener.close()
+  journal=short/(mode+'.jsonl')
+  if journal.exists():shutil.copyfile(journal,out/journal.name)
+ time.sleep(15);snap(mode+'-cleared')
+time.sleep(15);snap('cleared');remote.close()
+(out/'graphical-report.json').write_text(json.dumps(dict(transactions=transactions,cases=cases,cleanup_errors=errors,worker_sha256=hashlib.sha256(exe.read_bytes()).hexdigest(),scope='Actual host-built C++ worker with synthetic factory-RPM feed and test monitor, byte-preserving external loopback relay into unchanged paired008. No vehicle.'),indent=2))
+temporary.cleanup()
+assert not errors,errors
