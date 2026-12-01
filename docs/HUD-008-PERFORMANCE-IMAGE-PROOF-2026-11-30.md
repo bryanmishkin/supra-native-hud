@@ -95,4 +95,4 @@ This closes the table-derived event-number gap for publishers using this lookup.
 python tools/verify_hud_artwork_event_mapping_008.py --image /private/decoded008/5ffc-49800000.bin --output /private/artwork-event-map.json
 ```
 
-A complementary 16-bit Thumb branch scan covers the full relative reach of publication entries 0x1910f0, 0x191178, 0x19117c, 0x1911fe, 0x1aa354 and 0x1aa360. It finds the two already known wrappers at 0x19117a/0x19117e. Its third apparent branch at 0x1aa3e4 is a literal-pool word loaded by 0x1aa360, not a new caller. This supplements the earlier wide-branch candidate scan and supplies no additional external source.
+A complementary 16-bit Thumb branch scan covers the full relative reach of publication entries 0x1910f0, 0x191178, 0x19117c, 0x1911fe, 0x1aa354 and 0x1aa360. It finds the two already known wrappers at 0x19117a/0x19117e. Its third apparent branch at 0x1aa3e4 is part of the literal pool skipped by the branch at 0x1aa3bc, not a new caller. This supplements the earlier wide-branch candidate scan and supplies no additional external source.
