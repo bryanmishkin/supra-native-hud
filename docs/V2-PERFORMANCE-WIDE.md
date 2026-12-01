@@ -68,3 +68,5 @@ work/analysis-venv/bin/python work/supra-native-hud/tools/emulator_picture_selec
 ```
 
 The current reference image dependency is `outputs/v2-native-worker-emulator-pass-2026-12-01/normal/graphical-cleared-hud.png`, an observed normal display from the earlier run. Its pixels, not only an acknowledgement, gate the new baseline. Runs remain serialized because the emulator work directory and loopback30502 are shared.
+
+Factory torque source work now has a pinned `ActualValueTorque2` binding and a separate raw-only probe: [evidence and limits](V2-TORQUE-SOURCE.md). Live HP/torque remain disabled.
