@@ -91,6 +91,31 @@ Image-message follow-through archive: `Supra-HUD-008-Image-Message-Proof-2026-11
 
 This closes the table-derived event-number gap for publishers using this lookup. It does not close other indirect publishers, establish universal unreachability, or provide a custom-artwork car test. Firmware instructions and table contents are unmodified, and no callback, transport or display operation runs. The verifier emits counts and target-match results without copying the vendor mapping table to public source.
 
+### Video selection storage follow-through
+
+`audit_hud_sink_storage_008.py` confirms desired-destination event 0x1ee has
+one byte of storage at 0x2392455, referenced by table cell 0x51bd14. An
+exact-literal search across all 16 supplied decoded main-receiver regions
+finds that address only in the event pointer table. No exact pointer to
+the table cell appears. The table base appears in three main-image literal
+pools; inspected consumers are common event publication, comparison/copy,
+dispatch and diagnostic reporting. This supplies no separate direct writer
+or external windshield-selection command.
+
+The older 1112-site publisher candidate report leaves 669 sites without a
+resolved constant under its bounded linear analysis. Those are unresolved,
+not proven irrelevant. Computed addresses and pointers propagated through
+objects are also outside the exact-literal audit. Consequently neither
+universal impossibility nor car readiness follows from these results.
+
+Reproduce without network or vehicle access:
+
+```sh
+python tools/audit_hud_sink_storage_008.py --decoded /absolute/path/decoded008 --output /absolute/path/sink-storage-literals.json
+```
+
+The full-area goal remains unmet. No installed V1 or receiver files changed.
+
 ```sh
 python tools/verify_hud_artwork_event_mapping_008.py --image /private/decoded008/5ffc-49800000.bin --output /private/artwork-event-map.json
 ```
