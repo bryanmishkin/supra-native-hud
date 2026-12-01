@@ -223,3 +223,14 @@ The 13 distinct 13-request B006 sequences differ only in their tenth request, me
 An all-service inventory of the selected startup capture also contains B001/B002/B003 requests to endpoint .97. Existing receiver-identity evidence identifies cellular-operator notifications on B001 from that endpoint. It must not be assumed to be the receiver's function processor or replayed into .96 as equivalent control traffic. The earlier graphics-only replay scope remains explicit.
 
 The objective remains active and unchanged. No full-area custom performance rendering or cleanup is proved by this work. Installed V1 and receiver firmware were not changed, and no vehicle was contacted.
+
+
+## Factory navigation-cycle replay
+
+A composed replay now runs the retained 64-request factory B006 navigation cycle after the 16-request captured startup. The stream hash was checked against its retained inventory and its destination/handle checked before use. All80 requests received matching successful responses; client and paired-emulator boot exited zero. No debugger was attached, no internal destination was forced, and the existing lab profile was retained. This is a cross-capture composition with compressed delays, not a claim of replaying the entire original vehicle state or network.
+
+State-change screenshots show ordinary factory navigation on both the HUD and cluster. In the late state2 screenshot the HUD displays a street label, U-turn arrow and400ft distance. The captured stop sequence removes the navigation; its late HUD frame equals a separate no-navigation boot's late HUD frame pixel-for-pixel. This is factory-guidance withdrawal, not full-area custom-content cleanup. Earlier guidance-state1-only replays did not supply this active sequence.
+
+The initial instrumented attempt at the shorter seven-request transition closed before any response and is not a negative rendering result. A subsequent black-box run accepted all23 startup/transition requests. A maintained35-second connection run confirmed the HUD's temporary fuel warning disappears while that shorter sequence still has no visible guidance. The unmonitored-wait intermediate attempt is not used as connection-liveness evidence.
+
+This establishes a reproducible external factory-guidance baseline for a runtime provider/destination trace during actual active guidance. It does not establish an externally registered full-area artwork package, enlarge a widget, or make the performance-HUD car test ready. V1 and receiver firmware remain unchanged.
