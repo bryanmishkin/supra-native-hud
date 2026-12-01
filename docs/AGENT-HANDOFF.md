@@ -1,3 +1,5 @@
+> Current full-area status: incomplete and at an external attachment impasse after the dimension-binding follow-through. No full-area car test is ready. See the latest section of [the acceptance record](HUD-FULL-AREA-ACCEPTANCE-2026-11-30.md). V1 and receiver firmware remain unchanged. Earlier active-status entries below are historical.
+
 > Full-area work is active again. Two normal emulator boots captured the grid widget’s actual provider binding; ordinary Ethernet producer tracing and additional evidence avenues remain open. [Current evidence and limits](HUD-FULL-AREA-ACCEPTANCE-2026-11-30.md#resumed-investigation--active-not-exhausted). V1 and receiver firmware are unchanged.
 
 > Current acceptance and renderer proof: [full-area requirement](HUD-FULL-AREA-ACCEPTANCE-2026-11-30.md). Factory larger-area visibility is already proven; popup output is not completion.
