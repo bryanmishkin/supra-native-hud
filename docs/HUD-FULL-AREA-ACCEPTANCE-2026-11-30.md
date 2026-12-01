@@ -683,3 +683,36 @@ After correction, twelve native model27 serializer/parser roundtrips passed agai
 A concrete continuation remains: the native lane aggregation compares distance ranges, and the separate advertised navigation-event model carries UTF-16 text. The current follow-up tests a lane range containing the active distance and native-roundtripped navigation-event text. Those pending results are not included in the counts above. Work remains active and incomplete; neither resizing nor these tests establish universal exhaustion.
 
 Private reproduction directories: `outputs/hud-phone-content-route-2026-12-01` and `outputs/hud-lane-route-2026-12-01`. The rejected mapping is retained in the latter's `rejected-type37` directory rather than erased from the record.
+
+## Lane selection and visibility follow-through — December 1
+
+The lane route now has external runtime evidence beyond serializer acceptance. Model27 (LaneGuiding, method16/tag1) is attached through the active maneuver description. Exact008 read-only hardware-breakpoint observations confirm the native converter at `0x2dd2e2`, active-description lane lookup at `0x2b532a`, and bounds aggregation at `0x2b5bd4`. The selected ID is `0x1b000019`; it is not a model37 warning event or a model40 road list.
+
+The range/event replay completed95 transactions:11 lane variants and12 warning-event text variants. No variant changed the HUD from its factory-arrow control. HUD and cluster cleanup each had zero changed pixels and no cleanup errors. Native wire roundtrips and ACKs do not establish text or artwork rendering.
+
+Three further paired boots each completed59 transactions with seven distance cases and exact two-display cleanup. These trace separate stages of the same path:
+
+- The active description contains the lane ID and the receiver aggregates three lane descriptors. Changing maneuver distance2000/1000/484/150/69/20/0 does not activate visible lanes.
+- The lane visibility gate uses position-model distance553, not the separately varied maneuver-distance model. Its bounds0–1000 already include553. This corrects the earlier distance-gate hypothesis.
+- A seven-lane replay publishes native event `0x1ca` and reaches both the cluster lane widget and the actual HUD lane widget (vtable `0x5fa364`). A read-only scan finds that HUD object, with the road widget as a positive object-scan control. However, no `0x281414` lane-widget render update or `0x281454` clone call is observed.
+
+Private evidence directories: `hud-lane-range-event-2026-12-01`, `hud-lane-selection-trace-2026-12-01`, `hud-lane-visibility-gate-2026-12-01`, and `hud-lane-widget-binding-2026-12-01`. All debugger observations are read-only; debugger pauses can affect timing. No internal calls, receiver code/state overrides, vehicle connection, or V1 edits were used. These are not car-ready trials and do not prove arbitrary artwork through a lane model.
+
+The next concrete check is the widget visibility chain: native update scheduler `0x19fb46` skips widgets when their node or an ancestor has a zero visibility byte at offset `0x36`. Factory display-enable input and guidance-state replay are being tested before diagnosing that node chain. Full-area custom rendering remains unproved; this is not universal avenue exhaustion.
+
+
+## Lane availability isolated from content selection — December 1
+
+Six additional completed paired boots separated display activation, node visibility, the visibility writer, explicit current-lane selection, statechart action dispatch and live state slots. Three used59 transactions and three used67. A seventh67-transaction replay traced the availability publisher. All seven completed with no cleanup errors and zero differing pixels between the initial and cleared HUD and cluster frames. Guidance-state changes produced factory arrows/loading indicators; no custom full-area HUD was rendered.
+
+The explicit lane request is model34 (ManeuverState, method10/tag5). Native serializer0x16d6e0 and parser0x16d8cc roundtrip disabled and enabled payloads exactly; native converter0x2dd8ba and selection0x2b54f2 resolve the requested lane ID. Runtime0x2b5522 confirms that selection. This fixes an input omission but does not by itself make the widget visible.
+
+Read-only node ancestry establishes that `/Scene2D:hud_2d/Group2D:root/Group2D:hud_Navi/Group2D:hud_NaviLaneGuiding` remains hidden while its navigation parent becomes visible. The native scheduler0x19fb46 skips the lane update because of that node's visibility byte. The general visibility setter observation did not see a lane write; it was not treated as exhaustive coverage of all writers.
+
+The exact008 state tables decode to2736 named states,1630 named external events,5792 total events and10052 transitions. Actual engine slots at0xd10680+0x10 show the lane's availability region654 remaining Disabled, while OnOff becomes On and LastShow becomes active. Thus lane data, distance and the Show request were not the remaining gate in these runs. External event0x4a0 (Disable) occurs at startup; no0x4a1 (Enable) occurs in the observed replay. The parent availability is Enabled.
+
+The native registration0x1a1f58–0x1a1f6c maps signal0x1db to the Disable/Enable pair. A fresh read-only publisher trace catches0x1db=0 from0x2ccc1c (return0x2ccc21). Native0x2ccb24 reads bit6 of configuration byte0x25 via the configuration pointer table0x51c05c. Four isolated native fixture cases0x00/0x40/0x80/0xc0 confirm that only bit6 controls0x1db; bit7 separately controls0x1e4. The public reproduction tool is `tools/verify_hud_lane_availability_008.py`. This fixture supplies synthetic configuration and mocks signal I/O; it is not an externally admitted command, full renderer proof, or permission to change vehicle coding.
+
+These observations concern the emulator's configuration, not a read of the owner's actual coding. Installed V1, receiver application bytes and vehicle configuration were not changed. The paired emulator uses its existing hardware/coding stand-ins; the isolated fixture does not change that baseline. Matching actual vehicle configuration remains an evidence gap. A local filename search found factory CAF data and emulator coding evidence, but no vehicle NCD file; it does not establish that none exists in archives or Drive.
+
+Private evidence: `hud-lane-activation-2026-12-01`, `hud-lane-node-visibility-2026-12-01`, `hud-lane-visibility-writer-2026-12-01`, `hud-lane-current-state-2026-12-01`, `hud-lane-state-actions-2026-12-01`, `hud-lane-state-slots-2026-12-01`, and `hud-lane-enable-source-2026-12-01`. Full-area custom rendering remains unproved. This closes the specific unexplained blank-lane result, not every route to the goal. No new car execution kit is admitted.
