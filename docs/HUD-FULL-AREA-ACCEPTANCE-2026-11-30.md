@@ -154,7 +154,7 @@ Reproduce with the existing Unicorn environment:
 python tools/verify_hud_checkcontrol_provider_008.py --image /path/to/5ffc-49800000.bin --output /private/path/checkcontrol-descriptors.json
 ```
 
-## Completion audit after receiver follow-through
+## Historical completion audit after receiver follow-through — superseded status
 
 The full408×132 goal is not complete. Current evidence proves the factory area, externally uploaded custom pixels in a28×28 table icon, and pixel-exact cleanup for three stabilized table cases. It does not prove externally selected full-area custom content, readable full-area performance information, full-area A/B updates, or cleanup of such a full-area sequence. Therefore no corresponding car installation/test is ready.
 
@@ -163,3 +163,17 @@ The missing external binding has persisted through the table destination measure
 At this checkpoint there is no remaining evidence-backed experiment identified from the inspected artifacts. Resumption requires new interface evidence: for example a trace of an actual factory transition selecting full-area content, receiver-specific interface documentation, or a demonstrated stock custom-content command. Such evidence may or may not exist; another factory grid, the same icon upload, or forced emulator selection would not supply it. Existing firmware, captures and archives need not be supplied again.
 
 The objective remains unchanged. This is a blocked implementation checkpoint, not a claim that the stock receiver can never do it and not permission to modify receiver firmware or installedV1. No vehicle commands were issued during this audit.
+
+## Resumed investigation — active, not exhausted
+
+The owner resumed the objective. The preceding statement that no remaining experiment had been identified was premature. Full-area renderer/provider binding, the ordinary head-unit Ethernet producer, archive-content reconciliation of emulator configuration, and complete startup/transition replay remain concrete avenues. None is replaced by another factory grid or an internally forced selection.
+
+Two fresh normal paired-emulator boots each captured 185 calls to the native widget provider setter at `0x19fb2e`. All observed calls supplied provider `0x29ce6c8`. The full-area TestBmpHUD widget was among them: vtable `0x607f20`, provider vtable `0xabf634`, return address `0x3183f0`. The second capture also compared the executing setter bytes with the supplied 008 image and retained the loader context and provider object. The initial attempt stalled at the debugger handshake and produced no usable capture; it is not a negative renderer result.
+
+The indirect loader call is ARM `0x3183ec`, through widget vtable offset `0x14`; its provider argument comes from loader context offset `0x10`. This explains why the earlier direct-branch scan did not enumerate the scene-loader call. Of the 185 observations, 53 returned directly to this loader and 132 through the derived setter at `0x20f082`. This is observed ordinary startup binding, not an external resource-registration command. The provider's bitmap-manager reference at offset `0x9c` points to `0xd12a80` in the captured boot.
+
+The prior private working note identifying `0x607824` as the TestBmpHUD widget vtable was incorrect: that neighboring literal belongs to another structure. The constructor at `0x297f46` loads the actual widget vtable `0x607f20` from `0x298170`, confirmed by both runtime captures.
+
+The captured head-unit binary has a separate display-switch callback at `0x2c4e98`. It forwards through an observer and queued notification; getters at `0xb97f44`, `0xb97f98`, and `0xb97fec` are consumed at `0x37ce5c`, which copies selection, resolution and aspect-ratio data into notification state. This is static tracing, not proof that the head unit originates a windshield-selection command. The ordinary Ethernet producer remains under examination, separately from the previously rejected MOST terminal branch.
+
+Reproduce the private startup-capture summary with `python3 tools/analyze_hud_provider_bindings.py /private/provider-runtime-verified.json`. The analyzer reports observations and explicitly leaves external custom-content proof false. No installed V1 files, receiver firmware, vehicle settings or vehicle connection were changed. The full-area car test remains unready; work remains active.

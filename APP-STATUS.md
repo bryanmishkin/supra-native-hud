@@ -1,3 +1,5 @@
+> Full-area work is active again. Two normal emulator boots captured the grid widget’s actual provider binding; ordinary Ethernet producer tracing and additional evidence avenues remain open. [Current evidence and limits](docs/HUD-FULL-AREA-ACCEPTANCE-2026-11-30.md#resumed-investigation--active-not-exhausted). V1 and receiver firmware are unchanged.
+
 > Latest external bitmap result: the Entertainment table now draws custom408×132 source images, but into a measured28×28 icon destination. Three stabilized cases clear pixel-exactly. [Evidence and limits](docs/HUD-B00E-RECEIVER-BINDING-2026-11-30.md). This is not the requested full-area HUD.
 
 > Latest targeted result: [Carousel bitmap failure localized in receiver008](docs/HUD-B00E-RECEIVER-BINDING-2026-11-30.md). External upload reaches the image cache through the icon field; this widget still does not draw the custom pixels. Full-area binding remains unproved.
