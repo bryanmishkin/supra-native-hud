@@ -743,3 +743,10 @@ The remaining lane question is whether the actual vehicle's coding agrees with t
 ### Existing capture check for vehicle coding
 
 The continuation checks141 local PCAP files (106 unique by SHA256) for the missing area3000 response. Strict TCP reassembly finds no diagnostic6801 flows among successfully parsed captures; two captures fail extraction. A raw `60 F4 62 30 00` reply-signature check is also negative in every capture, including those two failures. No coding response is recovered. Existing top-level and recursive archive extension inventories list no NCD/CAFD backup. These bounded checks do not exclude proprietary or uncollected backups. Evidence: `outputs/hud-coding-capture-search-2026-12-01`. The actual vehicle coding value remains missing; the read-only tool is prepared and has not been run on the car. The goal remains incomplete, without a claim of universal avenue exhaustion.
+
+
+### Configuration stand-in boundary and current impasse
+
+The Supra recipe delegates to `rr_bo.variant_steps`; its `kss` setup writes the coding stand-in directly into generated `k_image.bin`. There is no separate coding-file input in that setup. Changing that default to force lane availability would change the emulated function-processor image and would not establish an externally admitted car command. No such edit was made. Existing emulator hardware/configuration accommodations remain as previously documented; the original firmware inputs and installed V1 were not changed.
+
+The same missing actual-vehicle coding evidence has now persisted across three consecutive goal turns, including the capture search and this stand-in check. The task is at an input-dependent impasse, not complete and not universally exhausted. The prepared identity-gated read-only `tools/read_hud_lane_coding_008.py` comparison is the concrete next prerequisite for the lane branch. A positive lane-availability bit would still not establish a full-area custom-artwork attachment. No full-area car rendering test or installation is ready. No new renderer test was run in this final check.
