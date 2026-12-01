@@ -207,3 +207,8 @@ python tools/verify_ethernet_kombi_actions.py /private/NavNBTEvoController --out
 ```
 
 No vehicle was contacted. Full-area external rendering remains unproved; the objective remains active.
+
+
+The nested-source content follow-up inspected 1,514 distinct text/source/header contents using the recorded coding/projector/external-bitmap terms. Its five matches were copies of our existing identity documentation and scene-loader audit, not newly recovered engineering interfaces or vehicle coding. This is a bounded term search, not a semantic proof over every source file.
+
+A fresh upstream check found HMIEmu still at 4323d0bd9c0cc57b5239618a5ed2f24f325939c6 and the G30 PiP PR232 still at bd60955c35b3a3655a23dcb2eedf64581f563b70. The checked issue226 discussion adds no demonstrated Supra full-area command beyond the previously reviewed G30 work. Upstream sources: https://github.com/st1ng/HMIEmu and https://github.com/Sq00ky/Supra-iDrive6-Android-Auto/pull/232 . No issue/comment was posted.
