@@ -1,3 +1,5 @@
+> Latest008 parameter check: A102 rejects short and extended drawing payloads with NRC13; valid RGB/grid controls and all STOPs succeed. Nine transactions, exact display cleanup, seven unchanged images. Full-area custom artwork remains unproved; goal active.
+
 > Latest: three new paired008 emulator runs test engine/motion inputs, startup order across13 configurations, and the updated pinned upstream producer sequence.566 transactions/157 held cases retain cluster selection1; all three clean both displays pixel-exactly and preserve seven image hashes. No full408×132 performance result or car installation is proven. V1 untouched; goal active and incomplete. See the final acceptance sections. Older impasse entries below are historical.
 
 > Latest offline experiment: IncomingCall type23/tag4 now has a complete GenericList+CallerInfo payload and visible performance text. Twelve artwork cases remain inside272×132;95 transactions, exact two-display cleanup and seven unchanged image hashes. Earlier “Coverflow” naming/tag2 was wrong and is retained as failed schema evidence, not a renderer exclusion. See the final acceptance section. Full-area goal remains incomplete.
