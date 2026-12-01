@@ -116,6 +116,34 @@ python tools/audit_hud_sink_storage_008.py --decoded /absolute/path/decoded008 -
 
 The full-area goal remains unmet. No installed V1 or receiver files changed.
 
+### Running-emulator observation of the selection byte
+
+A bounded paired008 run watched writes to 0x2392455 through the developer
+debugger. It observed one startup write at ARM PC 0x3a2bd8, LR 0x11190:
+the normal startup clearing loop, with zero in both source registers.
+The watchpoint remained installed during the external navigation-video
+setup and withdrawal. No later watch stop occurred in the approximately
+202-second observation; the final physical read was zero and the expected
+main-image mapping matched. Watchpoint removal acknowledged successfully.
+
+The external client used its current create-response envelope to plan the
+existing measured navigation graph. Its 22 acknowledged transactions
+included absent-before, descriptor-present, graph setup, withdrawal,
+descriptor removal and absent-after. The receiver requested selection 1,
+460×237. The client rejected that cluster destination before sending any
+performance frame, then unsubscribed and completed protocol cleanup.
+An earlier client attempt supplied only the response body to the envelope
+parser and stopped after create; it is retained separately as a host-side
+error, not receiver rejection or a selection test.
+
+This connects the previously observed cluster-only request to a runtime
+observation: this particular external graph did not write the desired-HUD
+selection byte. It does not exclude other inputs, virtual-address aliases,
+or indirect writers. Debugger stops and a single step perturb timing, so
+this run is tracing evidence, not an uninstrumented rendering acceptance
+test. No custom video frame, full-area rendering, visual-cleanup result,
+or car readiness is claimed. The car remained disconnected.
+
 ```sh
 python tools/verify_hud_artwork_event_mapping_008.py --image /private/decoded008/5ffc-49800000.bin --output /private/artwork-event-map.json
 ```
