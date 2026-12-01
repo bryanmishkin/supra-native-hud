@@ -495,3 +495,10 @@ The screenshots' white current-speed digits and unit belong to the receiver's fa
 
 
 A separate180-second boot waits60 seconds before any application request, then repeats directions0–8 for each of the four models. The boot and all four clients exit zero. All132 transactions succeed and each client reports no cleanup errors after deleting and verifying absence of its uploaded resource. All36 held frames exactly match the corresponding prior corrected-stage roundabout frame, displaying the ordinary factory arrows or no maneuver arrow; no performance bitmap appears. This delayed-start retry closes the observed startup overlap for those initial cases. It does not establish all possible maneuver graphs, timing combinations or unseen interfaces.
+
+
+## Valid vehicle-speed input and exact cleanup
+
+A fresh paired008 boot waits60 seconds before testing the detailed intersection graph with synthetic CAN speeds0,40 and80 km/h. All118 external transactions succeed;3,554 loopback speed frames are sent without feeder errors. The factory speed display reads0,41 and81 respectively, then returns to0. At every speed the detailed graph shows the factory arrow, while the identical uploaded150×36 performance bitmap renders in the road-strip positive control. The compared right-side rectangle is identical across speeds for each respective rendering mode. This excludes zero speed as the gating cause for this particular graph, not every guidance state or route.
+
+Resource deletion and absence verification succeed without cleanup errors. After restoring zero speed, the entire HUD frame is pixel-identical to the baseline (zero differing pixels). Client and boot exit zero. Receiver firmware and V1 remain unchanged. No full-area custom rendering or qualified full-area car test is established.
