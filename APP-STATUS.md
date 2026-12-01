@@ -1,3 +1,5 @@
+> Latest external bitmap result: the Entertainment table now draws custom408×132 source images, but into a measured28×28 icon destination. Three stabilized cases clear pixel-exactly. [Evidence and limits](docs/HUD-B00E-RECEIVER-BINDING-2026-11-30.md). This is not the requested full-area HUD.
+
 > Latest targeted result: [Carousel bitmap failure localized in receiver008](docs/HUD-B00E-RECEIVER-BINDING-2026-11-30.md). External upload reaches the image cache through the icon field; this widget still does not draw the custom pixels. Full-area binding remains unproved.
 
 > Current acceptance and renderer proof: [full-area requirement](docs/HUD-FULL-AREA-ACCEPTANCE-2026-11-30.md). Factory larger-area visibility is already proven; popup output is not completion.
@@ -8,7 +10,7 @@
 
 Full-area custom rendering is not yet demonstrated, and there is no admitted car test for that target. The earlier three-row text and performance demonstration use the factory menu popup; they are research only and must not be promoted as the requested larger-area result.
 
-The emulator renderer's destination-pipe clear bug is fixed and covered by tests. Replaying the retained popup trace now returns exactly to its clean normal-speed reference. A fresh 408×132 image trial still shows no performance artwork. See [full-area acceptance and evidence](docs/HUD-FULL-AREA-ACCEPTANCE-2026-11-30.md).
+The emulator renderer's destination-pipe clear bug is fixed and covered by tests. Replaying the retained popup trace now returns exactly to its clean normal-speed reference. The later table trial renders custom artwork into a measured 28×28 icon, not the full area. See [full-area acceptance and evidence](docs/HUD-FULL-AREA-ACCEPTANCE-2026-11-30.md).
 
 The [popup demonstration](docs/HUD-RUNNING-PERFORMANCE-DEMO-2026-11-30.md) and [short text runner](docs/HUD-NATIVE-TEXT-CAR-TEST-2026-11-30.md) remain historical implementation references. They do not establish full-area rendering or authorize an installation. V1 and receiver firmware remain unchanged.
 
