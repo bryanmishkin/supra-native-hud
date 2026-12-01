@@ -408,3 +408,16 @@ The direction sweep now covers branch3, intersection7, roundabout10, tunnel13 an
 For directions2..58, the branch, intersection, tunnel and destination HUD frames match one another pixel-for-pixel. Their differences from the roundabout run at16..23 are factory roundabout-symbol variations; the first two captures also contain startup/transition differences. No held capture visibly contains the performance artwork. Thus changing the advertised detailed model and description direction did not expose a custom windshield picture consumer in this fixed phase/distance experiment.
 
 Coverage is finite: one maneuver-type selection per model, one graph/distance context, short fixed dwell and the lab's existing boot/driver stand-ins. The matrix is not proof of every possible state sequence, every physical-car behavior or an unknown external interface. It provides no qualified full-area custom-HUD car test. The acceptance requirement remains unchanged.
+
+
+## Corrected external guidance-stage transition
+
+The earlier picture trials did not establish stage14 coverage. In the observed aggregator, stage calculation subtracts field+0x40 from field+0x38:553−69=484, above the final70 threshold. Live updates to distance model29 alone leave those cached fields unchanged. Native follow-through shows model17 updates field+0x38, while a maneuver-description refresh follows0x2b6866→0x2b68a8 and reloads field+0x40 from the referenced distance model. These offsets describe measured implementation fields; their physical semantics are not inferred from the subtraction alone.
+
+A corrected external sequence updates model29 and then resends its referencing description15. Read-only observations in the paired008 emulator now show stage14 with field pairs553/484,553/500,553/552,553/553 and553/554, after observing stage13 at553/69. This proves the external transition without changing receiver memory. The observer pauses execution and affects timing; the original distance-only run's report has also been corrected to acknowledge its observer.
+
+The corrected intersection7 trial supplies both150×36 and408×132 performance bitmaps, completes66 acknowledged transactions, and removes each resource with verified absence. Client and150-second boot exit zero; cleanup records no errors. All12 held HUD captures are pixel-identical and show the factory arrow rather than performance artwork. Stage observations cover the first size; the second uses the same external sequence and is not represented as an independently sampled continuous stage trace. The oversized resource remains offline only.
+
+A normal-boot snapshot resolves all ten current common navigation-stage consumers, including five HUD variants. Five native executions of their common stage callback store stage10..14 and map them to graphics levels0,1,2,3,3, with no intercepted calls reached. The serialized statechart entries for stage13/eventCD and stage14/eventCE also have identical guards, state changes, emitted events and actions. This explains why reaching14 need not change the graphics level; it does not establish equivalence of every rendering path or all future registrations.
+
+This corrects a specific coverage gap. It does not provide the required full-area performance HUD or a qualified car test. Firmware and installed V1 remain unchanged.
