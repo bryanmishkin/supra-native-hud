@@ -180,6 +180,24 @@ The private archive retains the candidate CFG analysis, local-pattern
 classification, caller-reference scan and native results. This is a
 specific reduction of an earlier analysis gap, not full-area completion.
 
+The 59 constant candidates belong to ten candidate function entries. Native
+execution of the largest, 0x2d0916, now matches all 35 candidate call sites
+attributed to it. Four synthetic input combinations exercise settings
+0/1/2/255 and flag values 0/1/255; they emit 41/41/42/42 events, respectively,
+all in 0x27f..0x2af. `verify_hud_gate_publishers_008.py` executes the actual
+branches and arithmetic, intercepting only one-byte event reads and event
+delivery. It checks the native size table before supplying each synthetic
+read. Private comparison matches each of the 35 call-site/event pairs to
+the earlier CFG candidates. This does not cover every input combination.
+
+Twenty-four constant candidates in the other nine functions still have
+only static evidence. The new replay supplies no windshield selector,
+external upload binding, or full-area rendering result.
+
+```sh
+python tools/verify_hud_gate_publishers_008.py --image /absolute/path/5ffc-49800000.bin --output /absolute/path/gate-publishers.json
+```
+
 ```sh
 python tools/verify_hud_artwork_event_mapping_008.py --image /private/decoded008/5ffc-49800000.bin --output /private/artwork-event-map.json
 ```
