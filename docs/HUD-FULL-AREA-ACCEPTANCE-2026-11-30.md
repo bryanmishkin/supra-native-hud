@@ -212,3 +212,14 @@ No vehicle was contacted. Full-area external rendering remains unproved; the obj
 The nested-source content follow-up inspected 1,514 distinct text/source/header contents using the recorded coding/projector/external-bitmap terms. Its five matches were copies of our existing identity documentation and scene-loader audit, not newly recovered engineering interfaces or vehicle coding. This is a bounded term search, not a semantic proof over every source file.
 
 A fresh upstream check found HMIEmu still at 4323d0bd9c0cc57b5239618a5ed2f24f325939c6 and the G30 PiP PR232 still at bd60955c35b3a3655a23dcb2eedf64581f563b70. The checked issue226 discussion adds no demonstrated Supra full-area command beyond the previously reviewed G30 work. Upstream sources: https://github.com/st1ng/HMIEmu and https://github.com/Sq00ky/Supra-iDrive6-Android-Auto/pull/232 . No issue/comment was posted.
+
+
+## Startup-variant native roundtrips
+
+A fourth successful paired-emulator replay used a different retained 13-request B006 variant together with its three B00E requests. All 16 received success responses; client and boot exited zero. After startup, no destination-signal, fallback-table, or package registration/removal change was observed during this replay. This is another bounded negative result, not proof that all factory transitions have been exercised.
+
+The 13 distinct 13-request B006 sequences differ only in their tenth request, method9/tag1 (CCPInfo). Executing the pinned controller's native serializer at 0xbbec7c reproduced all 13 captured member payloads exactly. Only payload offsets14,50,51,57 vary; these map to native object scalar fields +0x10:u16, +0x60:u32, +0x68:u16. The serializer supplied only stream snapshot/write boundaries. Object-field names are not inferred solely from those offsets. These variants do not introduce a new command or variable-length artwork payload; receiver effects of every scalar combination have not been tested. The initial exploratory object map includes an invalid pointer fixture at +0x54; that case is not counted as a successful verification.
+
+An all-service inventory of the selected startup capture also contains B001/B002/B003 requests to endpoint .97. Existing receiver-identity evidence identifies cellular-operator notifications on B001 from that endpoint. It must not be assumed to be the receiver's function processor or replayed into .96 as equivalent control traffic. The earlier graphics-only replay scope remains explicit.
+
+The objective remains active and unchanged. No full-area custom performance rendering or cleanup is proved by this work. Installed V1 and receiver firmware were not changed, and no vehicle was contacted.
