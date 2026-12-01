@@ -296,3 +296,11 @@ The application-admission fixture now uses the firmware's actual `BMW.IC.List` p
 Two native SOME/IP debug helpers were also tested across all16 selectors each. Selectors14 and15 emit fixed messages0xe8 and0xea;0..13 do nothing. Delivery is intercepted. The callers mask the debug selector to four bits. These32 local cases establish no uploaded-pixel or arbitrary destination payload, and do not establish network admission to the helpers.
 
 Receiver follow-through executes the original GuidanceApplication model predicate at0x2bb160 (vtable+0x3c) for259 inputs with no intercepted calls. It accepts16 model types and rejects31. This supplies a receiver-side reason the separate geometry-list route cannot be used through this application, beyond its missing advertisement. It does not rule out other services.
+
+## Expanded capture and startup coverage
+
+The all-client TCP review now covers105 unique retained captures. It finds24 B009 selection notifications and22 completions; every decoded selection is1,460×237,scale1. One capture has a TCP gap and two streams contain unframed remainders, so those bytes are excluded rather than interpreted as absence. A separate UDP pass covers133,484 datagrams /130,880 framed SOME/IP messages across the same105 captures without parser errors; no B009 application message appears. This is still a captured-interval result, not proof that windshield selection is impossible.
+
+Four additional independent paired008 boots replay the layout, shortened-startup, extra-request and binding-startup capture variants (18,11,21,20 requests respectively). All70 requests return success; clients and boots exit zero. Their held HUD screenshots are byte-identical. No debugger or forced destination was used. These runs replay factory setup only, with no custom video producer, and are not custom-content or cleanup proofs. An initial layout attempt was rejected by the boot runner's duration bound before startup and transmitted nothing.
+
+The wider method inventory includes all clients and framed directions, not just client1 creation-led sessions:102 service/method/kind/client signatures and19 B006/B00E model-envelope shapes. This adds coverage without turning unknown byte fields into coordinates. The private inventory preserves source hashes, examples and excluded stream ranges.
