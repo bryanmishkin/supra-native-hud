@@ -1,3 +1,5 @@
+Update: [corrected Testability callback mapping](V3-TRACK-C-CALLBACK-CORRECTION-2026-12-02.md). All61 mappings now verified through native call setup; earlier37–61 labels were inferred in the wrong order. This closes that mapping gap, not all transitive semantics or external full-area binding. V1/V2 and car unchanged.
+
 # V3: non-flashing alternatives beyond TestBmp
 
 TestBmp is no longer a required consumer. Acceptance remains externally supplied performance content covering an equivalent large HUD area, continuous updates, automatic factory priority and exact cleanup using stock receiver firmware. A larger source texture, a host-side compositor overlay or an internal native call does not establish the externally selected destination.

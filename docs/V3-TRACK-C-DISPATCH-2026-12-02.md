@@ -1,3 +1,5 @@
+Update: [corrected Testability callback mapping](V3-TRACK-C-CALLBACK-CORRECTION-2026-12-02.md). All61 mappings now verified through native call setup; earlier37–61 labels were inferred in the wrong order. This closes that mapping gap, not all transitive semantics or external full-area binding. V1/V2 and car unchanged.
+
 # V3 Track C: native service coverage and limits
 
 ## Completed checks

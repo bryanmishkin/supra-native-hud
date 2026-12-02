@@ -1,3 +1,5 @@
+Update: [corrected Testability callback mapping](V3-TRACK-C-CALLBACK-CORRECTION-2026-12-02.md). All61 mappings now verified through native call setup; earlier37–61 labels were inferred in the wrong order. This closes that mapping gap, not all transitive semantics or external full-area binding. V1/V2 and car unchanged.
+
 # V3 path register
 
 Acceptance: external head-unit artwork delivery → stock named-resource admission → native consumer replacement → visible custom 408×132 frames, followed by continuous updates, automatic factory priority and exact cleanup. A debugger-directed call does not satisfy external admission. Installed V1/V2 and the vehicle remain unchanged.
