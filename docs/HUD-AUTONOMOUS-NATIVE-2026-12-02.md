@@ -1,0 +1,83 @@
+# Autonomous full-area rendering research
+
+V3 deployment must not flash or modify the physical receiver firmware. This experiment modifies only a fresh emulator application copy to isolate the internal operations needed for continuous 408×132 rendering. It is not a vehicle package or evidence of a stock external binding. V1/V2 and the original receiver images remain unchanged.
+
+The reference is the [32-frame debugger-assisted proof](HUD-DOUBLE-BUFFER-2026-12-02.md). The new component moves pixel generation, resource ownership, inactive-buffer recreation, assignment and invalidation into the receiver application's normal widget callback. The host sends diagnostic START/STOP over the emulator's loopback endpoint and records screenshots and read-only QMP observations. It does not supply per-frame pixels, write guest memory, stop execution, or invoke native functions through a debugger.
+
+## Native operations
+
+The stock TestBmp callback is `0x297fe2` (Thumb). The component retains it and uses the existing widget/provider/property objects. Two independently owned factory bitmap allocations provide work buffers; the original bitmap is retained and never overwritten.
+
+| Operation | Native entry | Ownership/lifecycle |
+| --- | --- | --- |
+| Select widget graphics context | `0x19fb74` | Required before graphics operations |
+| Resolve fixed bitmap name | `0x298330` | Existing factory selector names |
+| Load/detach provider bitmap | `0x2e9de4` / `0x2e9dec` | Transfer allocation to an owned wrapper |
+| Construct/bind image wrapper | `0x365a4c` / `0x365b48` | Bitmap destructor `0x2976a0` |
+| Retain/release GPU use | `0x366ce0` / `0x366d38` | Separate from shared-pointer ownership |
+| Recreate inactive GPU image | `0x365ce0` / `0x365bd0` | Only inactive buffer; native descriptor identity checked |
+| Invalidate widget | `0x19fcfc` | Native scene invalidation |
+| Assign owned image | `0x2141e2` | Property current-image slot `+0x34` |
+| Prepare image property | Property virtual entries `+0x74`, `+0x64` | Existing native preparation path |
+
+A failed final GPU destruction consumes its use hold. The component quarantines the remaining owner and retries destruction without decrementing the hold twice. Acquisition counters are not whole-system memory statistics. Independent HMI heap accounting follows native diagnostic `0x193550`; GPU/device pools remain outside that accounting.
+
+## Failed integration and identified cause
+
+The first paired smoke run saved 297 custom-scene captures and produced zero matching custom frames. Exact HUD/cluster cleanup passed, but flat heap usage was not accepted as active-rendering stability. A second build recorded one callback entry and zero returns from the original tick. The object's allocated size and visible node ancestry were correct.
+
+The receiver ABI uses `r4` as native thread context. Captured `0x3918b8` calls `0x3a4108`, which reads `[r4+0x88]` before resolving thread-local state. Clang's AAPCS code used `r4` as a general working register. Merely preserving it on function entry/exit does not preserve its value during outgoing native calls. LLVM's attempted register-reservation options did not change the generated instructions and were rejected as a fix.
+
+Build H introduces explicit assembly entry and call boundaries: capture incoming native `r4` before compiled C, pass that context as an argument, restore it for every outgoing native call, then restore the C caller's saved registers. No global TLS variable is used. A compiled fixture verifies 32 pixel patterns, cleanup, all 235 outgoing native calls and 33 wrapper returns with a sentinel `r4`. Graphics operations in this fixture are stubbed; it is not a paired-renderer proof.
+
+## Evidence and reproduction
+
+Source: `tools/emulator_picture_selection_008/autonomous-native/`. Private build manifests, original bytes, emulated images, memory snapshots and captures remain outside Git.
+
+`build_component.py` pins the exact native code hash, generates the component and a bounded patch manifest. `prepare.py` verifies all eight original emulator hashes and applies that manifest only to a new isolated directory. `run.py` launches paired emulation without debugger options. `analyze_run.py` checks every saved custom capture, including mismatches omitted from the successful-frame list, exact cleanup, recorded QMP operations and HMI heap samples.
+
+## Paired Build H result
+
+The corrected native component completed 300 updates. All 99 saved custom captures match exactly, covering 97 distinct frame identifiers over 24.77 seconds. Native completion rate over the sampled interval is 10.891 updates/second. No debugger or host per-frame write/call drives this result. Both displays restore pixel-exactly after STOP; component allocation/free counts are 2/2, with zero private owners, GPU use holds and owned pixel bytes after cleanup.
+
+Cold heap usage increases by 215,816 bytes in six chunks. This is **not** accepted as exact allocator-baseline cleanup. The retained original chain is proven in the cleared snapshot: property current/previous slots → original wrapper → original bitmap → original 408×132 pixel allocation. The 215,432-byte pixel chunk includes its eight-byte heap header. The component holds no owner or GPU-use reference after cleanup; native property references remain. A warmed-baseline repetition is needed to prove that retained native state is bounded.
+
+Evidence: `outputs/v3-autonomous-native-smoke-h-2026-12-02/scene/independent-analysis.json`, `original-retention-chain.json` and `heap-retention-diff.json`.
+
+## Sustained Build I and factory priority
+
+Build I completes the sustained interval: 356/356 captures match exactly, including 354 distinct frame identifiers over 89.809 seconds. Native completion is 988 frames over that interval, or 11.001 updates/second. Five HMI heap samples stay at 6,136,152 bytes over 60.716 seconds. Component ownership remains fixed at two work buffers and three GPU holds, then returns to zero. Both display cleanups are exact. Cold heap retention is 215,968 bytes in eight chunks; exact cold-baseline heap cleanup is still not claimed.
+
+The independent factory-popup control exposes a real arbitration failure: the HUD with TestBmp active differs from the factory-only popup by 26,257 pixels. The cluster comparison is exact. Custom rendering remains exact after popup withdrawal, and final cleanup is exact, but this does **not** establish factory priority. The next cooperative experiment explicitly withdraws TestBmp before sending the factory request, then restarts it after factory withdrawal. Such a sequence tests controller orchestration, not automatic receiver arbitration or asynchronous warning handling.
+
+Private evidence: `outputs/v3-autonomous-native-sustained-i-2026-12-02/scene/`.
+
+Compiled ARM failure fixtures cover allocation, binding, GPU acquire/recreate and failed-destruction quarantine/retry cases. They verify TLS and modeled ownership accounting with explicit native failure stubs. They do not establish actual allocator-exhaustion or GPU-driver failure behavior. The final K suite has ten cases, also covering missing property, missing original wrapper and invalid original geometry.
+
+## Faster Build J and controlled handoff
+
+Removing the six-tick divider increases native completion to **56.798 updates/second** over 74.967 seconds. All 295 captures are exact and distinct. This is measured emulator native completion, not a physical-panel refresh guarantee; host screenshots sample more slowly. The changing pixels are synthetic artwork, a moving marker and a frame counter, not live vehicle telemetry.
+
+The run first performs START/STOP warmup, then records its baseline. Four active HMI heap samples stay at 6,111,816 bytes. Custom allocations/frees finish at 4/4 across warmup and the measured run, with zero private owners, GPU use holds or owned bytes. Both displays restore exactly. Final HMI in-use bytes exceed the warmed baseline by eight bytes, with unchanged allocation count and footprint: one 56-byte native metadata allocation is replaced by a 64-byte allocation. The original pixel allocation is replaced by an equal-sized allocation. Strict heap equality is deliberately still unpassed; this is not an unexplained growing pixel-buffer allocation.
+
+The cooperative controller sends STOP before the factory popup request and START after factory withdrawal. HUD and cluster then both match the independent factory-only controls exactly, resumed custom pixels match exactly, and both scenario cleanups match exactly. This establishes that sequenced controller handoff works. It does not establish automatic receiver priority, an integrated head-unit pre-send hook, or asynchronous warning/navigation arbitration.
+
+Private evidence: `outputs/v3-autonomous-native-warm-j-2026-12-02/scene/independent-analysis.json`, `factory-coexistence.json`, and `heap-retention-diff.json`.
+
+## Paired fault recovery and native automatic clear
+
+The first injected-failure build stops before mutating frame 24. Two restart cycles render custom pixels, report error 12, release all custom ownership and clear both displays after the controller sends STOP. Both return exactly to the warmed HMI heap baseline (5,680,176 bytes; allocation count and footprint also match).
+
+Build K strengthens failure behavior: after ownership cleanup, it disables the diagnostic widget and immediately calls the original tick with the correct native TLS context. That consumes the internal dirty flag and preserves the failure until a fresh START. This is confined to the modified emulator copy.
+
+Two paired K failure/restart cycles pass. Each renders custom pixels before the injected frame-24 failure, then returns **both displays exactly to their normal baseline before any external STOP**. Exact normal output is observed approximately 0.234 seconds after the fault is observed, subject to screenshot/poll cadence. Starts advance from 2 to 3 after initial warmup. Private ownership, GPU holds and owned bytes are zero after each cycle. Both cycles return to the exact warmed HMI baseline of 5,703,880 bytes, with matching allocation count and footprint.
+
+Evidence: `outputs/v3-autonomous-native-fault-i-2026-12-02/scene/fault-recovery.json` and `outputs/v3-autonomous-native-fault-k-2026-12-02/scene/fault-recovery.json`. This is an injected application failure before image mutation, not a claim that arbitrary driver faults, power loss or every factory warning are covered.
+
+## Deployment conclusion
+
+The native operations needed for autonomous full-area rendering, buffer replacement, invalidation, cleanup and controlled factory handoff are demonstrated in isolated emulator copies. The physical receiver and installed V1/V2 have not been contacted or modified; all eight original emulator inputs were rehashed unchanged after these tests.
+
+A deployable non-flashing V3 is still unproved. No tested stock receiver service connects a head-unit-owned numeric RIC image to the named TestBmp provider or its image property. The new retained-resource test also shows that raw image replacement does not update an already-decoded pixel buffer automatically. A supported external consumer binding/refresh contract or an admitted volatile application extension remains necessary; debugger initialization and modified emulator callbacks are research tools, not that deployment mechanism.
+
+The remaining deployment boundary is [external resource-to-widget binding](HUD-NONFLASH-EXTENSION-2026-12-02.md). A modified emulator component does not establish an installable, non-flashing receiver extension or an existing head-unit API for these internal calls.
