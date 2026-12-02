@@ -70,3 +70,11 @@ work/analysis-venv/bin/python work/supra-native-hud/tools/emulator_picture_selec
 The current reference image dependency is `outputs/v2-native-worker-emulator-pass-2026-12-01/normal/graphical-cleared-hud.png`, an observed normal display from the earlier run. Its pixels, not only an acknowledgement, gate the new baseline. Runs remain serialized because the emulator work directory and loopback30502 are shared.
 
 Factory torque source work now has a pinned `ActualValueTorque2` binding and a separate raw-only probe: [evidence and limits](V2-TORQUE-SOURCE.md). Live HP/torque remain disabled.
+
+## Rebuilt emulator screenshot — requested preview
+
+The C++ synthetic generator was rebuilt with warnings as errors and the bitmap tests passed AddressSanitizer/UndefinedBehaviorSanitizer. A fresh paired008 run completed85 simulated frames and362 acknowledged transactions. Upload/select/retirement time was10.29 ms median,15.56 ms p95,28.48 ms maximum; these are host emulator transaction timings, not car refresh measurements. Normal withdrawal left zero changed pixels on both HUD and cluster, with all seven checked receiver images unchanged. No car connection or V1 installation change occurred.
+
+![Actual receiver emulator output; simulated telemetry](design/v2-performance-emulator.png)
+
+Private evidence: `outputs/v2-performance-requested-preview-2026-12-01`. This screenshot shows the230×36 bitmap destination, not the full408×132 diagnostic area. Live performance telemetry integration remains incomplete.
