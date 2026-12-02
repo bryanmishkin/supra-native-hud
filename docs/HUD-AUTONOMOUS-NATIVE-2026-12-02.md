@@ -113,3 +113,16 @@ L failed its three-second state-discovery assumption. M demonstrates that an ack
 Independent report: outputs/v3-warning-yield-n-2026-12-02/scene/independent-warning-analysis.json. Factory control: outputs/v3-warning-control-n-2026-12-02. Negative control: outputs/v3-warning-observe-m-2026-12-02. Sources include analyze_warning.py, verify_cc_request.py, verify_cc_publisher.py and verify_yield.py.
 
 The strict overall report remains **false** because the cluster mismatch is retained. This run proves initial-warning suppression and subsequent resume; custom rendering had not started before the warning, so it does not establish interruption of an already-running custom scene. It does not cover every factory warning, navigation/radio arbitration, maximum preemption latency, or vehicle deployment. The component still requires an isolated modified emulated application: no deployable non-flashing binding or volatile-loader admission has been established.
+
+### Warning/interface evidence backup
+
+Source checkpoint: `89d7388`. Four independently readable archives contain all4036 inventoried files, including failed comparisons, raw scene observations, builds and source. Extract all parts into the same directory. Duplicate full emulator images are omitted; exact originals and byte-checked patch manifests reproduce the isolated copies. All eight original image hashes were reverified.
+
+| Part | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [Drive part 1](https://drive.google.com/file/d/1Lhmyp4MI2UyCckzuUGOgRpcZ4h7rDKgF/view) | 92,684,071 | `ad5089d3c0d8434aeca438c1fd280d8d969b72591c60897e3c5ece8cb3987155` |
+| [Drive part 2](https://drive.google.com/file/d/18hvzLa_5YorAegeybDafTjfTE21c7Pyo/view) | 94,056,752 | `eb788c55f45750e2c0a40d9a9f6a0a933e56e139849f68f7c1d2279f2fe7ffa4` |
+| [Drive part 3](https://drive.google.com/file/d/1BxC3VsqO6ZSRT7xU5slwtiRYoMYhcfp-/view) | 93,987,541 | `240c3b9698ae5461aff5d23983acf7d6d1ea7e04cd4524ef368d1a3e866447ac` |
+| [Drive part 4](https://drive.google.com/file/d/1_IGeleEdK6ww8nNoAg0jspzP7ib-uwtF/view) | 61,657,464 | `bdbf78497e885372e11482b4eabd34df3c99f1ed524e62cb4563da946efe8ef1` |
+
+Drive metadata confirms each size and owner-only access. Combined local archive:342,385,762 bytes, SHA-256 `662ef688262f03ba4d433e922e3cca6864b5b611c7a949bdd711167f98acf837`. Later transport follow-up evidence is separate.

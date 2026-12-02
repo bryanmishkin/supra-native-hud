@@ -1,0 +1,29 @@
+{
+  "scope": "Exact008 static/native callback research; no real vehicle writes, no admitted head-unit API claim",
+  "receiver_sha256": "4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e",
+  "chain": [
+    {"entry": "0x139214", "role": "Four 16-byte device reads via1390e6/13b0cc accumulate64-byte processor-link frame; dispatch event6"},
+    {"entry": "0x138f8a", "role": "event6 validates64-byte frame CRC then calls13939a at138fde"},
+    {"entry": "0x13939a", "role": "module multiplexer uses12-byte registration records rooted48b264; callback invocation139486"},
+    {"record": "0x48b294", "module": 20, "callback": "0x13bc8b", "channels": 2, "channel_table": "0x48b19c"},
+    {"entry": "0x13bc8a", "role": "L4C receive parser; BA BE framing, CRC13c120, queue13c13e"},
+    {"entry": "0x13c274", "role": "L4C_receiveTask calls13bbd4, drains13c19c queue"},
+    {"entry": "0x13bbd4", "role": "extract descriptor ID(message[4]<<4)|(message[5]>>4); dispatch payload+7 via1426f0"},
+    {"entry": "0x1426f0", "role": "descriptor lookup142676; ID0x62 descriptor4912c8 size66 callback1402f3; trailing status byte"},
+    {"entry": "0x1402f2", "role": "decode152a3a then142388(index0x1f, subindex0, decoded,status)"},
+    {"entry": "0x146246", "role": "get input1f/0; source0x89 maps local4f; publish191178 at14627a"},
+    {"entry": "0x2c9328", "role": "subscribed4f, copies64-byte content then publishes151 at2c9362"},
+    {"entry": "0x2c90b4", "role": "151 consumer calls2c91b2 CC selector"}
+  ],
+  "native_fixture": "verify_cc_input_chain.py executes152a3a and2c9328; publication/notification boundaries intercepted; three synthetic vectors pass",
+  "emulator_endpoint": {
+    "kind": "internal function-processor / graphics-processor SPI link",
+    "source": "work/hmiemu-reference/boards/qemu/minidig.c:713",
+    "input": "MINIDIG_LINK prefix.in text exchanges x HEX, g LEVEL, w MS",
+    "output": "prefix.out timestamped SPI replies and pin transitions",
+    "producer": "work/hmiemu-reference/boards/qemu/minikss.c:416 function processor writes exchanges to same prefix.in",
+    "recipe": "g30_high/recipe.py sets MINIKSS_LINK and MINIDIG_LINK same prefix; MINIDIG_LINKSPI5 and LINKLE1",
+    "limitation": "Appending alongside existing function-processor master is not a safe independent admitted message route. Controlled emulator mediation/replay must preserve transaction handshake, sequence and CRC. No physical head-unit API follows from this."
+  },
+  "remaining_experiment": "Read-only decode recorded paired link stream to recover original boot warning descriptor0x62 bytes; only then design isolated link mediation replay of actual warning after custom rendering, preserving live master arbitration."
+}
