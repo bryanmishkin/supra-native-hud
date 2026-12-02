@@ -2,8 +2,8 @@
 
 This test uses the230×36 performance bitmap, one steady/flashing shift light, native RPM and factory sport power/torque readouts. It does not change the receiver firmware or replace installed V1. The combined mode adds the existing pressure reader asynchronously and Vehicle property0x228 for gear. Missing/stale data display dashes. Numeric gear mapping is a candidate pending comparison with this six-speed manual Supra. Factory hp convention and on-car property availability remain to be validated; no calibrated engine-power claim is made.
 
-Private kit: `outputs/v2-combined-car-kit-2026-12-01`.
-QNX worker SHA256: `d18b369fdde9fed0db5b6c58c817802ffa4ee7cf30bbed8ab598bcef81630509`.
+Private kit: `outputs/v2-settings-car-kit-2026-12-01`.
+QNX worker SHA256: `66cd334f05ee1470963d8025fe8ac053032b872d8e130bee7bef7b0300c9416f`.
 Preserved V1 kit manifest: `ac903624ebda36039885a2d2fb36cc3f5d9403f22b554d448ab8ae584268c6c7`.
 
 Use the existing [V2 session procedure](V2-CAR-TEST.md) for preflight, cooperative V1 pause, RAM upload, factory-hook checks, evidence collection and V1 return. Do not run both workers simultaneously. The new selection is `draw --sport --seconds 30 --shift-mode steady` (or `flash`) with that procedure's kit/output/verified-SSH arguments and current guidance/display confirmations. Without `--execute`, the runner only reports its plan and performs no network I/O. Sport and combined modes reject periods over30 seconds. For combined pressure use `draw-boost --wide --sport --seconds 30`, retaining the existing40/40 pressure-probe, layout confirmation and explicit candidate-pressure confirmation gates. Run `probe-boost` separately without `--sport`.
@@ -37,3 +37,11 @@ All11 combined loopback cases pass: paired/positive/vacuum, timeout, partial rep
 Private evidence: `outputs/v2-combined-final-integration-2026-12-01`, `outputs/v2-combined-gear-native-2026-12-01`, and `outputs/v2-combined-target-2026-12-01`. This evidence is separate from future car observations. Factory-controller binding for the settings menu remains unimplemented; saved steady/flash settings work through the existing runner.
 
 Final full regression:51 socket cases pass (14 original V2,12 V1 fault/recovery,14 native-RPM V2,11 combined), plus bitmap/gear/feed unit checks. The unchanged008 receiver combined proof passes340 ACKs and six zero-pixel cleanup comparisons. No car connection or installed-file write occurred.
+
+## Remaining telemetry and controller observation
+
+Owner confirmed the car is disconnected on1 December; no live checks were attempted. The combined telemetry summarizer now reports raw gear-code counts and PSI availability/ranges alongside RPM/HP/TQ and cleanup. It deliberately leaves manual-car gear mapping, calibration and visual confirmation false. Use the same `summarize_v2_sport_trial.py` command above with `--provenance vehicle-unverified` for future car logs.
+
+A separate audited QNX observer is prepared at `outputs/v2-controller-observer-target-2026-12-01/supra-v2-input-observer-qnx`. It accepts only `--observe-only SECONDS NEW_JOURNAL`, with1..30 seconds and a new0600 journal. Example after separately staging the reviewed observer in RAM: `supra-v2-input-observer-qnx --observe-only 30 /tmp/v2-inputs-new.jsonl`. It registers for Vehicle/controller message copies, records registry-source agreement and bounded payloads, and exits. It sends no MOST property commands, no display transactions and no input takeover. Registration alone does not guarantee delivery; an empty capture is not a successful controller verification. It can record controller behavior without pausing V1 because it never opens the HUD path. Transport and target execution still need verification.
+
+The native settings plugin is a SEPARATE prototype, not part of the HUD RAM test installation. See the performance document for its build and limits. Do not interpret the receiver screenshots as proof that the head-unit HMI has loaded that plugin. Normal car testing continues with explicit saved `--shift-mode` settings.

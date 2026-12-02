@@ -37,7 +37,8 @@ def run(exe,profile,out,factory=False,cases=None):
     proc=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
     if mode=='yield':
      for _ in range(200):
-      if server.uploads>=2:break
+      # Upload2 is not presentation2: wait for the completed swap journal.
+      if (root/'journal').exists() and b'\"frame\":2}' in (root/'journal').read_bytes():break
       time.sleep(.005)
      with socket.socket(socket.AF_UNIX) as control:
       control.settimeout(3);control.connect(str(root/'journal')+'.handoff');control.sendall(b'YIELD1\n');assert exact(control,6)==b'CLEAN\n'

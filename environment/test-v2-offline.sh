@@ -25,3 +25,12 @@ python3 tests/v2_integration.py "$OUT/worker-factory" "$PROFILE" "$OUT/factory-i
 "$CXX" -std=c++98 -Wall -Wextra -Werror -Ivendor/nbt/src -Isrc tests/test_factory_sport_feed.cpp -pthread -o "$OUT/factory-sport-feed"
 "$OUT/factory-sport-feed"
 python3 tests/v2_combined_integration.py "$OUT/worker-factory" "$PROFILE" "$OUT/combined-integration"
+
+# Menu decoder, subscription-only observer and native-settings callback/file bridge.
+"$CXX" -std=c++98 -Wall -Wextra -Werror -Ivendor/nbt/src -Isrc tests/test_v2_controller_menu.cpp -o "$OUT/controller-menu"
+"$OUT/controller-menu"
+"$CXX" -std=c++98 -Wall -Wextra -Werror -Ivendor/nbt/src -Isrc tests/test_v2_input_observer.cpp -pthread -o "$OUT/input-observer"
+"$OUT/input-observer"
+"$CXX" -std=c++98 -Wall -Wextra -Werror -Isrc tests/test_v2_native_settings.cpp -o "$OUT/native-settings"
+"$OUT/native-settings"
+python3 -m unittest discover -s tests -p 'test_sport_trial_summary.py'

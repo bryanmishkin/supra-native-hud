@@ -1,14 +1,21 @@
 """Combined wide worker with real socket pressure fixtures and factory feed stub."""
-import os,json,signal,socket,subprocess,sys,tempfile,time,statistics
+import os,json,signal,socket,subprocess,sys,tempfile,time,statistics,threading
 from pathlib import Path
 from v2_integration import V2Servers,exact
 exe,profile,out=map(Path,sys.argv[1:4]);out.mkdir(parents=True,exist_ok=False);results=[]
-for mode in ('paired','positive','vacuum','timeout','partial','slow-pair','drop-recover','signal','yield','gear-stale','ramp'):
+for mode in ('paired','positive','vacuum','timeout','partial','slow-pair','drop-recover','signal','yield','gear-stale','ramp','menu-file'):
  with tempfile.TemporaryDirectory() as tmp:
-  root=Path(tmp);server=V2Servers(mode if mode not in ('signal','yield','gear-stale','ramp') else 'positive',root/'trigger');server.expected_pixels=230*36;server.start()
+  root=Path(tmp);server=V2Servers(mode if mode not in ('signal','yield','gear-stale','ramp','menu-file') else 'positive',root/'trigger');server.expected_pixels=230*36;server.start()
   env=dict(os.environ)
   if mode=='gear-stale':env['SUPRA_TEST_GEAR_STALE']='1'
   if mode=='ramp':env['SUPRA_TEST_RPM_RAMP']='1'
+  setting_thread=None
+  if mode=='menu-file':
+   setting=root/'shift-mode';setting.write_text('steady\n');env['SUPRA_V2_SHIFT_MODE_FILE']=str(setting)
+   def change_mode():
+    time.sleep(.5);temp=setting.with_suffix('.new');temp.write_text('flash\n');temp.replace(setting)
+    time.sleep(.7);temp.write_text('steady\n');temp.replace(setting)
+   setting_thread=threading.Thread(target=change_mode,daemon=True);setting_thread.start()
   try:
    proc=subprocess.Popen([str(exe.resolve()),'--parked-v2-wide-combined-candidate',str(profile.resolve()),'127.0.0.1','127.0.0.1','127.0.0.1','test-only','4' if mode=='drop-recover' else '2',str(root/'journal')],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=env)
    if mode in ('signal','yield'):
@@ -46,8 +53,19 @@ for mode in ('paired','positive','vacuum','timeout','partial','slow-pair','drop-
      ys,xs=np.where(np.any(first!=last,axis=2))
      if len(xs) and xs.min()>=201 and xs.max()<210 and ys.min()>=0 and ys.max()<10:isolated=True
     assert isolated,'No isolated fresh-to-stale gear transition'
+   if mode=='menu-file':
+    import numpy as np
+    isolated=False
+    for raw in server.images:
+     a=np.frombuffer(raw,dtype=np.uint8).reshape(36,230,4)
+     for other in server.images:
+      b=np.frombuffer(other,dtype=np.uint8).reshape(36,230,4);ys,xs=np.where(np.any(a!=b,axis=2))
+      if len(xs) and xs.min()>=215 and xs.max()<229 and ys.min()>=1 and ys.max()<8:isolated=True
+    assert isolated,'Settings file did not change only the shift light'
    report.update(case=mode,pressure_requests=server.pressures,uploads=server.uploads,rpm_samples=len(samples),max_rpm_gap_ms=max(gaps) if gaps else None,median_rpm_gap_ms=statistics.median(gaps) if gaps else None)
    results.append(report)
    for suffix in ('','.pressure.jsonl'):(out/(mode+suffix+'.jsonl')).write_bytes((root/('journal'+suffix)).read_bytes())
-  finally:server.close()
+  finally:
+   if setting_thread:setting_thread.join(2)
+   server.close()
 (out/'summary.json').write_text(json.dumps(results,indent=2));print(json.dumps(results))

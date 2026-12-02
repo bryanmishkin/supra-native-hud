@@ -1,0 +1,21 @@
+"""Package the audited settings prototype offline. Does not install a plugin."""
+import argparse,hashlib,json,shutil,zipfile
+from pathlib import Path
+from xml.etree import ElementTree as ET
+p=argparse.ArgumentParser(description=__doc__)
+for name in ('binary','audit','output'):p.add_argument('--'+name,type=Path,required=True)
+a=p.parse_args();report=json.loads(a.audit.read_text());sha=hashlib.sha256(a.binary.read_bytes()).hexdigest()
+if not report.get('static_gate_passed') or report.get('candidate',{}).get('sha256')!=sha or report.get('vtable_words')!=43:raise ValueError('Missing or stale settings ABI audit')
+source=Path(__file__).resolve().parents[1]/'settings/SupraV2Settings'
+ui=ET.parse(source/'SupraV2Settings.xml').getroot();manifest=ET.parse(source/'SupraV2Settings.manifest').getroot()
+assert ui.find('.//checkbox').attrib==dict(action='24',id='64',model='34',text='Flash shift light',textModel='35')
+assert ui.find('.//hmiState').get('id')=='10' and ui.find('.//raAction').get('id')=='24'
+assert manifest.find('file').text=='{pluginDir}/SupraV2Settings'
+a.output.mkdir(parents=True,exist_ok=False)
+for f in source.iterdir():shutil.copyfile(f,a.output/f.name)
+shutil.copyfile(a.binary,a.output/'libSupraV2Settings.so');shutil.copyfile(a.audit,a.output/'abi-audit.json')
+with zipfile.ZipFile(a.output/'SupraV2Settings_ALL_Texts.zip','w',zipfile.ZIP_DEFLATED) as z:
+ for language in ('en-US','en-UK'):z.writestr(language+'.txt','100000=English\n1=Performance HUD\n2=Flash shift light\n')
+with zipfile.ZipFile(a.output/'SupraV2Settings_ALL_Images.zip','w'):pass
+data=dict(schema=1,prototype=True,native_hmi_loaded=False,controller_focus_verified_on_car=False,installed=False,settings_bridge='/tmp/supra-v2-settings/shift-mode',worker_opt_in='SUPRA_V2_SHIFT_MODE_FILE',firmware_changed=False,v1_changed=False,unverified=['HMI plugin/XML admission','Native focus and action callbacks','Physical knob behavior','Entry focus-ID availability'],deployment='No installation script. This package is not a passed native-HMI load test.',sha256={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in a.output.iterdir()})
+(a.output/'prototype.json').write_text(json.dumps(data,indent=2));print(json.dumps(data))

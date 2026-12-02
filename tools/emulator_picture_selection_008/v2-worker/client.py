@@ -75,6 +75,10 @@ for mode in ('steady','flash'):
   except Exception as e:errors.append(repr(e))
  th=threading.Thread(target=relay,daemon=True);th.start()
  env=dict(os.environ,SUPRA_V2_SHIFT_MODE=mode)
+ if os.environ.get('HUD_SETTINGS_FILE_FIXTURE')=='1':
+  settings=short/(mode+'-shift-mode');settings.write_text(mode+'\n');env['SUPRA_V2_SHIFT_MODE_FILE']=str(settings)
+  env['SUPRA_V2_SHIFT_MODE']='flash' if mode=='steady' else 'steady' # prove file takes precedence
+  shutil.copyfile(settings,out/settings.name)
  if os.environ.get('HUD_EXPIRE_SPORT')=='1':env['SUPRA_TEST_SPORT_STALE']='1'
  else:env.pop('SUPRA_TEST_SPORT_STALE',None)
  proc=subprocess.Popen([str(exe),'--parked-v2-wide-combined-candidate' if combined else '--parked-v2-wide-sport-candidate' if sport else '--parked-v2-wide-guidance-stopped',str(profile),'127.0.0.1','127.0.0.1','127.0.0.1','test-only','5',str(short/(mode+'.jsonl'))],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
@@ -96,7 +100,7 @@ for mode in ('steady','flash'):
    if pj.exists():shutil.copyfile(pj,out/pj.name)
  time.sleep(15);snap(mode+'-cleared')
 time.sleep(15);snap('cleared');remote.close()
-(out/'graphical-report.json').write_text(json.dumps(dict(transactions=transactions,cases=cases,cleanup_errors=errors,worker_sha256=hashlib.sha256(exe.read_bytes()).hexdigest(),sport=sport,combined=combined,pressure_requests=pressure.pressures if pressure else 0,expire_sport=os.environ.get('HUD_EXPIRE_SPORT')=='1',scope='Actual host-built C++ worker with synthetic telemetry fixtures and test monitor; sport fixtures enter the production property parser/readout aggregator. Byte-preserving external loopback relay into unchanged paired008. No vehicle or actual DSI acquisition.'),indent=2))
+(out/'graphical-report.json').write_text(json.dumps(dict(transactions=transactions,cases=cases,cleanup_errors=errors,worker_sha256=hashlib.sha256(exe.read_bytes()).hexdigest(),sport=sport,combined=combined,settings_file_fixture=os.environ.get('HUD_SETTINGS_FILE_FIXTURE')=='1',pressure_requests=pressure.pressures if pressure else 0,expire_sport=os.environ.get('HUD_EXPIRE_SPORT')=='1',scope='Actual host-built C++ worker with synthetic telemetry fixtures and test monitor; sport fixtures enter the production property parser/readout aggregator. Byte-preserving external loopback relay into unchanged paired008. No vehicle or actual DSI acquisition.'),indent=2))
 if pressure:
  pressure.close();assert not pressure.errors,pressure.errors
 temporary.cleanup()
