@@ -2,6 +2,7 @@
 #define SUPRA_FACTORY_RPM_HPP
 #include "hud_core.hpp"
 #include "factory_sport_readings.hpp"
+#include "factory_gear.hpp"
 #include "most/ids.hpp"
 #include "most/msg.hpp"
 namespace supra {
@@ -19,5 +20,6 @@ Sample latestFactoryRpm();
 // Explicit candidate opt-in; default RPM acquisition is unchanged.
 bool startFactorySport();
 FactorySportReadings latestFactorySport();
+Sample latestFactoryGear();
 }
 #endif

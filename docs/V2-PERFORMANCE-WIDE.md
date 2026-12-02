@@ -4,7 +4,29 @@ The current V2 uses the largest externally rendered custom bitmap destination de
 
 The shift light is either steady or flashes at 4 Hz after the existing configured shift threshold. Five progressive lights have been removed from this wide layout. The existing 7000 RPM scale and 6500 RPM cue are display settings, not newly validated engine limits. The local settings menu saves steady/flash preferences; the emulator also demonstrates the corresponding graphical menu. Factory controller/button navigation for this settings menu is not implemented.
 
-HP and torque require explicitly validated inputs no older than 300 ms. Invalid, future, missing and stale values show dashes. The native worker currently supplies factory RPM only; PSI/HP/torque remain unavailable. The demonstration marks values SIM and uses synthetic 320 lb-ft, horsepower derived from simulated RPM, and 18 PSI. It does not prove actual engine power or pressure accuracy.
+HP and torque require explicitly validated inputs no older than 300 ms. Invalid, future, missing and stale values show dashes. The bounded combined worker now supplies native RPM, asynchronous pressure/PSI, factory sport HP/TQ and a factory gear candidate. Combined live availability is not yet established. The demonstration marks values SIM and uses synthetic 320 lb-ft, horsepower derived from simulated RPM, and 18 PSI. It does not prove actual engine power or pressure accuracy.
+
+## Current combined worker — 1 December
+
+![Actual receiver screenshot with synthetic telemetry](design/v2-combined-emulator.png)
+
+This screenshot comes from the unchanged008 receiver running the actual host C++ worker. Inputs are explicit fixtures:6500 RPM, pressure difference100 kPa (14.5 PSI), gear raw7 (candidate display3), factory sport power403.2 and torque320. It is not a live car reading or execution of the QNX ARM binary.
+
+The combined run passes340 acknowledged transactions,49 RPM samples per mode (100 ms median,200 ms maximum gap), isolated408-pixel HP/TQ expiry, a98-pixel flash-only change, and six zero-pixel full-display cleanup comparisons. All seven receiver firmware hashes match. The host loopback fault suite separately proves gear expiry and100 ms RPM acquisition despite pressure timeouts. The audited QNX kit and exact parked-car steps are in [V2-SPORT-CAR-TEST.md](V2-SPORT-CAR-TEST.md).
+
+Gear is read from factory Vehicle property0x228, never calculated from road speed/RPM. The native decoder and property binding are proven offline; numeric mapping from the reference implementation remains a candidate for this manual-transmission car. Stale or unsupported values display a dash. Pressure uses the source already tested in the car on18 November, now on its own bounded reader thread. This combined build still needs a parked test before installation.
+
+Reproduce the combined receiver proof from the workspace root:
+
+```sh
+work/analysis-venv/bin/python work/supra-native-hud/tools/emulator_picture_selection_008/v2-worker/run.py \
+  --workspace . --output outputs/NEW-combined --combined --expire-sport \
+  --worker outputs/NEW-offline/worker-factory
+work/analysis-venv/bin/python work/supra-native-hud/tools/emulator_picture_selection_008/v2-worker/analyze.py \
+  --output outputs/NEW-combined
+```
+
+Build the host worker and run the complete regression first with `environment/test-v2-offline.sh PRIVATE_PROFILE NEW_OUTPUT_DIRECTORY`. Run these socket fixtures serially. Native decoder proof is reproduced by `tools/emulate_factory_gear.py PRIVATE_HMIMAIN PRIVATE_HMIBASE --output NEW_PROOF.json` using the pinned captured binaries. The following sections retain earlier-stage measurements; their RPM-only limitations describe those earlier runs.
 
 ## Timing and rendering
 
@@ -41,7 +63,7 @@ python3 tools/v2_settings_menu.py --output /private/v2/settings.json
 # Noninteractive equivalent: add --shift-mode steady or --shift-mode flash
 ```
 
-Pass `--settings /private/v2/settings.json` to `run_v2_validation.py draw` (or `yield`) with the existing required kit/session arguments. Alternatively use `--wide --shift-mode flash`. The first run shows real RPM with unavailable PSI/HP/TQ; synthetic values are never enabled in the native worker. Wide boost mode is explicitly rejected. All original admission, V1 pause, cleanup and return verification steps still apply. A normal owner restart restores unchanged V1. Neither simulator proof nor a completed build means the wide candidate is installed or approved for driving.
+Pass `--settings /private/v2/settings.json` to `run_v2_validation.py draw` (or `yield`) with the existing required kit/session arguments. Alternatively use `--wide --shift-mode flash`. Use `draw --sport` for RPM/gear/HP/TQ, or `draw-boost --wide --sport --seconds 30` after the existing pressure-probe and layout gates for the combined candidate. Synthetic values are never enabled in the QNX worker. All original admission, V1 pause, cleanup and return verification steps still apply. A normal owner restart restores unchanged V1. Neither simulator proof nor a completed build means the wide candidate is installed or approved for driving.
 
 ## Preservation
 

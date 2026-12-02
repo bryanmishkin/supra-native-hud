@@ -1,7 +1,8 @@
 from pathlib import Path
 import os,sys,subprocess,time,json,socket,threading,shutil,signal
 import argparse
-ap=argparse.ArgumentParser();ap.add_argument('--workspace',type=Path,required=True);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--sport',action='store_true');ap.add_argument('--expire-sport',action='store_true');ap.add_argument('--worker',type=Path,default=Path('outputs/v2-perf-worker-tests-2026-12-01/worker-final'));a=ap.parse_args()
+ap=argparse.ArgumentParser();ap.add_argument('--workspace',type=Path,required=True);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--sport',action='store_true');ap.add_argument('--combined',action='store_true');ap.add_argument('--expire-sport',action='store_true');ap.add_argument('--worker',type=Path,default=Path('outputs/v2-perf-worker-tests-2026-12-01/worker-final'));a=ap.parse_args()
+if a.combined:a.sport=True
 if a.expire_sport and not a.sport:ap.error('--expire-sport requires --sport')
 root=a.workspace.resolve();out=a.output.resolve();out.mkdir(parents=True,exist_ok=False);work=root/'outputs/hud-full-emulator-008'
 source=Path(__file__).resolve().parent
@@ -30,7 +31,7 @@ def feed():
 def shot(name):
  for display in ('hud','cluster'):shutil.copyfile(work/f'supra-mid/out/{display}.png',out/f'{name}-{display}.png')
 def client(label):
- p=out/label;p.mkdir(exist_ok=True);e=dict(env,HUD_REPLAY_EVIDENCE=str(p),HUD_WORKSPACE=str(root),HUD_WORKER=str(a.worker.resolve()),HUD_WORKER_SPORT='1' if a.sport else '0',HUD_EXPIRE_SPORT='1' if a.expire_sport else '0')
+ p=out/label;p.mkdir(exist_ok=True);e=dict(env,HUD_REPLAY_EVIDENCE=str(p),HUD_WORKSPACE=str(root),HUD_WORKER=str(a.worker.resolve()),HUD_WORKER_SPORT='1' if a.sport else '0',HUD_WORKER_COMBINED='1' if a.combined else '0',HUD_EXPIRE_SPORT='1' if a.expire_sport else '0')
  with (p/'client.log').open('w') as f:
   process=subprocess.Popen([sys.executable,str(source/'client.py')],env=e,stdout=f,stderr=f)
   cancelled=False;deadline=time.monotonic()+150
@@ -63,7 +64,7 @@ try:
  client('normal')
  cleanup=True;time.sleep(8);shot('final-cleared')
 finally:
- (out/'combined-report.json').write_text(json.dumps(dict(results=results,frames=frames,cleanup_ack=cleanup,errors=errors,scope='External loopback SOME/IP and ordinary ignition CAN. No debugger, diagnostic pattern, receiver code or internal state override. Actual host-built native V2 worker through a byte-preserving loopback relay; only RPM and monitor boundaries use existing host test fixtures. 230x36 graphical rendering and cleanup.'),indent=2))
+ (out/'combined-report.json').write_text(json.dumps(dict(results=results,frames=frames,cleanup_ack=cleanup,errors=errors,scope='External loopback SOME/IP and ordinary ignition CAN. No debugger, diagnostic pattern, receiver code or internal state override. Actual host-built native V2 worker through a byte-preserving loopback relay; RPM, gear, sport readings, pressure sockets and monitor boundaries use explicit host test fixtures. 230x36 graphical rendering and cleanup.'),indent=2))
  (out/'observation-done').write_text('done')
  if 'observer' in globals():observer.wait(timeout=10)
  stop.set()

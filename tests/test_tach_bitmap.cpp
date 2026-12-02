@@ -84,7 +84,7 @@ int main(){
   if(y>=10||x<201||x>=210)for(unsigned k=0;k<4;++k)assert(p[4*(y*230+x)+k]==flashOn[4*(y*230+x)+k]);
  opts.nowMs=1301;assert(supra::tachBitmapV2Wide(sport,opts)==flashOn);
  opts.nowMs=999;assert(supra::tachBitmapV2Wide(sport,opts)==flashOn);
- opts.nowMs=1000;opts.gear.value=7;assert(supra::tachBitmapV2Wide(sport,opts)==flashOn);
+ opts.nowMs=1000;opts.gear.value=9;assert(supra::tachBitmapV2Wide(sport,opts)==flashOn);
  opts.gear.value=2.5;assert(supra::tachBitmapV2Wide(sport,opts)==flashOn);
  opts.gear.value=0;assert(supra::tachBitmapV2Wide(sport,opts)!=flashOn);
  opts.gear.value=-1;assert(supra::tachBitmapV2Wide(sport,opts)!=flashOn);

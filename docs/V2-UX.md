@@ -1,8 +1,8 @@
-> Current V2: [230×36 graphical performance HUD](V2-PERFORMANCE-WIDE.md) with one steady/flashing shift light, compact RPM/PSI/HP/TQ, and a 100 ms update target. Actual paired008 external rendering is demonstrated with SIM data; native worker supplies RPM with other fields unavailable. V1 and receiver firmware remain unchanged. Earlier full-area/popup status entries below are historical.
+> Current V2: 230×36 wave-tach performance HUD with RPM, asynchronous pressure/PSI, factory sport HP/TQ and Vehicle 0x228 gear candidate. Combined host fault/expiry tests pass; QNX ARM build and captured-runtime audit pass. Gear numbering and combined QNX operation need parked-car comparison. Earlier pressure operation was car-tested on18 November; see V2-BOOST-IDLE-RESULT.md. V1 and receiver firmware are unchanged; full408×132 investigation remains paused.
 
 # V2 UX development
 
-**1 December scope update:** The full408×132 investigation is paused at the owner’s request. The newest candidate is the [272×132 native popup V2](V2-POPUP.md), with externally rendered RPM/shift/unavailable-boost text and emulator cleanup verification. It is a simulated preview, not installed live telemetry. The bitmap renderer described below remains preserved.
+**1 December scope update:** The full408×132 investigation is paused at the owner’s request. The current candidate is the [230×36 graphical performance HUD](V2-PERFORMANCE-WIDE.md), with native input readers and a combined receiver-emulator proof. The [272×132 popup](V2-POPUP.md) is historical research. Neither candidate is installed live telemetry. The bitmap renderer described below remains preserved.
 
 Branch: `v2-ux`, recut from the current V1 baseline (`v1-baseline-2026-11-18`). The installed repaired V1 is the exact preservation/return baseline; the original Gold tag remains historical and unchanged. V2 passed a parked layout-only visual test and cleanup; it is not persistently installed. See [the observed results and V1 restoration](V2-LAYOUT-RESULT.md). See [the exact test and V1 recovery procedure](V2-CAR-TEST.md).
 

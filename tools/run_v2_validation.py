@@ -55,7 +55,7 @@ def execute(a):
   run('[ ! -S '+STATE+'/factory.sock ] && [ ! -S '+STATE+'/active.jsonl.handoff ]')
  def collect(label):
   d=a.output/label;d.mkdir(exist_ok=False)
-  for n in ['acceptance.json','worker.result','worker.stderr','last-result','active.jsonl','previous.jsonl','hook.log','resident.status','heartbeat','startup.pcap']:
+  for n in ['acceptance.json','worker.result','worker.stderr','last-result','active.jsonl','active.jsonl.pressure.jsonl','previous.jsonl','hook.log','resident.status','heartbeat','startup.pcap']:
    v=run('cat '+STATE+'/'+n,allow_failure=True);(d/n).write_bytes(v.stdout);(d/(n+'.stderr')).write_bytes(v.stderr)
   for n in ['fault-first.json']+['fault-recent-%d.json'%i for i in range(4)]:
    v=run('cat '+ROOT+'/'+n,allow_failure=True);(d/n).write_bytes(v.stdout);(d/(n+'.stderr')).write_bytes(v.stderr)
@@ -98,7 +98,9 @@ def execute(a):
     # Hooks already installed by V1 fall back to this same direct handoff socket
     # while their broker is absent. Archive only the known inactive journal.
     run('if [ -e '+STATE+'/active.jsonl ]; then [ -f '+STATE+'/active.jsonl ] && [ ! -L '+STATE+'/active.jsonl ] && mv '+STATE+'/active.jsonl '+q(s['remote']+'/prior-%02d.jsonl'%attempt)+'; fi')
-    opt='--parked-v2-wide-sport-candidate' if getattr(a,'sport',False) else '--parked-v2-boost-candidate' if a.phase=='draw-boost' else ('--parked-v2-wide-guidance-stopped' if a.wide else '--parked-v2-guidance-stopped')
+    if a.phase=='draw-boost' and a.wide:
+     run('if [ -e '+STATE+'/active.jsonl.pressure.jsonl ]; then [ -f '+STATE+'/active.jsonl.pressure.jsonl ] && [ ! -L '+STATE+'/active.jsonl.pressure.jsonl ] && mv '+STATE+'/active.jsonl.pressure.jsonl '+q(s['remote']+'/prior-pressure-%02d.jsonl'%attempt)+'; fi')
+    opt='--parked-v2-wide-combined-candidate' if a.phase=='draw-boost' and a.wide else '--parked-v2-wide-sport-candidate' if getattr(a,'sport',False) else '--parked-v2-boost-candidate' if a.phase=='draw-boost' else ('--parked-v2-wide-guidance-stopped' if a.wide else '--parked-v2-guidance-stopped')
     cmd='export SUPRA_V2_SHIFT_MODE='+q(a.shift_mode)+'; unset SUPRA_HUD_BROKER_SOCKET SUPRA_HUD_HEARTBEAT; export SUPRA_HUD_DISABLE_FILE='+ROOT+'/disabled; '+exe+' '+opt+' '+q(s['remote']+'/supra-profile.bin')+' 160.48.199.119 160.48.199.16 160.48.199.96 vlan73 '+str(a.seconds)+' '+STATE+'/active.jsonl'
     s['recovery_required']=True;save()
     v=run(cmd,allow_failure=True,timeout=a.seconds+60);(a.output/('worker-%02d.json'%attempt)).write_bytes(v.stdout)
@@ -133,13 +135,13 @@ if __name__=='__main__':
  a=p.parse_args()
  if a.sport:
   a.wide=True
-  if a.phase not in ('draw','yield'):p.error('Sport candidate applies only to draw/yield phases')
+  if a.phase not in ('draw','draw-boost','yield'):p.error('Sport candidate applies only to draw/draw-boost/yield phases')
   if a.seconds>30:p.error('Sport candidate stays limited to 30 seconds')
  if a.settings:
   settings=json.loads(a.settings.read_text())
   if settings.get('schema')!=1 or settings.get('layout')!='wide' or settings.get('shift_mode') not in ('steady','flash'):p.error('Invalid V2 settings')
   a.wide=True;a.shift_mode=settings['shift_mode']
- if a.wide and a.phase=='draw-boost':p.error('Wide mode has no validated pressure source; use layout-only draw')
+ if a.wide and a.phase=='draw-boost' and a.seconds>30:p.error('Combined trial stays limited to30 seconds')
  if not a.execute:print(json.dumps({'phases':PHASES,'network':False,'installed_files_changed':False,'return_to_v1':'normal owner restart, then verify-v1'}));raise SystemExit()
  if not all([a.kit,a.output,a.ssh_socket]):p.error('kit/output/verified ssh-socket required')
  print(json.dumps(execute(a),indent=2))

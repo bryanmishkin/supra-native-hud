@@ -13,6 +13,11 @@ for display in ('hud','cluster'):
   count=int(np.any(base!=after,axis=2).sum());result['cleanup'][name+'-'+display]=count;assert count==0
 for mode in ('steady','flash'):
  rows=[json.loads(l) for l in (n/(mode+'.jsonl')).read_text().splitlines()]
+ if r.get('combined'):
+  boost=[row for row in rows if row.get('v2_frame') and row.get('boost_visible')]
+  assert boost and all(abs(row['boost_psi']-14.503774)<.00001 for row in boost)
+  gear=[row for row in rows if row.get('factory_gear')]
+  assert gear and all(row['raw']==7 and row['mapped'] for row in gear)
  if r.get('sport'):
   performance=[row for row in rows if row.get('factory_sport')]
   assert performance

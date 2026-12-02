@@ -46,9 +46,16 @@ class V2Preparation(unittest.TestCase):
   tool=Path(runner.__file__)
   valid=subprocess.run([sys.executable,str(tool),'draw','--sport','--seconds','30'],capture_output=True,text=True)
   self.assertEqual(valid.returncode,0);self.assertFalse(json.loads(valid.stdout)['network'])
-  for args in [('draw','--seconds','31'),('draw-boost',),('probe-boost',)]:
+  for args in [('draw','--seconds','31'),('draw-boost','--seconds','31'),('probe-boost',)]:
    bad=subprocess.run([sys.executable,str(tool),*args,'--sport','--execute'],capture_output=True,text=True)
    self.assertNotEqual(bad.returncode,0)
+ def test_combined_plan_is_bounded_and_offline(self):
+  tool=Path(runner.__file__)
+  for flags in [('--wide',),('--sport',)]:
+   p=subprocess.run([sys.executable,str(tool),'draw-boost',*flags,'--seconds','30'],capture_output=True,text=True,check=True)
+   self.assertFalse(json.loads(p.stdout)['network'])
+   p=subprocess.run([sys.executable,str(tool),'draw-boost',*flags,'--seconds','31'],capture_output=True,text=True)
+   self.assertNotEqual(p.returncode,0)
  def test_missing_current_confirmation_stops_before_target_command(self):
   with tempfile.TemporaryDirectory() as d:
    root=Path(d);old,digest,binary,audit=self.fixture(root)

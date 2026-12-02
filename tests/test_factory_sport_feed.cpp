@@ -14,7 +14,7 @@ bool DsiClient::sendRequest(uint32_t request,const std::vector<uint8_t>& payload
  assert(request==most::kReqProcessMessage&&payload.size()>4);
  most::View m;assert(most::parseView(&payload[4],payload.size()-4,m));
  assert(m.op==most::kOpGet&&m.src==0x205e&&m.dst==0x5000&&m.fblock==5&&m.inst==0&&m.len==0);
- assert(m.fkt==0xcd0||m.fkt==0xc1f||m.fkt==0xc7a||m.fkt==0xc7b);
+ assert(m.fkt==0xcd0||m.fkt==0xc1f||m.fkt==0xc7a||m.fkt==0xc7b||m.fkt==0x228);
  pthread_mutex_lock(&recordsLock);++counts[m.fkt];pthread_mutex_unlock(&recordsLock);return true;
 }
 }
@@ -37,10 +37,10 @@ static void registerFeed(supra::Feed& f){
 }
 int main(){
  supra::Feed f;f.registered=f.registry=f.subscribed=true;f.id=1;f.self=0x205e;
- run(f,350000);assert(counts[0xcd0]>=3&&counts[0xcd0]<=4);assert(!counts[0xc7b]&&!counts[0xc1f]&&!counts[0xc7a]);
+ run(f,350000);assert(counts[0xcd0]>=3&&counts[0xcd0]<=4);assert(!counts[0xc7b]&&!counts[0xc1f]&&!counts[0xc7a]&&!counts[0x228]);
  counts.clear();f.sport=true;run(f,1150000);
  assert(counts[0xcd0]>=10&&counts[0xcd0]<=12);assert(counts[0xc7b]>=10&&counts[0xc7b]<=12);
- assert(counts[0xc1f]==2&&counts[0xc7a]==2);
+ assert(counts[0xc1f]==2&&counts[0xc7a]==2);assert(counts[0x228]>=10&&counts[0x228]<=12);
  counts.clear();f.registry=false;run(f,150000);assert(counts.empty());
  f.registry=true;f.subscribed=false;run(f,150000);assert(counts.empty());
  f.subscribed=true;supra::Feed::detached(0,&f);run(f,150000);assert(counts.empty());
@@ -57,5 +57,9 @@ int main(){
  supra::Feed::detached(0,&fresh);assert(!valid(fresh));properties(fresh);assert(!valid(fresh));
  subscriptionAccepted=false;registerFeed(fresh);assert(!fresh.subscribed);properties(fresh);assert(!valid(fresh));
  subscriptionAccepted=true;registerFeed(fresh);properties(fresh);assert(valid(fresh));
+ unsigned char gear=7;deliver(fresh,0x228,&gear,1);assert(fresh.gear.valid&&supra::factoryGearDisplay(fresh.gear).value==3);
+ deliver(fresh,0x228,&gear,1,0x5001);assert(fresh.gear.valid);
+ deliver(fresh,0x228,&gear,1,0x5000,15);assert(!fresh.gear.valid);
+ deliver(fresh,0x228,&gear,1);supra::Feed::detached(0,&fresh);assert(!fresh.gear.valid);
 
 }

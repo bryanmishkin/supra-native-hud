@@ -300,9 +300,9 @@ std::vector<unsigned char> render(const Frame& f,const V2WideOptions& o) {
     bool on=shift&&(o.shiftMode==V2WideOptions::Steady||(o.nowMs/125)%2==0);
     roundedV2(p,215,1,14,7,1.5,on?255:30,on?45:12,on?0:8);
     const Sample& gear=o.gear;
-    const bool gearValid=o.gearValidated&&gear.valid&&o.nowMs>=gear.at&&o.nowMs-gear.at<=300&&gear.value>=-1&&gear.value<=6&&gear.value==int(gear.value);
+    const bool gearValid=o.gearValidated&&gear.valid&&o.nowMs>=gear.at&&o.nowMs-gear.at<=300&&gear.value>=-3&&gear.value<=8&&gear.value==int(gear.value);
     char gearText[2]={'-',0};
-    if(gearValid)gearText[0]=gear.value==-1?'R':gear.value==0?'N':char('0'+int(gear.value));
+    if(gearValid)gearText[0]=gear.value==-3?'D':gear.value==-2?'P':gear.value==-1?'R':gear.value==0?'N':char('0'+int(gear.value));
     textV2(p,"G",196,3,1,1,150,false);
     textV2(p,gearText,205,0,3,2,gearValid?255:90,false);
     const char* labels[]={"RPM","PSI","HP","TQ"};

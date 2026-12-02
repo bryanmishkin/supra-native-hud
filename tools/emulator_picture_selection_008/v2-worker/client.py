@@ -45,6 +45,14 @@ profile=root/'outputs/hud-receiver-inputs-2026-11-19/supra-profile.bin'
 assert hashlib.sha256(profile.read_bytes()).hexdigest()=='f621e800338a3225f9fecf20f98b6938034aafb4f6bebb208e1ea156b89f4791'
 exe=Path(os.environ.get('HUD_WORKER',str(root/'outputs/v2-perf-worker-tests-2026-12-01/worker-final')))
 sport=os.environ.get('HUD_WORKER_SPORT')=='1'
+combined=os.environ.get('HUD_WORKER_COMBINED')=='1'
+pressure=None
+if combined:
+ sys.path.insert(0,str(root/'work/supra-native-hud/tests'))
+ from v2_integration import V2Servers
+ pressure=V2Servers('positive',out/'unused-pressure-trigger')
+ ps=socket.socket();ps.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1);ps.bind(('127.0.0.1',6801));ps.listen();ps.settimeout(.1);pressure.sockets.append(ps)
+ pt=threading.Thread(target=pressure.serve,args=(ps,pressure.rpm),daemon=True);pt.start();pressure.threads.append(pt)
 temporary=tempfile.TemporaryDirectory(prefix='v2-worker-');short=Path(temporary.name)
 for mode in ('steady','flash'):
  listener=socket.socket();listener.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1);listener.bind(('127.0.0.1',30502));listener.listen(1);listener.settimeout(5)
@@ -69,7 +77,7 @@ for mode in ('steady','flash'):
  env=dict(os.environ,SUPRA_V2_SHIFT_MODE=mode)
  if os.environ.get('HUD_EXPIRE_SPORT')=='1':env['SUPRA_TEST_SPORT_STALE']='1'
  else:env.pop('SUPRA_TEST_SPORT_STALE',None)
- proc=subprocess.Popen([str(exe),'--parked-v2-wide-sport-candidate' if sport else '--parked-v2-wide-guidance-stopped',str(profile),'127.0.0.1','127.0.0.1','127.0.0.1','test-only','5',str(short/(mode+'.jsonl'))],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+ proc=subprocess.Popen([str(exe),'--parked-v2-wide-combined-candidate' if combined else '--parked-v2-wide-sport-candidate' if sport else '--parked-v2-wide-guidance-stopped',str(profile),'127.0.0.1','127.0.0.1','127.0.0.1','test-only','5',str(short/(mode+'.jsonl'))],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
  try:
   start=time.monotonic();i=0
   while proc.poll() is None and time.monotonic()-start<12:
@@ -83,8 +91,13 @@ for mode in ('steady','flash'):
   th.join(5);listener.close()
   journal=short/(mode+'.jsonl')
   if journal.exists():shutil.copyfile(journal,out/journal.name)
+  if combined:
+   pj=Path(str(journal)+'.pressure.jsonl')
+   if pj.exists():shutil.copyfile(pj,out/pj.name)
  time.sleep(15);snap(mode+'-cleared')
 time.sleep(15);snap('cleared');remote.close()
-(out/'graphical-report.json').write_text(json.dumps(dict(transactions=transactions,cases=cases,cleanup_errors=errors,worker_sha256=hashlib.sha256(exe.read_bytes()).hexdigest(),sport=sport,expire_sport=os.environ.get('HUD_EXPIRE_SPORT')=='1',scope='Actual host-built C++ worker with synthetic telemetry fixtures and test monitor; sport fixtures enter the production property parser/readout aggregator. Byte-preserving external loopback relay into unchanged paired008. No vehicle or actual DSI acquisition.'),indent=2))
+(out/'graphical-report.json').write_text(json.dumps(dict(transactions=transactions,cases=cases,cleanup_errors=errors,worker_sha256=hashlib.sha256(exe.read_bytes()).hexdigest(),sport=sport,combined=combined,pressure_requests=pressure.pressures if pressure else 0,expire_sport=os.environ.get('HUD_EXPIRE_SPORT')=='1',scope='Actual host-built C++ worker with synthetic telemetry fixtures and test monitor; sport fixtures enter the production property parser/readout aggregator. Byte-preserving external loopback relay into unchanged paired008. No vehicle or actual DSI acquisition.'),indent=2))
+if pressure:
+ pressure.close();assert not pressure.errors,pressure.errors
 temporary.cleanup()
 assert not errors,errors
