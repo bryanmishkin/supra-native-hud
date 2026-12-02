@@ -2,8 +2,8 @@
 
 This test uses the230×36 performance bitmap, one steady/flashing shift light, native RPM and factory sport power/torque readouts. It does not change the receiver firmware or replace installed V1. Boost is unavailable. Factory hp convention and on-car property availability remain to be validated; no calibrated engine-power claim is made.
 
-Private kit: `outputs/v2-sport-car-kit-2026-12-01`.
-QNX worker SHA256: `7829e3011c3c6aaa078241d56335e72e1a3f123c61e415efac173c63d1b2cc78`.
+Private kit: `outputs/v2-wave-car-kit-2026-12-01`.
+QNX worker SHA256: `b0d7d129c36814101dfd86de8136544d1ac8f84f05f0f995bbc86c35217d7419`.
 Preserved V1 kit manifest: `ac903624ebda36039885a2d2fb36cc3f5d9403f22b554d448ab8ae584268c6c7`.
 
 Use the existing [V2 session procedure](V2-CAR-TEST.md) for preflight, cooperative V1 pause, RAM upload, factory-hook checks, evidence collection and V1 return. Do not run both workers simultaneously. The new selection is `draw --sport --seconds 30 --shift-mode steady` (or `flash`) with that procedure's kit/output/verified-SSH arguments and current guidance/display confirmations. Without `--execute`, the runner only reports its plan and performs no network I/O. Sport mode rejects periods over30 seconds and combinations with pressure-probe/boost phases.

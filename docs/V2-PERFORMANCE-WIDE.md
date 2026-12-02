@@ -107,3 +107,13 @@ The host-built sport worker now passes the paired008 relay test with production 
 The screenshot is synthetic input despite the native worker not drawing a SIM label. It does not establish real DSI acquisition or on-car performance accuracy. Host fixture binary SHA256: `579ad487716f7b31d2a464c892ea393c9f814e28a263c605b3e8734bfe9a773a`. Run `v2-worker/run.py --sport --worker outputs/v2-sport-worker-build-2026-12-01/worker-parser-fixtures` with the documented workspace/output arguments, then its analyzer. Evidence: `outputs/v2-sport-native-worker-emulator-2026-12-01`.
 
 The [next car test and cleanup](V2-SPORT-CAR-TEST.md) and exact RAM-only kit are prepared. Runner `--sport` selects the bounded candidate without modifying installed V1. Seven validation-runner tests pass; four parser-backed worker loopback cases cover normal stop, signal, factory yield and stale data. Car availability, unit agreement, physical visibility and measured target latency still require the disconnected vehicle. Boost remains unavailable and the shift menu remains a local configuration tool.
+
+## Rising wave tach
+
+The owner-requested tach treatment is now a rising S-shaped envelope across the24 segments. Geometry follows smoothstep `t*t*(3-2*t)`, with a common bottom edge and increasing height toward the shift light. RPM controls the illuminated front; there is no clock-driven decoration or extra frame scheduling. The existing single shift light and numeric fields remain in place. V1 and the150×36 renderer are unchanged.
+
+![Wave tach in receiver emulator, simulated inputs](design/v2-wave-emulator.png)
+
+The85-frame factory-format fixture replay passes362 transactions, zero changed pixels after cleanup in both displays, and seven unchanged firmware hashes. Upload/select/retirement timing is9.34 ms median/13.26 ms p95/24.37 ms maximum in this host emulator. Bitmap sanitizer checks pass. The updated QNX binary builds and passes the static runtime audit. Use the new wave kit in V2-SPORT-CAR-TEST.md; the earlier kit is superseded for this appearance.
+
+The same candidate also fixes a callback gate found by the new serialized-message regression test: sport data is ignored until device-control subscription succeeds. Registration, wrong-provider, Status/Error, registry loss, detach and recovery tests pass under ASan/UBSan; the rejected-subscription test failed before this fix. Default V1 acquisition behavior is unchanged.

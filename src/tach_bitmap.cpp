@@ -264,7 +264,11 @@ std::vector<unsigned char> render(const Frame& f,const V2WideOptions& o) {
         unsigned char r=90,g=210,b=255;
         if(i>=18){r=255;g=i>=22?40:(i>=20?100:170);b=0;}
         if(!f.tach[i].lit){r/=7;g/=7;b/=7;}
-        roundedV2(p,2+8*i,0,6,7,0.6,r,g,b);
+        // Rising S-wave envelope: preserve the segment count and RPM mapping.
+        // It is fixed geometry; RPM sweeps the illuminated front, not a clock.
+        const double t=i/23.0,curve=t*t*(3.0-2.0*t);
+        const double top=7.0*(1.0-curve);
+        roundedV2(p,2+8*i,top,6,10.0-top,0.6,r,g,b);
     }
     bool shift=f.shiftLights>=5;
     bool on=shift&&(o.shiftMode==V2WideOptions::Steady||(o.nowMs/125)%2==0);

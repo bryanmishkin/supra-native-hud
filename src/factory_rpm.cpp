@@ -18,7 +18,7 @@ struct Feed {
   pthread_mutex_lock(&f.lock);
   if(attr==kInfoClientResponse&&n>=6){f.id=rdLe32(p);f.self=rdLe16(p+4);f.registered=f.id!=kClientRefused&&f.self!=0;f.sample=Sample();f.readout.reset();f.lastSport=f.lastUnits=0;f.subscribed=false;subscribe=f.registered;}
   if(attr==kAttrRegistry){std::vector<RegistryEntry> entries;bool ok=decodeRegistry(p,n,entries);const RegistryEntry*r=ok?findRegistryEntry(entries,0x0500):0;f.registry=r&&r->address==0x5000;if(!f.registry){f.sample=Sample();f.lastRequest=0;f.readout.reset();f.lastSport=f.lastUnits=0;}}
-  if(attr==kInfoMessage&&f.registered&&f.registry){View m;if(parseView(p,n,m)){const uint64_t at=clockMs();decodeFactoryRpm(m,f.self,at,f.sample);if(f.sport)f.readout.consume(m,f.self,at);}}
+  if(attr==kInfoMessage&&f.registered&&f.registry){View m;if(parseView(p,n,m)){const uint64_t at=clockMs();decodeFactoryRpm(m,f.self,at,f.sample);if(f.sport&&f.subscribed)f.readout.consume(m,f.self,at);}}
   clientId=f.id;pthread_mutex_unlock(&f.lock);
   // No DSI calls under our mutex: a callback may be reentrant.
   if(subscribe){std::vector<uint16_t> keys(1,0x0500);pthread_mutex_lock(&f.sendLock);bool ok=c->sendRequest(kReqRegisterDevCtrls,buildRegisterDevCtrls(clientId,keys));pthread_mutex_unlock(&f.sendLock);pthread_mutex_lock(&f.lock);f.subscribed=ok&&f.registered&&f.id==clientId;pthread_mutex_unlock(&f.lock);}
