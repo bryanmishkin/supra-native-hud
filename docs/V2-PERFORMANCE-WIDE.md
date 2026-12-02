@@ -141,3 +141,12 @@ The owner requested gear and a shorter light closer to the tach. The light is no
 ![Gear and shorter shift light in receiver emulator; simulated inputs](design/v2-wave-gear-emulator.png)
 
 Bitmap sanitizer tests cover gear isolation/freshness/bounds/N/R and the new isolated flash rectangle. The85-frame paired008 run passes362 transactions, exact two-display cleanup and unchanged seven firmware hashes. Update timing:10.18 ms median/13.12 ms p95/23.97 ms maximum on the host. The updated QNX worker builds and passes static audit. Current private kit is `outputs/v2-gear-car-kit-2026-12-01`; earlier visual kits are preserved but superseded. V1 is unchanged.
+
+
+## Swapped gear and shift light; edge cleanup
+
+Gear now sits directly after the tach wave (G centered196; gear centered205), followed by the14×7 shift light at215,1. The larger glyph strokes use4×4 coverage only at exposed corners; internal joins stay solid and one-pixel labels stay crisp. Tach segment corner radius is0.85 pixels. This preserves the230×36 canvas and existing RPM mapping. V1 and the150×36 renderer are unchanged. Native resolution still limits small diagonal detail.
+
+![Polished receiver emulator output; simulated gear and performance](design/v2-polished-emulator.png)
+
+Sanitizer tests pass, including independent gear and flash regions. The initial polish run passes85 frames/362 ACKs and unchanged firmware, but full-display cleanup comparison is inconclusive: its baseline contains a factory refuel popup, while final output returns to normal speed. The repeat waited75 seconds for factory startup to settle: all362 ACKs passed, complete HUD/cluster cleanup differences were both zero, and all seven firmware hashes matched. Final evidence: `outputs/v2-polished-settled-render-2026-12-01`. Host update timings: 10.32 ms median, 14.09 ms p95, 27.61 ms maximum; these are not car optical refresh measurements. QNX build/static audit pass. Current private prepared kit: `outputs/v2-polished-final-car-kit-2026-12-01`. Gear3 is synthetic; live gear remains unavailable.

@@ -226,8 +226,33 @@ void textV2(std::vector<unsigned char>& p,const char* s,int center,int y,
     int width=len?int(len)*(3*sx+sx)-sx:0;
     int x=center-(width+(italic?2:0))/2;
     for(unsigned i=0;i<len;++i)for(int row=0;row<5;++row)for(int col=0;col<3;++col)
-        if(glyph(s[i])[row*3+col]=='1')
-            rect(p,x+int(i)*4*sx+col*sx+(italic?(4-row)/2:0),y+row*sy,sx,sy,value);
+        if(glyph(s[i])[row*3+col]=='1') {
+            const char* shape=glyph(s[i]);
+            const int left=x+int(i)*4*sx+col*sx+(italic?(4-row)/2:0),top=y+row*sy;
+            // Keep one-pixel labels crisp. Soften only exposed corners of the
+            // larger strokes; joined cells stay solid, with no internal seams.
+            if(sx<2||sy<2){rect(p,left,top,sx,sy,value);continue;}
+            const bool up=row>0&&shape[(row-1)*3+col]=='1';
+            const bool down=row<4&&shape[(row+1)*3+col]=='1';
+            const bool before=col>0&&shape[row*3+col-1]=='1';
+            const bool after=col<2&&shape[row*3+col+1]=='1';
+            for(int yy=0;yy<sy;++yy)for(int xx=0;xx<sx;++xx) {
+                const bool corner=((xx==0&&!before)||(xx==sx-1&&!after))&&
+                                  ((yy==0&&!up)||(yy==sy-1&&!down));
+                unsigned hits=16;
+                if(corner){
+                    hits=0;
+                    for(unsigned ay=0;ay<4;++ay)for(unsigned ax=0;ax<4;++ax){
+                        double px=xx+(ax+.5)/4,py=yy+(ay+.5)/4;
+                        if(xx==sx-1)px=sx-px;
+                        if(yy==sy-1)py=sy-py;
+                        const double dx=.65-px,dy=.65-py;
+                        if(dx<=0||dy<=0||dx*dx+dy*dy<=.65*.65)++hits;
+                    }
+                }
+                pixel(p,left+xx,top+yy,(value*hits+8)/16);
+            }
+        }
 }
 // Coverage sampling stays inside the native canvas; it adds edge shades, not
 // output resolution. Opaque pixels preserve the existing RLE32 contract.
@@ -269,17 +294,17 @@ std::vector<unsigned char> render(const Frame& f,const V2WideOptions& o) {
         // It is fixed geometry; RPM sweeps the illuminated front, not a clock.
         const double t=i/23.0,curve=t*t*(3.0-2.0*t);
         const double top=7.0*(1.0-curve);
-        roundedV2(p,2+8*i,top,6,10.0-top,0.6,r,g,b);
+        roundedV2(p,2+8*i,top,6,10.0-top,0.85,r,g,b);
     }
     bool shift=f.shiftLights>=5;
     bool on=shift&&(o.shiftMode==V2WideOptions::Steady||(o.nowMs/125)%2==0);
-    roundedV2(p,194,1,14,7,1.5,on?255:30,on?45:12,on?0:8);
+    roundedV2(p,215,1,14,7,1.5,on?255:30,on?45:12,on?0:8);
     const Sample& gear=o.gear;
     const bool gearValid=o.gearValidated&&gear.valid&&o.nowMs>=gear.at&&o.nowMs-gear.at<=300&&gear.value>=-1&&gear.value<=6&&gear.value==int(gear.value);
     char gearText[2]={'-',0};
     if(gearValid)gearText[0]=gear.value==-1?'R':gear.value==0?'N':char('0'+int(gear.value));
-    textV2(p,"G",212,3,1,1,150,false);
-    textV2(p,gearText,223,0,3,2,gearValid?255:90,false);
+    textV2(p,"G",196,3,1,1,150,false);
+    textV2(p,gearText,205,0,3,2,gearValid?255:90,false);
     const char* labels[]={"RPM","PSI","HP","TQ"};
     const int centers[]={28,85,142,201};
     char values[4][16];::snprintf(values[0],16,"%.0f",f.rpm);

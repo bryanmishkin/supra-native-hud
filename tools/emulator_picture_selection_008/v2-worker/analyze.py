@@ -49,7 +49,7 @@ for mode in ('steady','flash'):
   for img in unique.values():
    mask=np.any(img!=steady,axis=2);ys,xs=np.where(mask)
    if len(xs):
-    box=[int(xs.min()),int(ys.min()),int(xs.max()+1),int(ys.max()+1)];assert box in ([409,55,436,63],[401,56,415,63]),box;diffs.append(dict(pixels=int(mask.sum()),bbox=box))
+    box=[int(xs.min()),int(ys.min()),int(xs.max()+1),int(ys.max()+1)];assert box in ([409,55,436,63],[401,56,415,63], [422,56,436,63]),box;diffs.append(dict(pixels=int(mask.sum()),bbox=box))
   assert len(diffs)==1;result['flash_difference']=diffs[0]
 before=json.loads((out/'firmware-before.json').read_text());runtime=Path('outputs/hud-full-emulator-008/supra-mid')
 assert len(before)==7;result['firmware_unchanged']=all(hashlib.sha256((runtime/f).read_bytes()).hexdigest()==h for f,h in before.items());assert result['firmware_unchanged']

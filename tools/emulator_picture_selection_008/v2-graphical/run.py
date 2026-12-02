@@ -59,7 +59,8 @@ try:
   time.sleep(.1)
  assert port
  th=threading.Thread(target=feed,daemon=True);th.start()
- time.sleep(max(0,60-(time.monotonic()-start)))
+ # Allow the factory startup/refuel popup to expire before baseline capture.
+ time.sleep(max(0,75-(time.monotonic()-start)))
  shot('baseline')
  client('normal')
  cleanup=True;time.sleep(8);shot('final-cleared')
