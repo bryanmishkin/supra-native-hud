@@ -27,3 +27,7 @@ Research source: `tools/emulator_picture_selection_008/named-file-admission/`. T
 Private evidence: `outputs/v3-named-file-admission-2026-12-02`, including exact executed source, native call records, boot-branch traces, cleanup images and comparisons, transport and emulator logs. Original firmware, installed V1/V2 and the car were unchanged.
 
 The next concrete requirement for this filesystem route is evidence of an available VFS server and its externally writable mount/admission mechanism. Providing a host-side fake filesystem would establish neither. Other named-provider routes remain open; this report does not declare them exhausted.
+
+## Saved evidence
+
+Source commit `ca7cc18` is pushed to `v2-ux`. [Drive evidence archive](https://drive.google.com/file/d/1YQ7IwQOmJkD68iSeA8-7z4XHf0yjT6rL/view) contains 21 verified entries, 77,469 compressed bytes. SHA256 `433be0c135c8d61921f0ac20ac1e428dca92b3e195901d3ab01402f300af9b83`. Drive size and MD5 match; returned permissions list only the owner. Eight protected original-image hashes were rechecked unchanged. Firmware and emulator working-image copies are excluded.
