@@ -139,3 +139,10 @@ In `v3-cc-proxy-refuel-preempt-2026-12-02`, three exact custom captures precede 
 Evidence: `outputs/v3-cc-proxy-refuel-preempt-2026-12-02/scene/independent-preemption-analysis.json`, paired `v3-cc-proxy-refuel-factory-2026-12-02`, and `outputs/v3-cc-transform-recovery-2026-12-02/native-cc-event-map.json`. Earlier passthrough, strict-transformer and reason-5 recovery runs are retained alongside the successful NEW stimulus. Source/config hashes are archived with the later emulator launches.
 
 The deployment gate remains unchanged: demonstrate an admitted non-flashing consumer binding or legitimate volatile application loader, then qualify warning onset, navigation/radio coexistence, failure recovery and cleanup. Internal named-image helpers, OS resource registration and linked boot initializers are not substitutes for that admission contract. Physical receiver firmware and installed V1/V2 were not changed.
+
+
+### Transport evidence backup
+
+Source commit `34aa1dd` is pushed to `v2-ux`. [Drive transport evidence](https://drive.google.com/file/d/1X53gjvlNRHaAeF9SQMyqd8dNxcES4ZOJ/view) contains 9,389 files, including raw links, screenshots, native-state observations, source/config snapshots and retained negative results. Archive size24,206,987bytes; SHA256 `b8cff414f10dd5dcc0c8982f9eb68983a3a52e62c5066b9098956f681df8e695`. Drive metadata matches size and reports owner-only permissions. Eight original image hashes were reverified unchanged while packaging.
+
+A subsequent host-only shutdown regression also passes after100ms idle before SIGTERM and a line arriving20ms afterward: both lines forwarded, no pending bytes/errors. This remains a host lifecycle test, not a replacement for the failed paired stream audit or warning-onset capture.
