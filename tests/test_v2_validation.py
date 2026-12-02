@@ -6,6 +6,13 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
 import prepare_v2_test as prep
 import run_v2_validation as runner
 class V2Preparation(unittest.TestCase):
+ def test_current_recovery_is_pinned_without_mutating_archive(self):
+  current,_=runner.current_v1_contract();old={k:v for k,v in current.items() if not k.startswith("installed-")}
+  old["supra-resident-qnx"]="archived";before=dict(old)
+  self.assertEqual(runner.installed_expectations(old)["supra-resident-qnx"],current["supra-resident-qnx"])
+  self.assertEqual(old,before)
+  old["supra-profile.bin"]="changed"
+  with self.assertRaises(ValueError):runner.installed_expectations(old)
  def test_restoration_requires_live_samples_not_only_heartbeat(self):
   before=runner.rpm_progress(b'{"rpm":650,"frame":10,"sample_ms":1000}\n{"partial":')
   runner.require_rpm_advance(before,{'rpm':650,'frame':11,'sample_ms':1250})

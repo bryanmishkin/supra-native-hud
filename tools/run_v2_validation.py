@@ -6,10 +6,19 @@ import argparse,hashlib,json,shlex,time,uuid
 from pathlib import Path
 from run_v1_validation import Remote,manifest,worker_result
 from prepare_persistent import TARGETS
+from verify_current_v1_test_baseline import contract as current_v1_contract
 from prepare_v2_test import ACCEPTED_V1_KIT
 ROOT='/var/opt/supra-hud/v1';STATE='/tmp/supra-hud-v1'
 PHASES=('preflight','pause-v1','probe-boost','draw','draw-boost','yield','collect','verify-v1')
 def q(x):return shlex.quote(str(x))
+def installed_expectations(old):
+ current,_=current_v1_contract()
+ expected=dict(old)
+ for name in old:
+  if name not in current or (name != "supra-resident-qnx" and old[name]!=current[name]):
+   raise ValueError("Archived V1 component differs from current contract: "+name)
+  expected[name]=current[name]
+ return expected
 def rpm_progress(raw):
  rows=[]
  for line in raw.splitlines():
@@ -38,7 +47,7 @@ def execute(a):
   return v
  def read(path):return run('cat '+q(path)).stdout
  def intact():
-  for name,h in old.items():
+  for name,h in installed_expectations(old).items():
    path=TARGETS['nav'][2] if name=='supra-nav-start-qnx' else TARGETS['system'][2] if name=='supra-hmi-start-qnx' else ROOT+'/'+name
    if hashlib.sha256(read(path)).hexdigest()!=h:raise ValueError('Installed V1 changed: '+name)
   for name,(path,*_) in TARGETS.items():
