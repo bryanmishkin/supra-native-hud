@@ -3,7 +3,7 @@
 This deliberately does not assume START acknowledgment means the widget exists.
 Snapshots establish observed state only, not automatic priority correctness.
 """
-import json, os, struct, time
+import json, os, struct, time, hashlib
 from pathlib import Path
 from qmp_read import QMP
 from heap_stats import PHYSICAL_BIAS
@@ -14,12 +14,15 @@ def exercise(ctx):
     manifest = json.loads((Path(os.environ['AUTONATIVE_BUILD'])/'patches.json').read_text())
     rows = []
     arm_ready=0
+    known_state=None
     def read(va, size, name):
         return q.read(PHYSICAL_BIAS + va, size, out/(name+'.bin'))
     def sample(i):
-        nonlocal arm_ready
+        nonlocal arm_ready,known_state
         # HmiCcHud ReqShow/ReqHide use table slot4; its +4 pointer is the 2D node.
+        request_read_started_ns=time.time_ns()
         raw = read(0x2053ebc + 4*12, 12, f'cc-slot-{i:04d}')
+        request_read_finished_ns=time.time_ns()
         node3, node2, request = struct.unpack('<III', raw)
         visible = None
         if 0x1000000 <= node2 < 0x3000000:
@@ -46,7 +49,33 @@ def exercise(ctx):
                         decoded=dict(zip(manifest['state']['fields'],struct.unpack_from('<'+'I'*(size//4),heap,at)))
                         candidates.append(dict(address=hex(0x1000000+at),phase=values[3],frames=values[4],state=decoded))
             row['custom_states']=candidates
-        shot(f'warning-{i:04d}')
+            if len(candidates)==1:known_state=int(candidates[0]['address'],16)
+        if known_state is not None:
+            snapshot=read(known_state,manifest['state']['bytes'],f'live-state-{i:04d}')
+            row['live_state']=dict(zip(manifest['state']['fields'],struct.unpack('<'+'I'*(len(snapshot)//4),snapshot)))
+            row['live_state_finished_ns']=time.time_ns()
+            widget=known_state-0x30
+            nodes=struct.unpack('<II',read(widget+0x28,8,f'custom-nodes-{i:04d}'))
+            row['custom_node_visibility']=[]
+            for ni,node in enumerate(nodes):
+                assert 0x1000000<=node<0x3000000
+                row['custom_node_visibility'].append(read(node+0x36,1,f'custom-visible-{i:04d}-{ni}')[0])
+            row['visibility_read_finished_ns']=time.time_ns()
+        # Read each atomically-renamed PNG through one descriptor, retaining its
+        # actual export timestamp. A copied filename timestamp is not evidence
+        # that the displayed frame postdates the separately sampled request.
+        row['request_read_started_ns']=request_read_started_ns
+        row['request_read_finished_ns']=request_read_finished_ns
+        row['capture_exports']={}
+        for display in ('hud','cluster'):
+            source=ctx['work']/f'supra-mid/out/{display}.png'
+            with source.open('rb') as f:
+                blob=f.read();stat=os.fstat(f.fileno())
+            (out/f'warning-{i:04d}-{display}.png').write_bytes(blob)
+            row['capture_exports'][display]=dict(mtime_ns=stat.st_mtime_ns,
+                sampled_ns=time.time_ns(),sha256=hashlib.sha256(blob).hexdigest(),
+                predates_request_sample=stat.st_mtime_ns<request_read_started_ns)
+
         if os.environ.get('AUTONATIVE_WARNING_ARM_FILE') and row.get('custom_states'):
             from PIL import Image
             from expected import decode_frame,expected_frame

@@ -146,3 +146,21 @@ The deployment gate remains unchanged: demonstrate an admitted non-flashing cons
 Source commit `34aa1dd` is pushed to `v2-ux`. [Drive transport evidence](https://drive.google.com/file/d/1X53gjvlNRHaAeF9SQMyqd8dNxcES4ZOJ/view) contains 9,389 files, including raw links, screenshots, native-state observations, source/config snapshots and retained negative results. Archive size24,206,987bytes; SHA256 `b8cff414f10dd5dcc0c8982f9eb68983a3a52e62c5066b9098956f681df8e695`. Drive metadata matches size and reports owner-only permissions. Eight original image hashes were reverified unchanged while packaging.
 
 A subsequent host-only shutdown regression also passes after100ms idle before SIGTERM and a line arriving20ms afterward: both lines forwarded, no pending bytes/errors. This remains a host lifecycle test, not a replacement for the failed paired stream audit or warning-onset capture.
+
+
+## Timed warning captures and deployment-first follow-through
+
+The unmodified N research component was rerun with a new observation client that records the source PNG's timestamp and hash through a single open file descriptor. It retains the raw screenshot rather than treating the copied file's timestamp as a new rendered frame. The custom/factory pair is `outputs/v3-onset-timed-{custom,factory}-2026-12-02`.
+
+Independent preemption analysis passes for this pair: 51 stable warning captures match, the custom counter pauses, 114 resumed custom captures are exact, both final displays match, private ownership returns to zero, and both saved transport streams pass the full audit. The shutdown drain therefore has paired-run evidence now. The earlier failing run and its onset mismatch remain unchanged.
+
+The first active-request sample still contains a preceding exported image in both custom and factory-only runs. The custom warning PNG is exported about128.5ms after the first sampled request, versus89.7ms for the factory-only control; these are host observation/export offsets, **not measured receiver latency bounds**. Request and render capture are asynchronous. This comparison alone does not prove zero transient overlap or every-warning priority.
+
+A further native-visibility observation run samples the component state and both custom node visibility bytes at every capture, retaining the original screenshots and timestamps. Its purpose is to distinguish hidden guest nodes from a still-visible custom scene; it changes no component or receiver code beyond the already isolated N research image.
+
+Deployment investigation is the primary workstream. The new native CBS producer fixture tests259 inputs and shows that this raw-descriptor consumer is supplied fourteen compiled64×64 images by its stock producer. It is not a numeric uploaded-resource binding. See the non-flashing interface report; no car-deployable V3 or runtime loader is established.
+
+
+The further run `v3-onset-native-custom-2026-12-02` has completed. All54 active-warning samples show phase5 and both custom node visibility bytes zero. The first active sample still exports custom frame282, but the native counter is paused at286 and that PNG was exported185.05ms before the request read. The next capture is the exact factory warning. Thus the captured onset discrepancy in this run is an older exported frame while the observed guest nodes are already hidden, not evidence that those nodes remain visible. `analyze_onset.py` verifies PNG hashes and reads the saved raw native state/visibility bytes independently of row labels.
+
+The unchanged strict preemption analyzer also passes against the retained timed factory-only control:52 stable warning captures match,121 resumed custom captures are exact, ownership and transport audits pass, and both final displays match exactly. A shared retained control is used for this follow-up, not a simultaneously relaunched control. This is sampled evidence for the refuel-warning path; unsampled transition latency and universal factory arbitration remain unqualified. Neither original failing evidence nor the analyzer's boundary exclusions were changed to obtain this result.
