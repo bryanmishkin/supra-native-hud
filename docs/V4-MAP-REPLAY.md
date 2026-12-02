@@ -27,3 +27,10 @@ The evidence archive contains the source and receiver frames, session results an
 - [Apple Maps recording](https://github.com/luka-dev/mib2q-carplay-rgi/issues/40#issuecomment-6194890855)
 - [Google Maps photograph](https://github.com/MacsInSpace/mib-cluster-map/issues/97)
 - [Waze photograph](https://github.com/luka-dev/mib2q-carplay-rgi/issues/40#issuecomment-6186996990)
+
+## NBT Evo CarPlay Advanced 1.6.3 on the J29
+
+The December 2 release notes address a J29/A90 report of incorrect and flickering turn arrows on the cluster and HUD with Apple Maps and Google Maps. The maintainer says the report lacked a vehicle log. The changes cover arrow selection from exit angle, retaining a pending maneuver for up to eight seconds, preserving fields across partial updates, and waiting one second before redrawing a changed arrow or street for the same maneuver. These are test cases for factory guidance while a V4 map is visible. The release notes provide no evidence that the J29 negotiated alternate-screen video. The pacing measurements in the same release came from a MINI 6WB bench.
+
+- [Upstream release notes, tag UpdateFileOnly7](https://github.com/bugfinderx/Carplay-advanced-installer/releases/tag/UpdateFileOnly7)
+- [nbtevo-carplay-advanced-1.6.3.zip](https://github.com/bugfinderx/Carplay-advanced-installer/releases/download/UpdateFileOnly7/nbtevo-carplay-advanced-1.6.3.zip) (1,169,264 bytes). GitHub lists SHA-256 `b02cdd62064d7302cc08cdb044d8e71d4b5ca348944e0a16ab935a8d24a1191d`.
