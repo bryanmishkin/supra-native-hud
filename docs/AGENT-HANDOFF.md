@@ -1,3 +1,5 @@
+> Latest: actual wave worker stale-input paired008 test passes634 ACKs, isolated408px HP/TQ expiry,216px flash, six exact cleanup comparisons and unchanged firmware. Test uses --sport --expire-sport; steady analysis separates observed frame11 transition from settled frames15–35. Wave car kit hashes reverified. Asked owner about next parked ENET test; no reply yet, no car contact.
+
 > Latest owner change: rising-wave tach implemented and visibly verified in paired008;362 ACKs/exact cleanup/unchanged firmware. Native callback regression found/fixed acceptance before subscription. New audited QNX kit outputs/v2-wave-car-kit-2026-12-01 supersedes prior visual candidate. V1 unchanged. Live availability/boost/on-car menu controls remain incomplete.
 
 > Latest: actual sport C++ worker passes paired008634-transaction replay,49 samples/mode,100ms median/200ms max gap,216px isolated flash and six zero-pixel cleanup comparisons; firmware unchanged. Prepared outputs/v2-sport-car-kit-2026-12-01 with pinned V1, explicit --sport runner and V2-SPORT-CAR-TEST.md. Actual DSI/car availability remains unverified; boost and on-car menu controls remain incomplete.

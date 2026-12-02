@@ -117,3 +117,11 @@ The owner-requested tach treatment is now a rising S-shaped envelope across the2
 The85-frame factory-format fixture replay passes362 transactions, zero changed pixels after cleanup in both displays, and seven unchanged firmware hashes. Upload/select/retirement timing is9.34 ms median/13.26 ms p95/24.37 ms maximum in this host emulator. Bitmap sanitizer checks pass. The updated QNX binary builds and passes the static runtime audit. Use the new wave kit in V2-SPORT-CAR-TEST.md; the earlier kit is superseded for this appearance.
 
 The same candidate also fixes a callback gate found by the new serialized-message regression test: sport data is ignored until device-control subscription succeeds. Registration, wrong-provider, Status/Error, registry loss, detach and recovery tests pass under ASan/UBSan; the rejected-subscription test failed before this fix. Default V1 acquisition behavior is unchanged.
+
+## Wave worker: expired performance data
+
+The actual C++ wave worker now passes a paired008 run where synthetic factory-format performance input stops after400 ms. The production300 ms freshness rule withdraws HP/TQ while keeping fresh RPM and the shift indicator active.634 external transactions pass; steady and flash each record49 samples,100 ms median/200 ms maximum source gap. Six full-display cleanup comparisons remain zero, and all seven receiver image hashes match.
+
+Five captured valid frames differ from settled unavailable output by408 pixels exclusively within the performance-number rectangle338,74–419,89. Flash still changes only216 pixels in the single light. The initial analyzer's steady-state assertion failed because its old frame10 cutoff included the valid-to-stale transition at frame11. The expiry analysis now checks both the isolated transition and settled frames15–35; the run was not restarted or its images modified.
+
+Reproduce with `v2-worker/run.py --sport --expire-sport` and the built wave host fixture worker, then its analyzer. This remains synthetic input at the acquisition boundary; no live DSI or car accuracy claim. Private evidence: `outputs/v2-wave-worker-expiry-2026-12-01`. QNX car kit audit and preserved V1 manifest were independently reverified.

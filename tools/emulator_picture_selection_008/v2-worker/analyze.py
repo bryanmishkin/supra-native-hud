@@ -15,19 +15,34 @@ for mode in ('steady','flash'):
  rows=[json.loads(l) for l in (n/(mode+'.jsonl')).read_text().splitlines()]
  if r.get('sport'):
   performance=[row for row in rows if row.get('factory_sport')]
-  assert performance and all(v['power_valid'] and v['torque_valid'] and v['power']==403.2 and v['torque']==320 for v in performance)
+  assert performance
+  good=[v for v in performance if v['power_valid'] and v['torque_valid']]
+  assert good and all(v['power']==403.2 and v['torque']==320 for v in good)
+  if r.get('expire_sport'):
+   assert not performance[-1]['power_valid'] and not performance[-1]['torque_valid']
+   assert any(not v['power_valid'] and not v['torque_valid'] for v in performance)
+  else:assert len(good)==len(performance)
  samples=[row['sample_ms'] for row in rows if 'sample_ms' in row]
  gaps=[b-a for a,b in zip(samples,samples[1:])];assert gaps and min(gaps)>=100 and max(gaps)<=200,gaps
  images=[]
  for f in sorted(n.glob(f'graphical-{mode}-[0-9]*-hud.png')):
   # Compare steady-state content, excluding entry/exit animations. Cleanup is checked above.
-  if not 10<=int(f.name.split('-')[-2])<=35:continue
+  if not (15 if r.get('expire_sport') else 10)<=int(f.name.split('-')[-2])<=35:continue
   img=np.asarray(Image.open(f));base=np.asarray(Image.open(n/'graphical-baseline-hud.png'))
   if np.any(img!=base):images.append(img)
  assert images
  unique={hashlib.sha256(i.tobytes()).hexdigest():i for i in images}
  result['modes'][mode]=dict(samples=len(samples),median_sample_gap_ms=statistics.median(gaps),max_sample_gap_ms=max(gaps),distinct_visible_frames=len(unique))
- if mode=='steady':assert len(unique)==1;steady=images[0]
+ if mode=='steady':
+  assert len(unique)==1;steady=images[0]
+  if r.get('expire_sport'):
+   transitions=[]
+   for f in sorted(n.glob('graphical-steady-[0-9]*-hud.png')):
+    prior=np.asarray(Image.open(f));mask=np.any(prior!=steady,axis=2);ys,xs=np.where(mask)
+    if len(xs) and xs.min()>=338 and xs.max()<419 and ys.min()>=74 and ys.max()<89:
+     transitions.append(dict(frame=f.name,pixels=int(mask.sum()),bbox=[int(xs.min()),int(ys.min()),int(xs.max()+1),int(ys.max()+1)]))
+   assert transitions,'No isolated valid-to-expired performance transition captured'
+   result['performance_expiry_transitions']=transitions
  else:
   assert len(unique)==2
   diffs=[]
