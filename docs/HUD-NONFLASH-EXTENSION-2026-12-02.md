@@ -81,3 +81,170 @@ Hardware/OS initializer bodies and output routines are observed at their boundar
 A bounded native immediate-branch scan finds caller0x408b6040 in startup initialization, following board/device initialization calls0x4080ca10 and0x408afc36. No additional immediate caller is found in this OS segment. Computed/indirect callers and other address spaces are not excluded. The separate “ELF Loader Time” text remains a boot timing label; no actual ELF parser or live loader service has been established from it. A proven VFS client likewise establishes file access, not an admitted remote program-loader service.
 
 Reports: `os-boot-module-walk.json` and `os-module-callers.json`. No legitimate volatile application delivery contract is established by these paths. A concrete admitted loader/service interface, including ownership and execution permissions, remains required before proposing a no-flash receiver-side component. No bypass or physical receiver action was attempted.
+
+## CBS reset image producer (native execution)
+
+`verify_cbs_reset_producer.py` executes the exact stock initializer `0x2d2108`,
+which installs CBS provider table `0x688e14` at `0x25c5b88`. This is a different
+provider from check-control table `0x688f38` at `0x25c5b8c`.
+
+The CBS model producer starts at `0x2c8d20`. It retrieves internal model `0x4d`
+at `0x2c8d46` through `0x191184` into stack+0x48. At `0x2c8d78..7e`, the first
+byte becomes the selector at stack+0x24. The tested native segment
+`0x2c8f9a..0x2c8fa8` calls wrapper `0x2d217c`, which dispatches CBS slot+0xc to
+`0x2def12`, and publishes the returned pointer as internal event `0x15e`.
+The getter resolves a selector through `0x2dee84`, bounds the result to fourteen
+records, and takes a pointer from a compiled twelve-byte record table. It does
+not treat the selector as an uploaded bitmap ID or an address.
+
+All 256 byte selectors plus numeric RIC IDs `0x01000008`, `0x01000009`, and
+`0xffffffff` were executed (259 cases). Fourteen selectors produced non-null
+compiled descriptors, all **64×64**. The other selectors, including those RIC
+IDs, returned null. The fixture then separately invoked actual consumer
+`0x225822` with the published pointer: every case stored exactly that pointer
+at widget+0x2c and set dirty bit1. Publication itself is intercepted; the full
+event dispatcher and full model producer are not emulated here. No screenshot,
+rendering, external packet admission, or arbitrary-pointer binding is claimed.
+
+The consumer's raw descriptor contract is real, but this traced producer only
+supplies compiled CBS icons. The producer's input is a byte-sized service
+selector. An external writer for model `0x4d` could select those stock icons;
+that alone would not supply arbitrary pixels. An alternate producer or an
+independently admitted resource registration remains necessary for custom
+images. The separate startup event publication around `0x1524de` has not been
+classified by this fixture; this is a bounded finding, not exclusion of every
+possible producer.
+
+Reproduce from repository root:
+
+```sh
+../analysis-venv/bin/python tools/emulator_picture_selection_008/nonflash-extension/verify_cbs_reset_producer.py --image ../../outputs/hud-external-command-2026-11-30/decoded008/5ffc-49800000.bin --output ../../outputs/v3-nonflash-extension-2026-12-02/cbs-reset-producer.json
+```
+
+Follow-up closes that particular alternate-publication ambiguity: actual native
+mapping routine `0x3fdc66` maps external enum `0x15e` to **internal event `0x6b`**.
+The sequence at `0x1524de` places the mapped value in r1 before publication;
+it therefore is not another producer of internal CBS event `0x15e`.
+This mapping execution is included in the same fixture/report.
+
+## Pending reload ownership, native attach/remove fixture
+
+The RTTI at `0x4850b4` is connected to dynamic-property metadata `0x4850a4`,
+table `0x484bb4`, and lazy-initialized property key `0xd38dbc`. Numerous references
+are copies of this same initialization sequence, not distinct service registrations.
+
+Actual operations located:
+
+- `0x2e4ce4`: attach a local ReloadEntry pointer to a consumer using property
+  setter `0x121630`; walk its dependency list and increment pending counters.
+- `0x2e4da4`: remove the property with `0x122200`; walk dependencies and decrement
+  counters. Counter reaching zero takes a distinct completion branch.
+- `0x3321b4`: retrieves the property with `0x121420` and adds a dependent object.
+- Image-specific constructor `0x306aa0` allocates a 32-byte entry, copies a name,
+  assigns the existing named-image callback `0x306b98` at entry+0x18, attaches
+  ownership with `0x2e4ce4`, and queues the entry on a locked local list.
+- Its immediate caller is native factory `0x2ed2c0` (callsite `0x2ed330`). This
+  is an actual named-image reload path, not proof of a head-unit wire command.
+
+`verify_reload_property.py` executes native attach/read/remove successfully on
+an empty local consumer with a synthetic local entry and empty dependency list.
+The key uses the exact layout initialized by `0x2e536c..0x2e538c`. Readback changes
+from the entry pointer to zero after removal. Native property routines execute;
+there is no intercepted substitute for property assignment. This narrowly
+establishes ownership mechanics, **not** external admission, pixel updates,
+nonempty dependency completion, GPU redraw or factory arbitration.
+
+The bounded immediate-caller scan finds four attach and four detach callers;
+reports are `reload-callers.json` and `reload-constructor-callers.json` in the
+private output directory. The constructor's copied asset name and existing
+callback link this path to named asset resolution. No admitted external producer
+of that name/context has yet been demonstrated. The concrete remaining boundary
+is whether an externally admitted resource operation can instantiate/update this
+native name/context and its owned provider; direct local property insertion does
+not answer it. This evidence does not restrict reload to boot, nor establish a
+numeric RIC-to-named-provider bridge.
+
+```sh
+../analysis-venv/bin/python tools/emulator_picture_selection_008/nonflash-extension/verify_reload_property.py --image ../../outputs/hud-external-command-2026-11-30/decoded008/5ffc-49800000.bin --output ../../outputs/v3-nonflash-extension-2026-12-02/reload-property.json
+```
+
+### Reload queue execution and producer boundary
+
+`verify_reload_dispatch.py` now executes the actual wrapper constructor
+`0x365af4`, image reload constructor `0x306aa0`, queue step `0x2e48c0`, virtual
+reload dispatcher `0x2e4a80`, callback `0x306a18`, and named-image helper
+`0x306b98`. Before package registration the step returns 2 and retains the
+pending entry. Registering the native package does not synchronously bind it;
+the next queue step decodes the exact custom 408×132 pixels, reaches the binder,
+removes ownership, returns 0, and empties all three queue links. Replacing the
+package after success does not requeue the completed entry in this fixture.
+GPU binding is intercepted; time-token support `0x10f1f8/0x10f1a0` is modeled.
+No complete scene or downstream observer graph is present, so the replacement
+result is confined to this local queue fixture.
+
+The previously unknown indirect caller of `0x306b98` is now demonstrated:
+entry+0x18 contains that function, `0x306a18` calls it, and the entry's actual
+vtable at `0xac13f4` supplies `0x306a18` through slot+0x14. Thus absence of
+immediate branches to the helper did not imply it lacked native callers.
+
+Queue step has an immediate caller at `0x1b144a`: the application obtains a
+queue from context+0x40 and processes it in a bounded loop, checking elapsed
+time against 30 before continuing. The full application scheduler is not run
+by this fixture.
+
+The name/context producer chain is:
+`0x302ed8` typed asset loading → provider vtable slot+0x17c at `0x302fc4` →
+`0x2ea048` → resolver `0x2f5c98` → factory `0x2ed2c0` → constructor `0x306aa0`.
+The slot is present at `0xabf7b0` in actual provider vtable `0xabf634`.
+The typed loader first gets a provider-owned value through slot+0xdc, extracts
+its typed string/name with `0x2fa368`, and branches to this image resolver when
+its internal type is 7. **This internal property type is not the RIC wire type
+7**. The resolver derives its resource context from the native provider getter
+`0x302870 -> 0x2eb32c`, uses its name cache, and copies the name into the queue
+entry. No numeric RIC lookup appears in this traced chain.
+
+The unresolved admission boundary is upstream of this typed, named provider
+value—not the existence of a reload callback. An admitted operation must create
+or change that provider-owned resource/name or enqueue the corresponding owned
+entry. This test supplies native local state explicitly and does not establish
+an external route. It also shows why retaining a successful one-shot pending
+entry cannot alone be assumed to deliver continuous updates.
+
+### Application-level typed-loader callers are MaskImage property adapters
+
+The two application callers are now identified beyond their direct-call sites:
+
+| Adapter entry | Typed loader call | Metadata pointer | RTTI name |
+| --- | --- | --- | --- |
+| `0x1ca4d6` | `0x1ca512` | `0x54c5e4` | `Hmi::Widgets::HmiLabelFading2D::CdaMetaInfoTemplate<Hmi::Widgets::HmiLabelFading2D::CdaMetaInfoTemplateBase>::Properties::CdaMaskImage` |
+| `0x212f82` | `0x212fbe` | `0x572c44` | same |
+
+The callable pointers occur at metadata table locations `0x54c5d0` and
+`0x572c30`; no immediate direct callers were found in the bounded application
+branch scan. Both take a scene-property value in r2, forward it as the asset
+name to `0x302ed8`, request the default provider (r2=0), and assign a successfully
+loaded handle through `0x213472`. The property is named `MaskImage`; these
+functions are not themselves external RIC dispatchers.
+
+`verify_mask_image_adapter.py` executes both native adapters and their failure
+cleanup, recording exact forwarding at the typed-loader boundary. That boundary
+returns modeled failure deliberately; no resolution or successful property
+assignment is claimed. Both forward the supplied local string unchanged and
+select the default provider. The prior reload fixture, separately, executes the
+provider callback and package lookup. These are complementary bounded tests,
+not a complete external-to-scene demonstration.
+
+This identifies the upstream boundary as a **scene metadata property value**.
+It does not demonstrate whether an admitted model writer can change MaskImage:
+the generic metadata dispatch could have indirect callers, and none has been
+promoted to an external interface here. Likewise, no claim is made that every
+MaskImage value is compiled/fixed merely because its adapter metadata is fixed.
+An actual external writer of this property, or an admitted named-provider
+resource update, remains the necessary evidence.
+
+
+## Current deployment boundary after these tests
+
+The runtime image reload mechanism is real, including queued name resolution and ownership release. The examined application producers are MaskImage scene-property adapters; none of the tested paths establishes a head-unit operation that writes that typed name/provider or schedules repeated refresh. The CBS path supplies compiled icons only. The separately executed [OS loader candidate](HUD-VOLATILE-LOADER-CANDIDATE-2026-12-02.md) does not establish executable-image admission either.
+
+These are bounded negative admission results alongside positive native rendering/resource behavior. They do not establish universal impossibility. Further deployment work needs a concrete externally reachable writer/registration contract for the named provider, or a legitimate volatile application loader with actual server/admission evidence. Repeating local constructor calls, changing debugger state, or treating numeric RIC IDs as scene-property names does not supply that missing contract. Original images, physical receiver and installed V1/V2 remain unchanged.
