@@ -92,3 +92,24 @@ Implementation and independent fault audit are pushed through `af4af9d` on `v2-u
 Drive metadata verifies both exact uploaded sizes and owner-only permissions. The original combined local ZIP is 151,391,965 bytes, SHA-256 `db26b4b3294da5b4db7f7d3ee7b4d00ee6fac654e84e7c6bade257b8467034ec`; the connector's 100 MiB limit required splitting the evidence into two independently readable archives.
 
 The remaining deployment boundary is [external resource-to-widget binding](HUD-NONFLASH-EXTENSION-2026-12-02.md). A modified emulator component does not establish an installable, non-flashing receiver extension or an existing head-unit API for these internal calls.
+
+## Automatic check-control warning suppression: isolated N experiment
+
+The factory warning path is traced to an actual HUD request. Native HmiCcHud_ReqShow/Hide at Thumb0x1a6a7e/0x1a6a76 changes request slot4. Native getters0x1a5c00 and0x1a5bf4 return its request byte and 2D node; the native renderer at0x1a4dc0..0x1a4dd2 writes that request to node visibility at offset0x36. A native fixture executes show/hide/show and verifies visibility1/0/1. Its synthetic node/table is explicit; it is not an external admission test.
+
+General CheckControl signals0x166/0x1fd are insufficient: in paired M observations,0x166 remains1 after the actual HUD request clears. N yields when slot4 is requested, its node remains visible, or the node/visibility is unavailable. It hides only TestBmp's two child nodes, keeps resource ownership and persistent binding, pauses updates in phase5, then resumes phase1 after clearance. No external STOP/START or focus cycle is used for yielding. Six compiled transition fixtures cover request-before-visible, visibility-after-request, unknown-node handling, resume and explicit STOP while yielded. Their native boundaries are modeled; the paired test below is the rendering evidence.
+
+L failed its three-second state-discovery assumption. M demonstrates that an acknowledged START can precede the first widget tick; no state existed yet at discovery time. The new warning_client.py observes native factory state through boot without treating acknowledgment as successful custom rendering.
+
+| Evidence | Result |
+| --- | --- |
+| M negative control | All50 stable active-warning samples differ from factory control; custom rendering covers the requested warning. |
+| N automatic suppression | All52 stable warning HUD captures exactly match factory-only control. Thirteen independently decoded state snapshots remain phase5/frame0. |
+| Cluster comparison | 49/52 stable captures match; three early startup captures differ by75,401 pixels. Those failures remain in the strict report. |
+| Automatic resume | One sampled transition image, followed by160 consecutive exact full408×132 custom captures; no additional START. |
+| STOP cleanup | Both final displays exactly match factory-only final displays. Both runs have the same1,687-pixel HUD drift from earlier startup baselines; that baseline is not an invariant cleanup oracle. |
+| Execution | Paired emulators, read-only QMP observations, no debugger or per-frame host mutation. Original images and installed V1/V2 untouched. |
+
+Independent report: outputs/v3-warning-yield-n-2026-12-02/scene/independent-warning-analysis.json. Factory control: outputs/v3-warning-control-n-2026-12-02. Negative control: outputs/v3-warning-observe-m-2026-12-02. Sources include analyze_warning.py, verify_cc_request.py, verify_cc_publisher.py and verify_yield.py.
+
+The strict overall report remains **false** because the cluster mismatch is retained. This run proves initial-warning suppression and subsequent resume; custom rendering had not started before the warning, so it does not establish interruption of an already-running custom scene. It does not cover every factory warning, navigation/radio arbitration, maximum preemption latency, or vehicle deployment. The component still requires an isolated modified emulated application: no deployable non-flashing binding or volatile-loader admission has been established.

@@ -9,7 +9,9 @@ from capstone import Cs,CS_ARCH_ARM,CS_MODE_ARM,CS_MODE_THUMB
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from verify_hud_asset_package_008 import SHA
 TARGETS={0x2e111c:'package_register_facade',0x2e1144:'package_remove_facade',0x2e5bf8:'package_register',0x193f24:'asset_list_setter_veneer',0x193f26:'asset_list_setter',0x2e9de4:'named_bitmap_get',0x2e9dec:'named_bitmap_release',0x365a4c:'image_wrapper_constructor',0x365b48:'image_bitmap_bind',0x365ce0:'gpu_image_release',0x365bd0:'gpu_image_create',0x19fcfc:'render_target_invalidate',0x366ce0:'gpu_use_acquire',0x366d38:'gpu_use_release'}
-p=argparse.ArgumentParser();p.add_argument('--image',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();b=a.image.read_bytes();assert hashlib.sha256(b).hexdigest()==SHA
+p=argparse.ArgumentParser();p.add_argument('--image',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--target',action='append',default=[],help='Override defaults with address:name (repeatable)');a=p.parse_args();
+if a.target:TARGETS={int(v.split(':',1)[0],0):v.split(':',1)[1] for v in a.target}
+b=a.image.read_bytes();assert hashlib.sha256(b).hexdigest()==SHA
 mds={'thumb':Cs(CS_ARCH_ARM,CS_MODE_THUMB),'arm':Cs(CS_ARCH_ARM,CS_MODE_ARM)}
 rows=[]
 def candidate(off,mode,target):

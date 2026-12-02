@@ -39,6 +39,7 @@ struct State {
  u32 error, cleanup_count, starts, displayed_frame, gpu_recreates; /*78..88*/
  u32 active, inactive, inactive_usecount, last_return, reentrant, tick_progress; /*8c..9c*/
  u32 tick_entries, tick_returns, control_entries, last_event, last_data, native_tls;
+ u32 observer_a, observer_b, observer_c, observer_count;
 };
 _Static_assert(sizeof(struct State)<=0xcc,"extended object state overflow");
 extern const u8 base_rgba[BYTES];
@@ -152,13 +153,30 @@ __attribute__((used)) void native_tick_impl(u32 widget,u32 tls) {
  if(!s->magic) {s->magic=MAGIC;s->version=1;s->widget=widget;}
  if(s->magic!=MAGIC)return;
  s->tick_entries++;
+#ifdef OBSERVE_HUD_CC
+ /* Slot4 is HmiCcHud_ReqShow/Hide. The native2D visibility updater stores
+  * getter1a5c00(slot) directly into getter1a5bf4(slot)->visible(+0x36). */
+ s->observer_a=CALL1(0x1a5c01u,4);
+ s->observer_b=CALL1(0x1a5bf5u,4);
+ s->observer_c=s->observer_b ? ((u8 *)s->observer_b)[0x36] : 0xff;
+ s->observer_count++;
+#endif
+#ifdef OBSERVE_CHECK_CONTROL
+ /* General CheckControl publisher events; getter leaves sentinel unchanged
+  * if no cached event exists. Observation only, no guessed priority writes. */
+ s->observer_a=0xff;s->observer_b=0xff;s->observer_c=0xffff;
+ CALL2(0x191185u,&s->observer_a,0x166);
+ CALL2(0x191185u,&s->observer_b,0x1fd);
+ CALL2(0x191185u,&s->observer_c,0xb9);
+ s->observer_count++;
+#endif
  if(s->phase==4){cleanup(s,3);return;}
  /* Some diagnostic paths update the widget directly, bypassing its virtual
   * control callback. A fresh factory command is still observable as dirty. */
  if((s->phase==2 || s->phase==3) && !s->private_owners && ((u8 *)widget)[0x1d]) {
   s->phase=0;s->error=0;
  }
- if(s->phase==1 && (((u8 *)widget)[0x1c]!=1 || ((u8 *)widget)[0x18]!=0x5c || ((u8 *)widget)[0x1d])) cleanup(s,0);
+ if((s->phase==1 || s->phase==5) && (((u8 *)widget)[0x1c]!=1 || ((u8 *)widget)[0x18]!=0x5c || ((u8 *)widget)[0x1d])) cleanup(s,0);
 #ifdef SPLIT_ORIGINAL_TICK
  /* Diagnostic equivalent of exact008 0x297fe2..0x297ffc. */
  s->last_return=0x101;
@@ -177,6 +195,24 @@ __attribute__((used)) void native_tick_impl(u32 widget,u32 tls) {
  s->tick_returns++;
  if(((u8 *)widget)[0x1c]!=1 || ((u8 *)widget)[0x18]!=0x5c)return;
  if(s->phase==0 && !init(s,widget))return;
+#ifdef YIELD_HUD_CC
+ if(s->phase==1 || s->phase==5) {
+  /* Yield only this diagnostic bitmap's two child nodes, retaining binding,
+   * owners and buffers. Native298314 hides these same nodes on diagnosticSTOP. */
+  u32 blocked=s->observer_a!=0 || !s->observer_b || s->observer_c!=0;
+  if(blocked && s->phase==1) {
+   CALL1(0x19fcfdu,widget);
+   ((u8 *)WORD(widget+0x28))[0x36]=0;
+   ((u8 *)WORD(widget+0x2c))[0x36]=0;
+   s->phase=5;s->tick_progress=0;
+  } else if(!blocked && s->phase==5) {
+   CALL1(0x19fcfdu,widget);
+   ((u8 *)WORD(widget+0x28))[0x36]=0;
+   ((u8 *)WORD(widget+0x2c))[0x36]=1;
+   s->phase=1;s->tick_progress=0;
+  }
+ }
+#endif
  if(s->phase!=1)return;
  if(s->frames>=s->limit){cleanup(s,2);return;}
  s->ticks++;

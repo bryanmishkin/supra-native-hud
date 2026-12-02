@@ -69,7 +69,9 @@ try:
   exchange(bytes.fromhex('3102a102'));time.sleep(4)
  shot('baseline')
  sys.path.insert(0,str(root/'work/supra-native-hud/tools/emulator_picture_selection_008/autonomous-native'))
- if os.environ.get('AUTONATIVE_FAULT_TEST')=='1':
+ if os.environ.get('AUTONATIVE_WARNING_OBSERVER')=='1':
+  from warning_client import exercise
+ elif os.environ.get('AUTONATIVE_FAULT_TEST')=='1':
   from fault_client import exercise
  else:
   from native_client import exercise
