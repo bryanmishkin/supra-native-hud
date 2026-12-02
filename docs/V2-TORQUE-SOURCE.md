@@ -68,3 +68,19 @@ Other byte enum inputs return fallback0x200012d0. The extended native-value emul
 The captured `manifest_hmiMain.xml` identifies the factory resource `/opt/hmi/ID5/data/ro/j29/db/text.db`, MD5 `26abb207ca250fac689b2e31b2f4e959bb72dbdc`. No matching extracted text.db was found in workspace/Downloads. The full PSdZ archive contains packaged software; absence of a top-level text.db is not proof that its contents lack that resource. Resource/package inspection remains an offline avenue.
 
 The existing raw probe now also accepts explicit `--read-sport-raw`. That mode cycles GETs for0xC7A,0xC7B,0xC1F,0xCD0, retaining the12-request ceiling, one-second minimum spacing,20-second duration,25-second watchdog, fresh registry gate and400-response ceiling. Logs are raw; `range_valid/raw` fields still apply only to0xCD1 and must not be interpreted for sport-property rows. Original `--read-torque-raw` behavior is preserved. The updated QNX executable builds and passes the captured-runtime static audit. It has not run on the vehicle. No SET, rendering, firmware change or V1 change was added.
+
+## Unit labels resolved from the full package
+
+The full archive's head-unit `swfl_00002720.bin.007_095_001` contains the j29 text database and `libhmizip.so`. `tools/resolve_factory_sport_labels.py` extracts those records and executes the original `nrv2d_decompress` routine in Unicorn, with bounded buffers/instruction count. Three language chunks decompress successfully to their declared lengths; the relevant English labels resolve to:
+
+| Wire unit setting | Power | Torque |
+|---|---|---|
+| 1 | kW | Nm |
+| 2 | factory horsepower (`hp`) | ft lb |
+| 3 | unrecognized by traced power selection | kgm |
+
+The same horsepower resource is `PS` in the German chunk and `pk` in the Dutch chunk. Do not silently choose SAE/mechanical horsepower conversion from this label alone. Reproducing the factory's percentage×scale numeric readout is distinct from claiming independently measured/calibrated engine or wheel output.
+
+Evidence: package SHA256 `eb61b1b161d974b96da25e4b956b0d0e7ce4400d038e74205da5c319e625878a`; native decoder SHA256 `061dd4261fb41fcf0169af8db619bd5bc9c00cc2991f4b2a611c2235da826709`. The extracted database MD5 is `c31a5b72cb908bc82142a37ad8599218`, which differs from the manifest's `26abb207ca250fac689b2e31b2f4e959bb72dbdc`. This mismatch is recorded, not hidden: the packaged resource is not claimed byte-identical to the installed database. The matching resource IDs and multilingual labels establish the package's label mapping; live units/availability and physical calibration remain unverified.
+
+The extraction is entirely offline. No package scripts were executed; only the bounded decompressor routine ran in emulation. The packaged HMI record is split/compressed and was not substituted for the pinned captured HMI used in prior tests. Next implementation work is decoding0xC1F and combining fresh, validated percentage/scale/unit inputs while retaining unavailable states.

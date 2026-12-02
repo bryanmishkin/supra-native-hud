@@ -1,3 +1,5 @@
+> Unit labels resolved offline: native packaged NRV decoder reads j29 text resources; wire power1=kW/2=factory hp and torque1=Nm/2=ft lb/3=kgm. Database manifest MD5 mismatch is explicitly recorded; installed equivalence/calibration not claimed. Next:0xC1F decoder and fresh percentage×scale composition. See [labels](V2-TORQUE-SOURCE.md#unit-labels-resolved-from-the-full-package).
+
 > Unit path: Vehicle0xC1F supplies factory unit selections; native label selectors pass512 cases but return unresolved text IDs. Exact text.db path/hash recorded. Explicit bounded --read-sport-raw probe built and statically audited, not deployed. See [unit evidence](V2-TORQUE-SOURCE.md#unit-selection-path-and-prepared-acquisition).
 
 > Sport wire progress: original HMI0xC7A/0xC7B Status decoders and native UInt16 conversion pass527 cases. Separate C++ decoder passes65,536 percentage pairs under sanitizers. Metadata semantics/units remain unresolved; live worker and V1 unchanged. See [source evidence](V2-TORQUE-SOURCE.md#sport-property-wire-decoding--native-execution).
