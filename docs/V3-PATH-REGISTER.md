@@ -11,12 +11,16 @@ Acceptance: external head-unit artwork delivery → stock named-resource admissi
 | Same-ID upload with retained decoded pixels | Registry changes; old decoded allocation does not | No evidence of retained GPU invalidation; do not repeat in-place replacement |
 | Named native memory package | Decode, name lookup and custom pixels work | Local caller supplies package ownership and pointer; external writer absent |
 | Initialized package notifications | Native lifecycle runs; retained image not automatically rebound | Do not generalize to all dependency-bearing composites |
-| Named file adapter | Initialized fopen fails at connection initialization, before pathname request | Need actual VFS service plus externally writable mount and registration contract |
+| Factory staged asset-plan restart | Real initializer resets init/main plan and repeats registration-adapter calls; normal stage events do not | Startup-owned initializer; source pointers and registration boundary modeled; external reset/content producer unproved |
+| Boot component coverage | All 16 NORboot sections included; 33 flash segments match exact008 manifest | No omitted stock image to restore identified; runtime service existence remains a separate question |
+| Named file adapter | Initialized fopen fails before pathname dispatch; both linked mount tables empty; initialized main table remains empty | SD controller is present. No stock VFS server or mounted external asset path identified |
 | Legacy boot-source branch | Original instructions bypass it for four query results | Not an available startup loader in the tested branch; other loaders unproved |
 | DLT file plugin | Native data flow is outbound | Export routine is not an inbound package endpoint |
 | OS ResourceManager command dispatcher | Native object registration dispatch exists | OS resources and Candera packages are distinct; external producer unproved |
 | Composite alias/MaskImage property | Serialized native caller reaches metadata/property adapter | Need admitted serialized composite source and live consumer reconstruction |
 | Fixed warning/CBS consumers | Compiled names selected by bounded models | No arbitrary artwork admission through the tested fields |
+| Receiver counted service registry | Native registration and live paired state agree on six stock services | No separate named-package/DXS service here; other IPC and unexamined methods not excluded |
+| HU DataExchange file delivery | Native adapter selection and Map KMZ destination traced; file browser XML recovered | HU disk-backed navigation import, not demonstrated receiver package admission |
 | Stock lifecycle without debugger | 12 factory frames; 255 custom updates; 18 exact sampled frames; exact cleanup | Passed without debugger; does not join source namespaces |
 
 ## Research rules
@@ -38,3 +42,8 @@ Preserve negative controls and failed assertions. Record native parsing, transpo
 The stock upload converter at `0x2bc4a6` was inspected again to avoid inventing a new route from an ambiguous resource name. Guidance's accepted types are 1/2/3/7; List accepts 1/3/7/10. Type 2 is the already tested video descriptor, with no inline artwork. Type 10 is the externally tested composite-text representation, not the named Candera composite consumed by provider slot +0x104. These are prior completed paths, not new failed emulator tests. No additional speculative upload was sent, and no new external named-provider admission was demonstrated.
 
 The remaining unknown is an externally accessible producer of the named package/consumer binding. Internal alias dispatch and package replacement capabilities do not supply that producer. No proof of universal impossibility or complete indirect-call coverage is claimed.
+
+- [Stock service environment and live registry](HUD-STOCK-SERVICE-ENVIRONMENT-2026-12-02.md)
+- [VFS client, mounts and SD startup](HUD-VFS-STOCK-SERVICE-2026-12-02.md)
+- [Factory asset stages and registration](HUD-FACTORY-ASSET-STAGES-2026-12-02.md)
+- [Head-unit delivery contracts](V3-HU-NAMED-DELIVERY-2026-12-02.md)
