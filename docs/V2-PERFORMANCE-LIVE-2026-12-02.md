@@ -16,6 +16,6 @@ The separate boost probe passed40/40 pairs before combined operation. The repeat
 
 Gear property0x228 returned raw0 throughout all three runs. The candidate left it unmapped; no manual gear-number mapping was established. Native settings page loading, physical menu control and stationary shift-light activation were not tested. No high-RPM shift-light test was requested.
 
-The owner confirmed normal displays after the first and second runs. Final visual cleanup and V1 return are pending the requested normal restart; do not treat machine cleanup as owner confirmation. V1 remains installed unchanged and was only cooperatively paused.
+The owner confirmed normal displays after the first and second runs. After the normal restart, the owner confirmed “v1 back everything normal.” The return verifier passed: temporary V2 directory absent, all installed/configuration hashes unchanged, enabled state and factory hooks intact, healthy V1 worker, advancing heartbeat and RPM samples. The owner also supplied IMG_2290.MOV as video of V2 boost; it is preserved privately without claiming an independent video analysis. V1 remains installed unchanged and was only cooperatively paused.
 
 Private receipts, journals, pressure data and owner photo: `outputs/v2-car-2026-12-02-current`. The initial rejected preflight is retained at `outputs/v2-car-2026-12-02`. Candidate worker SHA256: `66cd334f05ee1470963d8025fe8ac053032b872d8e130bee7bef7b0300c9416f`.

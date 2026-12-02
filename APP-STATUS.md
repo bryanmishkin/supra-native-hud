@@ -1,4 +1,4 @@
-> 2 December parked V2 test: owner confirmed wave tach, populated HP/TQ and moving boost. Three30-second runs completed with all display ACKs and machine cleanup. Gear remained raw0/unmapped. V1 restart verification pending; [live results](docs/V2-PERFORMANCE-LIVE-2026-12-02.md). No firmware or installed V1 changes.
+> 2 December parked V2 test: owner confirmed wave tach, populated HP/TQ and moving boost. Three30-second runs completed with all display ACKs and machine cleanup. Gear remained raw0/unmapped. V1 restart verification passed (unchanged files, advancing heartbeat/RPM, RAM trial absent); [live results](docs/V2-PERFORMANCE-LIVE-2026-12-02.md). No firmware or installed V1 changes.
 
 > 2 December: captured ARM framework registration/dispatch and compiled settings callbacks pass offline, including all256 boolean values and late-callback rejection. Captured HMI loader entry checks and factory-call boundary pass with explicit constructor/OS fixtures. Native XML page loading remains unproved; [remaining test and cleanup](docs/V2-NATIVE-SETTINGS-VERIFICATION.md). No car connection or V1/firmware changes.
 
