@@ -379,3 +379,7 @@ Size 160,958 bytes; SHA256
 Zstandard integrity passed, Drive size matches, and permissions show owner only.
 All eight original image hashes were rechecked unchanged. Prior full scene
 captures remain in the separate binding/onset archive linked above.
+
+## Caller-search correction from the coverage audit
+
+The later `composite-upstream.json` empty candidate result used interior addresses32ecb4/32f4bc. It is not evidence of absent composite callers. Correct create/apply entries32ed3c/32f4ac have verified callers through typed dispatch0x946 and named provider slot+0x104. [The coverage audit](V3-EVIDENCE-COVERAGE-AUDIT-2026-12-02.md#corrected-composite-caller-investigation) records exact call sites,36 native fixture cases and the still-unproved external source.

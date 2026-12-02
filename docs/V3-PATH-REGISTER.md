@@ -17,7 +17,7 @@ Acceptance: external head-unit artwork delivery → stock named-resource admissi
 | Legacy boot-source branch | Original instructions bypass it for four query results | Not an available startup loader in the tested branch; other loaders unproved |
 | DLT file plugin | Native data flow is outbound | Export routine is not an inbound package endpoint |
 | OS ResourceManager command dispatcher | Native object registration dispatch exists | OS resources and Candera packages are distinct; external producer unproved |
-| Composite alias/MaskImage property | Serialized native caller reaches metadata/property adapter | Need admitted serialized composite source and live consumer reconstruction |
+| Composite alias/MaskImage property | Corrected native entries connect named provider+0x104 → cache → typed scene0x946 → composite loader;36 dispatch cases pass with explicit cursor/cast fixtures | Earlier interior-address empty caller scan superseded; external serialized composite producer still absent |
 | Fixed warning/CBS consumers | Compiled names selected by bounded models | No arbitrary artwork admission through the tested fields |
 | Receiver counted service registry | Native registration and live paired state agree on six stock services | No separate named-package/DXS service here; other IPC and unexamined methods not excluded |
 | HU DataExchange file delivery | Native adapter selection and Map KMZ destination traced; file browser XML recovered | HU disk-backed navigation import, not demonstrated receiver package admission |
@@ -47,3 +47,7 @@ The remaining unknown is an externally accessible producer of the named package/
 - [VFS client, mounts and SD startup](HUD-VFS-STOCK-SERVICE-2026-12-02.md)
 - [Factory asset stages and registration](HUD-FACTORY-ASSET-STAGES-2026-12-02.md)
 - [Head-unit delivery contracts](V3-HU-NAMED-DELIVERY-2026-12-02.md)
+
+## Evidence-gap and cross-firmware audit
+
+[Coverage matrix and exact conditional captures](V3-EVIDENCE-COVERAGE-AUDIT-2026-12-02.md) records inspected vs indexed vs unexamined evidence. Newly recovered default broker/QNET files do not require a car recapture. Their temporary-package service was traced to actual HU server/client and five client cases executed: registered process-group lifecycle, not image upload. Twelve004/008 runtime sections are identical; related BMW native binaries were not located. Gold Master701hashes pass; no ZIP-only PCAP found. No external full-area admission or new car readiness is claimed.
