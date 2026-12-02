@@ -66,3 +66,25 @@ work/analysis-venv/bin/python work/supra-native-hud/tools/emulator_picture_selec
 ```
 
 The analyzer checks native decoded bytes, each actual HUD crop,12 unique frames, both display baselines and unchanged image hashes. Its successful result deliberately retains `external_stock_binding_proven: false` and `continuous_flicker_free_stream_proven: false`.
+
+
+## Held-focus refresh and concurrent TestBmp test
+
+A concrete native refresh candidate was tested with no debugger or receiver runtime writes. In exact008 code, the focus callback at Thumb0x2b0bc4 dispatches the entertainment model through0x2b0ce8; this path resets the list cache through0x2b3960 before rebuilding its contents. Republishing the same active focus can therefore refresh resource data without first withdrawing focus. This is an external model publication, not an external invocation of the internal cache-reset address.
+
+`outputs/v3-held-focus-refresh-2026-12-02` passes40 actual scene captures over20.35 seconds of deliberately paced updates. The two reused resource IDs each receive both A and B payloads, in A/B/B/A order, preventing a two-preloaded-images selection shortcut. All40 captures match their respective controls; A/B differ by20 pixels in the small list icons. The wire audit checks all280 stream requests as40 repetitions of upload, presence, table, two selection models, identical active-focus model and refresh. There is no focus withdrawal, selector switch or STOP during this stream. All292 transactions, including setup and cleanup, succeed. This is sampled held-focus update proof, **not proof that every intermediate display frame is flicker-free**, and not full-area delivery.
+
+`outputs/v3-held-focus-testbmp-2026-12-02` then repeats that same external stream with factory TestBmp selector5c continuously active. All40 complete408×132 crops remain pixel-identical to the factory TestBmp control; **zero match the uploaded source pixels**. Thus the newly proved list refresh route does not replace the debugger bridge or refresh the TestBmp surface. This is a negative test of this specific route, not a claim that every possible interface has been exhausted.
+
+Both runs restore both complete displays pixel-exactly after resource cleanup and final STOP. All eight pinned firmware/asset images in both original and isolated copies remain hash-identical. V1, V2 and the physical receiver were not accessed or changed. No car installation or full-area streaming test is admitted by these results.
+
+Sources are `tools/emulator_picture_selection_008/testbmp-held-focus/{client.py,run.py,analyze.py}`. Use a fresh experiment directory containing an isolated `work/supra-mid` copy of the original family, excluding generated `run/` and `out/`. The runner consumes the existing private wire fixtures; it only connects to emulator loopback endpoints. From the parent workspace:
+
+```sh
+TESTBMP_SETTLE_SECONDS=95 work/analysis-venv/bin/python work/supra-native-hud/tools/emulator_picture_selection_008/testbmp-held-focus/run.py --workspace . --experiment outputs/held-focus-new
+work/analysis-venv/bin/python work/supra-native-hud/tools/emulator_picture_selection_008/testbmp-held-focus/analyze.py --experiment outputs/held-focus-new --original outputs/hud-full-emulator-008/supra-mid --manifest outputs/v3-testbmp-runtime-h-2026-12-02/asset-substitution.json
+```
+
+Set `TESTBMP_ACTIVE=1` for the concurrent factory TestBmp experiment. The analyzer explicitly reports `fullarea_external_binding_proven: false` and `continuous_flicker_free_proven: false` for both recorded runs. Its successful exit indicates internally consistent evidence and clean restoration, not achievement of the full-area goal. The first run's older `combined-report.json` contains a copied, stale scope sentence about modified NAND; the independent original/copy hash checks and `external-updates.json` provide the correct scope. The runner's scope text is corrected in the committed source. No NAND was modified in either run.
+
+Private evidence archive: [v3-held-focus-evidence-2026-12-02.zip](https://drive.google.com/file/d/1sfUQbBCf6ikArZXMtZiJ-p69Bf6i_g3q/view). Readback verifies7,789,623 bytes and owner-only permission. Archive SHA256: `f7b0edbf4846d0e771d5e85a5585b6e6d07ad86c924776a3d24b1ef0b00803d4`. It contains the tests, reports, loopback wire evidence and scene captures, without firmware images.
