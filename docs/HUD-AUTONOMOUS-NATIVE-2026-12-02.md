@@ -80,4 +80,15 @@ The native operations needed for autonomous full-area rendering, buffer replacem
 
 A deployable non-flashing V3 is still unproved. No tested stock receiver service connects a head-unit-owned numeric RIC image to the named TestBmp provider or its image property. The new retained-resource test also shows that raw image replacement does not update an already-decoded pixel buffer automatically. A supported external consumer binding/refresh contract or an admitted volatile application extension remains necessary; debugger initialization and modified emulator callbacks are research tools, not that deployment mechanism.
 
+## Saved source and private evidence
+
+Implementation and independent fault audit are pushed through `af4af9d` on `v2-ux`. The private evidence contains 5,125 inventoried source/evidence files, including failed experiments, native build manifests, screenshots, memory snapshots and reports. Duplicate full emulator images are represented by pinned originals and exact isolated patch manifests. Extract both independent ZIPs into the same directory.
+
+| Archive | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [Drive part 1](https://drive.google.com/file/d/111v2o6dF7Xtq-6xUtCRwww-UZpvNvoxe/view) | 82,474,319 | `3dc83cb3f97e39a91c92b254358e67b3eb3a7dbd46d7f7ffa17dc617b09ae663` |
+| [Drive part 2](https://drive.google.com/file/d/1K_PPwzGDVpsy4n1Wa1eRg6otwn3OQEpJ/view) | 69,056,982 | `7f91bdf24438720391d89d35cfd79b3a3fbd8782fc0d71a89e83277b83345eb9` |
+
+Drive metadata verifies both exact uploaded sizes and owner-only permissions. The original combined local ZIP is 151,391,965 bytes, SHA-256 `db26b4b3294da5b4db7f7d3ee7b4d00ee6fac654e84e7c6bade257b8467034ec`; the connector's 100 MiB limit required splitting the evidence into two independently readable archives.
+
 The remaining deployment boundary is [external resource-to-widget binding](HUD-NONFLASH-EXTENSION-2026-12-02.md). A modified emulator component does not establish an installable, non-flashing receiver extension or an existing head-unit API for these internal calls.
