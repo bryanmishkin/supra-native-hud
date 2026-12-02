@@ -1,3 +1,5 @@
+> Latest owner layout request completed: G/gear readout at top right; shift light shortened14×7 and moved next to wave at194,1. Paired008362 ACKs/exact cleanup/unchanged firmware, sanitizer tests and QNX build/audit pass. New kit outputs/v2-gear-car-kit-2026-12-01. Demo gear3 is synthetic; native gear remains unavailable. V1 unchanged.
+
 > Latest: read-only sport trial summarizer added/tested against retained expiry evidence; hashes inputs and separates telemetry availability, timing, ACKs and reported cleanup from calibration/visual claims. Usage in V2-SPORT-CAR-TEST.md. No worker/kit/vehicle changes this turn. Owner parked ENET availability remains pending.
 
 > Latest: transport-independent shift menu state machine implemented and exercised by factory-format demo;85 bitmaps identical to receiver-tested wave sequence, sanitizer state tests pass. Reference CCS controller decoder exists but observe-only events also reach factory HMI; no car input binding/focus proof. Local saved settings remain available; wave kit unchanged. Owner ENET availability question remains unanswered.

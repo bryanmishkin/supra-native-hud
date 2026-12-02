@@ -197,6 +197,7 @@ void colorRect(std::vector<unsigned char>& p,int x,int y,int w,int h,
 const char* glyph(char c) {
     if(c>='0'&&c<='9')return digits[c-'0'];
     switch(c) {
+    case 'N':return "101111111111101";
     case 'G':return "111100101101111";
     case 'H':return "101101111101101";
     case 'T':return "111010010010010";
@@ -272,7 +273,13 @@ std::vector<unsigned char> render(const Frame& f,const V2WideOptions& o) {
     }
     bool shift=f.shiftLights>=5;
     bool on=shift&&(o.shiftMode==V2WideOptions::Steady||(o.nowMs/125)%2==0);
-    roundedV2(p,202,0,27,8,2,on?255:30,on?45:12,on?0:8);
+    roundedV2(p,194,1,14,7,1.5,on?255:30,on?45:12,on?0:8);
+    const Sample& gear=o.gear;
+    const bool gearValid=o.gearValidated&&gear.valid&&o.nowMs>=gear.at&&o.nowMs-gear.at<=300&&gear.value>=-1&&gear.value<=6&&gear.value==int(gear.value);
+    char gearText[2]={'-',0};
+    if(gearValid)gearText[0]=gear.value==-1?'R':gear.value==0?'N':char('0'+int(gear.value));
+    textV2(p,"G",212,3,1,1,150,false);
+    textV2(p,gearText,223,0,3,2,gearValid?255:90,false);
     const char* labels[]={"RPM","PSI","HP","TQ"};
     const int centers[]={28,85,142,201};
     char values[4][16];::snprintf(values[0],16,"%.0f",f.rpm);

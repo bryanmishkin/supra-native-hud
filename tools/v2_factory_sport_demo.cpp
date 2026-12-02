@@ -34,6 +34,7 @@ int main(int argc,char** argv){
   in.rpm.valid=true;in.rpm.value=i<60?1500+i*90:6700;in.rpm.at=renderTime;
   supra::HudCore core(c);supra::Frame f=core.update(in,renderTime).frame;
   supra::V2WideOptions o;o.nowMs=renderTime;o.simulated=true;o.performanceValidated=true;
+  o.gearValidated=true;o.gear.valid=true;o.gear.value=3;o.gear.at=now;
   if(i==60||i==70)assert(menu.open(renderTime,true,true));
   if(i==70)assert(menu.rotate(1,renderTime,true,true));
   if(i==61||i==71)assert(menu.confirm(renderTime,true,true));

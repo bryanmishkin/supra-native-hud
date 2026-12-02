@@ -133,3 +133,11 @@ Reproduce with `v2-worker/run.py --sport --expire-sport` and the built wave host
 This module is transport-independent and is not yet enabled by car controls. The local reference `work/nbt-reference/milestone-7/src/car/ccs_input.cpp` has an observe-only controller route for E5 C46/C47 and older C10/C20 messages. Its comments explicitly state that the factory HMI keeps receiving the same events; its capture tests are reference-project evidence, not this Supra's controller validation. No event subscription, interception or input takeover has been added to V1 or the car candidate. A shared knob cannot simply be connected to this menu without proving focus/ownership behavior. Local saved steady/flash preferences remain the available car-test setting mechanism.
 
 Private menu verification: `outputs/v2-shift-menu-state-2026-12-01/verification.json`. The current audited wave car kit is unchanged by this offline module.
+
+## Compact shift light and gear
+
+The owner requested gear and a shorter light closer to the tach. The light is now14×7 at194,1, immediately after the wave; previously it was27×8 at202,0. The freed top-right space holds a small G label and a gear glyph. Gear supports1–6, N(0), R(-1), with a dash for absent, unvalidated, stale/future, fractional or out-of-range inputs. Its timestamp window is300 ms. The native worker currently has no verified gear input and therefore shows a dash; the explicitly synthetic emulator fixture shows3 and expires it on the last frame. No speed/RPM ratio or gear value is invented for live use.
+
+![Gear and shorter shift light in receiver emulator; simulated inputs](design/v2-wave-gear-emulator.png)
+
+Bitmap sanitizer tests cover gear isolation/freshness/bounds/N/R and the new isolated flash rectangle. The85-frame paired008 run passes362 transactions, exact two-display cleanup and unchanged seven firmware hashes. Update timing:10.18 ms median/13.12 ms p95/23.97 ms maximum on the host. The updated QNX worker builds and passes static audit. Current private kit is `outputs/v2-gear-car-kit-2026-12-01`; earlier visual kits are preserved but superseded. V1 is unchanged.

@@ -76,8 +76,19 @@ int main(){
  opts.nowMs=1000;std::vector<unsigned char> flashOn=supra::tachBitmapV2Wide(sport,opts);
  opts.nowMs=1125;p=supra::tachBitmapV2Wide(sport,opts);assert(p!=flashOn);
  for(unsigned y=0;y<36;++y)for(unsigned x=0;x<230;++x)
-  if(y>=8||x<202)for(unsigned k=0;k<4;++k)assert(p[4*(y*230+x)+k]==flashOn[4*(y*230+x)+k]);
+  if(y<1||y>=8||x<194||x>=208)for(unsigned k=0;k<4;++k)assert(p[4*(y*230+x)+k]==flashOn[4*(y*230+x)+k]);
  opts.shiftMode=supra::V2WideOptions::Steady;assert(supra::tachBitmapV2Wide(sport,opts)==flashOn);
+ opts.gearValidated=true;opts.gear.valid=true;opts.gear.at=1000;opts.gear.value=3;opts.nowMs=1000;
+ p=supra::tachBitmapV2Wide(sport,opts);assert(p!=flashOn);
+ for(unsigned y=0;y<36;++y)for(unsigned x=0;x<230;++x)
+  if(y>=10||x<219)for(unsigned k=0;k<4;++k)assert(p[4*(y*230+x)+k]==flashOn[4*(y*230+x)+k]);
+ opts.nowMs=1301;assert(supra::tachBitmapV2Wide(sport,opts)==flashOn);
+ opts.nowMs=999;assert(supra::tachBitmapV2Wide(sport,opts)==flashOn);
+ opts.nowMs=1000;opts.gear.value=7;assert(supra::tachBitmapV2Wide(sport,opts)==flashOn);
+ opts.gear.value=2.5;assert(supra::tachBitmapV2Wide(sport,opts)==flashOn);
+ opts.gear.value=0;assert(supra::tachBitmapV2Wide(sport,opts)!=flashOn);
+ opts.gear.value=-1;assert(supra::tachBitmapV2Wide(sport,opts)!=flashOn);
+ opts.gearValidated=false;
  opts.menu=true;p=supra::tachBitmapV2Wide(sport,opts);opts.shiftMode=supra::V2WideOptions::Flash;
  assert(supra::tachBitmapV2Wide(sport,opts)!=p);
  sport.visible=false;p=supra::tachBitmapV2Wide(sport);
