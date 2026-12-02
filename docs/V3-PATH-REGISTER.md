@@ -1,0 +1,34 @@
+# V3 path register
+
+Acceptance: external head-unit artwork delivery → stock named-resource admission → native consumer replacement → visible custom 408×132 frames, followed by continuous updates, automatic factory priority and exact cleanup. A debugger-directed call does not satisfy external admission. Installed V1/V2 and the vehicle remain unchanged.
+
+| Path | Observed result | Boundary / next evidence required |
+| --- | --- | --- |
+| Stock TestBmp selector replacement | Factory 408×132 variants alternate through new inactive wrappers | Selectors resolve compiled names; no custom source selection |
+| V1 Guidance upload/reference/remove | Custom 230×36 frames render exactly | Proven transport and recovery building block; not full-area admission |
+| Numeric upload before/after TestBmp selection | 16 settled frames remain factory | Completed ordering tests; do not repeat without a new provider connection |
+| Retained list model image replacement | Upload ACKs, but repeated visible replacement not established | Retained row reconstruction differs from Guidance; no named bridge |
+| Same-ID upload with retained decoded pixels | Registry changes; old decoded allocation does not | No evidence of retained GPU invalidation; do not repeat in-place replacement |
+| Named native memory package | Decode, name lookup and custom pixels work | Local caller supplies package ownership and pointer; external writer absent |
+| Initialized package notifications | Native lifecycle runs; retained image not automatically rebound | Do not generalize to all dependency-bearing composites |
+| Named file adapter | Initialized fopen fails at connection initialization, before pathname request | Need actual VFS service plus externally writable mount and registration contract |
+| Legacy boot-source branch | Original instructions bypass it for four query results | Not an available startup loader in the tested branch; other loaders unproved |
+| DLT file plugin | Native data flow is outbound | Export routine is not an inbound package endpoint |
+| OS ResourceManager command dispatcher | Native object registration dispatch exists | OS resources and Candera packages are distinct; external producer unproved |
+| Composite alias/MaskImage property | Serialized native caller reaches metadata/property adapter | Need admitted serialized composite source and live consumer reconstruction |
+| Fixed warning/CBS consumers | Compiled names selected by bounded models | No arbitrary artwork admission through the tested fields |
+| Stock lifecycle without debugger | 12 factory frames; 255 custom updates; 18 exact sampled frames; exact cleanup | Passed without debugger; does not join source namespaces |
+
+## Research rules
+
+Preserve negative controls and failed assertions. Record native parsing, transport acceptance, binding, visible pixels and cleanup separately. Reuse existing transport and arbitration. Do not infer external interfaces from strings, internal event numbers, function addresses or upload ACKs. Do not label incomplete admission work car-ready.
+
+## Evidence index
+
+- [Stock Consumer Swap](HUD-STOCK-CONSUMER-SWAP-2026-12-02.md)
+- [External full-area ordering](HUD-EXTERNAL-FULLAREA-REBIND-2026-12-02.md)
+- [Initialized package lifecycle](HUD-INITIALIZED-PACKAGE-LIFECYCLE-2026-12-02.md)
+- [Named filesystem admission](HUD-NAMED-FILE-ADMISSION-2026-12-02.md)
+- [Native callers and composite/resource investigations](HUD-NONFLASH-EXTENSION-2026-12-02.md)
+
+- [Debugger-free lifecycle verification](HUD-STOCK-NO-DEBUG-2026-12-02.md)
