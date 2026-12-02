@@ -92,3 +92,11 @@ The pinned HmiMain3D constructor binds Vehicle object+0x2b18 (function0xC1F) to 
 `factory_sport_values.hpp` now decodes this property separately. It enforces exact length, identity, opcode and field ranges; accepted wire enums are further restricted to recognized power1/2 and torque1/2/3 before being usable as display units. Matched malformed/error messages invalidate the record. Unit parser boundary, malformed-length, independent enum and source-identity tests pass with AddressSanitizer/UndefinedBehaviorSanitizer. No worker or V1 telemetry behavior changed.
 
 Next integration is fresh percentage × scale composition with consistent units; factory hp/PS convention and actual car availability are not yet calibrated. Private native report: `outputs/v2-torque-consumer-2026-12-01/native-sport-wire-units.json`.
+
+## Factory readout composition
+
+`src/factory_sport_readings.hpp` combines the three decoded factory properties into values in the selected factory units. Power uses scale codeB; torque uses codeA. The native scale table is reproduced, including torque code14=40 and unknown power14/15 or torque15 becoming unavailable instead of retaining an old scale. This reproduces the normalized factory readout; it does not establish engine-output calibration or the hp/PS convention.
+
+The aggregator requires units, then scale, then percentage. Unit changes or invalid unit payloads invalidate scale and values; scale changes (including uninterpreted metadata) invalidate values. Identical configuration heartbeats preserve fresh readings. Percentage age is limited to300 ms; configuration age to5 seconds, an explicit conservative policy awaiting car validation. Monotonic receipt-time reversal and explicit reset clear all state. Unknown units/percentages invalidate each corresponding field independently.
+
+Sanitizer tests cover25,856 combinations of both scale codes and all valid percentage levels, independent unavailable fields, order, unit transitions, scale transitions, exact freshness boundaries, configuration expiry, matched errors and time reversal. This module is not yet connected to the native worker. Next: replay factory-format messages through the aggregator into the renderer and verify external receiver output/cleanup. V1 and receiver firmware remain unchanged.

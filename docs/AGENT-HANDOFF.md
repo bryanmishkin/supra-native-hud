@@ -1,3 +1,5 @@
+> Latest: factory readout aggregator implemented, with25,856 scale/percentage combinations and transition/freshness checks passing sanitizers. Next: factory-format replay through aggregator/renderer into paired008; live worker remains RPM-only. See V2-TORQUE-SOURCE.md.
+
 > Latest: native C1F unit Status decoder passes3,084 new cases; strict C++ unit parser passes sanitizers. Power/torque units are bytes9/10. Next: consistent fresh percentage × scale composition, then worker replay. V1 and receiver unchanged. See V2-TORQUE-SOURCE.md.
 
 > Unit labels resolved offline: native packaged NRV decoder reads j29 text resources; wire power1=kW/2=factory hp and torque1=Nm/2=ft lb/3=kgm. Database manifest MD5 mismatch is explicitly recorded; installed equivalence/calibration not claimed. Next:0xC1F decoder and fresh percentage×scale composition. See [labels](V2-TORQUE-SOURCE.md#unit-labels-resolved-from-the-full-package).
