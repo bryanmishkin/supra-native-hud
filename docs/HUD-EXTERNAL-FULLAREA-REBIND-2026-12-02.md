@@ -35,3 +35,7 @@ Each run retains its executed source snapshot, requests/replies, native observat
 The existing [road image limit evidence](HUD-ROAD-IMAGE-LIMITS-2026-11-30.md) already establishes dimension narrowing and independent row-fit checks. It explains why the previous230×36 positive result cannot be generalized to408×132 Guidance images. These checks were not removed or bypassed. No full-area source handoff can be inferred from using the same GPU wrapper class.
 
 Both runs demonstrate reproducible failure of this existing-interface combination; they do not complete the user’s goal. Named composite admission, an external provider replacement operation, or a supported runtime resource extension would require separate affirmative evidence. This experiment supplies none of those interfaces and does not assert they are impossible.
+
+## Verified backup
+
+Implementation commit `001a98c` on `v2-ux`. [Private Drive evidence](https://drive.google.com/file/d/1Yn8uuT2VyXlEiHE7h1sx3UFjymuFFQDq/view?usp=drivesdk):225174 bytes; MD5 `807935fddab6dc70fea110f94edf73da`; SHA256 `3a47182c1bb8d749794ed67ba9dbe3824233b778b20df21f95b55c67859481a5`. All422 archived files verified against their hash inventory; Drive size and MD5 match. Permissions list only the owner. Eight protected originals verified unchanged. Firmware and emulator working copies are excluded.
