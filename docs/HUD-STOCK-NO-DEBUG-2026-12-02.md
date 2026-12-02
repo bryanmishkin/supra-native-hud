@@ -32,3 +32,7 @@ See [V3 path register](V3-PATH-REGISTER.md) for completed findings and unproved 
 All 12 factory frames matched their selector control, and the two controls differed. All 255 custom updates completed with 65 distinct source images; all 18 captured custom frames matched the uploaded 230×36 pixels exactly. Both final displays were pixel-identical to baseline, with no transport or cleanup errors. Update transaction median was 9.96 ms, p95 14.15 ms, maximum 112.81 ms. These are transaction durations, not displayed refresh latency.
 
 Private evidence: `outputs/v3-stock-no-debug-2026-12-02`. The exact executed source, process arguments, all request/reply records, source pixels, screenshots and assertions are preserved. Original protected hashes are verified again during packaging.
+
+## Backup
+
+Source commit `336dc33` is pushed. [Drive evidence](https://drive.google.com/file/d/1eTYjb25fbvYQQw58dJsw_0d0FwYacCxe/view) contains 2,261 individually verified files, 667,254 compressed bytes. SHA256 `c6d3bbc3054d0c8730938a7a613a88acf40d164c6820a7184ffa9214294778c5`. Drive size and MD5 match; returned permissions list only the owner. Eight protected original-image hashes remain unchanged.

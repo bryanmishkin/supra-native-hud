@@ -32,3 +32,9 @@ Preserve negative controls and failed assertions. Record native parsing, transpo
 - [Native callers and composite/resource investigations](HUD-NONFLASH-EXTENSION-2026-12-02.md)
 
 - [Debugger-free lifecycle verification](HUD-STOCK-NO-DEBUG-2026-12-02.md)
+
+## Admission follow-up after the debugger-free run
+
+The stock upload converter at `0x2bc4a6` was inspected again to avoid inventing a new route from an ambiguous resource name. Guidance's accepted types are 1/2/3/7; List accepts 1/3/7/10. Type 2 is the already tested video descriptor, with no inline artwork. Type 10 is the externally tested composite-text representation, not the named Candera composite consumed by provider slot +0x104. These are prior completed paths, not new failed emulator tests. No additional speculative upload was sent, and no new external named-provider admission was demonstrated.
+
+The remaining unknown is an externally accessible producer of the named package/consumer binding. Internal alias dispatch and package replacement capabilities do not supply that producer. No proof of universal impossibility or complete indirect-call coverage is claimed.
