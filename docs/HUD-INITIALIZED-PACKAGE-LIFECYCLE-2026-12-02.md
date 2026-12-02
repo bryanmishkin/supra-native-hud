@@ -80,3 +80,12 @@ This is a specific, reproducible stock-code limitation: **the native named-image
 The existing successful double-buffer architecture remains relevant because it prepares an inactive resource before switching the consumer. A non-flashing implementation still needs externally admitted named-package content plus an operation that replaces/rebinds the consumer or performs the inactive-resource lifecycle. Neither numeric upload acceptance nor package registration alone supplies those operations. This result does not rule out dependency-bearing composite packages, other consumer types, or a legitimate runtime extension; no exhaustive impossibility claim is made.
 
 Reproduce K with `NAMED_RUNTIME_REQUEUE=1 NAMED_RUNTIME_DISPATCH=1 NAMED_RUNTIME_TRACE_BIND=1 NAMED_RUNTIME_SCHEDULE=0x19c588`, alongside the unique-name and skip-external flags above. It is a directed internal positive control, explicitly not the intended deployment architecture.
+
+## Verified backups
+
+Source/evidence documentation commit: `f6416a9` on `v2-ux`, pushed to GitHub. Private initialized-runtime archive: [Supra-V3-Initialized-Lifecycle-2026-12-02.tar.zst](https://drive.google.com/file/d/1LSMjahT9vgPb4S7TZ_TPzmXDtGsKgGzY/view?usp=drivesdk).
+
+- Size: 362,580 bytes; Drive size and MD5 readback match local bytes.
+- SHA-256: `f6e8dff4f69802effc581e8d105538dfce592ff2715952e8563249b7e876b045`.
+- All 1,208 archive file hashes verified against its inventory, including failed runs and source snapshots.
+- All eight original image hashes rechecked unchanged. Original firmware images, emulator working copies and private SDK material are excluded from Git and this follow-up archive; earlier archives retain their referenced evidence.
