@@ -3,13 +3,14 @@
 #include "factory_sport_readings.hpp"
 #include "hud_core.hpp"
 #include "tach_bitmap.hpp"
+#include "v2_shift_menu.hpp"
 #include <fstream>
 #include <cstdio>
 #include <cstring>
 #include <cassert>
 int main(int argc,char** argv){
  if(argc!=2)return 2;
- supra::FactorySportReadout readout;
+ supra::FactorySportReadout readout;supra::V2ShiftMenu menu;
  nbt::most::View m;std::memset(&m,0,sizeof(m));
  m.varTag=2;m.src=0x5000;m.dst=0x205e;m.fblock=5;m.op=12;
  unsigned char units[12]={0},scale[8]={4,5,0,0,0,0,0,0},values[2]={80,84};
@@ -33,7 +34,10 @@ int main(int argc,char** argv){
   in.rpm.valid=true;in.rpm.value=i<60?1500+i*90:6700;in.rpm.at=renderTime;
   supra::HudCore core(c);supra::Frame f=core.update(in,renderTime).frame;
   supra::V2WideOptions o;o.nowMs=renderTime;o.simulated=true;o.performanceValidated=true;
-  o.shiftMode=i<70?supra::V2WideOptions::Steady:supra::V2WideOptions::Flash;o.menu=i==60||i==70;
+  if(i==60||i==70)assert(menu.open(renderTime,true,true));
+  if(i==70)assert(menu.rotate(1,renderTime,true,true));
+  if(i==61||i==71)assert(menu.confirm(renderTime,true,true));
+  menu.tick(renderTime,true,true);menu.apply(o);
   // Only the selected factory hp and ft-lb enums match this renderer's labels.
   o.horsepower.valid=r.powerValid&&r.powerUnit==2;o.horsepower.value=r.power;o.horsepower.at=r.at;
   o.torqueLbFt.valid=r.torqueValid&&r.torqueUnit==2;o.torqueLbFt.value=r.torque;o.torqueLbFt.at=r.at;

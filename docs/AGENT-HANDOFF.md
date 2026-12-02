@@ -1,3 +1,5 @@
+> Latest: transport-independent shift menu state machine implemented and exercised by factory-format demo;85 bitmaps identical to receiver-tested wave sequence, sanitizer state tests pass. Reference CCS controller decoder exists but observe-only events also reach factory HMI; no car input binding/focus proof. Local saved settings remain available; wave kit unchanged. Owner ENET availability question remains unanswered.
+
 > Latest: actual wave worker stale-input paired008 test passes634 ACKs, isolated408px HP/TQ expiry,216px flash, six exact cleanup comparisons and unchanged firmware. Test uses --sport --expire-sport; steady analysis separates observed frame11 transition from settled frames15–35. Wave car kit hashes reverified. Asked owner about next parked ENET test; no reply yet, no car contact.
 
 > Latest owner change: rising-wave tach implemented and visibly verified in paired008;362 ACKs/exact cleanup/unchanged firmware. Native callback regression found/fixed acceptance before subscription. New audited QNX kit outputs/v2-wave-car-kit-2026-12-01 supersedes prior visual candidate. V1 unchanged. Live availability/boost/on-car menu controls remain incomplete.
