@@ -98,7 +98,7 @@ def execute(a):
     # Hooks already installed by V1 fall back to this same direct handoff socket
     # while their broker is absent. Archive only the known inactive journal.
     run('if [ -e '+STATE+'/active.jsonl ]; then [ -f '+STATE+'/active.jsonl ] && [ ! -L '+STATE+'/active.jsonl ] && mv '+STATE+'/active.jsonl '+q(s['remote']+'/prior-%02d.jsonl'%attempt)+'; fi')
-    opt='--parked-v2-boost-candidate' if a.phase=='draw-boost' else ('--parked-v2-wide-guidance-stopped' if a.wide else '--parked-v2-guidance-stopped')
+    opt='--parked-v2-wide-sport-candidate' if getattr(a,'sport',False) else '--parked-v2-boost-candidate' if a.phase=='draw-boost' else ('--parked-v2-wide-guidance-stopped' if a.wide else '--parked-v2-guidance-stopped')
     cmd='export SUPRA_V2_SHIFT_MODE='+q(a.shift_mode)+'; unset SUPRA_HUD_BROKER_SOCKET SUPRA_HUD_HEARTBEAT; export SUPRA_HUD_DISABLE_FILE='+ROOT+'/disabled; '+exe+' '+opt+' '+q(s['remote']+'/supra-profile.bin')+' 160.48.199.119 160.48.199.16 160.48.199.96 vlan73 '+str(a.seconds)+' '+STATE+'/active.jsonl'
     s['recovery_required']=True;save()
     v=run(cmd,allow_failure=True,timeout=a.seconds+60);(a.output/('worker-%02d.json'%attempt)).write_bytes(v.stdout)
@@ -129,8 +129,12 @@ if __name__=='__main__':
  p.add_argument('--seconds',type=int,choices=range(1,121),default=30)
  p.add_argument('--head',default='169.254.199.119')
  for n in ['guidance-stopped','visual-cleanup-confirmed','candidate-boost-confirmed','v1-visible']:p.add_argument('--'+n,action='store_true')
- p.add_argument('--wide',action='store_true');p.add_argument('--shift-mode',choices=('steady','flash'),default='steady');p.add_argument('--settings',type=Path)
+ p.add_argument('--sport',action='store_true');p.add_argument('--wide',action='store_true');p.add_argument('--shift-mode',choices=('steady','flash'),default='steady');p.add_argument('--settings',type=Path)
  a=p.parse_args()
+ if a.sport:
+  a.wide=True
+  if a.phase not in ('draw','yield'):p.error('Sport candidate applies only to draw/yield phases')
+  if a.seconds>30:p.error('Sport candidate stays limited to 30 seconds')
  if a.settings:
   settings=json.loads(a.settings.read_text())
   if settings.get('schema')!=1 or settings.get('layout')!='wide' or settings.get('shift_mode') not in ('steady','flash'):p.error('Invalid V2 settings')

@@ -8,6 +8,16 @@ static uint64_t initial=0;
 static uint64_t ms(){timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return uint64_t(t.tv_sec)*1000+t.tv_nsec/1000000;}
 bool startFactoryRpm(){initial=ms();return !getenv("SUPRA_TEST_FEED_UNAVAILABLE");}
 bool startFactorySport(){return startFactoryRpm();}
-FactorySportReadings latestFactorySport(){FactorySportReadings r;r.at=ms();r.power=403.2;r.torque=320;r.powerUnit=r.torqueUnit=2;r.powerValid=r.torqueValid=true;if(getenv("SUPRA_TEST_SPORT_STALE")&&ms()-initial>400)r.powerValid=r.torqueValid=false;return r;}
+FactorySportReadings latestFactorySport(){
+ static FactorySportReadout feed;const uint64_t t=ms();
+ nbt::most::View m;std::memset(&m,0,sizeof(m));m.varTag=2;m.src=0x5000;m.dst=0x205e;m.fblock=5;m.op=12;
+ unsigned char units[12]={0},scale[8]={4,5,0,0,0,0,0,0},values[2]={80,84};units[9]=units[10]=2;
+ if(!(getenv("SUPRA_TEST_SPORT_STALE")&&t-initial>400)){
+  m.fkt=0xc1f;m.data=units;m.len=12;feed.consume(m,0x205e,t);
+  m.fkt=0xc7a;m.data=scale;m.len=8;feed.consume(m,0x205e,t);
+  m.fkt=0xc7b;m.data=values;m.len=2;feed.consume(m,0x205e,t);
+ }
+ return feed.readings(t);
+}
 Sample latestFactoryRpm(){Sample s;s.valid=true;s.value=6500;s.at=ms()/100*100;if(getenv("SUPRA_TEST_FEED_STALE")&&ms()-initial>400)s.at=initial;return s;}
 }

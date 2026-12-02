@@ -13,6 +13,9 @@ for display in ('hud','cluster'):
   count=int(np.any(base!=after,axis=2).sum());result['cleanup'][name+'-'+display]=count;assert count==0
 for mode in ('steady','flash'):
  rows=[json.loads(l) for l in (n/(mode+'.jsonl')).read_text().splitlines()]
+ if r.get('sport'):
+  performance=[row for row in rows if row.get('factory_sport')]
+  assert performance and all(v['power_valid'] and v['torque_valid'] and v['power']==403.2 and v['torque']==320 for v in performance)
  samples=[row['sample_ms'] for row in rows if 'sample_ms' in row]
  gaps=[b-a for a,b in zip(samples,samples[1:])];assert gaps and min(gaps)>=100 and max(gaps)<=200,gaps
  images=[]

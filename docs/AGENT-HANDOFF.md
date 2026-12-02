@@ -1,3 +1,5 @@
+> Latest: actual sport C++ worker passes paired008634-transaction replay,49 samples/mode,100ms median/200ms max gap,216px isolated flash and six zero-pixel cleanup comparisons; firmware unchanged. Prepared outputs/v2-sport-car-kit-2026-12-01 with pinned V1, explicit --sport runner and V2-SPORT-CAR-TEST.md. Actual DSI/car availability remains unverified; boost and on-car menu controls remain incomplete.
+
 > Latest: explicit30-second native sport worker mode implemented; default V1 sends no added requests. Poll-loop recording test and four sport cleanup/readout cases pass; QNX ARM builds/static audit pass. Next: actual C++ sport worker through paired008 (host fixture saved at outputs/v2-sport-worker-build-2026-12-01/worker-host-fixtures), then bounded read-only car availability validation. No car contact.
 
 > Latest: factory-format synthetic C1F/C7A/C7B messages now pass through parsers/readout/renderer into paired008.85 frames,362 ACKs, visible HP/TQ and stale dashes, exact two-display cleanup and unchanged firmware. Next: optional native performance acquisition and worker integration; current live worker still RPM-only. See V2-PERFORMANCE-WIDE.md.

@@ -42,6 +42,13 @@ class V2Preparation(unittest.TestCase):
   for phase in runner.PHASES:
    p=subprocess.run([sys.executable,str(tool),phase],capture_output=True,text=True,check=True)
    data=json.loads(p.stdout);self.assertFalse(data['network']);self.assertFalse(data['installed_files_changed'])
+ def test_sport_plan_and_bounds_before_io(self):
+  tool=Path(runner.__file__)
+  valid=subprocess.run([sys.executable,str(tool),'draw','--sport','--seconds','30'],capture_output=True,text=True)
+  self.assertEqual(valid.returncode,0);self.assertFalse(json.loads(valid.stdout)['network'])
+  for args in [('draw','--seconds','31'),('draw-boost',),('probe-boost',)]:
+   bad=subprocess.run([sys.executable,str(tool),*args,'--sport','--execute'],capture_output=True,text=True)
+   self.assertNotEqual(bad.returncode,0)
  def test_missing_current_confirmation_stops_before_target_command(self):
   with tempfile.TemporaryDirectory() as d:
    root=Path(d);old,digest,binary,audit=self.fixture(root)
