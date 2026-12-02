@@ -1,3 +1,5 @@
+> Latest controlled result: [32 distinct full-area updates and exact cleanup now pass](HUD-DOUBLE-BUFFER-2026-12-02.md). The one-frame/timeout results below remain historical failures of their specific paths. A stock external binding is still unproved.
+
 # TestBmp runtime updates and external delivery boundary — 2 December 2026
 
 ## What is proved
