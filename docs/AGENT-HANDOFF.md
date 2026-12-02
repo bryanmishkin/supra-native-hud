@@ -1,3 +1,5 @@
+> Latest: factory-format synthetic C1F/C7A/C7B messages now pass through parsers/readout/renderer into paired008.85 frames,362 ACKs, visible HP/TQ and stale dashes, exact two-display cleanup and unchanged firmware. Next: optional native performance acquisition and worker integration; current live worker still RPM-only. See V2-PERFORMANCE-WIDE.md.
+
 > Latest: factory readout aggregator implemented, with25,856 scale/percentage combinations and transition/freshness checks passing sanitizers. Next: factory-format replay through aggregator/renderer into paired008; live worker remains RPM-only. See V2-TORQUE-SOURCE.md.
 
 > Latest: native C1F unit Status decoder passes3,084 new cases; strict C++ unit parser passes sanitizers. Power/torque units are bytes9/10. Next: consistent fresh percentage × scale composition, then worker replay. V1 and receiver unchanged. See V2-TORQUE-SOURCE.md.

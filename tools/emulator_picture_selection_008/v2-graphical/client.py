@@ -36,7 +36,9 @@ sys.path.insert(0,str(root/'work/supra-native-hud/tools'))
 from ric_resource import encode_bitmap_body
 from ric_rle32 import encode_bgra
 cases=[];attempted=set();errors=[];graph=False
-subprocess.run([str(root/'work/supra-native-hud/build/v2-perf-demo'),str(evidence)],check=True)
+factory_fixture=os.environ.get('HUD_FACTORY_SPORT_FIXTURE')=='1'
+demo='v2-factory-sport-demo' if factory_fixture else 'v2-perf-demo'
+subprocess.run([str(root/'work/supra-native-hud/build'/demo),str(evidence)],check=True)
 profile=(root/'outputs/hud-receiver-inputs-2026-11-19/supra-profile.bin').read_bytes()
 assert hashlib.sha256(profile).hexdigest()=='f621e800338a3225f9fecf20f98b6938034aafb4f6bebb208e1ea156b89f4791'
 setup_n,clear_n=struct.unpack_from('>HH',profile,4);at=8;commands=[]
@@ -75,7 +77,7 @@ try:
   label=f'v2-{index:02d}-{rpm}'
   if index in (0,1,30,59,60,69,70,71,72,75,84):
    time.sleep(1);snap(label)
-  cases.append(dict(label=label,rpm=rpm,width=230,height=36,synthetic=True,live_boost=False,update_ms=elapsed*1000,pixel_sha256=hashlib.sha256(pixels).hexdigest()))
+  cases.append(dict(label=label,rpm=rpm,width=230,height=36,synthetic=True,factory_format_fixture=factory_fixture,live_boost=False,update_ms=elapsed*1000,pixel_sha256=hashlib.sha256(pixels).hexdigest()))
 
 finally:
  if graph:
@@ -90,5 +92,5 @@ finally:
     assert call(2,check(rid))==b'\0'
    except Exception as e:errors.append(repr(e))
  time.sleep(15);snap('cleared');sock.close()
- (evidence/'graphical-report.json').write_text(json.dumps(dict(transactions=rows,cases=cases,cleanup_errors=errors,scope='Graphical V2 at230x36 via normal external Guidance input. Synthetic RPM/boost/HP/torque, menu and single shift light. Factory profile setup/withdrawal, owned slots8/9. No vehicle, V1 or firmware changes.'),indent=2))
+ (evidence/'graphical-report.json').write_text(json.dumps(dict(transactions=rows,cases=cases,cleanup_errors=errors,scope=('Factory-format synthetic sport messages through C++ decoding/composition/rendering; RPM fixture, unavailable boost. ' if factory_fixture else 'Synthetic direct performance values. ')+'Graphical V2 at230x36 via normal external Guidance input; menu and single shift light. Factory profile setup/withdrawal, owned slots8/9. No vehicle, V1 or firmware changes.'),indent=2))
 assert not errors,errors

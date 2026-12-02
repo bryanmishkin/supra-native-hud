@@ -1,7 +1,7 @@
 from pathlib import Path
 import os,sys,subprocess,time,json,socket,threading,shutil,signal
 import argparse
-ap=argparse.ArgumentParser();ap.add_argument('--workspace',type=Path,required=True);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--cancel-after-frame',type=int,choices=range(85));a=ap.parse_args()
+ap=argparse.ArgumentParser();ap.add_argument('--workspace',type=Path,required=True);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--factory-sport-fixture',action='store_true');ap.add_argument('--cancel-after-frame',type=int,choices=range(85));a=ap.parse_args()
 root=a.workspace.resolve();out=a.output.resolve();out.mkdir(parents=True,exist_ok=False);work=root/'outputs/hud-full-emulator-008'
 source=Path(__file__).resolve().parent
 import hashlib
@@ -29,7 +29,7 @@ def feed():
 def shot(name):
  for display in ('hud','cluster'):shutil.copyfile(work/f'supra-mid/out/{display}.png',out/f'{name}-{display}.png')
 def client(label):
- p=out/label;p.mkdir(exist_ok=True);e=dict(env,HUD_REPLAY_EVIDENCE=str(p),HUD_WORKSPACE=str(root))
+ p=out/label;p.mkdir(exist_ok=True);e=dict(env,HUD_REPLAY_EVIDENCE=str(p),HUD_WORKSPACE=str(root),HUD_FACTORY_SPORT_FIXTURE='1' if a.factory_sport_fixture else '0')
  with (p/'client.log').open('w') as f:
   process=subprocess.Popen([sys.executable,str(source/'client.py')],env=e,stdout=f,stderr=f)
   cancelled=False;deadline=time.monotonic()+100

@@ -78,3 +78,14 @@ The C++ synthetic generator was rebuilt with warnings as errors and the bitmap t
 ![Actual receiver emulator output; simulated telemetry](design/v2-performance-emulator.png)
 
 Private evidence: `outputs/v2-performance-requested-preview-2026-12-01`. This screenshot shows the230×36 bitmap destination, not the full408×132 diagnostic area. Live performance telemetry integration remains incomplete.
+
+## Factory-format input replay to receiver output
+
+The separate `v2_factory_sport_demo.cpp` fixture now supplies synthetic C1F/C7A/C7B messages to the production parsers/readout aggregator before rendering. It does not directly assign HP/torque constants to the renderer: scale codes4/5 and percentages80/84 produce320 ft-lb and403.2 factory hp. RPM is synthetic and boost remains unavailable. A final frame expires performance inputs, producing dashes. Only matching unit enums are passed to the fixed HP/TQ labels.
+
+![Factory-format fixture output in receiver](design/v2-factory-sport-active.png)
+![Expired performance readings](design/v2-factory-sport-stale.png)
+
+The generator builds with warnings-as-errors and ASan/UBSan;85 frames pass its assertions. Paired008 accepts362 external bitmap transactions; update timing median9.99 ms/p9512.92 ms/max26.00 ms. Normal cleanup changes zero pixels in either display; seven checked firmware images match. This is synthetic input through real decoding/composition/rendering and external receiver selection, not captured vehicle telemetry, native DSI acquisition, or a QNX worker installation. V1 is unchanged.
+
+Reproduce by building `tools/v2_factory_sport_demo.cpp` with `src/hud_core.cpp`, `src/tach_bitmap.cpp`, include paths `src` and `vendor/nbt/src`, output `build/v2-factory-sport-demo`. Add `--factory-sport-fixture` to the documented v2-graphical runner; use the same analyzer. Private evidence: `outputs/v2-factory-sport-render-2026-12-01`, including `normal/factory-readings.csv`.
