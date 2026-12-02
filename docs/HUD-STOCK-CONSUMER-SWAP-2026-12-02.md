@@ -55,3 +55,7 @@ All85 uploads complete. Eleven sampled displayed frames match the corresponding 
 The combined evidence establishes two real stock replacement paths: fixed-name full-area TestBmp selection and numeric custom-image Guidance reference replacement. It does not establish a bridge between their resource namespaces. Named composite admission and consumer reconstruction remain concrete follow-up work; no firmware-modification necessity or exhausted-all-routes claim follows.
 
 Reproduce D by setting `STOCK_SWAP_GUIDANCE=1` on the runner invocation. The analysis verifies sampled uploaded pixels as well as cleanup. C intentionally fails its visible-change assertion; its analysis preserves that failure.
+
+## Verified backup
+
+Implementation commit: `e600e87` on `v2-ux`. Private evidence: [Drive archive](https://drive.google.com/file/d/1BLffFrqJuidHyqUcrtMLkYkPkId1qJT4/view?usp=drivesdk),544082 bytes,MD5 `c376e7c25136f8b39261751c67c95b47`,SHA256 `d215d1c1aae7376132ace81278d7166fd487938f126fffd81e611d0d61de6145`. All1249 archive entries verified against their SHA256 inventory. Drive size/MD5 readback matches and permissions list only the owner. Eight protected original files remain unchanged. Firmware binaries and emulator working copies are excluded.
