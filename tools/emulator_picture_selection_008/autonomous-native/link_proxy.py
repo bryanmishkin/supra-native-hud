@@ -24,7 +24,7 @@ def main():
     wake_in=os.open(original+'.kw',os.O_RDWR|os.O_NONBLOCK)
     wake_out=os.open(proxy+'.kw',os.O_RDWR|os.O_NONBLOCK)
     select=selectors.DefaultSelector();select.register(wake_in,selectors.EVENT_READ)
-    count=0;pending=b'';errors=[];stop_requested=False
+    count=0;pending=b'';errors=[];stop_requested=False;drain_deadline=None;last_data=time.monotonic()
     def request_stop(signum,frame):
         nonlocal stop_requested
         stop_requested=True
@@ -32,11 +32,16 @@ def main():
     signal.signal(signal.SIGINT,request_stop)
     try:
         with input_path.open('rb',buffering=0) as source,Path(proxy+'.in').open('ab',buffering=0) as target:
-            while not stop_requested and not Path(proxy+'.stop').exists():
+            while True:
                 try:os.kill(a.parent,0)
-                except ProcessLookupError:break
+                except ProcessLookupError:stop_requested=True
+                if Path(proxy+'.stop').exists():stop_requested=True
+                if stop_requested and drain_deadline is None:
+                    last_data=time.monotonic()
+                    drain_deadline=last_data+.25
                 data=source.read(65536)
                 if data:
+                    last_data=time.monotonic()
                     pending+=data
                     while b'\n' in pending:
                         raw,pending=pending.split(b'\n',1)
@@ -49,6 +54,7 @@ def main():
                     try:os.write(wake_out,b'p')
                     except BlockingIOError:pass
                 else:
+                    if drain_deadline is not None and (time.monotonic()>=drain_deadline or time.monotonic()-last_data>=.05):break
                     for _,_ in select.select(.001):
                         try:
                             while os.read(wake_in,4096):pass

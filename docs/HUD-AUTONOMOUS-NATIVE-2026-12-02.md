@@ -126,3 +126,16 @@ Source checkpoint: `89d7388`. Four independently readable archives contain all40
 | [Drive part 4](https://drive.google.com/file/d/1_IGeleEdK6ww8nNoAg0jspzP7ib-uwtF/view) | 61,657,464 | `bdbf78497e885372e11482b4eabd34df3c99f1ed524e62cb4563da946efe8ef1` |
 
 Drive metadata confirms each size and owner-only access. Combined local archive:342,385,762 bytes, SHA-256 `662ef688262f03ba4d433e922e3cca6864b5b611c7a949bdd711167f98acf837`. Later transport follow-up evidence is separate.
+
+
+## Active refuel-warning preemption and transport follow-up
+
+The isolated N component now encounters a new factory warning after custom rendering is established. The test substitutes one previously captured refuel NEW record into the emulated interprocessor SPI input. This is an emulator stimulus, not a head-unit binding interface or a deployable upload service. Actual input/output byte audits verify the replacement and checksums; unrelated traffic is retained. Native registration maps reason 4 to NEW, 5 to Repeat and 6 to P1Roll. The earlier reason-5 replay reached the receiver cache but did not request a new HUD warning; that negative result is retained.
+
+In `v3-cc-proxy-refuel-preempt-2026-12-02`, three exact custom captures precede arming. The new warning pauses the component at frame 305 in 13 native snapshots. Of 53 interior warning captures, 52 HUD images and all 53 cluster images match the factory-only comparison. One onset HUD image still contains custom content (10,109 differing pixels). After withdrawal, one transition capture precedes 99 exact custom captures. STOP balances two allocations/two frees, leaves private ownership and GPU holds at zero, and both final displays exactly match the factory-only final displays.
+
+**The strict result is false.** The onset mismatch remains unresolved; asynchronous screenshot export is a possible explanation, not a demonstrated one. The factory comparison proxy also omitted a final 16-byte idle line at shutdown. A bounded shutdown drain was subsequently added and a host-only delayed-tail test passes; this does not retroactively repair the paired run. No claim of universal warning priority or vehicle readiness follows.
+
+Evidence: `outputs/v3-cc-proxy-refuel-preempt-2026-12-02/scene/independent-preemption-analysis.json`, paired `v3-cc-proxy-refuel-factory-2026-12-02`, and `outputs/v3-cc-transform-recovery-2026-12-02/native-cc-event-map.json`. Earlier passthrough, strict-transformer and reason-5 recovery runs are retained alongside the successful NEW stimulus. Source/config hashes are archived with the later emulator launches.
+
+The deployment gate remains unchanged: demonstrate an admitted non-flashing consumer binding or legitimate volatile application loader, then qualify warning onset, navigation/radio coexistence, failure recovery and cleanup. Internal named-image helpers, OS resource registration and linked boot initializers are not substitutes for that admission contract. Physical receiver firmware and installed V1/V2 were not changed.

@@ -20,7 +20,7 @@ def audit(run):
     receipt=json.loads(report_path.read_text()) if report_path.exists() else dict(errors=None,pending_bytes=None,transform=None)
     a=original.read_text().splitlines(True);b=proxy.read_text().splitlines(True)
     changed=[i for i,(x,y) in enumerate(zip(a,b)) if x!=y]
-    result=dict(archived_source_hash_verification=provenance,original_lines=len(a),proxy_lines=len(b),equal_line_count=len(a)==len(b),changed_lines_one_based=[i+1 for i in changed],proxy_completion_report_available=report_path.exists(),proxy_errors=receipt['errors'],pending_bytes=receipt['pending_bytes'],mode='passthrough' if (config.get('passthrough') or not config.get('enabled',True)) else 'captured-record-substitution',scope='Isolated emulated SPI peripheral mediation; not HU external admission or vehicle deployment')
+    result=dict(archived_source_hash_verification=provenance,original_lines=len(a),proxy_lines=len(b),equal_line_count=len(a)==len(b),unforwarded_source_tail=a[len(b):],unexpected_proxy_tail=b[len(a):],changed_lines_one_based=[i+1 for i in changed],proxy_completion_report_available=report_path.exists(),proxy_errors=receipt['errors'],pending_bytes=receipt['pending_bytes'],mode='passthrough' if (config.get('passthrough') or not config.get('enabled',True)) else 'captured-record-substitution',scope='Isolated emulated SPI peripheral mediation; not HU external admission or vehicle deployment')
     if (config.get('passthrough') or not config.get('enabled',True)):
         result['verified']=original.read_bytes()==proxy.read_bytes() and receipt['errors'] in (None, [])
         return result
