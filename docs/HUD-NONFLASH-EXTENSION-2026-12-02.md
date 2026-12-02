@@ -253,3 +253,117 @@ These are bounded negative admission results alongside positive native rendering
 ## Saved evidence
 
 Source commit `42a28a5` is pushed to `v2-ux`. [Drive binding/onset evidence](https://drive.google.com/file/d/14QUFcePs1oNJWbtmXlzzeYzKiL0Z7Cu9/view) contains4,365 files: native reports, source, three new emulator scenes, raw state and visibility captures, transport streams and patch receipts. Compressed size10,136,395bytes; SHA256 `38bd1ed289a19263621701adf25a6e24c775fefcc55163e7867f6dd32cd62db6`. Zstandard integrity passed; Drive metadata matches size and reports owner-only permissions. Eight original image hashes were independently rechecked unchanged during packaging. Complete duplicate emulator images are omitted; exact original hashes and patch manifests are retained.
+
+### Full native typed-path-to-reload execution and slot+dc correction
+
+Further native tracing corrects an overly narrow description above: slot+0xdc
+is **not simply a getter for a provider-owned stored value**. Its actual target
+is `0x2e47a0`, which parses a path and resolves the special three-component
+`/Theme:.../ThemeEntryCollection:.../ThemeEntry:...` case. Other paths return the
+original input pointer. Type codes are Bitmap=7, Theme=0x1900,
+ThemeEntryCollection=0x1921, ThemeEntry=0x1901. A scene property can therefore
+supply `/Bitmap:<name>` directly; it need not first create a theme entry.
+
+`verify_typed_asset_path.py` executes the actual parser, resolver, and cleanup
+for a plain name, a typed Bitmap name, a Theme path against an empty registered
+resource manager, and a numeric-looking Bitmap name. The numeric-looking input
+remains the string name `16777224`; this does not translate it to a RIC ID.
+All four cases pass, with exact parsed component/type reports.
+
+More substantially, `verify_typed_reload_dispatch.py` executes **the full native
+`0x302ed8` typed loader**, rather than intercepting it or invoking the reload
+constructor directly. `/Bitmap:<our custom name>` passes through the actual
+provider slot+0xdc and slot+0x17c paths, constructs its wrapper and owned reload
+entry, and uses the actual provider queue. The same pending → native package
+registration → queue tick → exact 408×132 pixels at binding boundary → detach
+and empty queue sequence passes. No synthetic callback or replacement for the
+typed loader, resolver, factory, constructor, or queue is used. Final GPU binding
+remains intercepted; initialization uses local fixture provider/manager state.
+
+The unresolved external boundary is now more precise: an admitted interface
+must deliver the typed property name to a target consumer **and** make its named
+package available (or otherwise supply that provider's resource). Direct native
+local execution proves these pieces compose inside the receiver; it does not
+establish their wire/service admission. Replacing the package after completed
+binding still does not requeue the local completed entry in this bounded fixture.
+No claim about absent scene observers or automatic repeated redraws follows.
+
+### Composite metadata dispatch and serialized alias source
+
+The generic caller of the MaskImage adapter is now identified and exercised.
+`Candera::CompositeNode` method `0x308e28` (actual vtable `0xac1800`, slot+0xbc)
+looks up a property alias in the map at node+0x1a8, obtains its target object and
+metadata descriptor, and calls descriptor vtable slot+0x24. For the MaskImage
+descriptor, this reaches `0x1ca4d6`.
+
+Descriptor initializer `0x1fd0e4` constructs the real static metadata object at
+`0x239e2f4`, installing vtable `0x54c5ac`. Class metadata builders call it at
+`0x1b8176` and `0x210f9c`. `verify_mask_metadata_dispatch.py` executes this actual
+initializer, native map insertion/lookup, composite dispatcher, and MaskImage
+adapter forwarding. The map contents are supplied local fixture state, and the
+typed-loader boundary deliberately returns failure. This establishes the
+indirect dispatch contract; it does not establish an external setter, arbitrary
+scene control, or successful rendering.
+
+The actual alias-registration routine `0x308d50` validates a target's class
+metadata and named property, then stores its descriptor with the target. Its
+bounded immediate-caller scan identifies `0x32f3bc` in composite resource
+loading. That loop consumes twelve-byte records from a parsed composite:
+count at object+0x1b8, data at+0x1c0; record fields provide alias, target name,
+and property name. It resolves the target through `0x309f2c` and then calls
+registration. The composite resource is obtained through provider slot+0x104
+at `0x32ee90`, after parsing an internal `Composite` path (type0x942), then
+converted at `0x3301e8`. This is a concrete named, serialized composite-resource
+source, not a demonstrated externally admitted model update.
+
+The dispatcher is virtual; a bounded immediate-call scan has no direct caller
+for `0x308e28`. Its existence does not prove that a receiver service exposes it.
+No admitted service→composite alias→MaskImage chain has been demonstrated. The
+remaining evidence would have to identify that virtual caller/ingress or an
+externally admitted serialized composite resource. We have not established
+that every possible virtual caller is absent.
+
+Clarification for all replacement experiments using the shared `Native` helper:
+its support hooks also suppress package notification routines `0x2eb3f4` and
+`0x2ec4f4`. Therefore “replacement did not requeue” is a result for that bounded
+fixture, not proof that actual notification/observer processing cannot requeue
+or refresh a scene. The follow-up notification experiment below records its current harness limit.
+
+
+### Serialized value caller verified
+
+A bounded ARM/Thumb scan for indirect slot+0xbc calls found a concrete caller
+at `0x32f880..0x32f898` in the composite loader. The loader obtains a value
+through its resource cursor helpers, advances past its two-byte prefix, and
+calls the composite object's slot+0xbc with the resolved alias and value.
+The metadata fixture now executes this exact dispatch segment using the real
+CompositeNode vtable. It reaches the actual alias map, descriptor and MaskImage
+adapter with the expected typed name. Parsed record registers remain fixture
+inputs, and the typed loader returns modeled failure in this particular test.
+This is a native caller proof, not full serialized-composite parsing or an
+externally admitted update. The separate typed-loader fixture tests decoding.
+
+The concrete admission requirement is now a writable named composite/package
+source plus a lifecycle operation that reloads the existing consumer. A compiled
+composite property can supply the name; a named bitmap package can supply its
+pixels. Neither observation demonstrates an external service accepting those
+resources or continuous updates on a stock receiver.
+
+### Native notification and graphics harness limits
+
+Two additional experiments were retained privately under
+`outputs/v3-named-external-followup-2026-12-02`:
+
+- Removing the GPU binder interception reaches graphics routine `0x35192` and
+  an invalid VFP instruction at `0x35196` before any completed binding. This
+  fixture has no initialized graphics context. Zero repeated frames passed.
+- Allowing actual package notifications, enabling VFP and initializing the
+  default provider executes `0x2eb3f4`. The subsequent queue call reaches GHS
+  exception runtime `0x39d9f0` and an unmapped read at `0x88`, with missing
+  native TLS context. Registration completed; observer-driven refresh did not.
+
+These are harness failures, not evidence that the receiver cannot refresh.
+They must not be substituted for a successful external-delivery test. The
+package-population experiment is documented separately in
+[HUD-PACKAGE-POPULATION-2026-12-02.md](HUD-PACKAGE-POPULATION-2026-12-02.md).
+Original firmware, installed V1/V2 and the physical receiver were untouched.
