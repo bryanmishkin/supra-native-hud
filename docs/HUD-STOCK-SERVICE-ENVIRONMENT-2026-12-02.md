@@ -39,3 +39,9 @@ A second fresh boot, after the native registry initializer was traced, used the 
 | KombiInterface_2 `b011` | 1 | 2.0 |
 
 These match the native platform-2 registration branch, independently of its synthetic object fixture. No separate DXS or named-package service appears in this counted registry. This does not exclude another IPC mechanism or unexamined methods within an existing service. Both final displays are pixel-exact to baseline. Evidence: `outputs/v3-stock-service-registry-2026-12-02`; reproduce by setting `OBSERVE_SERVICE_REGISTRY=1` on the isolated runner.
+
+## Verified backup
+
+Source commit: `ce28c51fd3d8eca13d041c4a8f315f8a373a64bf`.
+
+The [private Drive archive](https://drive.google.com/file/d/1SA5tQn4RwEqMAtrkWL1nUqCgpud_1h6h/view) contains 85 individually verified files, including the new paired-emulator evidence. Archive size: 142593 bytes. SHA-256: `42370aff3886a86730a4ddb2a6dd7d3b14643ce8a4347e8de78b55bc80f1e806`. Drive size and MD5 match the local archive; permission metadata lists only the owner. Eight protected original hashes remain unchanged. Firmware images and the extracted head-unit shared library are excluded from this archive.
