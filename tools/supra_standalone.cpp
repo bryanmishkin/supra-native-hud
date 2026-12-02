@@ -243,7 +243,9 @@ static int workerMain(int argc,char** argv){
   printf("{\"boost_probe_completed\":true,\"valid_pairs\":%u,\"hud_writes\":0,\"conversion_validated\":false}\n",valid);return valid==40?0:2;
  }
 
- bool combined=argc==9&&!strcmp(argv[1],"--parked-v2-wide-combined-candidate");
+ bool v2Continuous=argc==9&&!strcmp(argv[1],"--continuous-v2-wide-combined");
+ if(v2Continuous&&(!getenv("SUPRA_HUD_BROKER_SOCKET")||!getenv("SUPRA_HUD_HEARTBEAT")))return 64;
+ bool combined=v2Continuous||(argc==9&&!strcmp(argv[1],"--parked-v2-wide-combined-candidate"));
  bool sport=combined||(argc==9&&!strcmp(argv[1],"--parked-v2-wide-sport-candidate"));
 #ifndef SUPRA_FACTORY_RPM
  if(sport)return 64;
@@ -252,7 +254,7 @@ static int workerMain(int argc,char** argv){
  bool v2=wide||(argc==9&&(!strcmp(argv[1],"--parked-v2-guidance-stopped")||!strcmp(argv[1],"--parked-v2-boost-candidate")));
  const char* shiftMode=getenv("SUPRA_V2_SHIFT_MODE");if(wide&&shiftMode&&strcmp(shiftMode,"steady")&&strcmp(shiftMode,"flash"))return 64;
  bool boostMode=v2&&!strcmp(argv[1],"--parked-v2-boost-candidate");
- bool continuous=argc==9&&!strcmp(argv[1],"--continuous-parked-guidance-stopped");
+ bool continuous=v2Continuous||(argc==9&&!strcmp(argv[1],"--continuous-parked-guidance-stopped"));
  if(argc!=9 || (!continuous && !v2 && strcmp(argv[1],"--parked-guidance-stopped"))){fprintf(stderr,"No connections made. Parked candidate only:\n%s --parked-guidance-stopped PROFILE LOCAL_IP GATEWAY_IP CLUSTER_IP MONITOR_INTERFACE SECONDS NEW_JOURNAL\nV2 layout: 1..120 seconds; explicit boost candidate: 1..30 seconds.\nNo autostart; navigation activity stops writes without canceling factory state.\n",argv[0]);return 64;}
  char* end=0;long seconds=strtol(argv[7],&end,10);if(!end||*end||(continuous?seconds!=0:(seconds<1||seconds>((v2&&!boostMode&&!sport)?120:30))))return 64;
  signal(SIGINT,stop);signal(SIGTERM,stop);signal(SIGPIPE,SIG_IGN);Ric ric;AsyncBoost asyncBoost;Profile profile;bool graph=false,owned[2]={false,false},clean=true;unsigned visible=0x01000009,frames=0;std::string reason="duration_complete";

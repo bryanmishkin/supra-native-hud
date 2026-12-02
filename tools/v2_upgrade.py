@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Existing reference-V1 upgrade. Default is an offline plan; never reboots.
+Stage and freeze are separate. Any interrupted switch stays disabled. Rollback
+accepts only the pinned V1/V2 bytes, never overwrites an unknown binary or fault.
+"""
+import argparse,hashlib,json,shlex,time,uuid
+from pathlib import Path
+from run_v1_validation import Remote
+from verify_current_v1_test_baseline import contract
+ROOT='/var/opt/supra-hud/v1';STATE='/tmp/supra-hud-v1'
+NAMES=('supra-resident-qnx','supra-standalone-parked-qnx')
+MARK=b'V2 upgrade transaction; startup inhibited\n'
+TOKENS={'enabled':b'SUPRA-PERSISTENT-1\n','armed':b'SUPRA-TRIAL-1\n','consumed':b'SUPRA-TRIAL-1\n'}
+def sha(b):return hashlib.sha256(b).hexdigest()
+def need(ok,why):
+ if not ok:raise ValueError(why)
+def load(kit):
+ m=json.loads((kit/'manifest.json').read_text());h,p=contract()
+ need(m['format']=='supra-v2-upgrade-1' and m['v1']==h and m['paths']==p,'Wrong V1 contract')
+ need(set(m['v2'])==set(NAMES),'Unexpected replacement inventory')
+ for version in ('v1','v2'):
+  for n,d in m[version].items():need(sha((kit/version/n).read_bytes())==d,'Package changed: '+n)
+ return m
+class Upgrade:
+ def __init__(self,backend,kit):
+  self.b=backend;self.kit=kit;self.m=load(kit);self.stage=ROOT+'/.v2-upgrade-'+sha((kit/'manifest.json').read_bytes())[:16]
+ def verify(self,version,mixed=False):
+  for n,d in self.m['v1'].items():
+   expected=self.m['v2'].get(n,d) if version=='v2' else d
+   allowed={d,self.m['v2'].get(n,d)} if mixed else {expected}
+   need(sha(self.b.read(self.m['paths'][n])) in allowed,'Installed bytes changed: '+n)
+ def disabled(self):need(self.b.read(ROOT+'/disabled')==MARK,'Not this transaction inhibition marker')
+ def stage_files(self):
+  self.verify('v1');need(not self.b.exists(ROOT+'/disabled'),'Existing fault/disable must be reviewed')
+  need(self.b.read(ROOT+'/enabled')==TOKENS['enabled'],'Current V1 is not persistently enabled')
+  self.b.mkdir(self.stage)
+  for version in ('v1','v2'):
+   self.b.mkdir(self.stage+'/'+version)
+   for n in NAMES:self.b.put(self.stage+'/'+version+'/'+n,(self.kit/version/n).read_bytes(),0o700)
+  self.b.put(self.stage+'/manifest.json',(self.kit/'manifest.json').read_bytes(),0o600)
+  self.b.sync()
+ def staged(self):
+  need(self.b.read(self.stage+'/manifest.json')==(self.kit/'manifest.json').read_bytes(),'Stage differs')
+  for v in ('v1','v2'):
+   for n in NAMES:need(sha(self.b.read(self.stage+'/'+v+'/'+n))==self.m[v][n],'Stage bytes differ')
+ def freeze(self):
+  self.staged();self.verify('v1',mixed=True)
+  need(not self.b.exists(ROOT+'/disabled'),'Existing fault/disable must be reviewed')
+  self.b.stop()
+  need(self.b.read(ROOT+'/last-resident.status')==b'STOPPED\ncleanup_proven=true\n','Clean stop not proven')
+  self.b.put(ROOT+'/disabled',MARK,0o600);self.b.sync()
+ def switch(self,version):
+  self.staged();self.disabled();self.verify('v1',mixed=True)
+  # Archive activation before switching; disabled always wins across power loss.
+  for name,token in TOKENS.items():
+   p=ROOT+'/'+name
+   if self.b.exists(p):
+    need(self.b.read(p)==token,'Unknown activation token')
+    dest=self.stage+'/saved-'+name
+    if not self.b.exists(dest):self.b.put(dest,token,0o600)
+    self.b.remove(p)
+  for n in NAMES:
+   desired=(self.kit/version/n).read_bytes();p=ROOT+'/'+n
+   if self.b.read(p)==desired:continue
+   temp=p+'.v2-new'
+   if self.b.exists(temp):need(self.b.read(temp)==desired,'Unknown partial staging file');self.b.remove(temp)
+   self.b.put(temp,desired,0o700);self.b.sync();self.b.replace(temp,p);self.b.sync()
+  self.verify(version)
+ def arm(self):
+  self.disabled();self.verify('v2')
+  need(not any(self.b.exists(ROOT+'/'+n) for n in TOKENS),'Activation already present')
+  # One-boot arm is durable before removing our exact marker, never a fault marker.
+  self.b.put(ROOT+'/armed',TOKENS['armed'],0o600);self.b.sync();self.disabled();self.b.remove(ROOT+'/disabled');self.b.sync()
+ def restore(self):
+  self.switch('v1');self.disabled()
+  need(self.b.read(self.stage+'/saved-enabled')==TOKENS['enabled'],'Prior V1 enable token missing')
+  self.b.put(ROOT+'/enabled',TOKENS['enabled'],0o600);self.b.sync();self.b.remove(ROOT+'/disabled');self.b.sync()
+ def collect(self):
+  self.verify('v2')
+  for name in ('acceptance.json','heartbeat','resident.status','worker.starts','worker.result','last-result','active.jsonl','previous.jsonl','active.jsonl.pressure.jsonl'):
+   path=STATE+'/'+name
+   if self.b.exists(path):self.b.read(path)
+ def preference(self,mode):
+  self.verify('v2');need(mode in ('steady','flash'),'Unknown shift mode')
+  path=ROOT+'/shift-mode';temp=path+'.v2-new'
+  if self.b.exists(path):need(self.b.read(path) in (b'steady\n',b'flash\n'),'Unknown preference contents')
+  need(not self.b.exists(temp),'Unresolved preference update')
+  self.b.put(temp,(mode+'\n').encode(),0o600);self.b.sync();self.b.replace(temp,path);self.b.sync()
+ def observe(self):
+  self.verify('v2')
+  e=json.loads(self.b.read(STATE+'/acceptance.json'))
+  need(e['worker_running'] and not e['quarantined'],'Worker is not healthy')
+  e['boot_token']=uuid.uuid4().hex
+  boot=STATE+'/v2-acceptance-token';boottemp=boot+'.new'
+  need(not self.b.exists(boottemp),'Unresolved boot observation')
+  self.b.put(boottemp,e['boot_token'].encode(),0o600);self.b.replace(boottemp,boot)
+  path=self.stage+'/acceptance-start.json';temp=path+'.new'
+  need(not self.b.exists(temp),'Unresolved acceptance snapshot')
+  self.b.put(temp,json.dumps(e).encode(),0o600);self.b.sync();self.b.replace(temp,path);self.b.sync()
+ def commit(self,observed):
+  self.verify('v2');need(observed,'Visual startup, radio/navigation return and clear verification required')
+  need(not self.b.exists(ROOT+'/disabled') and not self.b.exists(ROOT+'/armed'),'Fault or unconsumed trial')
+  need(self.b.read(ROOT+'/consumed')==TOKENS['consumed'],'No consumed one-boot trial')
+  e=json.loads(self.b.read(STATE+'/acceptance.json'))
+  need(not e['quarantined'] and e['worker_running'] and e['worker_starts']>=3 and e['clean_stops']>=2 and e['uptime_ms']>=300000,'Continuous acceptance incomplete')
+  for lane in ('navigation','radio'):need(e[lane+'_idle_commits']>=2 and e[lane+'_active_commits']>=1,'Missing factory return: '+lane)
+  start=json.loads(self.b.read(self.stage+'/acceptance-start.json'))
+  need(self.b.read(STATE+'/v2-acceptance-token')==start['boot_token'].encode(),'Boot changed since observation')
+  need(e['worker_starts']==start['worker_starts'] and e['uptime_ms']-start['uptime_ms']>=300000,'Five uninterrupted minutes after observation required')
+  first=self.b.read(STATE+'/heartbeat');self.b.wait();need(first!=self.b.read(STATE+'/heartbeat'),'Heartbeat stopped')
+  self.b.put(ROOT+'/enabled',TOKENS['enabled'],0o600);self.b.sync()
+class Target:
+ def __init__(self,remote,out):self.remote=remote;self.out=out;out.mkdir(parents=True,exist_ok=True);self.i=len(list(out.glob('*.stdout')))
+ def run(self,c,data=None):
+  r=self.remote.run(c,data);self.i+=1
+  (self.out/('%05d.stdout'%self.i)).write_bytes(r.stdout);(self.out/('%05d.stderr'%self.i)).write_bytes(r.stderr)
+  with (self.out/'commands.jsonl').open('a') as f:f.write(json.dumps({'command':c,'returncode':r.returncode})+'\n')
+  need(r.returncode==0,'Target command failed; retain evidence and inhibition');return r.stdout
+ def read(self,p):return self.run('cat '+shlex.quote(p))
+ def exists(self,p):return self.run('if [ -e '+shlex.quote(p)+' ]; then echo yes; else echo no; fi').strip()==b'yes'
+ def mkdir(self,p):self.run('umask 077; mkdir '+shlex.quote(p))
+ def put(self,p,data,mode):
+  self.run('set -C; umask 077; cat > '+shlex.quote(p),data)
+  need(self.read(p)==data,'Target write readback differs');self.run('chmod '+oct(mode)[2:]+' '+shlex.quote(p))
+ def replace(self,a,b):self.run('mv '+shlex.quote(a)+' '+shlex.quote(b))
+ def remove(self,p):self.run('rm '+shlex.quote(p))
+ def sync(self):self.run('sync')
+ def stop(self):
+  # Repeated freeze is permitted only with independently recorded clean stop.
+  if self.read(STATE+'/resident.status')!=b'STOPPED\n':need(self.run(ROOT+'/supra-resident-qnx --stop '+STATE)==b'CLEAN\n','Stop not acknowledged')
+  end=time.monotonic()+5
+  while time.monotonic()<end:
+   if self.read(STATE+'/resident.status')==b'STOPPED\n':return
+   time.sleep(.1)
+  raise ValueError('Resident did not finish stopping')
+ def wait(self):time.sleep(1.1)
+def main():
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('phase',choices=['stage','freeze','switch','arm','commit','rollback','collect','preference','observe']);p.add_argument('--execute',action='store_true');p.add_argument('--kit',type=Path);p.add_argument('--output',type=Path);p.add_argument('--ssh-socket',type=Path);p.add_argument('--head',default='169.254.199.119');p.add_argument('--visual-acceptance-complete',action='store_true');p.add_argument('--shift-mode',choices=['steady','flash']);a=p.parse_args()
+ if not a.execute:print('Offline plan: stage exact files; freeze cleanly; switch disabled; arm one boot; normal user restart; test radio/nav return and >=5min; commit. Rollback while inhibited restores exact current V1. No restart or connection performed.');return
+ need(all((a.kit,a.output,a.ssh_socket)),'Kit, evidence and verified SSH socket required')
+ load(a.kit)
+ b=Target(Remote(a.ssh_socket,a.head),a.output)
+ need(b'QNX hu-omap 6.5.0' in b.run('uname -a'),'Wrong target OS')
+ u=Upgrade(b,a.kit)
+ # /var release is on the existing writable data filesystem; no factory /opt edits.
+ if a.phase=='stage':u.stage_files()
+ elif a.phase=='freeze':u.freeze()
+ elif a.phase=='switch':u.switch('v2')
+ elif a.phase=='arm':u.arm()
+ elif a.phase=='rollback':u.restore()
+ elif a.phase=='collect':u.collect()
+ elif a.phase=='observe':u.observe()
+ elif a.phase=='preference':u.preference(a.shift_mode)
+ else:u.commit(a.visual_acceptance_complete)
+ print(json.dumps({'phase':a.phase,'completed':True,'kit_sha256':sha((a.kit/'manifest.json').read_bytes()),'restart_performed':False}))
+if __name__=='__main__':main()

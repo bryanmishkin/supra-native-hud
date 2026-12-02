@@ -8,7 +8,10 @@ class AsyncBoost {
   AsyncBoost& a=*(AsyncBoost*)ptr;BoostReader reader;Monitor pressureOnly;
   while(!a.stopping()){
    uint64_t started=now();BoostCandidate value;
-   try{value=reader.sample(a.local_.c_str(),a.gateway_.c_str(),pressureOnly,a.log_);}catch(...){value=BoostCandidate();}
+   try{
+    if(ftell(a.log_)>1048576){if(fflush(a.log_)||ftruncate(fileno(a.log_),0))fail("pressure journal rotation");rewind(a.log_);}
+    value=reader.sample(a.local_.c_str(),a.gateway_.c_str(),pressureOnly,a.log_);
+   }catch(...){value=BoostCandidate();}
    pthread_mutex_lock(&a.lock_);a.latest_=value;pthread_mutex_unlock(&a.lock_);
    while(!a.stopping()&&now()-started<100)usleep(5000);
   }

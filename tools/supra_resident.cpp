@@ -86,6 +86,9 @@ struct Resident {
   // Previous process must have exited; archive its latest bounded journal.
   if(!access((state+"/active.jsonl.handoff").c_str(),F_OK)){lease.fault("stale worker socket");return;}
   rename((state+"/active.jsonl").c_str(),(state+"/previous.jsonl").c_str());
+#ifdef SUPRA_V2_RESIDENT
+  rename((state+"/active.jsonl.pressure.jsonl").c_str(),(state+"/previous.jsonl.pressure.jsonl").c_str());
+#endif
   pid_t p=fork();if(p<0){lease.fault("worker fork");return;}
   if(!p){close(server);int result=open((state+"/worker.result").c_str(),O_WRONLY|O_CREAT|O_TRUNC,0600);int error=open((state+"/worker.stderr").c_str(),O_WRONLY|O_CREAT|O_TRUNC,0600);if(result<0||error<0)_exit(126);dup2(result,1);dup2(error,2);close(result);close(error);
    setenv("SUPRA_HUD_BROKER_SOCKET",socketPath.c_str(),1);setenv("SUPRA_HUD_HEARTBEAT",(state+"/heartbeat").c_str(),1);setenv("SUPRA_HUD_DISABLE_FILE",(root+"/disabled").c_str(),1);
@@ -95,7 +98,13 @@ struct Resident {
 #else
    const char* local="160.48.199.119";const char* gateway="160.48.199.16";const char* cluster="160.48.199.96";const char* iface="vlan73";
 #endif
-   execl(exe.c_str(),exe.c_str(),"--continuous-parked-guidance-stopped",profile.c_str(),local,gateway,cluster,iface,"0",journal.c_str(),(char*)0);_exit(127);
+#ifdef SUPRA_V2_RESIDENT
+   const char* workerMode="--continuous-v2-wide-combined";
+   setenv("SUPRA_V2_SHIFT_MODE_FILE",(root+"/shift-mode").c_str(),1);
+#else
+   const char* workerMode="--continuous-parked-guidance-stopped";
+#endif
+   execl(exe.c_str(),exe.c_str(),workerMode,profile.c_str(),local,gateway,cluster,iface,"0",journal.c_str(),(char*)0);_exit(127);
   }
   child=p;cleanAck=false;admitted=false;cleanupProven=false;started=now();++starts;char count[32];snprintf(count,sizeof(count),"%u\n",starts);saveText(state+"/worker.starts",count);
  }
