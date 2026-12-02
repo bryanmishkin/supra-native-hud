@@ -102,3 +102,7 @@ New authored tools are under `tools/v3_evidence_audit/`; supporting direct-branc
 - `outputs/v3-capture-gold-audit-2026-12-02/`
 
 Original firmware, copied historical research, installed software and vehicle state are preserved. Private binaries, PCAPs and OEM config contents are excluded from Git. Presence/indexing is never promoted to full semantic inspection, and no claim that every possible route is exhausted is made.
+
+## Verified saved evidence
+
+Source commit `80bf275e72b9ee41b26b196a801a58f0df2ae33e`. The [private Drive audit archive](https://drive.google.com/file/d/1PKj88ymv9dH_mVdTSgtSU1zHlOwQ9bC0/view) contains74 individually hash-verified files, including the new extracted HU members and native test evidence. Size3,682,675bytes; SHA256 `82445ba8178bfc18d02bfff7a997e75f970893e9f9b781b54b04dc6b2fa0fece`. Drive size/MD5 match the local archive; returned permissions list only the owner. Eight protected original receiver-image hashes remain unchanged. Authored source/reports are on GitHub; private extracted binaries/configs remain out of Git.
