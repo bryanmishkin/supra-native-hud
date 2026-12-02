@@ -51,3 +51,7 @@ The remaining unknown is an externally accessible producer of the named package/
 ## Evidence-gap and cross-firmware audit
 
 [Coverage matrix and exact conditional captures](V3-EVIDENCE-COVERAGE-AUDIT-2026-12-02.md) records inspected vs indexed vs unexamined evidence. Newly recovered default broker/QNET files do not require a car recapture. Their temporary-package service was traced to actual HU server/client and five client cases executed: registered process-group lifecycle, not image upload. Twelve004/008 runtime sections are identical; related BMW native binaries were not located. Gold Master701hashes pass; no ZIP-only PCAP found. No external full-area admission or new car readiness is claimed.
+
+## Three-track strategy after coverage audit
+
+[Strategy and evidence](V3-THREE-TRACK-STRATEGY-2026-12-02.md) remove TestBmp as a mandatory consumer. New paired Guidance + Popup composition renders externally supplied content but has the same extent as Popup alone; retained Guidance returns exactly and both displays clear. It does not create a larger union. Guidance methods 17–24 are validated but unimplemented in tested outer ingress. B00A/B011 expose existing vehicle/warning semantics, not new artwork admission. 0101 indirect callback reconciliation remains partial (37–61 unresolved), not eliminated. Missing G30/RR payload acquisition and V4 video coordination are documented separately; no full-area stock deployment is claimed.
