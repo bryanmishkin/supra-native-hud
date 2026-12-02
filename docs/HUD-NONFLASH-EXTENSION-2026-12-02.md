@@ -367,3 +367,15 @@ They must not be substituted for a successful external-delivery test. The
 package-population experiment is documented separately in
 [HUD-PACKAGE-POPULATION-2026-12-02.md](HUD-PACKAGE-POPULATION-2026-12-02.md).
 Original firmware, installed V1/V2 and the physical receiver were untouched.
+
+
+### Named-resource follow-up backup
+
+Source commit `f6f29d0` is pushed to `v2-ux`. The
+[Drive follow-up archive](https://drive.google.com/file/d/1OYXFMXWkTKn155ASA8JQYtwnThMBtKpf/view)
+contains 236 source/evidence files, including both failed harness experiments.
+Size 160,958 bytes; SHA256
+`291b5f069f589d6510db2be02b5b27e9d417d4157e333d1a279a14cdaf798a80`.
+Zstandard integrity passed, Drive size matches, and permissions show owner only.
+All eight original image hashes were rechecked unchanged. Prior full scene
+captures remain in the separate binding/onset archive linked above.
