@@ -1,3 +1,5 @@
+> 2 December controlled TestBmp experiment: custom A → B → A renders pixel-exactly across 408×132 in the actual paired008 HUD scene using isolated substituted NAND assets. STOP restores both displays exactly. External delivery and live same-asset updates remain unproved; V3 is not car-ready. V1, V2 and physical receiver unchanged. [Evidence and scope](docs/HUD-TESTBMP-SCENE-2026-12-02.md).
+
 > Offline hardening completed: commit rechecks worker/fault state and advancing fresh RPM; activation backups are validated and synced before live-token removal. Nineteen upgrade tests, sanitizer-tested pressure-log/thread lifetimes, 40 handoff cycles and a three-minute loss/recovery soak pass. Runtime binaries, installed V1 and firmware unchanged. [Evidence and limits](docs/V2-HARDENING-2026-12-02.md).
 
 > 2 December offline upgrade: continuous V2 now uses the V1 supervisor lifecycle. Six radio/navigation return cycles, delayed-idle rejection, pressure-failure isolation and cleanup quarantine pass host integration; V1 regressions and both QNX target audits pass. Exact-current-V1 rollback and inhibited two-binary upgrade are prepared. No car or firmware change. [Upgrade, acceptance and cleanup](docs/V2-PERSISTENT-UPGRADE.md). Native settings page and manual-car gear mapping remain unverified.
@@ -22,7 +24,7 @@
 
 ## Emulator result and car readiness
 
-Full-area custom rendering is not yet demonstrated, and there is no admitted car test for that target. The earlier three-row text and performance demonstration use the factory menu popup; they are research only and must not be promoted as the requested larger-area result.
+Full-area custom rendering is now demonstrated with isolated substituted emulator assets; external delivery with unchanged receiver assets remains unproved, and there is no admitted car test for that target. The earlier three-row text and performance demonstration use the factory menu popup; they are research only and must not be promoted as the requested larger-area result.
 
 The emulator renderer's destination-pipe clear bug is fixed and covered by tests. Replaying the retained popup trace now returns exactly to its clean normal-speed reference. The later table trial renders custom artwork into a measured 28×28 icon, not the full area. See [full-area acceptance and evidence](docs/HUD-FULL-AREA-ACCEPTANCE-2026-11-30.md).
 
