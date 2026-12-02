@@ -38,3 +38,7 @@ work/analysis-venv/bin/python work/supra-native-hud/tools/emulator_picture_selec
 A rejected type7/tag2 combination does not prove that every type7 union representation is rejected. The independent native trace establishes that the observed type7 conversion branch does not consume custom artwork. Neither result proves all other external interfaces impossible. The earlier32-frame debugger-directed rendering proof remains valid within its stated scope; these external tests do not turn it into a deployable receiver interface.
 
 V1 and V2 source, installed applications, startup configuration and physical receiver are untouched. No vehicle connection is made. No firmware bytes, captures or generated proprietary assets belong in the Git commit.
+
+## Saved checkpoint
+
+Source/proof commit: `dff9b4e`. [Private Drive evidence](https://drive.google.com/file/d/1wiUnnkx0ZeDTAYZ7O02xCEH3Vv_3f1bL/view):1,407,864 bytes, SHA256 `49db700bb16c11a506004727aa720b038f38010a9fd5ddeabf262a77699b6fca`. All250 archived file hashes were verified locally; Drive metadata confirms exact size and owner-only permissions. The archive contains the source at that commit, both attempts and native trace, without firmware images. This receipt was added afterward.
