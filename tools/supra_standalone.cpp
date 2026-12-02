@@ -269,10 +269,17 @@ static int workerMain(int argc,char** argv){
   BoostReader boostReader;BoostCandidate boost;if(boostMode)boost=boostReader.sample(argv[3],argv[4],ric.monitor,ric.log);
   uint64_t stamp;double rpm=rpmSample(argv[3],argv[4],stamp,ric.monitor);Bytes image=frame(rpm,stamp,v2,boostMode?&boost:0,ric.log,wide,sport);checkpoint(ric);owned[1]=true;ric.empty(3,bitmapBody(visible,image,wide?230:150),DRAW_ACK_MS);if(!ric.check(visible,DRAW_ACK_MS))fail("upload absent");fresh(stamp);
   for(unsigned i=0;i<profile.setup.size();++i){fresh(stamp);checkpoint(ric);graph=true;ric.empty(profile.setup[i].method,profile.setup[i].body,DRAW_ACK_MS);}++frames;
+  Bytes lastImage=image;uint64_t lastUpload=now();
   uint64_t deadline=continuous?~uint64_t(0):now()+seconds*1000;
   while(!stopped&&!disabled()&&!ric.monitor.yield&&now()<deadline){
-   uint64_t cycleStart=now();unsigned next=visible==0x01000009?0x01000008:0x01000009;if(boostMode)boost=boostReader.sample(argv[3],argv[4],ric.monitor,ric.log);rpm=rpmSample(argv[3],argv[4],stamp,ric.monitor);image=frame(rpm,stamp,v2,boostMode?&boost:0,ric.log,wide,sport);fresh(stamp);checkpoint(ric);if(ric.check(next,DRAW_ACK_MS))fail("next bitmap in use");checkpoint(ric);owned[next-0x01000008]=true;ric.empty(3,bitmapBody(next,image,wide?230:150),DRAW_ACK_MS);if(!ric.check(next,DRAW_ACK_MS))fail("upload absent");fresh(stamp);checkpoint(ric);
-   Bytes road=profile.setup[4].body;set32(road,32,next);ric.empty(14,road,DRAW_ACK_MS);fresh(stamp);ric.empty(8,removeBody(visible),DRAW_ACK_MS);if(ric.check(visible,DRAW_ACK_MS))fail("old image retained");owned[visible-0x01000008]=false;visible=next;++frames;
+   uint64_t cycleStart=now();unsigned next=visible==0x01000009?0x01000008:0x01000009;if(boostMode)boost=boostReader.sample(argv[3],argv[4],ric.monitor,ric.log);rpm=rpmSample(argv[3],argv[4],stamp,ric.monitor);image=frame(rpm,stamp,v2,boostMode?&boost:0,ric.log,wide,sport);fresh(stamp);checkpoint(ric);
+   // Wide V2 checks fresh inputs every cycle. Suppress identical uploads only;
+   // changed pixels (including expiry/flash) bypass the500ms refresh limit.
+   // V1 and narrow V2 retain their original upload behavior.
+   const bool upload=!wide||image!=lastImage||cycleStart-lastUpload>=500;
+   if(upload){if(ric.check(next,DRAW_ACK_MS))fail("next bitmap in use");checkpoint(ric);owned[next-0x01000008]=true;ric.empty(3,bitmapBody(next,image,wide?230:150),DRAW_ACK_MS);if(!ric.check(next,DRAW_ACK_MS))fail("upload absent");fresh(stamp);checkpoint(ric);
+   Bytes road=profile.setup[4].body;set32(road,32,next);ric.empty(14,road,DRAW_ACK_MS);fresh(stamp);ric.empty(8,removeBody(visible),DRAW_ACK_MS);if(ric.check(visible,DRAW_ACK_MS))fail("old image retained");owned[visible-0x01000008]=false;visible=next;++frames;lastImage=image;lastUpload=now();}
+   if(wide&&ric.log)fprintf(ric.log,"{\"v2_upload\":%s}\n",upload?"true":"false");
    if(ric.log){fprintf(ric.log,"{\"rpm\":%.2f,\"sample_ms\":%llu,\"frame\":%u}\n",rpm,(unsigned long long)stamp,frames);fflush(ric.log);}
    while(!stopped&&!disabled()&&!ric.monitor.yield&&now()<deadline&&now()<(wide?cycleStart:(boostMode?cycleStart:stamp))+(wide?100:250)){ric.monitor.guard();usleep(5000);}
   }

@@ -1,6 +1,6 @@
 from pathlib import Path
 import sys,json,socket,struct,hashlib,time
-import os,signal,shutil,subprocess
+import os,signal,shutil,subprocess,csv
 root=Path(os.environ['HUD_WORKSPACE']);work=root/'outputs/hud-full-emulator-008'
 evidence=Path(os.environ['HUD_REPLAY_EVIDENCE'])
 def cancel(*_):raise KeyboardInterrupt('V2 cancelled')
@@ -37,8 +37,10 @@ from ric_resource import encode_bitmap_body
 from ric_rle32 import encode_bgra
 cases=[];attempted=set();errors=[];graph=False
 factory_fixture=os.environ.get('HUD_FACTORY_SPORT_FIXTURE')=='1'
-demo='v2-factory-sport-demo' if factory_fixture else 'v2-perf-demo'
+refinement=os.environ.get('HUD_REFINEMENT_FIXTURE')=='1'
+demo='v2-refinement-demo' if refinement else 'v2-factory-sport-demo' if factory_fixture else 'v2-perf-demo'
 subprocess.run([str(root/'work/supra-native-hud/build'/demo),str(evidence)],check=True)
+fixture_rows=list(csv.DictReader((evidence/'refinement.csv').open())) if refinement else []
 profile=(root/'outputs/hud-receiver-inputs-2026-11-19/supra-profile.bin').read_bytes()
 assert hashlib.sha256(profile).hexdigest()=='f621e800338a3225f9fecf20f98b6938034aafb4f6bebb208e1ea156b89f4791'
 setup_n,clear_n=struct.unpack_from('>HH',profile,4);at=8;commands=[]
@@ -61,7 +63,7 @@ try:
  for rid in (0x01000008,0x01000009):assert call(2,check(rid))==b'\0'
  previous=None
  for index in range(85):
-  started=time.monotonic();rpm=1500+index*90 if index<60 else 6700
+  started=time.monotonic();rpm=int(fixture_rows[index]["rpm"]) if refinement else 1500+index*90 if index<60 else 6700
   rid=(0x01000009,0x01000008)[index%2]
   pixels=(evidence/f'perf-{index:03d}.bgra').read_bytes();assert len(pixels)==230*36*4
   attempted.add(rid)
@@ -75,9 +77,9 @@ try:
   # No graph rebuild, queued frames or delay added after the cadence deadline.
   time.sleep(max(0,.1-elapsed))
   label=f'v2-{index:02d}-{rpm}'
-  if index in (0,1,30,59,60,69,70,71,72,75,84):
+  if index in ((0,12,23,36,47,48,49,55,56,57,68,69,70,71,79,80,81,82,83,84) if refinement else (0,1,30,59,60,69,70,71,72,75,84)):
    time.sleep(1);snap(label)
-  cases.append(dict(label=label,rpm=rpm,width=230,height=36,synthetic=True,factory_format_fixture=factory_fixture,live_boost=False,update_ms=elapsed*1000,pixel_sha256=hashlib.sha256(pixels).hexdigest()))
+  cases.append(dict(label=label,rpm=rpm,width=230,height=36,synthetic=True,factory_format_fixture=factory_fixture,refinement_fixture=refinement,live_boost=False,update_ms=elapsed*1000,pixel_sha256=hashlib.sha256(pixels).hexdigest()))
 
 finally:
  if graph:
@@ -92,5 +94,5 @@ finally:
     assert call(2,check(rid))==b'\0'
    except Exception as e:errors.append(repr(e))
  time.sleep(15);snap('cleared');sock.close()
- (evidence/'graphical-report.json').write_text(json.dumps(dict(transactions=rows,cases=cases,cleanup_errors=errors,scope=('Factory-format synthetic sport messages through C++ decoding/composition/rendering; RPM fixture, unavailable boost. ' if factory_fixture else 'Synthetic direct performance values. ')+'Graphical V2 at230x36 via normal external Guidance input; menu and single shift light. Factory profile setup/withdrawal, owned slots8/9. No vehicle, V1 or firmware changes.'),indent=2))
+ (evidence/'graphical-report.json').write_text(json.dumps(dict(transactions=rows,cases=cases,cleanup_errors=errors,scope=('Synthetic readability/motion/expiry stress values. ' if refinement else 'Factory-format synthetic sport messages through C++ decoding/composition/rendering; RPM fixture, unavailable boost. ' if factory_fixture else 'Synthetic direct performance values. ')+'Graphical V2 at230x36 via normal external Guidance input; menu and single shift light. Factory profile setup/withdrawal, owned slots8/9. No vehicle, V1 or firmware changes.'),indent=2))
 assert not errors,errors

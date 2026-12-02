@@ -19,5 +19,5 @@ FactorySportReadings latestFactorySport(){
  }
  return feed.readings(t);
 }
-Sample latestFactoryRpm(){Sample s;s.valid=true;s.value=6500;s.at=ms()/100*100;if(getenv("SUPRA_TEST_FEED_STALE")&&ms()-initial>400)s.at=initial;return s;}
+Sample latestFactoryRpm(){Sample s;s.valid=true;s.value=getenv("SUPRA_TEST_RPM_RAMP")?2000+100*((ms()-initial)/100):6500;s.at=ms()/100*100;if(getenv("SUPRA_TEST_FEED_STALE")&&ms()-initial>400)s.at=initial;return s;}
 }
