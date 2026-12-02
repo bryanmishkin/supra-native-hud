@@ -1,3 +1,5 @@
+> Latest: explicit30-second native sport worker mode implemented; default V1 sends no added requests. Poll-loop recording test and four sport cleanup/readout cases pass; QNX ARM builds/static audit pass. Next: actual C++ sport worker through paired008 (host fixture saved at outputs/v2-sport-worker-build-2026-12-01/worker-host-fixtures), then bounded read-only car availability validation. No car contact.
+
 > Latest: factory-format synthetic C1F/C7A/C7B messages now pass through parsers/readout/renderer into paired008.85 frames,362 ACKs, visible HP/TQ and stale dashes, exact two-display cleanup and unchanged firmware. Next: optional native performance acquisition and worker integration; current live worker still RPM-only. See V2-PERFORMANCE-WIDE.md.
 
 > Latest: factory readout aggregator implemented, with25,856 scale/percentage combinations and transition/freshness checks passing sanitizers. Next: factory-format replay through aggregator/renderer into paired008; live worker remains RPM-only. See V2-TORQUE-SOURCE.md.

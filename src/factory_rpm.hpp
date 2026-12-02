@@ -1,6 +1,7 @@
 #ifndef SUPRA_FACTORY_RPM_HPP
 #define SUPRA_FACTORY_RPM_HPP
 #include "hud_core.hpp"
+#include "factory_sport_readings.hpp"
 #include "most/ids.hpp"
 #include "most/msg.hpp"
 namespace supra {
@@ -15,5 +16,8 @@ inline bool decodeFactoryRpm(const nbt::most::View& m,unsigned self,uint64_t at,
 }
 bool startFactoryRpm();
 Sample latestFactoryRpm();
+// Explicit candidate opt-in; default RPM acquisition is unchanged.
+bool startFactorySport();
+FactorySportReadings latestFactorySport();
 }
 #endif
