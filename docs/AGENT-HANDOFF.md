@@ -1,3 +1,5 @@
+> Latest: read-only sport trial summarizer added/tested against retained expiry evidence; hashes inputs and separates telemetry availability, timing, ACKs and reported cleanup from calibration/visual claims. Usage in V2-SPORT-CAR-TEST.md. No worker/kit/vehicle changes this turn. Owner parked ENET availability remains pending.
+
 > Latest: transport-independent shift menu state machine implemented and exercised by factory-format demo;85 bitmaps identical to receiver-tested wave sequence, sanitizer state tests pass. Reference CCS controller decoder exists but observe-only events also reach factory HMI; no car input binding/focus proof. Local saved settings remain available; wave kit unchanged. Owner ENET availability question remains unanswered.
 
 > Latest: actual wave worker stale-input paired008 test passes634 ACKs, isolated408px HP/TQ expiry,216px flash, six exact cleanup comparisons and unchanged firmware. Test uses --sport --expire-sport; steady analysis separates observed frame11 transition from settled frames15–35. Wave car kit hashes reverified. Asked owner about next parked ENET test; no reply yet, no car contact.

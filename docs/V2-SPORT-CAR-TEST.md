@@ -17,3 +17,9 @@ At the next connected, parked test:
 5. Collect logs, perform the usual normal owner iDrive restart, and run `verify-v1` after V1 is visibly updating. The verifier requires advancing RPM samples and unchanged installed-file hashes, not only a heartbeat.
 
 The kit is prepared, not deployed. Native DSI acquisition and QNX execution still need this car test. The host emulator uses explicit synthetic input and passive-monitor fixtures; it proves sender/rendering/receiver/cleanup behavior within that scope.
+
+## Read-only post-test report
+
+Use `tools/summarize_v2_sport_trial.py --journal JOURNAL --worker-result RESULT --provenance vehicle-unverified --output NEW_REPORT.json` on the collected active journal and terminal worker stdout. For emulator fixtures use `--provenance synthetic`. The tool never contacts the vehicle and refuses to overwrite an existing report. It binds both inputs by SHA256 and reports independently: available/unavailable power/torque records and transitions, observed ranges, RPM source gaps, request acknowledgments and worker-reported cleanup. It does not certify calibration, optical refresh, visual car cleanup or V1 return. Existing records do not distinguish expiry from every other reason for unavailable values.
+
+The saved expiry run yields50 performance records:6 available then44 unavailable, one loss per field;49 RPM samples with100 ms median/200 ms maximum gaps;317 requests and317 ACKs. Five tests cover missing evidence, invalid values, timestamp reversal, availability loss and cleanup/ACK separation.
