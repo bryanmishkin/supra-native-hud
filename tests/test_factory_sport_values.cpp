@@ -24,4 +24,23 @@ int main(){
  assert(supra::decodeFactorySportScaling(m,0x205e,46,s)&&!s.valid);data[1]=13;
  m.op=15;assert(supra::decodeFactorySportScaling(m,0x205e,46,s)&&!s.valid);m.op=12;
  m.data=0;assert(supra::decodeFactorySportScaling(m,0x205e,46,s)&&!s.valid);
+
+ unsigned char units[13]={0};m.data=units;m.len=12;m.fkt=0xc1f;
+ supra::FactorySportUnits u;const unsigned maxima[12]={255,31,3,3,7,7,3,7,3,15,15,15};
+ for(unsigned field=0;field<12;++field)for(unsigned raw=0;raw<256;++raw){
+  memset(units,0,sizeof(units));units[field]=raw;
+  assert(supra::decodeFactorySportUnits(m,0x205e,50,u));
+  assert(u.valid==(raw<=maxima[field]));
+ }
+ for(unsigned power=0;power<16;++power)for(unsigned torque=0;torque<16;++torque){
+  memset(units,0,sizeof(units));units[9]=power;units[10]=torque;
+  assert(supra::decodeFactorySportUnits(m,0x205e,51,u)&&u.valid);
+  assert(u.power==power&&u.torque==torque&&u.at==51);
+  assert(u.powerValid==(power==1||power==2));assert(u.torqueValid==(torque>=1&&torque<=3));
+ }
+ for(unsigned n=0;n<=13;++n)if(n!=12){m.len=n;assert(supra::decodeFactorySportUnits(m,0x205e,52,u)&&!u.valid&&!u.powerValid&&!u.torqueValid);}
+ m.len=12;units[9]=2;units[10]=2;supra::decodeFactorySportUnits(m,0x205e,53,u);
+ m.src++;assert(!supra::decodeFactorySportUnits(m,0x205e,54,u)&&u.valid&&u.at==53);m.src--;
+ m.op=15;assert(supra::decodeFactorySportUnits(m,0x205e,54,u)&&!u.valid&&!u.powerValid&&!u.torqueValid);m.op=12;
+ m.data=0;assert(supra::decodeFactorySportUnits(m,0x205e,54,u)&&!u.valid);
 }

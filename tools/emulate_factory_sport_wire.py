@@ -8,6 +8,17 @@ from unicorn.arm_const import UC_ARM_REG_R0,UC_ARM_REG_R1,UC_ARM_REG_R2,UC_ARM_R
 p=argparse.ArgumentParser();p.add_argument('hmi',type=Path);p.add_argument('hmibase',type=Path);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
 sha=hashlib.sha256(a.hmi.read_bytes()).hexdigest()
 assert sha=='fe770d1957fdfcd250d1f8cf7fba0e9a7c25e8c053e59f04f3274055fedda935'
+# Constructor at247a4f4 uses literal2479e0c and GOT+5cd0 for object2b18.
+with a.hmi.open('rb') as f:
+ e=ELFFile(f)
+ matches=[]
+ for sec in e.iter_sections():
+  if sec['sh_type'] in ('SHT_REL','SHT_RELA'):
+   for relocation in sec.iter_relocations():
+    if relocation['r_offset']==0x39e7930+0x5cd0:
+     symbol=e.get_section(sec['sh_link']).get_symbol(relocation['r_info_sym'])
+     matches.append((symbol.name,symbol['st_value']))
+ assert matches==[('_ZTVN11CPxyVehicle25CNewCurrentUnitsStatusExtE',0x39dadc8)]
 u=Uc(UC_ARCH_ARM,UC_MODE_ARM)
 def load(path,ranges,base=0):
  with path.open('rb') as f:
@@ -66,5 +77,23 @@ for n in range(8):
 for i in (0,1):
  for raw in (16,255):
   bad=bytearray(payload);bad[i]=raw;result,data=run(0x24839a0,bytes(bad));assert result==0 and not state['valid'] and state['error']==17;checks+=1
-report=dict(hmi_sha256=sha,hmibase_sha256=hashlib.sha256(a.hmibase.read_bytes()).hexdigest(),native_cases_passed=checks,c7b=['torque_percent_u8','power_percent_u8'],c7a=['scale_code_a_u8_0_to_15','scale_code_b_u8_0_to_15','metadata_a_u8','metadata_b_u8','metadata_c_u16_big_endian','metadata_d_u16_big_endian'],fixtures=['in-memory IHmiStream read callback','validity setter and observer notifications','error recording'],limits='Native property parsing and native UInt16 conversion executed; outer DSI transport, physical units, metadata semantics and live availability are not established.')
+# C1F constructor GOT relocation identifies CNewCurrentUnitsStatusExt.
+# Execute all byte values at each of its twelve wire positions.
+unit_maxima=[255,31,3,3,7,7,3,7,3,15,15,15]
+unit_cases=0
+for field,maximum in enumerate(unit_maxima):
+ for raw in range(256):
+  payload=bytearray(12);payload[field]=raw
+  result,_=run(0x24828e0,bytes(payload))
+  accepted=raw<=maximum
+  assert bool(result)==accepted and state['valid']==accepted
+  assert state['notifications']==(2 if accepted else 0)
+  if accepted:assert struct.unpack('<12I',bytes(u.mem_read(OBJ+0x78,48)))==tuple(payload)
+  unit_cases+=1
+for length in range(12):
+ result,_=run(0x24828e0,bytes(length))
+ assert result==0 and not state['valid'] and state['notifications']==0
+ unit_cases+=1
+checks+=unit_cases
+report=dict(hmi_sha256=sha,hmibase_sha256=hashlib.sha256(a.hmibase.read_bytes()).hexdigest(),native_cases_passed=checks,c1f_cases=unit_cases,c1f_field_maxima=unit_maxima,c1f_power_unit_byte=9,c1f_torque_unit_byte=10,c7b=['torque_percent_u8','power_percent_u8'],c7a=['scale_code_a_u8_0_to_15','scale_code_b_u8_0_to_15','metadata_a_u8','metadata_b_u8','metadata_c_u16_big_endian','metadata_d_u16_big_endian'],fixtures=['in-memory IHmiStream read callback','validity setter and observer notifications','error recording'],limits='Native property parsing and native UInt16 conversion executed; outer DSI transport, physical units, metadata semantics and live availability are not established.')
 a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

@@ -33,5 +33,22 @@ inline bool decodeFactorySportScaling(const nbt::most::View& m,unsigned self,uin
  out.metadataC=(unsigned(m.data[4])<<8)|m.data[5];out.metadataD=(unsigned(m.data[6])<<8)|m.data[7];
  out.at=at;out.valid=true;return true;
 }
+// Factory unit enums; "horsepower" preserves the factory convention (hp/PS).
+struct FactorySportUnits {
+ unsigned power,torque; uint64_t at; bool valid,powerValid,torqueValid;
+ FactorySportUnits():power(0),torque(0),at(0),valid(false),powerValid(false),torqueValid(false){}
+};
+inline bool decodeFactorySportUnits(const nbt::most::View& m,unsigned self,uint64_t at,FactorySportUnits& out){
+ if(!sportMessage(m,self,0xc1f))return false;
+ out.valid=out.powerValid=out.torqueValid=false;
+ if(m.op!=nbt::most::kOpStatus||m.len!=12||!m.data)return true;
+ const unsigned maxima[12]={255,31,3,3,7,7,3,7,3,15,15,15};
+ for(unsigned i=0;i<12;++i)if(m.data[i]>maxima[i])return true;
+ out.power=m.data[9];out.torque=m.data[10];out.at=at;out.valid=true;
+ out.powerValid=out.power==1||out.power==2;
+ out.torqueValid=out.torque>=1&&out.torque<=3;
+ return true;
+}
+
 }
 #endif

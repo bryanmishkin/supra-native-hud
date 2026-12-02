@@ -84,3 +84,11 @@ The same horsepower resource is `PS` in the German chunk and `pk` in the Dutch c
 Evidence: package SHA256 `eb61b1b161d974b96da25e4b956b0d0e7ce4400d038e74205da5c319e625878a`; native decoder SHA256 `061dd4261fb41fcf0169af8db619bd5bc9c00cc2991f4b2a611c2235da826709`. The extracted database MD5 is `c31a5b72cb908bc82142a37ad8599218`, which differs from the manifest's `26abb207ca250fac689b2e31b2f4e959bb72dbdc`. This mismatch is recorded, not hidden: the packaged resource is not claimed byte-identical to the installed database. The matching resource IDs and multilingual labels establish the package's label mapping; live units/availability and physical calibration remain unverified.
 
 The extraction is entirely offline. No package scripts were executed; only the bounded decompressor routine ran in emulation. The packaged HMI record is split/compressed and was not substituted for the pinned captured HMI used in prior tests. Next implementation work is decoding0xC1F and combining fresh, validated percentage/scale/unit inputs while retaining unavailable states.
+
+## Current-unit wire decoder verified
+
+The pinned HmiMain3D constructor binds Vehicle object+0x2b18 (function0xC1F) to `CNewCurrentUnitsStatusExt`: instruction0x247a4f4 references literal0x2479e0c, GOT offset0x5cd0 resolves to vtable0x39dadc8, whose Status decoder is0x24828e0. Its twelve byte fields have maxima255,31,3,3,7,7,3,7,3,15,15,15. Power and torque unit enums are wire bytes9 and10 (zero-based). Native execution covers every byte value at every position plus all short lengths:3,084 new cases,3,611 total with the preceding sport-property cases.
+
+`factory_sport_values.hpp` now decodes this property separately. It enforces exact length, identity, opcode and field ranges; accepted wire enums are further restricted to recognized power1/2 and torque1/2/3 before being usable as display units. Matched malformed/error messages invalidate the record. Unit parser boundary, malformed-length, independent enum and source-identity tests pass with AddressSanitizer/UndefinedBehaviorSanitizer. No worker or V1 telemetry behavior changed.
+
+Next integration is fresh percentage × scale composition with consistent units; factory hp/PS convention and actual car availability are not yet calibrated. Private native report: `outputs/v2-torque-consumer-2026-12-01/native-sport-wire-units.json`.

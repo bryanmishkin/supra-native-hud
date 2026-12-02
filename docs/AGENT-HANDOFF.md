@@ -1,3 +1,5 @@
+> Latest: native C1F unit Status decoder passes3,084 new cases; strict C++ unit parser passes sanitizers. Power/torque units are bytes9/10. Next: consistent fresh percentage × scale composition, then worker replay. V1 and receiver unchanged. See V2-TORQUE-SOURCE.md.
+
 > Unit labels resolved offline: native packaged NRV decoder reads j29 text resources; wire power1=kW/2=factory hp and torque1=Nm/2=ft lb/3=kgm. Database manifest MD5 mismatch is explicitly recorded; installed equivalence/calibration not claimed. Next:0xC1F decoder and fresh percentage×scale composition. See [labels](V2-TORQUE-SOURCE.md#unit-labels-resolved-from-the-full-package).
 
 > Unit path: Vehicle0xC1F supplies factory unit selections; native label selectors pass512 cases but return unresolved text IDs. Exact text.db path/hash recorded. Explicit bounded --read-sport-raw probe built and statically audited, not deployed. See [unit evidence](V2-TORQUE-SOURCE.md#unit-selection-path-and-prepared-acquisition).
