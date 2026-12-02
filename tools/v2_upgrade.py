@@ -58,6 +58,8 @@ class Upgrade:
     need(self.b.read(p)==token,'Unknown activation token')
     dest=self.stage+'/saved-'+name
     if not self.b.exists(dest):self.b.put(dest,token,0o600)
+    need(self.b.read(dest)==token,'Saved activation token differs; retain live token')
+    self.b.sync()
     self.b.remove(p)
   for n in NAMES:
    desired=(self.kit/version/n).read_bytes();p=ROOT+'/'+n
@@ -97,8 +99,7 @@ class Upgrade:
   path=self.stage+'/acceptance-start.json';temp=path+'.new'
   need(not self.b.exists(temp),'Unresolved acceptance snapshot')
   self.b.put(temp,json.dumps(e).encode(),0o600);self.b.sync();self.b.replace(temp,path);self.b.sync()
- def commit(self,observed):
-  self.verify('v2');need(observed,'Visual startup, radio/navigation return and clear verification required')
+ def acceptance(self):
   need(not self.b.exists(ROOT+'/disabled') and not self.b.exists(ROOT+'/armed'),'Fault or unconsumed trial')
   need(self.b.read(ROOT+'/consumed')==TOKENS['consumed'],'No consumed one-boot trial')
   e=json.loads(self.b.read(STATE+'/acceptance.json'))
@@ -107,8 +108,28 @@ class Upgrade:
   start=json.loads(self.b.read(self.stage+'/acceptance-start.json'))
   need(self.b.read(STATE+'/v2-acceptance-token')==start['boot_token'].encode(),'Boot changed since observation')
   need(e['worker_starts']==start['worker_starts'] and e['uptime_ms']-start['uptime_ms']>=300000,'Five uninterrupted minutes after observation required')
-  first=self.b.read(STATE+'/heartbeat');self.b.wait();need(first!=self.b.read(STATE+'/heartbeat'),'Heartbeat stopped')
+  return e
+ def progress(self):
+  raw=self.b.read(STATE+'/active.jsonl')
+  lines=raw.splitlines()
+  if raw and not raw.endswith(b'\n'):lines=lines[:-1]
+  rows=[json.loads(line) for line in lines]
+  samples=[r['sample_ms'] for r in rows if 'sample_ms' in r]
+  need(bool(samples),'No completed RPM samples')
+  sample=samples[-1];beat=int(self.b.read(STATE+'/heartbeat'))
+  # Separate files are sampled without a shared lock; tolerate one input tick
+  # of ordering skew, never an arbitrarily future-dated sample.
+  need(type(sample) is int and sample>=0 and -100<=beat-sample<=1500,'RPM sample is stale or invalid')
+  return sample,beat
+ def commit(self,observed):
+  self.staged();self.verify('v2');need(observed,'Visual startup, radio/navigation return and clear verification required')
+  first_state=self.acceptance()
+  sample,beat=self.progress();self.b.wait();next_sample,next_beat=self.progress()
+  need(next_beat>beat and next_sample>sample,'Heartbeat or RPM acquisition stopped')
+  final_state=self.acceptance()
+  need(final_state['uptime_ms']>=first_state['uptime_ms'] and final_state['worker_starts']==first_state['worker_starts'],'Acceptance changed during health check')
   self.b.put(ROOT+'/enabled',TOKENS['enabled'],0o600);self.b.sync()
+
 class Target:
  def __init__(self,remote,out):self.remote=remote;self.out=out;out.mkdir(parents=True,exist_ok=True);self.i=len(list(out.glob('*.stdout')))
  def run(self,c,data=None):

@@ -4,6 +4,8 @@ The continuous V2 candidate uses V1's resident supervisor, startup gates, pre-se
 
 V1 and receiver firmware have not been changed by this offline preparation. This is a staged installation candidate, not a claim that the persistent V2 upgrade has already passed on-car acceptance. The earlier first-session V1 restoration was verified. After the later radio trial the owner left; a second V1 restoration was not independently verified.
 
+The subsequent [offline hardening pass](V2-HARDENING-2026-12-02.md) fixes commit-time health races and activation-backup durability checks. Use the hardened controller with the unchanged audited runtime binaries.
+
 ## Implemented and verified offline
 
 - Separate `SUPRA_V2_RESIDENT` build selects continuous combined V2; the normal resident build still selects V1. V2 continuous mode requires supervisor broker and heartbeat paths.
@@ -84,7 +86,7 @@ python3 tools/v2_upgrade.py collect --execute --kit "$KIT" --output "$EVIDENCE" 
 python3 tools/v2_upgrade.py commit --execute --visual-acceptance-complete --kit "$KIT" --output "$EVIDENCE" --ssh-socket "$SOCKET"
 ```
 
-Commit additionally requires the consumed trial, matching bytes, no inhibition, active worker, advancing heartbeat, both lanes' active/idle commits, at least three worker starts/two clean stops, five minutes of supervisor uptime and a five-minute increase since `observe` with the same worker-start count. It then enables future boots and leaves the accepted app running. Follow with one ordinary restart and verify persistence; extended cold-start/drive endurance remains separately recorded.
+Commit rechecks acceptance after the health-check interval and requires fresh, advancing RPM samples as well as the supervisor heartbeat. It additionally requires the consumed trial, matching bytes, no inhibition, active worker, advancing heartbeat, both lanes' active/idle commits, at least three worker starts/two clean stops, five minutes of supervisor uptime and a five-minute increase since `observe` with the same worker-start count. It then enables future boots and leaves the accepted app running. Follow with one ordinary restart and verify persistence; extended cold-start/drive endurance remains separately recorded.
 
 To select the persistent file-backed preference, use the same runner's `preference` phase with `--shift-mode steady` or `--shift-mode flash`. This is a maintenance setting, not a claim that the native iDrive settings page is installed.
 

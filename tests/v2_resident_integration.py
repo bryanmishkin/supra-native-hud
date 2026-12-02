@@ -17,6 +17,8 @@ def packet(role,method,seq,idle):
   payload+=struct.pack('>I',0xffffffff if idle else 109) if role else struct.pack('>IIBQQdI',0xffffffff,0xffffffff,0 if idle else 2,0,0,0.,0xffffffff)
   b+=struct.pack('>IBII',ident,kind,len(payload),3 if role else 2)+payload
  return struct.pack('>HHIHHBBBB',0xb00e if role else 0xb006,method,len(b)+8,1,seq,1,1,0,0)+b
+cycles=int(os.environ.get('SUPRA_TEST_CYCLES','6'));soak=float(os.environ.get('SUPRA_TEST_SOAK','0'))
+assert 1<=cycles<=1000 and 0<=soak<=3600
 results=[]
 for failure in (False,True):
  with tempfile.TemporaryDirectory() as tmp:
@@ -49,7 +51,8 @@ for failure in (False,True):
     result=json.loads((root/'fault-first.json').read_text());assert not json.loads(result['worker.result'])['cleanup_verified']
     results.append({'case':'uncertain cleanup','quarantined':True})
    else:
-    for role in (1,0,1,0,1,0):
+    for cycle in range(cycles):
+     role=1 if cycle%2==0 else 0
      starts=int((state/'worker.starts').read_text());state_event(role,False);before=server.uploads;time.sleep(.35);assert server.uploads==before
      assert json.loads((state/'last-result').read_text())['cleanup_verified']
      event(role,9,True)
@@ -58,14 +61,42 @@ for failure in (False,True):
      ack=pending[:4]+struct.pack('>I',8)+pending[8:14]+b'\x80\x00'
      assert command(b'TESTACK1',struct.pack('>I',len(ack))+ack)==b'OK\n'
      wait(lambda:int((state/'worker.starts').read_text())>starts and server.uploads>before+2)
+    # Sustained operation, repeated loss/recovery, and bounded RAM logs.
+    soak_start=time.monotonic();soak_starts=int((state/'worker.starts').read_text());soak_uploads=server.uploads
+    max_logs={};last_beat=None;last_sample=None;checks=0
+    while time.monotonic()-soak_start<soak:
+     server.boost_mode='timeout' if int(time.monotonic()-soak_start)%20>=10 else 'positive'
+     time.sleep(1)
+     assert proc.poll() is None and int((state/'worker.starts').read_text())==soak_starts
+     beat=(state/'heartbeat').read_text()
+     age=time.clock_gettime(time.CLOCK_MONOTONIC)*1000-int(beat);assert 0<=age<1500,('heartbeat age',age)
+     last_beat=beat
+     raw=(state/'active.jsonl').read_text();lines=raw.splitlines()
+     # Snapshot may end during an in-flight append; only complete lines count.
+     if raw and not raw.endswith('\n'):lines=lines[:-1]
+     samples=[json.loads(x)['sample_ms'] for x in lines if '"sample_ms"' in x]
+     if samples:
+      assert last_sample is None or samples[-1]>last_sample
+      last_sample=samples[-1]
+     for name in ('active.jsonl','active.jsonl.pressure.jsonl'):
+      size=(state/name).stat().st_size;max_logs[name]=max(max_logs.get(name,0),size)
+      assert size<1048576+16384,(name,size)
+     checks+=1
+    if soak:
+     assert server.uploads>soak_uploads and checks>0
+     results.append({'case':'sustained pressure loss/recovery','seconds':time.monotonic()-soak_start,'checks':checks,'worker_restarts':0,'max_log_bytes':max_logs})
     # Lost pressure does not block native RPM or trigger a supervisor restart.
     starts=int((state/'worker.starts').read_text());server.boost_mode='timeout';before=server.uploads;time.sleep(1.2);assert server.uploads>before;assert int((state/'worker.starts').read_text())==starts
     rows=[json.loads(l) for l in (state/'active.jsonl').read_text().splitlines()]
     assert any(r.get('v2_frame') and not r['boost_visible'] for r in rows)
     assert command(b'STOPAPP1')==b'CLEAN\n';proc.communicate(timeout=6);assert proc.returncode==0 and not server.resources
     assert not (root/'disabled').exists();assert not server.errors,server.errors
-    results.append({'case':'V2 radio/navigation automatic return','cycles':6,'unacknowledged_idle_blocks_drawing':True,'worker_starts':starts,'pressure_failure_keeps_rpm_running':True,'final_cleanup':True})
+    results.append({'case':'V2 radio/navigation automatic return','cycles':cycles,'unacknowledged_idle_blocks_drawing':True,'worker_starts':starts,'pressure_failure_keeps_rpm_running':True,'final_cleanup':True})
   except Exception:
+   failure_dir=Path(tempfile.mkdtemp(prefix='failed-stress-',dir=str(out.parent)))
+   ignore_special=lambda directory,names:[n for n in names if not (Path(directory)/n).is_file() and not (Path(directory)/n).is_dir()]
+   shutil.copytree(state,failure_dir/'state',ignore=ignore_special);shutil.copytree(root,failure_dir/'release',ignore=ignore_special)
+   print('Preserved failure evidence:',failure_dir)
    for f in state.glob("*"):
     if f.is_file():
      try:print(f.name,f.read_text()[-1500:])

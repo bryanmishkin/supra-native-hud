@@ -1,11 +1,11 @@
 """Fault-inject the actual upgrade operations, including both binary swaps.
 No SSH, car, firmware or private captured bytes are used by these unit tests.
 """
-import sys,json,tempfile,unittest
+import sys,json,tempfile,unittest,subprocess,stat
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
-from v2_upgrade import Upgrade,ROOT,STATE,NAMES,MARK,TOKENS,sha
+from v2_upgrade import Upgrade,Target,ROOT,STATE,NAMES,MARK,TOKENS,sha
 class Disk:
  def __init__(self):self.files={};self.writes=0;self.fail_at=None;self.live=True
  def mutation(self):
@@ -19,7 +19,8 @@ class Disk:
  def remove(self,p):self.mutation();del self.files[p]
  def sync(self):self.mutation()
  def stop(self):self.live=False;self.files[ROOT+'/last-resident.status']=b'STOPPED\ncleanup_proven=true\n'
- def wait(self):self.files[STATE+'/heartbeat']=b'next'
+ def wait(self):
+  self.files[STATE+'/heartbeat']=b'2010';self.files[STATE+'/active.jsonl']=b'{"sample_ms":2000}\n'
 class Tests(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.kit=Path(self.tmp.name)
@@ -43,9 +44,66 @@ class Tests(unittest.TestCase):
   self.u.observe()
   with self.assertRaises(ValueError):self.u.commit(True)
   e=json.loads(self.b.files[STATE+'/acceptance.json']);e['uptime_ms']+=300000
-  self.b.files[STATE+'/acceptance.json']=json.dumps(e).encode();self.b.files[STATE+'/heartbeat']=b'first'
+  self.b.files[STATE+'/acceptance.json']=json.dumps(e).encode();self.b.files[STATE+'/heartbeat']=b'1010';self.b.files[STATE+'/active.jsonl']=b'{"sample_ms":1000}\n'
   with self.assertRaises(ValueError):self.u.commit(False)
   self.u.commit(True);self.assertEqual(self.b.read(ROOT+'/enabled'),TOKENS['enabled'])
+ def prepared_trial(self):
+  self.setup_stage();self.u.switch('v2');self.u.arm()
+  self.b.files[ROOT+'/consumed']=self.b.files.pop(ROOT+'/armed')
+  e=dict(quarantined=False,worker_running=True,worker_starts=3,clean_stops=2,uptime_ms=1000,navigation_idle_commits=2,navigation_active_commits=1,radio_idle_commits=2,radio_active_commits=1)
+  self.b.files[STATE+'/acceptance.json']=json.dumps(e).encode();self.u.observe()
+  e['uptime_ms']=301000;self.b.files[STATE+'/acceptance.json']=json.dumps(e).encode()
+  self.b.files[STATE+'/heartbeat']=b'1010';self.b.files[STATE+'/active.jsonl']=b'{"sample_ms":1000}\n'
+ def test_commit_rechecks_worker_after_wait(self):
+  self.prepared_trial()
+  def changed():
+   self.b.files[STATE+'/heartbeat']=b'2010';self.b.files[STATE+'/active.jsonl']=b'{"sample_ms":2000}\n'
+   e=json.loads(self.b.read(STATE+'/acceptance.json'));e['worker_starts']+=1
+   self.b.files[STATE+'/acceptance.json']=json.dumps(e).encode()
+  self.b.wait=changed
+  with self.assertRaises(ValueError):self.u.commit(True)
+  self.assertFalse(self.b.exists(ROOT+'/enabled'))
+ def test_commit_rechecks_fault_after_wait(self):
+  self.prepared_trial()
+  def changed():
+   self.b.files[STATE+'/heartbeat']=b'2010';self.b.files[STATE+'/active.jsonl']=b'{"sample_ms":2000}\n';self.b.files[ROOT+'/disabled']=b'fault'
+  self.b.wait=changed
+  with self.assertRaises(ValueError):self.u.commit(True)
+  self.assertFalse(self.b.exists(ROOT+'/enabled'))
+ def test_stalled_rpm_cannot_commit(self):
+  self.prepared_trial()
+  def stopped():self.b.files[STATE+'/heartbeat']=b'2010'
+  self.b.wait=stopped
+  with self.assertRaises(ValueError):self.u.commit(True)
+  self.assertFalse(self.b.exists(ROOT+'/enabled'))
+ def test_stale_rpm_cannot_commit(self):
+  self.prepared_trial();self.b.files[STATE+'/heartbeat']=b'9999'
+  with self.assertRaises(ValueError):self.u.commit(True)
+  self.assertFalse(self.b.exists(ROOT+'/enabled'))
+ def test_small_snapshot_skew_accepted(self):
+  self.prepared_trial();self.b.files[STATE+'/heartbeat']=b'990'
+  self.u.commit(True)
+ def test_future_dated_sample_rejected(self):
+  self.prepared_trial();self.b.files[STATE+'/active.jsonl']=b'{"sample_ms":9999}\n'
+  with self.assertRaises(ValueError):self.u.commit(True)
+  self.assertFalse(self.b.exists(ROOT+'/enabled'))
+ def test_partial_final_log_line_ignored(self):
+  self.prepared_trial();self.b.files[STATE+'/active.jsonl']+=b'{"sample_ms":'
+  self.u.commit(True)
+  self.assertEqual(self.b.read(ROOT+'/enabled'),TOKENS['enabled'])
+ def test_corrupt_saved_token_preserves_live_token(self):
+  self.setup_stage();self.b.files[self.u.stage+'/saved-enabled']=b'partial'
+  with self.assertRaises(ValueError):self.u.switch('v2')
+  self.assertEqual(self.b.read(ROOT+'/enabled'),TOKENS['enabled'])
+ def test_saved_token_synced_before_live_removal(self):
+  self.setup_stage();events=[]
+  original_put=self.b.put;original_remove=self.b.remove;original_sync=self.b.sync
+  def put(p,b,m):events.append(('put',p));original_put(p,b,m)
+  def remove(p):events.append(('remove',p));original_remove(p)
+  def sync():events.append(('sync',None));original_sync()
+  self.b.put=put;self.b.remove=remove;self.b.sync=sync;self.u.switch('v2')
+  saved=events.index(('put',self.u.stage+'/saved-enabled'));removed=events.index(('remove',ROOT+'/enabled'))
+  self.assertIn(('sync',None),events[saved+1:removed])
  def test_switch_cuts_restore_exact_v1(self):
   self.setup_stage();initial=dict(self.b.files)
   self.u.switch('v2');count=self.b.writes
@@ -91,4 +149,25 @@ class Tests(unittest.TestCase):
   self.setup_stage();self.b.files[self.u.stage+'/v2/'+NAMES[0]]=b'bad'
   with self.assertRaises(ValueError):self.u.switch('v2')
   self.u.verify('v1')
+class LocalRemote:
+ def run(self,command,data=None):
+  return subprocess.run(['/bin/sh','-c',command],input=data,capture_output=True,timeout=5)
+class TargetFiles(unittest.TestCase):
+ def test_real_shell_backend_exclusive_write_replace_and_permissions(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   base=Path(tmp);backend=Target(LocalRemote(),base/'evidence')
+   # Quotes/spaces exercise the same shell quoting used by the actual runner.
+   directory=str(base/"private ' upgrade");backend.mkdir(directory)
+   a=directory+'/first';b=directory+'/second'
+   payload=b'exact bytes\x00\n'
+   backend.put(a,payload,0o700)
+   self.assertEqual(backend.read(a),payload)
+   self.assertEqual(stat.S_IMODE(Path(a).stat().st_mode),0o700)
+   with self.assertRaises(ValueError):backend.put(a,b'overwrite',0o700)
+   self.assertEqual(backend.read(a),payload)
+   backend.put(b,b'old',0o600);backend.replace(a,b)
+   self.assertFalse(backend.exists(a));self.assertEqual(backend.read(b),payload)
+   backend.remove(b);self.assertFalse(backend.exists(b))
+   records=[json.loads(x) for x in (base/'evidence/commands.jsonl').read_text().splitlines()]
+   self.assertTrue(any(r['returncode']!=0 for r in records))
 if __name__=='__main__':unittest.main()
