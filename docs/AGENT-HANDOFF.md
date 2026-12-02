@@ -1,3 +1,5 @@
+> Unit path: Vehicle0xC1F supplies factory unit selections; native label selectors pass512 cases but return unresolved text IDs. Exact text.db path/hash recorded. Explicit bounded --read-sport-raw probe built and statically audited, not deployed. See [unit evidence](V2-TORQUE-SOURCE.md#unit-selection-path-and-prepared-acquisition).
+
 > Sport wire progress: original HMI0xC7A/0xC7B Status decoders and native UInt16 conversion pass527 cases. Separate C++ decoder passes65,536 percentage pairs under sanitizers. Metadata semantics/units remain unresolved; live worker and V1 unchanged. See [source evidence](V2-TORQUE-SOURCE.md#sport-property-wire-decoding--native-execution).
 
 > New native execution: factory sport-display percentage getters and scale conversion pass1,024+16 fixture cases. Vehicle0xC7A/0xC7B provide a concrete alternative to raw0xCD1; wire decoding and physical units remain next. See [torque source](V2-TORQUE-SOURCE.md#factory-sport-display-alternative--native-execution). V1/receiver unchanged.

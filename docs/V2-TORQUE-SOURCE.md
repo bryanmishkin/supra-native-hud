@@ -50,3 +50,21 @@ The constructor/GOT mapping identifies `CVehicleDynamicEngine` (vtable0x39da798,
 `src/factory_sport_values.hpp` adds a separate decoder with strict provider/destination/block/instance/function checks, exact payload lengths, independent percentage validity and raw metadata storage. Matching errors/malformed frames invalidate the affected property; unrelated frames leave it unchanged. Exact-length checks are intentionally stricter than the native incremental reader; trailing-byte compatibility is not claimed. The decoder is not wired into V1 or the V2 worker and does not manufacture HP or physical torque.
 
 Sanitizer tests in `tests/test_factory_sport_values.cpp` pass all65,536 percentage pairs plus malformed and unrelated-message checks. Native evidence is in the private sport-wire archive. Next work remains metadata semantics/unit selection and bounded acquisition, using these verified parsers.
+
+## Unit-selection path and prepared acquisition
+
+The HMI sport activity reads power/torque unit enums from `CDevCarUnits` offsets0x60/0x64 using native getters0xd86284/0xd86294. Unit updates at0xd87360 read Vehicle+0x2b18, bound to function **0xC1F** at0x2478488. The power field uses getter0x24747d8 (property offset0x9c), mapping wire enum1→local0 and2→local1. Torque uses0x247479c (property offset0xa0), mapping1→0,2→1,3→2; other values preserve the current selection. These are observed numeric mappings; physical names are not inferred from their order.
+
+Native label functions0xd8a424/0xd8a464 return:
+
+| Local enum | Power text ID | Torque text ID |
+|---|---|---|
+| 0 | 0x20002e18 | 0x200060c0 |
+| 1 | 0x20002e10 | 0x200060b0 |
+| 2 | fallback | 0x200060b8 |
+
+Other byte enum inputs return fallback0x200012d0. The extended native-value emulator passes512 label-selection cases as well as the previous1,024 percentage and16 scale cases. These IDs are not yet resolved to physical labels.
+
+The captured `manifest_hmiMain.xml` identifies the factory resource `/opt/hmi/ID5/data/ro/j29/db/text.db`, MD5 `26abb207ca250fac689b2e31b2f4e959bb72dbdc`. No matching extracted text.db was found in workspace/Downloads. The full PSdZ archive contains packaged software; absence of a top-level text.db is not proof that its contents lack that resource. Resource/package inspection remains an offline avenue.
+
+The existing raw probe now also accepts explicit `--read-sport-raw`. That mode cycles GETs for0xC7A,0xC7B,0xC1F,0xCD0, retaining the12-request ceiling, one-second minimum spacing,20-second duration,25-second watchdog, fresh registry gate and400-response ceiling. Logs are raw; `range_valid/raw` fields still apply only to0xCD1 and must not be interpreted for sport-property rows. Original `--read-torque-raw` behavior is preserved. The updated QNX executable builds and passes the captured-runtime static audit. It has not run on the vehicle. No SET, rendering, firmware change or V1 change was added.
