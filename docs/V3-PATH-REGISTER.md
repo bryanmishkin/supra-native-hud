@@ -1,3 +1,7 @@
+## MOST drawing contract follow-up — 3 December
+
+[Native execution and bounded result](V3-MOST-NATIVE-2026-12-03.md): six creation cases, six initializer gate cases, the Ethernet caller edge and three packetizer connection cases pass. The factory initializer explicitly selects transmission4. Missing target registration and unavailable backend are separate native boundaries; real Supra binding and receiver parser remain unestablished. The missing emulator MOST port is not an incompatibility finding. Do not repeat upload permutations or fabricate an82 provider. Next concrete evidence: actual backend for packetizer virtual slots+0xcc/+0x28 and its live registration/packet contract.
+
 ## External OABR bitmap path — 3 December
 
 [New parser, consumer and paired execution](V3-OABR-EXTERNAL-BITMAP-2026-12-03.md): Mid type11/tag12 reaches actual native bitmap consumers. Mode3 and the traced metadata/joined-description conditions produce six external A/B updates; cluster debugger-free, HUD with disclosed diagnostic configuration. Cleanup removes both resources and restores the original HUD exactly. Supra rejects the new type11 request with error0x28 and verified absence; its corresponding getter is an error placeholder. High/RR resource admission matches Supra while their actual HUD-switch producer actions are identified. This is a specific stock-route incompatibility, not universal impossibility.

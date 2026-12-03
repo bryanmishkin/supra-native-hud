@@ -37,3 +37,7 @@ If a contract differs, port and review the relevant code offline before live ins
 The tested kit is private and includes proprietary factory bytes. Do not publish it as a universal release. QNX ARM SDK access is supplied separately; the build does not provide licensing or activation. Original project source currently has no public license grant; the scoped `vendor/nbt` extract has its own noncommercial terms. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Documentation for reuse does not settle redistribution rights.
 
 The earlier DSI adapter investigation is preserved in [historical compatibility notes](docs/history/COMPATIBILITY-RESEARCH.md). Its absent registry service does not block the now-working Ethernet guidance renderer.
+
+## Upstream support is feature-specific
+
+NBT-AAD explicitly supports J29 and lists the same `NBTevo_T24081I` navigation label; CarPlay Advanced implements J29 Ethernet guidance. Later physical G30 reports supersede its broad “not car-verified” wording for those reported configurations. These facts do not establish identical binaries, MOST drawing-service availability, full408×132 custom rendering or a receiver executable loader. Public J29 packaging has unresolved build provenance; wired CarPlay on the same platform is unverified on this exact Supra, not disproved. See the [pinned feature-level assessment](docs/V3-MOST-NATIVE-2026-12-03.md#compatibility-by-feature).

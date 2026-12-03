@@ -1,3 +1,5 @@
+Latest V3 — [native MOST drawing contract](docs/V3-MOST-NATIVE-2026-12-03.md): real constructors, create serialization, sendAck, flush, client dispatch and service connection gates now execute offline. Factory type4 configuration and the Ethernet-to-HUD initializer edge are established. Actual Supra provider/receiver adapter and final batch framing remain unresolved; no full408×132 route or new car test is claimed. Original inputs, V1/V2 and the car are unchanged.
+
 Latest V3 — [RAM-loader assessment](docs/V3-RAM-LOADER-ASSESSMENT-2026-12-03.md): new native execution identifies the ELF lead as core-dump output. Exact metadata and fresh paired reads show zero loader/download extents; general name-lookup fallback is initialized, so no absent-connection claim. No supported external program loader is established. Both displays restore pixel-exactly and all eight original/isolated input hashes match. V1/V2 and the car remain unchanged.
 
 Saved RAM-loader investigation: [verified GitHub and Drive recovery](docs/V3-RAM-LOADER-BACKUP-2026-12-03.md).
