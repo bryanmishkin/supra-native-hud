@@ -43,7 +43,7 @@ The emulator’s software GPU replay drew 26 frames from the recorded Apple Maps
 
 - The map reached both edge columns in every frame. Every consecutive frame changed at least 516,323 pixels.
 - In the four instrument and warning regions, all 8,205 saturated reference pixels remained identical on all 26 frames. Each HUD capture matched the factory baseline. Independent runs of the same scene with the map omitted matched both original displays exactly.
-- The factory scene draws an opaque black rectangle near the center and a black backing behind the refuel warning. The test leaves the factory draw order intact. It covers an already-visible warning at one instrument state. Warning onset, changing RPM and speed, and other alerts require separate evidence.
+- The factory scene draws an opaque black rectangle near the center and a black backing behind the refuel warning. The test leaves the factory draw order intact. It covers an already-visible warning at one instrument state. The subsequent dynamic replay below tests startup warning onset and changing speed. Changing RPM and other alerts remain open.
 - An earlier in-car marker reportedly filled the cluster. Its visible bounds and foreground order were unmeasured, so it is a lead for finding a stock route. [November 19 observation](GAUGE-CLUSTER-WALLPAPER-FINDING.md)
 
 The tool checks the original GPU trace hash, then replays a fixed command range for each source image. Supply the directory containing vivrender.py, the original boot-02 directory, the extracted apple-maps frame directory, and an output directory.
@@ -51,6 +51,21 @@ The tool checks the original GPU trace hash, then replays a fixed command range 
 ```sh
 python3 tools/v4/replay_cluster_background.py "$VIVRENDER_DIR" "$BOOT_02" "$APPLE_MAP_FRAMES" "$OUTPUT_DIR"
 ```
+
+## Startup warning and speed changes over the full-width map
+
+A second host-side layout replay supplied a different recorded map frame at each factory cluster clear. It replayed the entire speed-control trace from startup, including the first appearance of the factory refuel warning and the 0 → 31 → 0 km/h indicated-speed sequence. The ordinary gauge draws, their order, stock video session and HUD draws were retained. The 26 recorded map frames cycled as the cluster redrew; playback time here is measured in display updates.
+
+| Observation | Comparison with original factory rendering |
+| --- | --- |
+| Before the refuel warning, cluster output 1 | Map pixels changed 18,255 of 19,241 pixels in the area where the pump icon, both text lines and their black backing subsequently appeared. |
+| First visible warning, cluster output 2 | All 19,241 pixels in that area matched the factory control. The same full-area comparison passed after the warning settled, at 31 km/h, and after returning to zero. |
+| Primary speed readout | All 1,546 saturated reference pixels at the initial settled zero and all 1,998 at 31 km/h matched their respective factory controls. |
+| Full sequence | In 126 cluster outputs, every saturated reference pixel sampled in the speed, tachometer, READY and refuel regions matched the corresponding unmodified frame. The moving map changed pixels at both display edges on every cluster output. All 207 HUD outputs matched the control byte for byte in RGB. |
+
+The warning area uses half-open screenshot coordinates (781,394) to (1052,465). Onset here occurred during startup. It does not establish priority for a new warning arriving later during driving, a sweeping tachometer, or any other alert. The host inserted this map before the original factory draws; the independently measured stock PiP path still requires another composition arrangement to meet the full-width goal. This test used recorded footage and made no vehicle or firmware changes.
+
+From the repository root, run `python3 tools/v4/check_dynamic_underlay.py "$VIVRENDER_DIR" "$SPEED_CONTROL_RUN" "$MOTION_INPUTS" "$OUTPUT_DIR"`. The test pins the prior paired speed-control trace, compares the control at every saved marker and checks the complete warning interior at onset and the two speed checkpoints.
 
 ## Reproduction
 
