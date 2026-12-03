@@ -115,6 +115,20 @@ To reproduce the comparison against the retained private evidence, match the SHA
 | Nov 18 surface snapshot | `8b7c7bd846b99abbe10481e293299498726b3842e69fae66e031daeccd75752b` |
 | Nov 18 process list | `c895fb47e3f01b14d9531b9875720fed48a3460623f2569e5cf94987ceefcb87` |
 
+### Compare the main CarPlay window with the marker seen on the cluster
+
+The retained November 19 trials identify **two different producer windows**. Only the marker trial has an owner-confirmed cluster image. The two recordings were taken separately.
+
+| Observation | CarPlay playback log | Cluster marker trial |
+| --- | --- | --- |
+| Producer window | ID `1280`, group `cpvideogrp16838`, destination 1280 × 480 | ID `268444457`, first post on display index 1, pipeline 2, stride 3,200 bytes |
+| Active output | The playback log names a screen writer and reports successful play. Its output URL has no physical display ID. | Both the first-post and before-removal snapshots identify `OTHER2` at 800 × 480. Its only scene window was `win-15`. Mirroring was disabled, pipeline 2 had a source, and pipeline 3 had none. |
+| Cluster evidence | The companion capture contains no decoded B009 selection. | The marker capture contains two selection-1 notifications at 460 × 237, scale 1. The producer reported 216 frames over 30.35 seconds. The owner confirmed the rectangle and cross on the cluster and the factory arrow on the windshield. The owner observation establishes visible delivery but supplies no pixel bounds. |
+
+This identifies an observed head-unit output capable of sending a separately produced image to the cluster. The physical marker trial supplies no evidence that the main CarPlay window fed that output. Receiver-side full-width coverage and instrument priority still require their own proof.
+
+Reproduce the comparison with `python3 tools/v4/compare_archived_video_outputs.py "$HISTORICAL_OUTPUTS"`. The checker verifies the source hashes and reads both complete output snapshots. The packet selection counts come separately from V3's capture inventory entry for `corrected-canvas-live-2026-11-19/native-test.pcap`, SHA-256 `4e4a7a8435b851fb33f660d1ee9b1b44932dfe57071ab2dac39853ba42e58a7c`.
+
 ## Reproduction
 
 Set S18T_SWFL to the original package file, ARM_QEMU to the system ARM emulator executable and APPLE_MAPS_RECORDING to the original published video. Run these commands from the repository root. The scripts verify their source hashes.
