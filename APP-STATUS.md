@@ -1,3 +1,5 @@
+Latest offline work: [3 December engineering](docs/V3-OFFLINE-ENGINEERING-2026-12-03.md). Selective firmware pipeline tested; incoming payload extraction remains unverified. 100 handoffs, ten-minute pressure recovery, isolated application lifecycle and ten cadence cases pass host tests. V4 routing remains under investigation; no full-area admission claim. Owner has no ethanol controller. V1/V2 and car unchanged.
+
 V4 composition follow-up: [stock video draw probes](docs/V3-V4-VIDEO-COMPOSITION-2026-12-02.md). Exact control replay, alpha blending and a larger occupied area within the existing cluster window are verified. Every probe leaves HUD pixels unchanged; no new external full-area HUD binding is established.
 
 Current Track C outcome: [completed enumerated service-table checks](docs/V3-TRACK-C-CLOSURE-2026-12-02.md). All 61 ETS request identities resolve to Testability; the six conditional B005 callbacks are reconciled, including three native cached-response executions. No new external full-area artwork interface was demonstrated. Full-area V3 remains unproved; V1/V2 and the car are unchanged.
