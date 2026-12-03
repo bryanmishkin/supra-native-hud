@@ -1,3 +1,5 @@
+Latest Track C: [local receiver and alternative service audit](V3-TRACK-C-LOCAL-RECEIVER-2026-12-02.md). Stock ETSClient receives the traced fixed test commands;256 command selections checked with explicit callee substitutions. Conditional B005 adds65,536 validator checks and six request branches. No new artwork-binding candidate; exhaustive transitive-call analysis is not claimed. V1/V2 and car unchanged.
+
 Update: [corrected Testability callback mapping](V3-TRACK-C-CALLBACK-CORRECTION-2026-12-02.md). All61 mappings now verified through native call setup; earlier37–61 labels were inferred in the wrong order. This closes that mapping gap, not all transitive semantics or external full-area binding. V1/V2 and car unchanged.
 
 # V3 Track C: native service coverage and limits
