@@ -88,6 +88,22 @@ The placeholder and mask sizes each match the header of the bitmap referenced by
 
 Run `python3 tools/v4/check_cluster_2d_map.py "$DECODED_008" "$PACKAGE_READER"` to read the view, child records and bitmap headers from the pinned package.
 
+## What draws first on the cluster
+
+V3 identified the scene before the speedometer as an open routing question. V4 replayed the unmodified GPU commands for three paired 008 boots. The checker records the color and the projected vertex bounds of the first draw that consumes each cluster color clear. It compares both final framebuffer images to the original images at every saved marker. [V3 coordination note](https://github.com/bryanmishkin/supra-native-hud/blob/bceedda0bfa703457e6042300ddd172baf24b0a9/docs/V3-OFFLINE-ENGINEERING-2026-12-03.md#external-video-and-hud-routing)
+
+| Receiver run | Cluster color clears | Matching cluster and HUD captures | First draws spanning both cluster edges |
+| --- | ---: | ---: | ---: |
+| Recorded map, fixed instruments | 102 | 62 | 0 |
+| Speed raised and returned | 126 | 66 | 0 |
+| RPM raised and returned | 362 | 66 | 0 |
+
+All 590 color clears used zero (transparent black). In 580 cases the next geometry covered an approximately 79 × 89 rectangle in the speed readout region. Its left edge was x=135.139 on 528 draws and x=85.103 on 52. Seven first draws spanned x=674.253–1281.259 and three spanned x=980–1026. None reached both x=0 and x=1279.
+
+The full-width host replay puts map pixels at this clear, before the factory geometry. In these stock runs the receiver supplied a clear color there. The first draw supplies no full-screen image surface to substitute. This check does not classify every later draw or rule out another factory scene or display mode. The separate HUD intermediate and the cluster video sampler remain as described above.
+
+Run `python3 tools/v4/check_first_cluster_draw.py "$VIVRENDER" "$RUN" "$TRACE_SHA256"` against each retained trace. The trace digests for the fixed-instrument and speed runs appear above. The RPM trace digest is `bc1164c8c34b9608c1f72e21cbc019f03bc80884721782fb01d3162d369d75fc`.
+
 ## Reproduction
 
 For the original retained boot, run `tools/v4/trace_display_routes.py VIVRENDER_DIRECTORY BOOT_02 OUTPUT_JSON`. The default trace hash pins the original boot. The receiver caller check used the retained active PiP observation in `hud-pip-active-2026-11-30/report.json` (SHA-256 `a622896dd0163dc5b37483de6679010b7573f4a695046a157fd628d8f1dbbe71`) and the decoded 008 application (SHA-256 `4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e`). The callback and caller observations came from a separate receiver boot from the GPU recordings.
