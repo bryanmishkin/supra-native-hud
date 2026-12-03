@@ -141,6 +141,14 @@ This identifies an observed head-unit output capable of sending a separately pro
 
 Reproduce the comparison with `python3 tools/v4/compare_archived_video_outputs.py "$HISTORICAL_OUTPUTS"`. The checker verifies the source hashes and reads both complete output snapshots. The packet selection counts come separately from V3's capture inventory entry for `corrected-canvas-live-2026-11-19/native-test.pcap`, SHA-256 `4e4a7a8435b851fb33f660d1ee9b1b44932dfe57071ab2dac39853ba42e58a7c`.
 
+### Comparison with the existing decoded-video bridge
+
+The G30 reference gives its cluster 620 × 313 content within an 800 × 480 backing. The separate HMIEmu bridge accepts the selected receiver's requested dimensions. In the retained HMIEmu revision, the LIVI bridge's decoded-video input selects Android Auto cluster channel 19. The default video source draws maneuver graphics from guidance data. Neither source provides a live Apple CarPlay map in this implementation.
+
+V4 exercised the reusable part after decoding. We gave the reference `VideoFeed.send_picture` the 26 recorded map images, held frames and transparent withdrawal image from boot-02 at the J29's selection 1, 460 × 237. We collected its ordinary output chunks in memory, checked each offset and frame number, then compared each complete frame with the input hash from the original J29 receiver boot. **All 65 frames matched byte for byte across 13,195 chunks.** This records equivalence at the emulator video-input boundary. It supplies no evidence of a negotiated CarPlay cluster stream, a live phone feed or a change in receiver composition.
+
+Run `python3 tools/v4/check_decoded_video_bridge.py "$HMIEMU" "$BOOT_02" "$MOTION_INPUT"`. The reference checkout was `4323d0bd9c0cc57b5239618a5ed2f24f325939c6`. The test verified the original video ledger hash before comparing frames. [G30 implementation review](PIP-G30-REFERENCE-2026-11-18.md)
+
 ## Reproduction
 
 Set S18T_SWFL to the original package file, ARM_QEMU to the system ARM emulator executable and APPLE_MAPS_RECORDING to the original published video. Run these commands from the repository root. The scripts verify their source hashes.
