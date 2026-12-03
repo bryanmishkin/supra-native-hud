@@ -82,3 +82,9 @@ work/analysis-venv/bin/python work/supra-native-hud/tools/bmw_mid_emulator/repla
 Private evidence root: `outputs/v3-mid-capture-condition-2026-12-03`. It contains per-run runtime hashes, compatibility-patch manifests, launch environment, helper identities, matched protocol bodies, snapshots, frame IDs, original input hashes, frozen runner sources for final runs, GPU chunks/replay and failure records. Mid runtime retains the two existing kernel compatibility patches100CB58B/10028D72. Original3318 application instructions and the protected eight Supra source files remain unchanged.
 
 V4 independently measured the Mid red/blue screenshots and received the native activation/Supra comparison handoff. Its CarPlay and full-width cluster investigation was not duplicated. Firmware and private profiles remain outside Git.
+
+### Verified private backup
+
+[Drive recovery control](https://drive.google.com/file/d/1YTeDTRxGO9TsgYaHqace8KYs_uokxuMa/view) contains the four data-part links, exact checksums, restore/verify tool and this engineering report. The222,871,679-byte evidence ZIP maps2174 files onto1574 unique payloads, including isolated runtime copies, original GPU chunks, all run evidence and a source bundle at commit `ac50888`. Its SHA256 is `27e74fc2145e9d035cc5406126e737089e4d230be45d45550c617b13b4ebada9`.
+
+All four uploaded part sizes/MD5 values match the local files. The restore tool joined the local parts, checked the full ZIP hash and verified every unique payload. The8142-byte recovery control also passed Drive size/MD5 read-back; SHA256 `75c6b058df238e4d072614a3c58a269a2ed8c78733f15534f03c871983ae855f`. Original evidence remains locally available; no source or recovery content was removed.
