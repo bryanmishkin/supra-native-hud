@@ -117,3 +117,5 @@ From the repository, using the retained analysis environment:
 Canonical private reports are `backend-report.json`, `supra-peer-report.json`, `registry-report.json`, `registry-ingress-report.json`, and `regression-native-report.json` in `outputs/v3-most-backend-2026-12-03/`. Development probes and failed context attempts are retained separately and are not successful acceptance tests.
 
 Disclosed accommodations include hash-pinned ELF loading, host allocation/non-reclaiming free, modeled OS/TLS/thread/timer facilities, suppressed trace formatting, factory-block and model-layout fixtures, decoded message inputs and explicit queued-action scheduling. `SyncCondvarSignal_r` is modeled as an OS notification in a single-thread fixture. No predicate, receiving firmware, original input file or readiness flag was modified to obtain a success. There is no sustained-memory, factory-arbitration, visual-cleanup or car-installation claim from these CPU tests.
+
+[Verified GitHub and Drive recovery receipt](V3-MOST-BACKEND-BACKUP-2026-12-03.md).
