@@ -55,6 +55,25 @@ The speed numeral remained discernible but its color changed. The ordinary draw 
 
 Run `tools/v4/check_cluster_map_geometry.py RENDERER BOOT_02 OUTPUT` to repeat the GPU controls. Add `--scene-inputs DECODED_008 PACKAGE_READER` to check the serialized panels with the retained `audit_composition.py` package reader. The program verifies both logical package hashes and the original GPU trace hash. No receiver assets or firmware are changed.
 
+## Display channels during stock map playback
+
+A fresh offline 008 boot recorded writes made by the guest to both emulated image processing units (IPUs). B009 requested cluster selection 1 at 460 × 237. All 28 control operations completed. The 26 cluster captures and 26 HUD captures from the numbered map sequence each matched their boot-02 counterparts pixel for pixel. Both displays returned to their own baselines after withdrawal.
+
+| Stage | IPU1 serving the cluster | IPU2 serving the HUD |
+| --- | --- | --- |
+| Baseline | Channel 23 scans out the 1280 × 480 cluster at 5,120 bytes/row | Channel 23 scans out the 480 × 240 HUD at 1,920 bytes/row |
+| Map active, including all 26 numbered frames | Channel 23 continues scanout. Channel 0 captures incoming video at 1,152 × 480 with 3,456 bytes/row | Channel 23 continues the same scanout |
+| Transparent video held | Channels 0 and 23 remain enabled | Channel 23 remains enabled |
+| Guidance withdrawn | Channel 0 switches off. Channel 23 remains enabled | Channel 23 remains enabled |
+
+The i.MX display-driver definitions name channel 23 the synchronous background and channel 27 the synchronous foreground. Across the entire captured boot, neither IPU enabled channel 27. The board models the two channel-enable banks with zero initial values. Recording began before guest startup. The second bank received no enable writes. This describes the configuration the emulated receiver programmed during this run. It is not a physical display-bus capture.
+
+**Capture-to-display address match.** In all 26 motion intervals, the GPU's 864 × 480 video sampler read the same buffer programmed for IPU1 channel 0. The GPU address was `0x02db3000`, and the recorded GPU memory base translated that to `0x12db3000`. Both shapes account for 3,456 bytes per row. The two GPU display buffers for the finished cluster translated to `0x1189b000` and `0x11af3000`; the HUD pair translated to `0x12327000` and `0x12397800`. Those pairs matched the corresponding channel-23 buffer addresses observed across the run. Addresses are specific to this boot. File-backed emulated capture remains the upstream boundary.
+
+**Implication for wallpaper.** At the start of boot-02's first numbered map interval, the first two cluster draws cover only the speed numeral and unit regions. Draw 2407 adds the map panel. Downstream, the already-composited cluster is itself the background scanout. The observed path supplies no independently active map plane underneath the gauges. A stock candidate must demonstrate either an earlier GPU composition step or a different display-plane configuration while preserving speed and warning priority. The evidence does not exclude either in unobserved modes.
+
+For reproduction, add `--record-display-registers` to the existing offline file boot, render its captures, and run the route observer with that boot's trace SHA-256. Then run `python3 tools/v4/check_display_planes.py "$RUN" "$PLANE_REPORT" --gpu-routes "$ROUTE_REPORT"`. Stage boundaries are recorded host log byte offsets; the address-pair comparison uses the full run. Log SHA-256: `449f5e86d8524c975104f51a958f6ba1e42f263ca9e1076c5ebc21c94d57ccba`. GPU trace SHA-256: `0ba23226f80533f291cd845a0864cee996996eb96801c7a43c664e56f12a554b`.
+
 ## Reproduction
 
 For the original retained boot, run `tools/v4/trace_display_routes.py VIVRENDER_DIRECTORY BOOT_02 OUTPUT_JSON`. The default trace hash pins the original boot. The receiver caller check used the retained active PiP observation in `hud-pip-active-2026-11-30/report.json` (SHA-256 `a622896dd0163dc5b37483de6679010b7573f4a695046a157fd628d8f1dbbe71`) and the decoded 008 application (SHA-256 `4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e`). The callback and caller observations came from a separate receiver boot from the GPU recordings.

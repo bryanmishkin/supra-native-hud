@@ -19,6 +19,8 @@ def main():
                         help="Keep the cluster awake while waiting for input/motion.json")
     parser.add_argument("--hud-redraw-control", action="store_true",
                         help="Change the simulated speed during a held map to exercise both displays")
+    parser.add_argument("--record-display-registers", action="store_true",
+                        help="Enable graphics-board logging and save its byte offset at each test stage")
     args = parser.parse_args()
     root = args.project.resolve()
     run = args.run_dir.resolve()
@@ -117,7 +119,10 @@ def main():
     try:
         launch("kss", recipe.kss_argv(fixture) + ["-nic","none"], recipe.kss_env(fixture))
         pump(4)
-        launch("gss", recipe.gss_argv(fixture) + ["-nic",f"socket,fd={guest.fileno()}"], recipe.gss_env(fixture), (guest.fileno(),))
+        graphics_env = recipe.gss_env(fixture)
+        if args.record_display_registers:
+            graphics_env["MINIDIG_LOG"] = "1"
+        launch("gss", recipe.gss_argv(fixture) + ["-nic",f"socket,fd={guest.fileno()}"], graphics_env, (guest.fileno(),))
         guest.close()
         while time.monotonic()-started < 60:
             pump(2)
@@ -131,7 +136,8 @@ def main():
             if not manifest.is_file():
                 raise TimeoutError(f"Waiting for motion input {manifest}")
         from file_session import exercise
-        exercise(root, run, station, pump, inputs, set_test_speed if args.hud_redraw_control else None)
+        exercise(root, run, station, pump, inputs, set_test_speed if args.hud_redraw_control else None,
+                 record_display_registers=args.record_display_registers)
     finally:
         for p in children:
             if p.poll() is None: p.terminate()

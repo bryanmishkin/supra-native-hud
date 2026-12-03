@@ -31,10 +31,14 @@ class Inbox:
         return packet
 
 
-def exercise(project, run, station, pump, input_dir, set_test_speed=None):
+def exercise(project, run, station, pump, input_dir, set_test_speed=None, record_display_registers=False):
     source = project / "outputs/hud-video-header-destination-2026-12-01/normal"
     markers, responses, events = {}, [], []
+    register_marks = {}
     def mark(name):
+        if record_display_registers:
+            register_marks[name] = (run / "q_log.txt").stat().st_size
+            (run / "register-markers.json").write_text(json.dumps(register_marks, indent=2))
         markers[name] = (run / "gt.gpu3d").stat().st_size
         (run / "markers.json").write_text(json.dumps(markers, indent=2))
         print(name, markers[name], flush=True)

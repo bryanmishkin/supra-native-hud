@@ -34,6 +34,7 @@ def main():
             size = self.S(0x2040 + unit * 4)
             if (size & 65535, size >> 16) in ((864, 480), (480, 240), (1280, 480)):
                 self.display_inputs.add(address)
+            self.sampled_sizes.add((address, size & 65535, size >> 16))
             target = self.color_base()
             edge = (address, target)
             if edge not in self.draw_reads:
@@ -57,6 +58,8 @@ def main():
             if copy and src in self.surf and (w, h) in ((480, 240), (1280, 480)):
                 tiled = bool(self.S(0x1604) >> 14 & 1 or self.S(0x1614) >> 31)
                 self.events.append(("tiled" if tiled else "linear", src, dst, self.ndraw))
+                if not tiled:
+                    self.screen_destinations.add((dst, w, h))
             super().resolve()
 
     gpu = Observer(dict(dis=False, every=10**9, min_height=100, linear_tex=False,
@@ -67,6 +70,8 @@ def main():
         offset = 0
         for mark, end in marks.items():
             gpu.display_inputs = set()
+            gpu.sampled_sizes = set()
+            gpu.screen_destinations = set()
             gpu.events = []
             gpu.reads = Counter()
             commands(gpu, data, offset, end)
@@ -79,6 +84,8 @@ def main():
             selected = [e for e in gpu.events if e[0] != "read" or
                         e[1] in gpu.display_inputs]
             report[mark] = {
+                "sampled_textures": [[hex(a), w, h] for a, w, h in sorted(gpu.sampled_sizes)],
+                "display_buffers": [[hex(a), w, h] for a, w, h in sorted(gpu.screen_destinations)],
                 "edges": dict(Counter(f"{k} {a:#x} -> {b:#x}" for k, a, b, _ in selected)),
                 "ordered_edges": [[k, hex(a), hex(b), n] for k, a, b, n in selected],
                 "shader_read_edges": {f"{a:#x} -> {b:#x}": n for (a, b), n in gpu.reads.items()}}
