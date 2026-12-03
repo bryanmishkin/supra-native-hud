@@ -1,3 +1,5 @@
+Exact BMW Mid paired tests: [external sink negotiation and capture boundary](docs/V3-BMW-MID-PAIRED-2026-12-03.md). Two debugger-free external graph trials negotiated cluster selection1 and cleaned up; camera capture never enabled and HUD remained black. Full-area path not proved; protected originals verified unchanged.
+
 Both BMW releases retained: [verified archive-removal checkpoint](docs/V3-BMW-RETENTION-BACKUP-2026-12-03.md). Exact Mid005_012_002 acquired and decoded. All202 available bin/XML members across25 identified components retained, with coding/family metadata;13,044 unique payloads backed up and34 Drive parts verified. Original full archives may be removed for this research scope; none were deleted. V1/V2 and car unchanged.
 
 BMW inputs acquired: [verified extraction and first comparison](docs/V3-BMW-ACQUISITION-COMPARISON-2026-12-03.md). All44 selected receiver files verified;177 segments decoded and48 unpatched boot sections compared. Exact High/RR inputs now available; pinned Mid005_012_002 still awaits the other archive. No external full-area binding claim; V1/V2 and car unchanged.
