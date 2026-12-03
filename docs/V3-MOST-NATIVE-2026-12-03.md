@@ -1,5 +1,7 @@
 # V3: native MOST drawing contract, 3 December 2026
 
+> Follow-up: [exact-version Jacinto backend and destination-registration source](V3-MOST-BACKEND-2026-12-03.md) now extends execution to native SocketIPC I/O and identifies the real backend. It also corrects the lookup-key claim below: FBlock/instance is the key; destination is the resolved value. This report is the historical pre-backend checkpoint. Actual Supra HUD binding remains unproved.
+
 ## Decision
 
 The captured head unit contains an executable MOST drawing path. New offline CPU tests run its generated device/method constructors, real CreateInstance handler, serializers, `sendAck`, flush, client dispatch and MOST-service connection gate. **This does not yet establish a stock Supra 008 receiver destination or custom 408×132 rendering.** No new image demonstration is claimed.

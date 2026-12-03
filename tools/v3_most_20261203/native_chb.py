@@ -16,16 +16,19 @@ MOST_SHA='63f534151854b50e9a8fd4cdd19f4d8837828d6c9a15ee9097dc97d609f3bc8f'
 STOP=0x30000000
 
 class Native:
- def __init__(self,root=ROOT,primary='controller'):
+ def __init__(self,root=ROOT,primary='controller',extra_images=(),image_specs=None):
   self.u=Uc(UC_ARCH_ARM,UC_MODE_ARM);self.images=[];self.exports={};self.traps={};self.names={};self.calls=Counter();self.last=deque(maxlen=30);self.nexttrap=0x31000000;self.heap=0x40100000;self.boundaries=[];self.entries=[];self.custom={}
   self.u.mem_map(STOP,0x100000);self.u.mem_map(0x31000000,0x100000);self.u.mem_map(0x40000000,0x1000000)
   bundle=root/'outputs/car-session-consolidated-2026-11-16/bundle/files'
   specs=[('NavNBTEvoController',0,CTL_SHA),('libimp_sys_most_base_nbt.cpp-ne.so.17',0x10000000,MOST_SHA),('libsys_colibry.cpp-ne.so.7',0x11000000,'d66bd39fab5fe8a7a72014025d95134ee84880ade1da93b3a5d5c55f9430f035'),('libcpp-ne.so.4',0x12000000,'5c8aea895d865499899e6f45242e8ac03fa95757f9cc2c22862969fef2b578b3'),('libSysMoCCAFrameworkSharedSo.cpp-ne.so.11',0x13000000,'140ee2e9816b91b58f6b0d81df6a609e533035892710c54c4e520147a548ff15'),('libc.so.3',0x14000000,'7d1199d75bd1187dc3e1842fa89320e9eb82d7215ccf4ce251edcf033cf46baf')]
+  if image_specs is not None:specs=[]
+  for path,bias,sha in image_specs or ():self.load(path,bias,sha)
   for name,bias,sha in specs:
    if name=='NavNBTEvoController' and primary=='most':
     self.load(root/'outputs/headunit-capture/offline-analysis/most',0,'b114af0fed2a02a89245c133b79f68e0df0120084b5b67ab1fb4abba444af511');continue
    paths=list(bundle.glob('*-'+name));assert len(paths)==1,(name,paths)
    self.load(paths[0],bias,sha)
+  for path,bias,sha in extra_images:self.load(path,bias,sha)
   self.relocate()
   self.u.hook_add(UC_HOOK_CODE,self.hook)
   self.u.hook_add(UC_HOOK_MEM_INVALID,self.invalid)

@@ -3,8 +3,8 @@ import struct
 from native_chb import Native
 from unicorn.arm_const import *
 
-def setup(primary='controller'):
- n=Native(primary=primary);cpu_flags=n.w(0x1402fd04+8+n.w(0x1402fd58)+n.w(0x1402fd5c));n.word(cpu_flags,2);tls=n.alloc(0x1000);os_tls=n.alloc(0x1000)
+def setup(primary='controller',extra_images=()):
+ n=Native(primary=primary,extra_images=extra_images);cpu_flags=n.w(0x1402fd04+8+n.w(0x1402fd58)+n.w(0x1402fd5c));n.word(cpu_flags,2);tls=n.alloc(0x1000);os_tls=n.alloc(0x1000)
  n.word(n.symbol('_ZN21CHBThreadLocalStorage8sNumKeysE'),16)
  n.word(n.symbol('_ZN20CHBMOSTConfigManager20smpMOSTConfigManagerE')+0xc,1)
  n.word(0x130da524+0xc,2)

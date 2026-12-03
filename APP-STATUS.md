@@ -1,3 +1,5 @@
+Latest V3 — [exact Jacinto backend and destination source](docs/V3-MOST-BACKEND-2026-12-03.md): native OMAP SocketIPC reaches its first OS boundary; version-matched Toyota Jacinto factory installs the real CGNetServicesV2 backend. Client-mode NetworkMaster registry parsing and downstream registry copies execute offline. The saved Supra registry still supplies no drawing endpoint; no receiver acceptance or full408×132 rendering is claimed. V1/V2, original receiver inputs and the car are unchanged.
+
 Latest V3 — [native MOST drawing contract](docs/V3-MOST-NATIVE-2026-12-03.md): real constructors, create serialization, sendAck, flush, client dispatch and service connection gates now execute offline. Factory type4 configuration and the Ethernet-to-HUD initializer edge are established. Actual Supra provider/receiver adapter and final batch framing remain unresolved; no full408×132 route or new car test is claimed. Original inputs, V1/V2 and the car are unchanged.
 
 Saved native MOST investigation: [verified GitHub and Drive recovery](docs/V3-MOST-BACKUP-2026-12-03.md).

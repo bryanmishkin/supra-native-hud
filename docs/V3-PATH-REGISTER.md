@@ -38,6 +38,12 @@ Update: [corrected Testability callback mapping](V3-TRACK-C-CALLBACK-CORRECTION-
 
 Acceptance: external head-unit artwork delivery → stock named-resource admission → native consumer replacement → visible custom 408×132 frames, followed by continuous updates, automatic factory priority and exact cleanup. A debugger-directed call does not satisfy external admission. Installed V1/V2 and the vehicle remain unchanged.
 
+## MOST backend and destination source — 3 December
+
+[Native backend and source execution](V3-MOST-BACKEND-2026-12-03.md): captured OMAP client reaches native SocketIPC `writev`; exact-version Toyota Jacinto constructs CGNetServicesV2 and installs it in the NAL/packetizer. Native client-mode NetworkMaster A01 status parsing admits supplied records, and the reconstructed saved snapshot retains111 of112 entries with one explained native filter. None supplies drawing81/82. Native registry copy/update/clear executes in the separate observer/action fixture. Lookup is FBlock/instance-keyed, with destination as the value.
+
+Backend identity and registry source are resolved within these native fixture scopes. Actual physical drawing-provider registration, lower-bus acknowledgment/framing and a compatible Supra receiver consumer remain unestablished. No paired receiver command is justified by merely supplying a synthetic registration. Do not repeat completed sender creation, upload permutations or factory selectors. Reopen receiver execution with an observed provider and concrete parser/binding contract; see the report for exact boundaries and capture hypothesis.
+
 ## RAM-loaded application follow-up — 3 December
 
 [New evidence and decision](V3-RAM-LOADER-ASSESSMENT-2026-12-03.md): the exact ELF reference emits core-dump headers in two native CPU cases. Linked loader/download sections have zero extents, confirmed in a fresh paired boot. The general name-lookup fallback is initialized; neither its presence nor the unresolved `loader_pages` cache establishes a loader server. No new external executable-delivery candidate was identified. This does not establish absence of every private vendor interface. Exact cleanup and all eight original/copy hashes pass. Reopen with an actual registered loading service and permitted external delivery contract, not a generic platform feature.
