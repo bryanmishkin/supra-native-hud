@@ -178,6 +178,14 @@ V4 compared the saved 1280 × 480 RGB cluster images in `v3-mid-capture-conditio
 
 The saved session result records B009 selection 1 at 460 × 237, scale 1, cleanup acknowledged and exit 0. The changed card region was on the right of the cluster. This comparison supplies no full-width or HUD delivery result. Mid trial 1 reached the same selection with zero changing A/B pixels, so the selection alone cannot distinguish the two outcomes. The remaining J29 question is the stock path from CarPlay video to a full-width surface. Mid result JSON SHA-256: `f303a3476478158b92648bea6b7724a7317864c04478ac55d6e17f6d5aca4f76`.
 
+### G30 Mid diagnostic delivers supplied cards to the HUD
+
+In V3's separate `hud-baseline-07` run, the receiver requested cluster selection 1 (460 × 237), HUD selection 0 (277 × 160), then cluster selection 1 again, all at scale 1. V3 reports using a debugger-assisted configuration for navigation availability, HUD installation, APIX and projector display-on. Stock external activation remains unverified.
+
+V4 compared the saved 800 × 480 HUD captures. Between the two active cards, 42,195 RGB pixels changed inside x=402–678, y=161–314 inclusive. Of those, 37,070 switched from red-dominant to blue-dominant, using the same 70-level channel-difference criterion as the cluster trial. The factory 41 km/h readout remained visible, with identical numeral and unit pixels in the two active captures. The session recorded cleanup acknowledgment, zero errors and exit 0. The cleared and original black baseline PNG files had the same SHA-256, `7660865a06c5f52b87f9a33578d5ed81143eeb38f02c7a5cb5c6f4dc35a95502`.
+
+This gives V3 an observed Mid HUD pixel-delivery control for the Supra counterpart investigation. The V4 full-width CarPlay cluster route is still open.
+
 ## Reproduction
 
 For the original retained boot, run `tools/v4/trace_display_routes.py VIVRENDER_DIRECTORY BOOT_02 OUTPUT_JSON`. The default trace hash pins the original boot. The receiver caller check used the retained active PiP observation in `hud-pip-active-2026-11-30/report.json` (SHA-256 `a622896dd0163dc5b37483de6679010b7573f4a695046a157fd628d8f1dbbe71`) and the decoded 008 application (SHA-256 `4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e`). The callback and caller observations came from a separate receiver boot from the GPU recordings.
