@@ -80,6 +80,21 @@ In S18T head-unit SWFL `0000271a.007_095_001`, the platform handler for the `dis
 
 Selecting a wider packaged profile changes the viewport on the same head-unit window. These paths supply no second CarPlay display descriptor or binding from that window to the J29 cluster. The recorded GPU replay remains evidence for the proposed layout. An independent stock route would need evidence connecting a video source to a full-width cluster surface while preserving instrument and warning priority.
 
+### Where the head unit attaches the CarPlay video
+
+The packaged QNX renderer consumes both settings from the screen profile. It uses `WindowName` when creating its window and `VideoURL` as the base destination for a multimedia-renderer video output. For the supplied profiles, the configured ID is `1280`. The graph also gives that output a window group whose name it generates at startup.
+
+This is a static trace of `libconn_carplay_video_mmr.so` in the same SWFL. The extracted member is 27,560 bytes with SHA-256 `1760f9c6c6cefe1ce73fdb19fe7fb8b32ea8c19ce83cbc6f9042280fd17d3bbb`. Addresses below are ELF virtual addresses.
+
+| Stage | Reproducible observation |
+| --- | --- |
+| Read the profile | In `CCarPlayVideoEngine::setCore`, the configuration lookups at `0x3ed4` and `0x3f48` read `Screen/WindowName` and `Screen/VideoURL` into private string members at offsets `0xd4` and `0x9c`. |
+| Construct the destination | In `startGraph`, `0x42d4–0x4300` formats `cpvideogrp%d` using the value from `rand()`. The code beginning at `0x4334` takes the configured video URL, appends `&wingrp=` and the generated group, then stores the result at `0x4478`. |
+| Create the window | `startGraph` calls `createWindow` at `0x4490`. That routine creates the group at `0x2dac` and passes the configured window name to `screen_set_window_property_cv` at `0x2ea0`. |
+| Attach the media output | `startGraph` calls `startPlayback` at `0x47ec`. Its first attachment call at `0x3594` enters `attachOutput`, which passes the assembled URL and the literal output type `video` to `mmr_output_attach` at `0x33b4`. |
+
+The head-unit trace now reaches a concrete media output. The receiver trace begins at a separately observed B009 selection and IPU input. A stock connection between those endpoints, the physical display assignment of this QNX window, and live app delivery remain unverified.
+
 ## Reproduction
 
 Set S18T_SWFL to the original package file, ARM_QEMU to the system ARM emulator executable and APPLE_MAPS_RECORDING to the original published video. Run these commands from the repository root. The scripts verify their source hashes.
