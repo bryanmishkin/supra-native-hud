@@ -17,6 +17,8 @@ def main():
     parser.add_argument("--inputs", type=Path, help="Directory containing source frames or motion.json")
     parser.add_argument("--wait-for-motion", type=float, default=0, metavar="SECONDS",
                         help="Keep the cluster awake while waiting for input/motion.json")
+    parser.add_argument("--hud-redraw-control", action="store_true",
+                        help="Change the simulated speed during a held map to exercise both displays")
     args = parser.parse_args()
     root = args.project.resolve()
     run = args.run_dir.resolve()
@@ -69,6 +71,20 @@ def main():
     ignition, error = plan(controls, "ignition", ["on"])
     assert not error
     feeders = [[Message(controls, m, v), int(m["id"],16), m.get("cycle_ms",100)/1000, 0] for m,v in ignition]
+    def set_test_speed(kmh):
+        messages, error = plan(controls, "speed", [str(kmh)])
+        if error:
+            raise ValueError(error)
+        for definition, values in messages:
+            message_id = int(definition["id"], 16)
+            message = Message(controls, definition, values)
+            for feed in feeders:
+                if feed[1] == message_id:
+                    message.n = feed[0].n
+                    feed[0] = message
+                    break
+            else:
+                feeders.append([message, message_id, definition.get("cycle_ms", 100)/1000, 0])
     children = []
     def launch(name, argv, env, fds=()):
         log = (run / f"{name}.log").open("wb")
@@ -115,7 +131,7 @@ def main():
             if not manifest.is_file():
                 raise TimeoutError(f"Waiting for motion input {manifest}")
         from file_session import exercise
-        exercise(root, run, station, pump, inputs)
+        exercise(root, run, station, pump, inputs, set_test_speed if args.hud_redraw_control else None)
     finally:
         for p in children:
             if p.poll() is None: p.terminate()

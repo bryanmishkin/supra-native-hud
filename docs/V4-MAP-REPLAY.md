@@ -26,6 +26,8 @@ V3 traced composite create (`0x32ed3c`) and apply (`0x32f4ac`) through named-pro
 
 ### B009, IPU and cluster surface evidence
 
+The [cluster and HUD surface-routing follow-up](V4-CLUSTER-HUD-SURFACE-ROUTING.md) records the receiver widget caller and the actual texture and surface reads when the HUD redraws during cluster video.
+
 | Evidence boundary | Finding |
 | --- | --- |
 | Receiver-selected window | In V4 boot-02 the receiver requested B009 selection 1 at 460 × 237, scale 1. In V3’s capture audit all 24 decoded selections had the same dimensions and destination. The V4 run’s 28 acknowledged operations and image matches document the ordinary cluster window. |

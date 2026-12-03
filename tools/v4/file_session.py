@@ -31,7 +31,7 @@ class Inbox:
         return packet
 
 
-def exercise(project, run, station, pump, input_dir):
+def exercise(project, run, station, pump, input_dir, set_test_speed=None):
     source = project / "outputs/hud-video-header-destination-2026-12-01/normal"
     markers, responses, events = {}, [], []
     def mark(name):
@@ -125,6 +125,9 @@ def exercise(project, run, station, pump, input_dir):
             raise ValueError("Motion manifest requires a positive frame rate and at least two pictures")
         prepared = [load(p) for p in files]
         hold(prepared[0], "motion-first", files[0].name)
+        if set_test_speed:
+            set_test_speed(30)
+            hold(prepared[0], "redraw-speed-30", files[0].name)
         start = time.monotonic()
         for index, (p, im) in enumerate(zip(files, prepared)):
             send_frame(im, p.name)
@@ -135,7 +138,12 @@ def exercise(project, run, station, pump, input_dir):
                 seq += 1
                 subscribe(seq)
         hold(prepared[-1], "motion-last", files[-1].name)
+        if set_test_speed:
+            set_test_speed(0)
+            hold(prepared[-1], "redraw-speed-0", files[-1].name)
     else:
+        if set_test_speed:
+            raise ValueError("HUD redraw control requires a motion manifest")
         files = sorted(input_dir.glob("*.png"))
         if not files:
             raise RuntimeError("No image frames supplied")
