@@ -1,3 +1,5 @@
+Incoming firmware: [3 December verification](V3-FIRMWARE-DOWNLOAD-VERIFICATION-2026-12-03.md). Exact Mid005_012_002 entries found in the older archive, but both downloads currently have sampled torrent-piece mismatches and selected extraction errors. No invalid payload accepted for comparison.
+
 V4 composition follow-up: [stock video draw probes](V3-V4-VIDEO-COMPOSITION-2026-12-02.md). Exact control replay, alpha blending and a larger occupied area within the existing cluster window are verified. Every probe leaves HUD pixels unchanged; no new external full-area HUD binding is established.
 
 Current Track C outcome: [completed enumerated service-table checks](V3-TRACK-C-CLOSURE-2026-12-02.md). All 61 ETS request identities resolve to Testability; the six conditional B005 callbacks are reconciled, including three native cached-response executions. No new external full-area artwork interface was demonstrated. Full-area V3 remains unproved; V1/V2 and the car are unchanged.
