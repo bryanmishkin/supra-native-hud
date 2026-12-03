@@ -19,6 +19,8 @@ def main():
                         help="Keep the cluster awake while waiting for input/motion.json")
     parser.add_argument("--hud-redraw-control", action="store_true",
                         help="Change the simulated speed during a held map to exercise both displays")
+    parser.add_argument("--tach-redraw-control", action="store_true",
+                        help="Raise and lower simulated engine speed during a held map")
     parser.add_argument("--record-display-registers", action="store_true",
                         help="Enable graphics-board logging and save its byte offset at each test stage")
     args = parser.parse_args()
@@ -73,8 +75,8 @@ def main():
     ignition, error = plan(controls, "ignition", ["on"])
     assert not error
     feeders = [[Message(controls, m, v), int(m["id"],16), m.get("cycle_ms",100)/1000, 0] for m,v in ignition]
-    def set_test_speed(kmh):
-        messages, error = plan(controls, "speed", [str(kmh)])
+    def set_control(name, value):
+        messages, error = plan(controls, name, [str(value)])
         if error:
             raise ValueError(error)
         for definition, values in messages:
@@ -136,7 +138,9 @@ def main():
             if not manifest.is_file():
                 raise TimeoutError(f"Waiting for motion input {manifest}")
         from file_session import exercise
-        exercise(root, run, station, pump, inputs, set_test_speed if args.hud_redraw_control else None,
+        exercise(root, run, station, pump, inputs,
+                 set_test_speed=(lambda v: set_control("speed", v)) if args.hud_redraw_control else None,
+                 set_test_rpm=(lambda v: set_control("rpm", v)) if args.tach_redraw_control else None,
                  record_display_registers=args.record_display_registers)
     finally:
         for p in children:

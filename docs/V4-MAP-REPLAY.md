@@ -67,6 +67,18 @@ The warning area uses half-open screenshot coordinates (781,394) to (1052,465). 
 
 From the repository root, run `python3 tools/v4/check_dynamic_underlay.py "$VIVRENDER_DIR" "$SPEED_CONTROL_RUN" "$MOTION_INPUTS" "$OUTPUT_DIR"`. The test pins the prior paired speed-control trace, compares the control at every saved marker and checks the complete warning interior at onset and the two speed checkpoints.
 
+## Tachometer motion with a full-width recorded map
+
+A fresh paired J29 008 emulator run held recorded Apple Maps footage while simulated engine speed rose to 3,500 RPM and returned to zero. The stock tachometer needle moved. B009 selected the usual 460 × 237 cluster input. Across 326 stock video draws the four projected edges stayed at x=829.135–1243.432 and y=134.925–355.082 in GPU coordinates (rounded to 0.001). Changing RPM exercised the instruments without moving or widening the factory map panel. The graphics package has a position path for the right-area parent group. Its presence does not show that a factory mode enlarges the map.
+
+The same factory draws were replayed with the moving map behind them. In two regions enclosing the needle at its new positions, all 969 newly bright needle pixels at raised RPM and all 991 on return remained bright. Their minimum RGB channel differed from the corresponding stock pixel by 0 to +3 levels. The selection requires the previous stock pixel to be below 16 in all channels and the new stock pixel to be at least 128 in all channels. Comparisons used full-resolution RGB outputs before preview encoding.
+
+In all 362 cluster outputs, every saturated reference pixel in the sampled speed, tachometer, READY and refuel regions matched the control. The map changed at least 399 pixels on each edge of every output compared with the factory control. All 214 HUD outputs matched the control. This run covers one RPM excursion, the existing warning and the recorded source. Native CarPlay-to-cluster wallpaper routing remains open.
+
+![Three settled emulator frames with the full-width recorded map and tachometer at the initial, raised and returned positions](design/v4-recorded-map-tachometer.webp)
+
+The preview cycles through three settled frames. The replay measurements include the intermediate outputs. Reproduce with `file_boot.py --tach-redraw-control` and the 26-frame motion input, then render the markers and run `check_dynamic_underlay.py` with `--trace-sha256` set to the digest of that boot. The retained GPU trace SHA-256 is `bc1164c8c34b9608c1f72e21cbc019f03bc80884721782fb01d3162d369d75fc`.
+
 ## What the packaged head unit reports to CarPlay
 
 In S18T head-unit SWFL `0000271a.007_095_001`, the platform handler for the `displays` property returns one main-screen descriptor on its successful path. We traced the handler statically in the packaged `libconn_carplay.so`. We have no phone-side negotiation capture for this build.

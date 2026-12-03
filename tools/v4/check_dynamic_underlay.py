@@ -37,19 +37,49 @@ def warning_interior(out, stages):
                                   "changed_pixels": interior_counts}
 
 
+def tach_transition(out, stages):
+    labels = ("motion-first", "redraw-rpm-3500", "redraw-rpm-0")
+    controls, overlays = [], []
+    for label in labels:
+        name = f"cluster-{stages[label]:03d}.png"
+        for folder, images in ((out / "reference", controls), (out, overlays)):
+            with Image.open(folder / name) as image:
+                images.append(np.array(image.convert("RGB")))
+    # The two rectangles enclose the factory needle at the held high and
+    # returned low settings. A bright-to-dark control comparison excludes
+    # ticks, the fixed scale, READY and the map panel.
+    records = []
+    for i, box in enumerate(((423, 158, 598, 235), (611, 285, 663, 447))):
+        x, y, right, bottom = box
+        before, after = (im[y:bottom, x:right] for im in controls[i:i+2])
+        overlay = overlays[i+1][y:bottom, x:right]
+        needle = (before.max(axis=2) < 16) & (after.min(axis=2) >= 128)
+        if not np.any(needle):
+            raise ValueError(f"No new bright needle pixels in {box}")
+        levels = overlay[needle].min(axis=1).astype(int)
+        stock = after[needle].min(axis=1).astype(int)
+        records.append({"from": labels[i], "to": labels[i+1], "rectangle_xyxy": box,
+                        "new_bright_needle_pixels": int(needle.sum()),
+                        "still_bright_with_map": int((levels >= 128).sum()),
+                        "min_overlay_minus_stock": int((levels - stock).min()),
+                        "max_overlay_minus_stock": int((levels - stock).max())})
+    return {"transitions": records}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("renderer", "run", "motion_inputs", "output"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--trace-sha256", default="5a7a1285c86d49d5d73a49a4ac2fb895e10705eb4d76da5ae72e89f5cec62408")
     args = parser.parse_args()
     sys.path.insert(0, str(args.renderer))
-    from vivrender import Gpu
+    from vivrender import Code, Gpu, run_shader
 
     trace = args.run / "gt.gpu3d"
     with trace.open("rb") as stream:
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
-    if digest != "5a7a1285c86d49d5d73a49a4ac2fb895e10705eb4d76da5ae72e89f5cec62408":
-        raise ValueError("Requires the speed-redraw control trace")
+    if digest != args.trace_sha256:
+        raise ValueError("Control trace digest mismatch")
     args.output.mkdir(parents=True, exist_ok=True)
     controls = args.output / "reference"
     controls.mkdir(exist_ok=True)
@@ -65,6 +95,7 @@ def main():
     hud_checksums = []
     frames = []
     stage_frames = {}
+    panel_draws = {}
     opts = dict(dis=False, every=10**9, min_height=100, linear_tex=False, nocull=False,
                 flip=True, rot=False, gpu=False)
     regions = {"speed": (98,194,280,285), "tach": (398,0,790,190),
@@ -74,6 +105,22 @@ def main():
         cluster_count = 0
         hud_count = 0
         clear_count = 0
+
+        def geometry(self, words):
+            geo = super().geometry(words)
+            if (geo is None or self.with_map or "redraw-rpm-3500" not in marks
+                    or self.S(0x2040) != (480 << 16 | 864)):
+                return geo
+            _, indices, temps = geo
+            registers = temps.copy()
+            program = self.S(0x85c)
+            run_shader(Code(self.shader), program & 65535, program >> 16, registers, self.uni(0x5000))
+            pos = registers[indices, self.S(0x810) & 63, :].astype(float)
+            xy = (pos[:, :2] / pos[:, 3, None] * [self.F(0xa00), self.F(0xa04)]
+                  + [self.F(0xa0c), self.F(0xa10)])
+            bounds = np.concatenate((xy.min(axis=0), xy.max(axis=0))).round(3).tolist()
+            panel_draws.setdefault(self.stage, []).append(bounds)
+            return geo
 
         def ts_cleared(self):
             color, depth = super().ts_cleared()
@@ -136,6 +183,7 @@ def main():
             gpu.save_frames = {1,2,3,4,*stage_frames.values()}
             offset = 0
             for label, end in marks.items():
+                gpu.stage = label
                 commands(gpu, data, offset, end)
                 offset = end
                 if not with_map:
@@ -150,7 +198,12 @@ def main():
                 raise ValueError("HUD output count changed")
     report = dict(trace_sha256=digest, source_count=len(sources), hud_outputs_verified=len(hud_checksums),
                   stage_frames=stage_frames, cluster_outputs=len(frames), frames=frames)
-    report["warning_interior"] = warning_interior(args.output, stage_frames)
+    if "redraw-speed-30" in stage_frames:
+        report["warning_interior"] = warning_interior(args.output, stage_frames)
+    if "redraw-rpm-3500" in stage_frames:
+        report["tach_control"] = tach_transition(args.output, stage_frames)
+        report["video_draws"] = {label: {"draws": len(bounds),
+                "distinct_bounds": sorted(set(map(tuple, bounds)))} for label, bounds in panel_draws.items()}
     (args.output / "dynamic-underlay.json").write_text(json.dumps(report,indent=2)+"\n")
     print(f"{len(frames)} cluster outputs and {len(hud_checksums)} HUD outputs compared",flush=True)
 
