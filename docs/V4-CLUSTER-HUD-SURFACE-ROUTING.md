@@ -74,6 +74,20 @@ The i.MX display-driver definitions name channel 23 the synchronous background a
 
 For reproduction, add `--record-display-registers` to the existing offline file boot, render its captures, and run the route observer with that boot's trace SHA-256. Then run `python3 tools/v4/check_display_planes.py "$RUN" "$PLANE_REPORT" --gpu-routes "$ROUTE_REPORT"`. Stage boundaries are recorded host log byte offsets; the address-pair comparison uses the full run. Log SHA-256: `449f5e86d8524c975104f51a958f6ba1e42f263ca9e1076c5ebc21c94d57ccba`. GPU trace SHA-256: `0ba23226f80533f291cd845a0864cee996996eb96801c7a43c664e56f12a554b`.
 
+## The 2D cluster navigation resource uses a full-width document
+
+The 008 NAND graphics package contains a separate 2D resource named `Imports#ki#ki_Navi#ki_NaviPiP#ki_NaviPiP`. Its `DocumentView` is 1280 × 480. The two bitmap children occupy a small area on the right at their serialized positions and scales.
+
+| Resource record | Position (x, y) | Scale | Dimensions |
+| --- | --- | --- | --- |
+| Document view at `0x5c` | | | 1280 × 480 |
+| Placeholder at `0x180` | 829, 125 | 1 × 1 | 8 × 1 |
+| Mask at `0x278` | 829, 125 | 1 × 1 | 393 × 220 |
+
+The placeholder and mask sizes each match the header of the bitmap referenced by that child. The children share the top-left coordinate of the observed motion changes in the GPU replay. The loaded 3D navigation panel measures 414 × 220 and uses these same two bitmap names. The coordinate match supports a common right-side layout. It does not establish that the 2D document rendered a captured frame, that the mask defines every visible video pixel, or that the receiver can bind the live source to the full document.
+
+Run `python3 tools/v4/check_cluster_2d_map.py "$DECODED_008" "$PACKAGE_READER"` to read the view, child records and bitmap headers from the pinned package.
+
 ## Reproduction
 
 For the original retained boot, run `tools/v4/trace_display_routes.py VIVRENDER_DIRECTORY BOOT_02 OUTPUT_JSON`. The default trace hash pins the original boot. The receiver caller check used the retained active PiP observation in `hud-pip-active-2026-11-30/report.json` (SHA-256 `a622896dd0163dc5b37483de6679010b7573f4a695046a157fd628d8f1dbbe71`) and the decoded 008 application (SHA-256 `4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e`). The callback and caller observations came from a separate receiver boot from the GPU recordings.
