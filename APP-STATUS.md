@@ -1,3 +1,7 @@
+Current Track C outcome: [completed enumerated service-table checks](docs/V3-TRACK-C-CLOSURE-2026-12-02.md). All 61 ETS request identities resolve to Testability; the six conditional B005 callbacks are reconciled, including three native cached-response executions. No new external full-area artwork interface was demonstrated. Full-area V3 remains unproved; V1/V2 and the car are unchanged.
+
+Earlier reports below are retained as historical evidence; the closure report supersedes their partial-coverage status.
+
 Latest Track C: [local receiver and alternative service audit](docs/V3-TRACK-C-LOCAL-RECEIVER-2026-12-02.md). Stock ETSClient receives the traced fixed test commands;256 command selections checked with explicit callee substitutions. Conditional B005 adds65,536 validator checks and six request branches. No new artwork-binding candidate; exhaustive transitive-call analysis is not claimed. V1/V2 and car unchanged.
 
 Update: [corrected Testability callback mapping](docs/V3-TRACK-C-CALLBACK-CORRECTION-2026-12-02.md). All61 mappings now verified through native call setup; earlier37–61 labels were inferred in the wrong order. This closes that mapping gap, not all transitive semantics or external full-area binding. V1/V2 and car unchanged.
