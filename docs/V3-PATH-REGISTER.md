@@ -1,3 +1,5 @@
+Both BMW releases retained: [verified archive-removal checkpoint](V3-BMW-RETENTION-BACKUP-2026-12-03.md). Exact Mid005_012_002 acquired and decoded. All202 available bin/XML members across25 identified components retained, with coding/family metadata;13,044 unique payloads backed up and34 Drive parts verified. Original full archives may be removed for this research scope; none were deleted. V1/V2 and car unchanged.
+
 BMW inputs acquired: [verified extraction and first comparison](V3-BMW-ACQUISITION-COMPARISON-2026-12-03.md). All44 selected receiver files verified;177 segments decoded and48 unpatched boot sections compared. Exact High/RR inputs now available; pinned Mid005_012_002 still awaits the other archive. No external full-area binding claim; V1/V2 and car unchanged.
 
 Incoming firmware: [3 December verification](V3-FIRMWARE-DOWNLOAD-VERIFICATION-2026-12-03.md). Exact Mid005_012_002 entries found in the older archive, but both downloads currently have sampled torrent-piece mismatches and selected extraction errors. No invalid payload accepted for comparison.
