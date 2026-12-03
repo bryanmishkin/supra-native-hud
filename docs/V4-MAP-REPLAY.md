@@ -67,6 +67,19 @@ The warning area uses half-open screenshot coordinates (781,394) to (1052,465). 
 
 From the repository root, run `python3 tools/v4/check_dynamic_underlay.py "$VIVRENDER_DIR" "$SPEED_CONTROL_RUN" "$MOTION_INPUTS" "$OUTPUT_DIR"`. The test pins the prior paired speed-control trace, compares the control at every saved marker and checks the complete warning interior at onset and the two speed checkpoints.
 
+## What the packaged head unit reports to CarPlay
+
+In S18T head-unit SWFL `0000271a.007_095_001`, the platform handler for the `displays` property returns one main-screen descriptor on its successful path. We traced the handler statically in the packaged `libconn_carplay.so`. We have no phone-side negotiation capture for this build.
+
+| Check | Observed behavior |
+| --- | --- |
+| Platform display list | `AirPlayReceiverSessionPlatformCopyProperty` compares the key with `displays` at `0x39684`, creates an empty array at `0x396a0`, requests a descriptor at `0x396f4`, and appends it once at `0x39750` before returning the array. |
+| Screen selection | The descriptor builder calls `ScreenCopyMain` at `0x59d00`. With registered screens, it reads index zero at `0xd5464–0xd5468`. Its fallback creates a default screen. |
+| Destination in all seven packaged screen profiles | Each video URL targets window ID `1280` at origin (0, 0). The destination width and height match the selected profile. This includes the 1280 × 480 profile. All profiles share one display UUID. |
+| Stream setup | Independently rerunning the native dispatch switch under QEMU sent type 110 to screen setup and type 111 to the default skip branch. |
+
+Selecting a wider packaged profile changes the viewport on the same head-unit window. These paths supply no second CarPlay display descriptor or binding from that window to the J29 cluster. The recorded GPU replay remains evidence for the proposed layout. An independent stock route would need evidence connecting a video source to a full-width cluster surface while preserving instrument and warning priority.
+
 ## Reproduction
 
 Set S18T_SWFL to the original package file, ARM_QEMU to the system ARM emulator executable and APPLE_MAPS_RECORDING to the original published video. Run these commands from the repository root. The scripts verify their source hashes.

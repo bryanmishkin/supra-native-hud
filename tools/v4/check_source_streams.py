@@ -7,6 +7,7 @@ import mmap
 import re
 import struct
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_ARM
 from elftools.elf.elffile import ELFFile
@@ -28,6 +29,41 @@ def member(pkg, name, digest):
     if pkg[start] != 4 or hashlib.sha256(data).hexdigest() != digest:
         raise ValueError(f"Unrecognized {name} record")
     return data
+
+
+def check_display_property(elf, code, base, arm, functions):
+    # Fixed instruction sites in the SHA-256-pinned library. Resolve the
+    # comparison key through the two PC-relative loads used by this build.
+    def read_word(address):
+        return struct.unpack_from("<I", code, address - base)[0]
+
+    got = (0x39670 + read_word(0x39d0c)) & 0xffffffff
+    key = (got + read_word(0x39d10) + 0x14 + 8) & 0xffffffff
+    section = elf.get_section_by_name(".rodata")
+    offset = key - section["sh_addr"]
+    if offset < 0 or section.data()[offset:offset + 9] != b"displays\x00":
+        raise ValueError("Unexpected platform property key")
+
+    expected = {
+        0x39684: "CFEqual", 0x396a0: "CFArrayCreateMutable",
+        0x396f4: "AirPlayReceiverSessionScreen_CopyDisplaysInfo",
+        0x39750: "CFArrayAppendValue", 0x59cb4: "CFDictionaryCreateMutable",
+        0x59d00: "ScreenCopyMain", 0xd5454: "CFArrayGetCount",
+        0xd5468: "CFArrayGetValueAtIndex", 0xd54f0: "ScreenCreate",
+        0xd553c: "CFArrayAppendValue",
+    }
+    for address, name in expected.items():
+        index = address - base
+        inst = next(arm.disasm(code[index:index + 4], address))
+        if inst.mnemonic != "bl" or functions.get(int(inst.op_str[1:], 16)) != name:
+            raise ValueError(f"Expected {name} at {address:#x}")
+    index = 0xd5464 - base
+    selection = next(arm.disasm(code[index:index + 4], 0xd5464))
+    if (selection.mnemonic, selection.op_str) != ("mov", "r1, #0"):
+        raise ValueError("Main-screen selection changed")
+    return {"property": "displays", "screen_index_when_registered": 0,
+            "success_path_descriptors": 1,
+            "verified_call_sites": {hex(k): v for k, v in expected.items()}}
 
 
 def verify(library, config, qemu):
@@ -82,15 +118,28 @@ def verify(library, config, qemu):
             observed[stream_type] = outcomes[run.returncode]
     if observed.get(110) != entries[0x570b0] or observed.get(111) != entries[0x57578]:
         raise AssertionError(observed)
+    descriptor = check_display_property(elf, code, base, arm, functions)
     cfg = config.decode("ascii", errors="strict")
     profiles = [dict(re.findall(r"(?m)^([A-Za-z]+)=([^\r\n]+)", part.split('####')[0]))
                 for part in cfg.split("[Screen]")[1:]]
+    windows = set()
+    for profile in profiles:
+        url = urlsplit(profile["VideoURL"])
+        query = parse_qs(url.query, strict_parsing=True)
+        if ((url.scheme, url.path) != ("screen", "/any")
+                or query["dstw"] != [profile["Width"]] or query["dsth"] != [profile["Height"]]
+                or query["dstx"] != ["0"] or query["dsty"] != ["0"]):
+            raise ValueError("Video destination differs from the screen profile")
+        windows.add(tuple(query["winid"]))
+    if len(profiles) != 7 or windows != {("1280",)}:
+        raise ValueError("Unexpected screen profiles or window IDs")
     return {"package_library_sha256": HOST_SHA256, "config_sha256": CONFIG_SHA256,
+            "platform_display_property": descriptor, "profile_video_window_ids": ["1280"],
             "native_stream_dispatch": observed, "screen_profiles": len(profiles),
             "display_uuid_count": len({p["UUID"] for p in profiles}),
             "window_names": sorted({p["WindowName"] for p in profiles}),
             "resolution_options": [[int(p["Width"]), int(p["Height"])] for p in profiles],
-            "scope": "Packaged stream-type switch only. Type 111 skips screen setup in this path. The whole session, installed head unit, phone and physical video link were not executed."}
+            "scope": "Static packaged display descriptor and profiles, emulated native stream-type switch. Type 111 skips screen setup in this path. The whole session, installed head unit, phone and physical video link were not executed."}
 
 
 if __name__ == "__main__":
