@@ -158,6 +158,18 @@ V3 booted the exact Mid 3318 `005_012_002` with matching companions and supplied
 
 Mid trial 1 establishes a receiver-issued cluster selection. The first observed difference in this comparison occurs between that selection and capture-channel activation. It does not identify which graph condition controls activation or demonstrate selected HUD video. V3 owns the close-maneuver follow-up. Mid result JSON SHA-256: `e77c58f8134c457d34348f2c3fb3b423378e92e6c3e4596bcddc2c3a31ef2a8c`.
 
+### J29 capture-control publisher corresponding to the Mid question
+
+In the pinned J29 008 application, action ID `0x289` (Thumb pointer `0x2a7087`, instruction address `0x2a7086`) supplies value 1. Action ID `0x28a` (pointer `0x2a708d`, instruction address `0x2a708c`) supplies value 0. Both branch to `0x1a6744`, which passes the byte and signal **0x126** to the publication routine at `0x191178`. This identifies the immediate J29 producer for on and off. The numeric signal and addresses are build-specific.
+
+| Evidence | What it establishes |
+| --- | --- |
+| J29 action dispatch | The retained read-only trace `hud-profile-action-dispatch-2026-12-01/annotated-trace.json` records the native dispatcher selecting the on-action pointer during a boot that exercised the external stage-14 model-7 and road-control sequence. The trace does not uniquely attribute that action to one network message. The ID-to-pointer lookup is in `hud-external-state-dispatch-2026-12-01/dispatch-summary.json`. |
+| Subscriber behavior | In `hud-stage-publication-consumers-2026-12-01/pip-control-native.json`, the callback at Thumb pointer `0x3fd8d1` takes value 1 through capture control at `0x427594` to start at `0x10e91e`. Value 0 reaches stop at `0x10ecb0`. This fixture models an already-created capture thread and intercepts publication delivery. |
+| Independent positive boot | The file-fed J29 run recorded a write of `0x00800001` to IPU1 register `0x008004`, enabling capture channel 0 alongside scanout channel 23. The GPU sampled that capture buffer. The action dispatch and register write were recorded in different runs. |
+
+The action addresses above were checked by read-only Thumb disassembly with image base `0x10000` and application SHA-256 `4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e`. This supplies a J29 counterpart for V3's Mid signal `0x11a` lead. The external trigger for Mid remains V3's investigation. [Archived J29 callback evidence](HUD-FULL-AREA-ACCEPTANCE-2026-11-30.md)
+
 ## Reproduction
 
 For the original retained boot, run `tools/v4/trace_display_routes.py VIVRENDER_DIRECTORY BOOT_02 OUTPUT_JSON`. The default trace hash pins the original boot. The receiver caller check used the retained active PiP observation in `hud-pip-active-2026-11-30/report.json` (SHA-256 `a622896dd0163dc5b37483de6679010b7573f4a695046a157fd628d8f1dbbe71`) and the decoded 008 application (SHA-256 `4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e`). The callback and caller observations came from a separate receiver boot from the GPU recordings.
