@@ -104,6 +104,20 @@ The full-width host replay puts map pixels at this clear, before the factory geo
 
 Run `python3 tools/v4/check_first_cluster_draw.py "$VIVRENDER" "$RUN" "$TRACE_SHA256"` against each retained trace. The trace digests for the fixed-instrument and speed runs appear above. The RPM trace digest is `bc1164c8c34b9608c1f72e21cbc019f03bc80884721782fb01d3162d369d75fc`.
 
+## Later draws on the cluster target
+
+Across the same three boots, **zero of 14,057 measured 3D GPU draws into 1280-pixel-wide targets reached both edge columns**. This extends the clear-time check through all later instrument and map draws. The widest projected vertex bounds intersected 605.747 pixels of the 1280-pixel display. In these runs, replacing the image sampled by any one existing draw while retaining its geometry cannot produce edge-to-edge wallpaper.
+
+| Receiver run | Measured draws | Widest horizontal span within the display |
+| --- | ---: | ---: |
+| Recorded map, fixed instruments | 2,383 | 605.747 px |
+| Speed raised and returned | 3,067 | 605.747 px |
+| RPM raised and returned | 8,607 | 605.747 px |
+
+The checker uses the indexed vertices after the stock vertex shader and viewport transform. A draw qualifies as a candidate if its bounds include the centers of both edge columns, x=0.5 and x=1279.5. All measured bounds were finite. These bounds overestimate possible pixel coverage when triangles are clipped, culled or transparent. They do not measure a union of multiple draws. Color clears, display copies and IPU scanout are separate operations. The earlier IPU trace shows the channel-23 background already carried the completed instrument image in the measured configuration.
+
+The checker above now produces per-stage draw counts, maximum spans and any two-edge candidates alongside the clear-time measurements. All 194 saved framebuffer comparisons passed in the expanded check.
+
 ## Reproduction
 
 For the original retained boot, run `tools/v4/trace_display_routes.py VIVRENDER_DIRECTORY BOOT_02 OUTPUT_JSON`. The default trace hash pins the original boot. The receiver caller check used the retained active PiP observation in `hud-pip-active-2026-11-30/report.json` (SHA-256 `a622896dd0163dc5b37483de6679010b7573f4a695046a157fd628d8f1dbbe71`) and the decoded 008 application (SHA-256 `4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e`). The callback and caller observations came from a separate receiver boot from the GPU recordings.
