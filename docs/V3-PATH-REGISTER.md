@@ -34,8 +34,15 @@ Update: [corrected Testability callback mapping](V3-TRACK-C-CALLBACK-CORRECTION-
 
 Acceptance: external head-unit artwork delivery → stock named-resource admission → native consumer replacement → visible custom 408×132 frames, followed by continuous updates, automatic factory priority and exact cleanup. A debugger-directed call does not satisfy external admission. Installed V1/V2 and the vehicle remain unchanged.
 
+## Current bounded decision — 3 December
+
+[Converter/owner closure](V3-CONVERTER-OWNER-CLOSURE-2026-12-03.md) resolves the remaining retained type-11 coverage question. The one converter caller is shared by Guidance and List; the third table is their uninstantiated base service. Both actual owners exclude type 11 and lack its allocation pool. No newly justified test was sent. No stock external 408×132 Supra route has been demonstrated, and no other current source-backed candidate meeting ingress/owner/consumer requirements is ready for execution. This is the current unchanged-receiver feasibility decision, not universal impossibility or a claim that firmware modification would solve it.
+
+Older open-ended research notes below are historical boundaries, not newly qualified execution candidates. Track C and the Mid/High/RR comparisons are now complete; the destination producer/provider candidates are closed in their linked reports.
+
 | Path | Observed result | Boundary / next evidence required |
 | --- | --- | --- |
+| Supra converter caller/owner census | One direct converter caller, three service tables, two initialized registered owners; both predicates and allocators exclude 11 | Closed for the retained application/runtime; no third owner or executable candidate |
 | Mid OABR HgBitmapImage (type11/tag12) | Six external bitmap updates render through native consumer lifecycle | Mid-specific interface; Supra rejects11, no corresponding concrete getter; not Supra408×132 proof |
 | Stock TestBmp selector replacement | Factory 408×132 variants alternate through new inactive wrappers | Selectors resolve compiled names; no custom source selection |
 | V1 Guidance upload/reference/remove | Custom 230×36 frames render exactly | Proven transport and recovery building block; not full-area admission |
