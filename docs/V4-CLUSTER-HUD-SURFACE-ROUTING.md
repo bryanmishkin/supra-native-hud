@@ -186,6 +186,14 @@ V4 compared the saved 800 × 480 HUD captures. Between the two active cards, 42,
 
 This gives V3 an observed Mid HUD pixel-delivery control for the Supra counterpart investigation. The V4 full-width CarPlay cluster route is still open.
 
+### Supra 008 transfer after the Mid HUD positive control
+
+V3's offline `supra-transfer-09` run exercised capture on the Supra with the factory HUD active. V4 checked the saved session result. All 22 transactions returned status 0. After subscription, B009 issued exactly one request, for cluster selection 1 at 460 × 237, scale 1. Cleanup was acknowledged and the process exited 0. In the right-hand cluster crop x=830–1079, y=135–279, card B had 15,360 pure-red pixels. The factory HUD also redrew. V3 observed its speed and guidance arrow, with destination signal `0x1ee` staying at zero. This run showed supplied artwork on the cluster and produced no HUD selection or full-width cluster binding. Session result SHA-256 `2c6b53a351e7e8d34ca2a1fe64c39e779e31558596cadef00aefc699e3a07b16`.
+
+V3 traced the Mid HUD switch to action 517 publishing signal `0x22c=1`. V3 found the downstream `0x1ee` callback in Supra 008, but did not find the corresponding Mid switch, action or named HUD video consumer in the decoded Supra chart and names. That finding is limited to the material decoded. The cleared image in Mid run 07 matched a black baseline. V3 owns the separate comparison against a settled factory-only HUD.
+
+V3 also owns the full 408 × 132 HUD alternatives, exact BMW firmware acquisition and six-service receiver caller audit. Its corrected composite create/apply entries (`0x32ed3c` and `0x32f4ac`) are reachable through named-provider slot `+0x104`. The external named-resource producer remains unidentified. The head-unit temporary package administrator controls process lifecycle. Neither result establishes an image source for V4. V4 tracks stock B009, IPU and cluster-surface findings here. [V3 coverage audit](https://github.com/bryanmishkin/supra-native-hud/blob/v2-ux/docs/V3-EVIDENCE-COVERAGE-AUDIT-2026-12-02.md)
+
 ## Reproduction
 
 For the original retained boot, run `tools/v4/trace_display_routes.py VIVRENDER_DIRECTORY BOOT_02 OUTPUT_JSON`. The default trace hash pins the original boot. The receiver caller check used the retained active PiP observation in `hud-pip-active-2026-11-30/report.json` (SHA-256 `a622896dd0163dc5b37483de6679010b7573f4a695046a157fd628d8f1dbbe71`) and the decoded 008 application (SHA-256 `4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e`). The callback and caller observations came from a separate receiver boot from the GPU recordings.
