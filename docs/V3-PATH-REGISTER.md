@@ -1,18 +1,24 @@
+## External OABR bitmap path — 3 December
+
+[New parser, consumer and paired execution](V3-OABR-EXTERNAL-BITMAP-2026-12-03.md): Mid type11/tag12 reaches actual native bitmap consumers. Mode3 and the traced metadata/joined-description conditions produce six external A/B updates; cluster debugger-free, HUD with disclosed diagnostic configuration. Cleanup removes both resources and restores the original HUD exactly. Supra rejects the new type11 request with error0x28 and verified absence; its corresponding getter is an error placeholder. High/RR resource admission matches Supra while their actual HUD-switch producer actions are identified. This is a specific stock-route incompatibility, not universal impossibility.
+
+[Supra action and callback closure](V3-SUPRA-DESTINATION-PRODUCER-2026-12-03.md): all 1,397 referenced action entries, 129 guards and 24 concrete mode-2 animation callers are resolved within the documented scope. Actual native deferred/timer registration, dispatch and cleanup execute without a destination publication. The other communication descriptor numbered `0x1EE` has no receive handler. Do not repeat these callback or numeric-publication checks without new evidence.
+
 ## Mid diagnostic HUD route and Supra transfer — 3 December
 
 [Native capture and HUD proof](V3-MID-CAPTURE-AND-HUD-2026-12-03.md): APIX must be selected before model binding in exact Mid. Diagnostic coding/projector settings enable native HUD selection and repeated supplied pixels;424 source IDs reach actual GPU samples, with44 visible color alternations. Original settings restore to an exact black HUD baseline. Fresh Supra008 captures the same kind of source and draws it in the cluster; fresh HUD retains factory speed/arrow and destination1EE=0. The corresponding Mid policy/consumer is absent from the decoded Supra chart. No stock external408×132 binding or car readiness is claimed.
 
 Both original BMW full archives were deleted after verified retention; measured free space increased236,277,600,256 bytes. Toyota archive, torrent metadata and retained inputs remain.
 
-## BMW Mid paired capture boundary — 3 December
+## Historical initial Mid capture boundary — 3 December
 
-Two exact005_012 trials now produce stock B009 selection1/460×237; cleanup passes. Missing camera-enable/channel-enable prevents pixel-admission conclusions. HUD remains black. Next: native capture prerequisites and Mid HUD configuration producer. See [execution report](V3-BMW-MID-PAIRED-2026-12-03.md). Not an exhaustive rejection of video/HUD routing.
+The first two exact005_012 trials produced stock B009 selection1/460×237 and clean cleanup, but no camera capture. This boundary was subsequently resolved by the native activation and diagnostic HUD tests above; it is retained here as historical evidence. See [execution report](V3-BMW-MID-PAIRED-2026-12-03.md). Not an exhaustive rejection of video/HUD routing.
 
 Both BMW releases retained: [verified archive-removal checkpoint](V3-BMW-RETENTION-BACKUP-2026-12-03.md). Exact Mid005_012_002 acquired and decoded. All202 available bin/XML members across25 identified components retained, with coding/family metadata;13,044 unique payloads backed up and34 Drive parts verified. Original full archives were subsequently removed using the verified checkpoint; see the current removal receipt. V1/V2 and car unchanged.
 
-BMW inputs acquired: [verified extraction and first comparison](V3-BMW-ACQUISITION-COMPARISON-2026-12-03.md). All44 selected receiver files verified;177 segments decoded and48 unpatched boot sections compared. Exact High/RR inputs now available; pinned Mid005_012_002 still awaits the other archive. No external full-area binding claim; V1/V2 and car unchanged.
+BMW inputs acquired: [verified extraction and first comparison](V3-BMW-ACQUISITION-COMPARISON-2026-12-03.md). All44 selected receiver files verified;177 segments decoded and48 unpatched boot sections compared. Exact High/RR inputs now available; Mid005_012_002 was pending at that checkpoint and was subsequently acquired and tested. No external full-area binding claim; V1/V2 and car unchanged.
 
-Incoming firmware: [3 December verification](V3-FIRMWARE-DOWNLOAD-VERIFICATION-2026-12-03.md). Exact Mid005_012_002 entries found in the older archive, but both downloads currently have sampled torrent-piece mismatches and selected extraction errors. No invalid payload accepted for comparison.
+Historical download verification: [3 December verification](V3-FIRMWARE-DOWNLOAD-VERIFICATION-2026-12-03.md). Exact Mid005_012_002 entries found in the older archive, but incomplete downloads then had sampled torrent-piece mismatches and selected extraction errors. Both downloads later completed, selected members were verified, and both original archives were removed after backup. No invalid payload accepted for comparison.
 
 V4 composition follow-up: [stock video draw probes](V3-V4-VIDEO-COMPOSITION-2026-12-02.md). Exact control replay, alpha blending and a larger occupied area within the existing cluster window are verified. Every probe leaves HUD pixels unchanged; no new external full-area HUD binding is established.
 
@@ -30,6 +36,7 @@ Acceptance: external head-unit artwork delivery → stock named-resource admissi
 
 | Path | Observed result | Boundary / next evidence required |
 | --- | --- | --- |
+| Mid OABR HgBitmapImage (type11/tag12) | Six external bitmap updates render through native consumer lifecycle | Mid-specific interface; Supra rejects11, no corresponding concrete getter; not Supra408×132 proof |
 | Stock TestBmp selector replacement | Factory 408×132 variants alternate through new inactive wrappers | Selectors resolve compiled names; no custom source selection |
 | V1 Guidance upload/reference/remove | Custom 230×36 frames render exactly | Proven transport and recovery building block; not full-area admission |
 | Numeric upload before/after TestBmp selection | 16 settled frames remain factory | Completed ordering tests; do not repeat without a new provider connection |
@@ -76,7 +83,7 @@ The remaining unknown is an externally accessible producer of the named package/
 
 ## Evidence-gap and cross-firmware audit
 
-[Coverage matrix and exact conditional captures](V3-EVIDENCE-COVERAGE-AUDIT-2026-12-02.md) records inspected vs indexed vs unexamined evidence. Newly recovered default broker/QNET files do not require a car recapture. Their temporary-package service was traced to actual HU server/client and five client cases executed: registered process-group lifecycle, not image upload. Twelve004/008 runtime sections are identical; related BMW native binaries were not located. Gold Master701hashes pass; no ZIP-only PCAP found. No external full-area admission or new car readiness is claimed.
+[Coverage matrix and exact conditional captures](V3-EVIDENCE-COVERAGE-AUDIT-2026-12-02.md) records inspected vs indexed vs unexamined evidence. Newly recovered default broker/QNET files do not require a car recapture. Their temporary-package service was traced to actual HU server/client and five client cases executed: registered process-group lifecycle, not image upload. Twelve004/008 runtime sections are identical; related BMW native binaries had not been located at that historical checkpoint; exact retained BMW inputs are now available as documented above. Gold Master701hashes pass; no ZIP-only PCAP found. No external full-area admission or new car readiness is claimed.
 
 ## Three-track strategy after coverage audit
 
