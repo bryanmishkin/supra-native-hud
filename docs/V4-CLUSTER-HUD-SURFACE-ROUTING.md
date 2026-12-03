@@ -198,6 +198,8 @@ In the Mid diagnostic control (run 10), both capture buffers fed HUD target `0x1
 
 V3 also owns the full 408 × 132 HUD alternatives, exact BMW firmware acquisition and six-service receiver caller audit. Its corrected composite create/apply entries (`0x32ed3c` and `0x32f4ac`) are reachable through named-provider slot `+0x104`. The external named-resource producer remains unidentified. The head-unit temporary package administrator controls process lifecycle. Neither result establishes an image source for V4. V4 tracks stock B009, IPU and cluster-surface findings here. [V3 coverage audit](https://github.com/bryanmishkin/supra-native-hud/blob/v2-ux/docs/V3-EVIDENCE-COVERAGE-AUDIT-2026-12-02.md)
 
+V3 resumed from `ab5bd9e` with two open leads: alternate stock Supra 008 producers of destination signal `0x1ee`, and the source and consumer of the Mid OABR serialized embedded graphic. V3 owns both investigations, including the targeted High `005_010_007` and RR008 comparison. V4 retains CarPlay input and full-width cluster surface binding. [V3 handoff revision](https://github.com/bryanmishkin/supra-native-hud/commit/ab5bd9e5976002d92fdf8af64d7931c211212ecc)
+
 ## Reproduction
 
 For the original retained boot, run `tools/v4/trace_display_routes.py VIVRENDER_DIRECTORY BOOT_02 OUTPUT_JSON`. The default trace hash pins the original boot. The receiver caller check used the retained active PiP observation in `hud-pip-active-2026-11-30/report.json` (SHA-256 `a622896dd0163dc5b37483de6679010b7573f4a695046a157fd628d8f1dbbe71`) and the decoded 008 application (SHA-256 `4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e`). The callback and caller observations came from a separate receiver boot from the GPU recordings.
