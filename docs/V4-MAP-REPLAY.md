@@ -95,6 +95,26 @@ This is a static trace of `libconn_carplay_video_mmr.so` in the same SWFL. The e
 
 The head-unit trace now reaches a concrete media output. The receiver trace begins at a separately observed B009 selection and IPU input. A stock connection between those endpoints, the physical display assignment of this QNX window, and live app delivery remain unverified.
 
+### Archived vehicle evidence for the CarPlay window
+
+The installed head unit used the same window ID and group naming pattern seen in the packaged code. The November 19 head-unit log records an AVC1 input configured for 1280 × 480 at 60 fps. The multimedia renderer connected the hardware decoder's raw output through a queue to a screen writer, set the destination to window `1280` in group `cpvideogrp16838`, and reported playback success. The frame rate is a configured value. The log has no per-frame measurement or map app identity.
+
+| Historical artifact | Observation |
+| --- | --- |
+| Nov 19, `canvas-binding-live-2026-11-19/height-mode-live/system-log.txt` | Two graph starts. The window URL appears at lines 3446 and 7922. Lines 3550 and 8021 report successful play. The display origin is (0, 0) and the viewport is 1280 × 480 in both starts. |
+| Earlier logs | The same output URL and play result occur in `v1-car-validation-2026-11-16/restart-slog.txt` at lines 2891 and 3036, and `v1-repeat-cold-failure-2026-11-17/ten-minute-boot/restart-after-probe/slog.txt` at lines 5724 and 5828. The repeated group name alone cannot identify a specific session. |
+| Nov 18, separate LayerManager snapshot | `pip-layer-car-2026-11-18/followup/surface-1280.txt` shows ID 1280 with a 1280 × 480 destination, zero visibility, zero frame/draw/update counters and no assigned layer. The contemporaneous `router/processes.txt` identifies its creator PID as Connectivity. This snapshot was taken separately from the playback records and cannot establish the window's state during playback. |
+| Nov 19, companion network capture | V3's existing capture inventory records zero decoded B009 selections in `height-mode-live/recording-a951a080/traffic.pcap`. This capture supplies no binding between the playback graph and a selected cluster input. |
+
+To reproduce the comparison against the retained private evidence, match the SHA-256 values below and inspect the logged lines and capture-inventory entry. The shared report omits raw system logs.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Nov 19 head-unit log | `ae7112a2bee0650f8cb26e69e384de055dc816ea25e2732a2315ad335248b2dd` |
+| Nov 19 companion PCAP | `232f54d597e60161bc9ca5113f803be8f649ea6d329144f92366b454f55bd2aa` |
+| Nov 18 surface snapshot | `8b7c7bd846b99abbe10481e293299498726b3842e69fae66e031daeccd75752b` |
+| Nov 18 process list | `c895fb47e3f01b14d9531b9875720fed48a3460623f2569e5cf94987ceefcb87` |
+
 ## Reproduction
 
 Set S18T_SWFL to the original package file, ARM_QEMU to the system ARM emulator executable and APPLE_MAPS_RECORDING to the original published video. Run these commands from the repository root. The scripts verify their source hashes.
