@@ -2,6 +2,8 @@ Latest V3: [external OABR bitmap lifecycle](docs/V3-OABR-EXTERNAL-BITMAP-2026-12
 
 Supra producer follow-up: [exact action and callback closure](docs/V3-SUPRA-DESTINATION-PRODUCER-2026-12-03.md). All 1,397 referenced actions, 129 guards and 24 identified mode-2 animation callers are classified. None of their resolved publication sites supplies destination `0x1EE`; native deferred/timer dispatch and cleanup were executed. This closes those specific candidates, not every receiver interface.
 
+Saved checkpoint: [verified GitHub and Drive recovery](docs/V3-OABR-BACKUP-2026-12-03.md). All eleven paired trials and exact native evidence are retained; all three uploaded parts match local sizes/checksums and the recovery tool verifies every mapped payload. The three initialized animation-provider slots also resolve to the existing named cache, with nine native lookups and no destination publication.
+
 Previous V3 checkpoint: [Mid capture/HUD positive control and Supra comparison](docs/V3-MID-CAPTURE-AND-HUD-2026-12-03.md). Diagnostic Mid configuration produces repeated external-source HUD frames and verified cleanup; the fresh Supra transfer remains cluster-only. Installed V1/V2, original firmware and vehicle unchanged. Full408×132 Supra deployment remains unproved.
 
 **Historical checkpoints below:** capture activation, exact Mid acquisition and archive removal were completed afterward. Both BMW full archives have been deleted after verified retention; the current unresolved issue is stock Supra external HUD binding.
