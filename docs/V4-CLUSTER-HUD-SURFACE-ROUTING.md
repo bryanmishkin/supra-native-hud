@@ -133,6 +133,19 @@ These paths identify the scenes used by the packaged targets. The camera names a
 
 The 2D map checker in this report now verifies the window-to-target references and lists the camera paths in addition to the map bitmap placements.
 
+## Handoff for the G30 Mid 3318 comparison
+
+V3 reports verification and decoding of Mid 3318 version 005_012_002. V4's paired J29 runner used separate per-run state, host QEMU, an anonymous UNIX datagram socketpair for the virtual Ethernet connection, and a file-fed graphics input. The stock receiver's input buffer, the corresponding GPU texture read, and the final display copy can be checked independently. The relevant V4 files are [the paired runner](../tools/v4/file_boot.py), [the GPU route observer](../tools/v4/trace_display_routes.py) and [the IPU checker](../tools/v4/check_display_planes.py).
+
+**Mid recipe difference.** In retained HMIEmu revision `4323d0bd9c0cc57b5239618a5ed2f24f325939c6`, the family registry lists video for G30 Mid. We called the actual Mid and Supra graphics environment builders with the same example video-file path and inspected their runtime port lists without starting either guest.
+
+| Recipe | Runtime ports | Graphics process with a video-file path supplied |
+| --- | --- | --- |
+| `supra_mid` | power, CAN, SOME/IP, video | Sets `MINIDIG_CAPTURE=<file>:1` and `MINIDIG_CAPLIVE=1` |
+| `g30_mid` | power, CAN, SOME/IP | Sets neither capture variable |
+
+The stock Mid runner can therefore produce control-plane evidence without having connected the file input used by V4. For the `PiPNaviHUD` / `HmiNaviHg_DisplaySink_RequestHUD` comparison, verify the Mid-specific input using two distinguishable frames before interpreting a blank HUD. Then follow the changing pixels through a HUD texture read and a fresh HUD framebuffer copy. The J29 control showed a cluster texture read while the redrawn HUD sampled its own intermediate. Mid's physical routing, memory addresses and buffer geometry remain independent measurements.
+
 ## Reproduction
 
 For the original retained boot, run `tools/v4/trace_display_routes.py VIVRENDER_DIRECTORY BOOT_02 OUTPUT_JSON`. The default trace hash pins the original boot. The receiver caller check used the retained active PiP observation in `hud-pip-active-2026-11-30/report.json` (SHA-256 `a622896dd0163dc5b37483de6679010b7573f4a695046a157fd628d8f1dbbe71`) and the decoded 008 application (SHA-256 `4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e`). The callback and caller observations came from a separate receiver boot from the GPU recordings.
