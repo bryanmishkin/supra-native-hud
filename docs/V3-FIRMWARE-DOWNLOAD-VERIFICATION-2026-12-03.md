@@ -1,5 +1,9 @@
 # Incoming BMW download verification — 3 December 2026
 
+**Owner clarification:** uTorrent displays100% for4.59.40 but still shows time remaining. Treat it as still downloading; do not infer a permanently corrupt completed archive. Wait for actual completion before repeating extraction. A force recheck is only warranted if integrity failures persist afterward.
+
+**Command validation:** the exact selection matches44 archive paths; the same pipeline successfully extracted and CRC-verified all44 paths from a known-valid solid control archive, excluding unrelated content. A direct macOS bsdtar extraction was also started and then stopped when the owner clarified download status; no independent-extractor success/failure is claimed. The real7-Zip retry again returned data errors while input was incomplete. Private record: `outputs/v3-firmware-45940-retry-2026-12-03/command-validation.json`.
+
 After the owner reported one completed download, both local archive directories were inspected and only related receiver payload/XML pairs requested for extraction. No complete archive extraction, vehicle operation or original modification occurred.
 
 | Local archive | Selected files | Selected bytes | Result |
