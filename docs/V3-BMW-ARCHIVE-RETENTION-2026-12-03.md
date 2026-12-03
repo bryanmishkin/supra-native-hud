@@ -41,6 +41,6 @@ Only these original full archives are covered by this checklist:
 - `/Users/bryanmishkin/Downloads/PSdZData 4.59.40 Full.7z`
 - `/Users/bryanmishkin/Downloads/v.4.14.14_PSdZData_Full.7z`
 
-Their combined file size is236,131,395,414 bytes (about236GB). Keep the retained output directories and recovery index. No archive has been deleted by this work. Installed V1/V2, receiver firmware and the car remain unchanged.
+Their combined file size is236,131,395,414 bytes (about236GB). Keep the retained output directories and recovery index. Both listed original archives were deleted on3 December after rechecking the retained ZIP SHA256. Measured free space increased236,277,600,256 bytes (236.28GB decimal). The original file sizes totaled236,131,395,414 bytes; the small difference includes concurrent filesystem accounting. The Toyota archive, torrent metadata, retained outputs and recovery files were preserved. Private receipt: `outputs/v3-bmw-archive-removal-2026-12-03.json`. Installed V1/V2, receiver firmware and the car remain unchanged.
 
 This does not promise preservation of arbitrary future investigations into unrelated BMW control units. It preserves the complete identified receiver/component scope and supporting metadata needed for the current work.

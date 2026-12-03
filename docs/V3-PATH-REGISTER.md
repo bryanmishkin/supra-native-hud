@@ -1,8 +1,14 @@
+## Mid diagnostic HUD route and Supra transfer — 3 December
+
+[Native capture and HUD proof](V3-MID-CAPTURE-AND-HUD-2026-12-03.md): APIX must be selected before model binding in exact Mid. Diagnostic coding/projector settings enable native HUD selection and repeated supplied pixels;424 source IDs reach actual GPU samples, with44 visible color alternations. Original settings restore to an exact black HUD baseline. Fresh Supra008 captures the same kind of source and draws it in the cluster; fresh HUD retains factory speed/arrow and destination1EE=0. The corresponding Mid policy/consumer is absent from the decoded Supra chart. No stock external408×132 binding or car readiness is claimed.
+
+Both original BMW full archives were deleted after verified retention; measured free space increased236,277,600,256 bytes. Toyota archive, torrent metadata and retained inputs remain.
+
 ## BMW Mid paired capture boundary — 3 December
 
 Two exact005_012 trials now produce stock B009 selection1/460×237; cleanup passes. Missing camera-enable/channel-enable prevents pixel-admission conclusions. HUD remains black. Next: native capture prerequisites and Mid HUD configuration producer. See [execution report](V3-BMW-MID-PAIRED-2026-12-03.md). Not an exhaustive rejection of video/HUD routing.
 
-Both BMW releases retained: [verified archive-removal checkpoint](V3-BMW-RETENTION-BACKUP-2026-12-03.md). Exact Mid005_012_002 acquired and decoded. All202 available bin/XML members across25 identified components retained, with coding/family metadata;13,044 unique payloads backed up and34 Drive parts verified. Original full archives may be removed for this research scope; none were deleted. V1/V2 and car unchanged.
+Both BMW releases retained: [verified archive-removal checkpoint](V3-BMW-RETENTION-BACKUP-2026-12-03.md). Exact Mid005_012_002 acquired and decoded. All202 available bin/XML members across25 identified components retained, with coding/family metadata;13,044 unique payloads backed up and34 Drive parts verified. Original full archives were subsequently removed using the verified checkpoint; see the current removal receipt. V1/V2 and car unchanged.
 
 BMW inputs acquired: [verified extraction and first comparison](V3-BMW-ACQUISITION-COMPARISON-2026-12-03.md). All44 selected receiver files verified;177 segments decoded and48 unpatched boot sections compared. Exact High/RR inputs now available; pinned Mid005_012_002 still awaits the other archive. No external full-area binding claim; V1/V2 and car unchanged.
 

@@ -1,5 +1,7 @@
 # Exact BMW Mid paired execution
 
+Update: [capture activation, repeated custom HUD pixels and exact Supra comparison](V3-MID-CAPTURE-AND-HUD-2026-12-03.md) now resolve the capture boundary under an explicit diagnostic configuration. The two original trials below remain historical evidence.
+
 Two debugger-free paired-emulator trials reached a real stock DisplaySink request: selection 1, 460 × 237, scale 1. Both accepted their external Guidance graph and acknowledged resource removal; a subsequent resource check returned absent. Neither demonstrated external pixels on the HUD or cluster. This advances the earlier Mid reference finding of no sink notification, but does not establish a deployable full-area path.
 
 ## Inputs and execution
