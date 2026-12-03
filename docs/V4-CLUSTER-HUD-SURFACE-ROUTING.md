@@ -200,6 +200,12 @@ V3 also owns the full 408 × 132 HUD alternatives, exact BMW firmware acquisitio
 
 V3 resumed from `ab5bd9e` with two open leads: alternate stock Supra 008 producers of destination signal `0x1ee`, and the source and consumer of the Mid OABR serialized embedded graphic. V3 owns both investigations, including the targeted High `005_010_007` and RR008 comparison. V4 retains CarPlay input and full-width cluster surface binding. [V3 handoff revision](https://github.com/bryanmishkin/supra-native-hud/commit/ab5bd9e5976002d92fdf8af64d7931c211212ecc)
 
+### External bitmap comparison
+
+V3's exact BMW Mid `005_012_002` emulator rendered six successive externally supplied B006 type 11/tag 12 bitmaps on the cluster in run 10. The cluster run used no debugger. Run 11 showed six updates on the HUD after diagnostic coding and projector setup. Both GPU replays recorded zero CSI video shader samples. Both runs removed the two test resources, and the final run 11 HUD matched its original black baseline. This is evidence for an external bitmap interface on Mid.
+
+In Supra 008 run `supra-admission-05`, the upload returned decimal 40 (`0x28`) and the resource query returned absent both before and after it. V3's static comparison also found that the High `005_010_007` and RR008 Guidance predicates exclude type 11. Only the Supra result here has a matched rejection from a running receiver. The verified Supra video result remains the right-hand cluster region. Evidence archive directory: `outputs/v3-oabr-graphic-2026-12-03`. Mid acceptance metrics SHA-256: `0538dadb49dfb8f5e7843dba6b589f237b708d9aad6d626ff877727c4f0f3b02`.
+
 ## Reproduction
 
 For the original retained boot, run `tools/v4/trace_display_routes.py VIVRENDER_DIRECTORY BOOT_02 OUTPUT_JSON`. The default trace hash pins the original boot. The receiver caller check used the retained active PiP observation in `hud-pip-active-2026-11-30/report.json` (SHA-256 `a622896dd0163dc5b37483de6679010b7573f4a695046a157fd628d8f1dbbe71`) and the decoded 008 application (SHA-256 `4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e`). The callback and caller observations came from a separate receiver boot from the GPU recordings.
