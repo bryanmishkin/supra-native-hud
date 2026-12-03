@@ -36,6 +36,25 @@ The route observer matched all 66 independently rendered display captures in the
 
 Both speed transitions produced a new HUD intermediate and a new HUD display copy while the map remained active on the cluster. This directly addresses the possibility that a stale HUD frame hid the video. The observed HUD compositor read its own 480 × 240 intermediate on both transitions. V3 can reuse this pair of controlled redraws to recognize an actual HUD video consumer in future comparison traces. A meaningful positive result would connect the video source to the HUD scene or its intermediate and show a fresh HUD output changing with map content while the factory inputs are held fixed. Physical-car behavior and unobserved receiver states remain open.
 
+## Stock cluster map geometry and instrument priority
+
+The 008 cluster scene contains three rectangular panels using the PiP map shader. The first measures **414 × 220** in local scene units and is offset 9 units to the right within the navigation group. The other two measure **396 × 220**. The navigation group itself is translated by (387, 5, 0) and has unit scale. The scene records for the three panels begin at offsets `0x707c`, `0x74b4` and `0x78ec` in the decoded `ki_3d` scene. These values are distinct from the 460 × 237 negotiated input and 864 × 480 sampled texture.
+
+At boot-02 draw 2407 the actual pre-projection vertices were (−207, −110), (207, −110), (−207, 110), and (207, 110). This matches the first panel's 414 × 220 geometry. Its projected bounds were x=829.14–1243.43 and y=134.92–355.08 in GPU coordinates. The GPU viewport covered the entire 1280 × 480 cluster. The small visible map is accounted for by the panel submitted to the GPU.
+
+**Enlarging that panel at its existing draw position alters the primary speed readout.** In a host-side counterfactual, the same four vertices were projected to the four screen corners. The original map frame, UVs, shader, blend, draw order and subsequent factory draws were retained. A separate opaque-marker control repeated the experiment. Both widened draws reached both display edges. The stock control matched the archived cluster and HUD captures exactly, and all alternative HUD captures remained identical.
+
+| Factory region | Saturated reference pixels | Changed by the widened recorded map | Changed by the widened opaque marker |
+| --- | ---: | ---: | ---: |
+| Primary speed | 1,546 | 1,546 | 1,546 |
+| Tachometer sample | 3,908 | 0 | 0 |
+| READY | 294 | 0 | 0 |
+| Refuel warning | 2,457 | 0 | 0 |
+
+The speed numeral remained discernible but its color changed. The ordinary draw trace shows the last change to any sampled speed pixel at draw 2406. The map was drawn next. The tachometer, READY and refuel regions received later factory draws. This accounts for why enlarging the existing panel fails the speed-priority criterion, while the earlier experiment inserting the map before the factory foreground preserved it. The comparison covers one stationary gauge state and one existing warning. Stock selection of a full-width layer behind the primary speed readout and a live CarPlay source remain open.
+
+Run `tools/v4/check_cluster_map_geometry.py RENDERER BOOT_02 OUTPUT` to repeat the GPU controls. Add `--scene-inputs DECODED_008 PACKAGE_READER` to check the serialized panels with the retained `audit_composition.py` package reader. The program verifies both logical package hashes and the original GPU trace hash. No receiver assets or firmware are changed.
+
 ## Reproduction
 
 For the original retained boot, run `tools/v4/trace_display_routes.py VIVRENDER_DIRECTORY BOOT_02 OUTPUT_JSON`. The default trace hash pins the original boot. The receiver caller check used the retained active PiP observation in `hud-pip-active-2026-11-30/report.json` (SHA-256 `a622896dd0163dc5b37483de6679010b7573f4a695046a157fd628d8f1dbbe71`) and the decoded 008 application (SHA-256 `4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e`). The callback and caller observations came from a separate receiver boot from the GPU recordings.
