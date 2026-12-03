@@ -170,6 +170,14 @@ In the pinned J29 008 application, action ID `0x289` (Thumb pointer `0x2a7087`, 
 
 The action addresses above were checked by read-only Thumb disassembly with image base `0x10000` and application SHA-256 `4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e`. This supplies a J29 counterpart for V3's Mid signal `0x11a` lead. The external trigger for Mid remains V3's investigation. [Archived J29 callback evidence](HUD-FULL-AREA-ACCEPTANCE-2026-11-30.md)
 
+### G30 Mid diagnostic with APIX selected before model binding
+
+V3 reports that setting the diagnostic link selector to APIX before binding the navigation model let the factory statechart start capture in the exact 3318 build. The retained boot normally selects OABR. V3 reports no direct capture-start call in this run. This is a debugger-assisted link configuration and establishes a diagnostic positive control.
+
+V4 compared the saved 1280 × 480 RGB cluster images in `v3-mid-capture-condition-2026-12-03/apix-before-binding-06`. From card A to card B, **37,480 pixels switched from red-dominant to blue-dominant**. Their bounding rectangle was x=828–1086, y=134–282 inclusive. The count requires red minus blue greater than 70 on card A and blue minus red greater than 70 at the same pixel on card B, using signed arithmetic. Across the complete images, 42,766 pixels differed. The color-specific count isolates the supplied artwork more precisely than counting every display change.
+
+The saved session result records B009 selection 1 at 460 × 237, scale 1, cleanup acknowledged and exit 0. The changed card region was on the right of the cluster. This comparison supplies no full-width or HUD delivery result. Mid trial 1 reached the same selection with zero changing A/B pixels, so the selection alone cannot distinguish the two outcomes. The remaining J29 question is the stock path from CarPlay video to a full-width surface. Mid result JSON SHA-256: `f303a3476478158b92648bea6b7724a7317864c04478ac55d6e17f6d5aca4f76`.
+
 ## Reproduction
 
 For the original retained boot, run `tools/v4/trace_display_routes.py VIVRENDER_DIRECTORY BOOT_02 OUTPUT_JSON`. The default trace hash pins the original boot. The receiver caller check used the retained active PiP observation in `hud-pip-active-2026-11-30/report.json` (SHA-256 `a622896dd0163dc5b37483de6679010b7573f4a695046a157fd628d8f1dbbe71`) and the decoded 008 application (SHA-256 `4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e`). The callback and caller observations came from a separate receiver boot from the GPU recordings.
