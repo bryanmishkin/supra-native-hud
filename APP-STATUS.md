@@ -1,3 +1,5 @@
+BMW inputs acquired: [verified extraction and first comparison](docs/V3-BMW-ACQUISITION-COMPARISON-2026-12-03.md). All44 selected receiver files verified;177 segments decoded and48 unpatched boot sections compared. Exact High/RR inputs now available; pinned Mid005_012_002 still awaits the other archive. No external full-area binding claim; V1/V2 and car unchanged.
+
 Latest offline work: [3 December engineering](docs/V3-OFFLINE-ENGINEERING-2026-12-03.md). Selective firmware pipeline tested; incoming payload extraction remains unverified. 100 handoffs, ten-minute pressure recovery, isolated application lifecycle and ten cadence cases pass host tests. V4 routing remains under investigation; no full-area admission claim. Owner has no ethanol controller. V1/V2 and car unchanged.
 
 V4 composition follow-up: [stock video draw probes](docs/V3-V4-VIDEO-COMPOSITION-2026-12-02.md). Exact control replay, alpha blending and a larger occupied area within the existing cluster window are verified. Every probe leaves HUD pixels unchanged; no new external full-area HUD binding is established.

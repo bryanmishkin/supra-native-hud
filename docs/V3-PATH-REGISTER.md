@@ -1,3 +1,5 @@
+BMW inputs acquired: [verified extraction and first comparison](V3-BMW-ACQUISITION-COMPARISON-2026-12-03.md). All44 selected receiver files verified;177 segments decoded and48 unpatched boot sections compared. Exact High/RR inputs now available; pinned Mid005_012_002 still awaits the other archive. No external full-area binding claim; V1/V2 and car unchanged.
+
 Incoming firmware: [3 December verification](V3-FIRMWARE-DOWNLOAD-VERIFICATION-2026-12-03.md). Exact Mid005_012_002 entries found in the older archive, but both downloads currently have sampled torrent-piece mismatches and selected extraction errors. No invalid payload accepted for comparison.
 
 V4 composition follow-up: [stock video draw probes](V3-V4-VIDEO-COMPOSITION-2026-12-02.md). Exact control replay, alpha blending and a larger occupied area within the existing cluster window are verified. Every probe leaves HUD pixels unchanged; no new external full-area HUD binding is established.
