@@ -118,6 +118,21 @@ The checker uses the indexed vertices after the stock vertex shader and viewport
 
 The checker above now produces per-stage draw counts, maximum spans and any two-edge candidates alongside the clear-time measurements. All 194 saved framebuffer comparisons passed in the expanded check.
 
+## Which factory layout the three GPU runs cover
+
+The fixed-instrument, speed and RPM tests exercised **one navigation layout under three instrument conditions**. The results do not establish what Sport, another coding variant or a different firmware build displays.
+
+The two pinned 008 graphics packages contain these top-level window descriptors. In each case the window references one render target, and that target references the same window by name.
+
+| Factory window | Dimensions | Render target | Scenes and camera names referenced by the target |
+| --- | --- | --- | --- |
+| KOMBI | 1280 × 480 | `RenderTarget_ki` | `ki_2d` lists `camera_ki_2d` and `camera_ki_2d_safety`. `ki_3d` lists `camera_ki_3d`, `camera_ki_3d_ClearColorBuffer` and `camera_ki_3d_LdmInfo`. |
+| HUD | 480 × 240 | `RenderTarget_hud` | `hud_2d` lists `camera_hud_2d`. `hud_3d` lists `camera_hud_3d` and `camera_hud_3d_ClearColorBuffer`. |
+
+These paths identify the scenes used by the packaged targets. The camera names alone establish neither draw order nor warning priority. There is no separate map-specific window descriptor in these two packages. An alternative mode could still use the same target with different scene state. The retained Supra emulator controls expose ignition, speed and RPM, and supply no driving-mode selector.
+
+The 2D map checker in this report now verifies the window-to-target references and lists the camera paths in addition to the map bitmap placements.
+
 ## Reproduction
 
 For the original retained boot, run `tools/v4/trace_display_routes.py VIVRENDER_DIRECTORY BOOT_02 OUTPUT_JSON`. The default trace hash pins the original boot. The receiver caller check used the retained active PiP observation in `hud-pip-active-2026-11-30/report.json` (SHA-256 `a622896dd0163dc5b37483de6679010b7573f4a695046a157fd628d8f1dbbe71`) and the decoded 008 application (SHA-256 `4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e`). The callback and caller observations came from a separate receiver boot from the GPU recordings.

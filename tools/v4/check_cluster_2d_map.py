@@ -1,6 +1,7 @@
 """Read the navigation bitmap placements from the archived J29 008 graphics package."""
 import argparse
 import json
+import re
 import struct
 import sys
 from pathlib import Path
@@ -37,6 +38,27 @@ def inspect(decoded, reader):
         result["children"][label] = {"position": struct.unpack_from("<2f", child, 0xc),
                                      "scale": struct.unpack_from("<2f", child, 0x18),
                                      "size": bitmap_size}
+    # The window descriptors and render targets live in NOR. Check each
+    # descriptor's target reference against the target's own window reference.
+    nor = (decoded / "5ffc-dd400000-flash.bin").read_bytes()[0x80000:]
+    nor += b"".join((decoded / f"5ffc-dd{i}00000-flash.bin").read_bytes() for i in "56789")
+    nor_names, nor_records, nor_stats = parse(nor)
+    if nor_stats["sha256"] != "db767b82a528e85c16a290ecd6ee2bf77a8ac2823d2a0dce72807514c3adac6a":
+        raise ValueError("Unexpected 008 NOR graphics package")
+    if any(kind in (0x2202, 0x2203) for kind, name in records):
+        raise ValueError("Unexpected window or render-target record in the NAND package")
+    result["packaged_windows"] = {}
+    for (kind, name), window in nor_records.items():
+        if kind != 0x2202:
+            continue
+        count, key = struct.unpack_from("<2I", window, 16)
+        target_name = nor_names[key]
+        target = nor_records[0x2203, target_name]
+        if count != 1 or nor_names[struct.unpack_from("<I", target, 8)[0]] != name:
+            raise ValueError(f"Unexpected target binding for {name}")
+        camera_paths = [s.decode("ascii") for s in re.findall(rb"/Scene[^\x00]+", target)]
+        result["packaged_windows"][name] = {"size": struct.unpack_from("<2I", window, 4),
+                                            "target": target_name, "camera_paths": camera_paths}
     return result
 
 
