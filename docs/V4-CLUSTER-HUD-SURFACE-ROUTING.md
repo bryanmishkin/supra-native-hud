@@ -146,6 +146,18 @@ V3 reports verification and decoding of Mid 3318 version 005_012_002. V4's paire
 
 The stock Mid runner can therefore produce control-plane evidence without having connected the file input used by V4. For the `PiPNaviHUD` / `HmiNaviHg_DisplaySink_RequestHUD` comparison, verify the Mid-specific input using two distinguishable frames before interpreting a blank HUD. Then follow the changing pixels through a HUD texture read and a fresh HUD framebuffer copy. The J29 control showed a cluster texture read while the redrawn HUD sampled its own intermediate. Mid's physical routing, memory addresses and buffer geometry remain independent measurements.
 
+### G30 Mid trial 1 compared with the J29 positive control
+
+V3 booted the exact Mid 3318 `005_012_002` with matching companions and supplied a type-2 video attachment. V4 independently checked the retained result, graphics log and A/B framebuffers from `outputs/v3-bmw-mid-paired-2026-12-03/trial1`.
+
+| Observation | Exact BMW Mid, trial 1 | J29 recorded-map control |
+| --- | --- | --- |
+| B009 request | Selection 1, 460 × 237, scale 1 after subscription. All 109 recorded transactions returned status 0. | Same selection, size and scale. |
+| IPU1 channel 0, incoming pixels | Four writes to the first channel-enable bank. Three enabled display channel 23. None set capture channel 0. V3 reports explicitly enabling the file-input environment for this trial. | Channel 0 enabled during map playback. Its buffer matched the GPU video sampler through all 26 motion intervals. |
+| Rendered output | Between active A and B, zero RGB pixels changed on the 1280 × 480 cluster or the 800 × 480 HUD capture. | The stock cluster panel changed with the supplied recorded map frames. |
+
+Mid trial 1 establishes a receiver-issued cluster selection. The first observed difference in this comparison occurs between that selection and capture-channel activation. It does not identify which graph condition controls activation or demonstrate selected HUD video. V3 owns the close-maneuver follow-up. Mid result JSON SHA-256: `e77c58f8134c457d34348f2c3fb3b423378e92e6c3e4596bcddc2c3a31ef2a8c`.
+
 ## Reproduction
 
 For the original retained boot, run `tools/v4/trace_display_routes.py VIVRENDER_DIRECTORY BOOT_02 OUTPUT_JSON`. The default trace hash pins the original boot. The receiver caller check used the retained active PiP observation in `hud-pip-active-2026-11-30/report.json` (SHA-256 `a622896dd0163dc5b37483de6679010b7573f4a695046a157fd628d8f1dbbe71`) and the decoded 008 application (SHA-256 `4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e`). The callback and caller observations came from a separate receiver boot from the GPU recordings.
