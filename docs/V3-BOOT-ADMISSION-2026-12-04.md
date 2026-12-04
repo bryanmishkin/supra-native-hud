@@ -1,5 +1,7 @@
 # Receiver boot and download admission — 4 December
 
+Saved: [verified GitHub and private Drive recovery](V3-BOOT-ADMISSION-BACKUP-2026-12-04.md).
+
 **The recovered factory boot/download path does not provide the demonstrated dashboard with a RAM-only activation route.** Original boot-manager code loads images from configured NOR locations. The recovered graphics bootloader's native programming-address checks reject the kernel and application RAM addresses, and its inter-processor request handler returns the original rejection. No modified application was admitted or booted through this interface.
 
 This answers the concrete next lead after the [initialized-service/loader comparison](V3-NONFLASH-ACTIVATION-2026-12-04.md). It does not establish universal absence of undocumented vendor functionality. The working [externally driven dashboard](HUD-EXTERNAL-DASHBOARD-2026-12-04.md) remains an explicitly modified-emulator application. Physical activation is still unmet. No car connection, deployment, startup changes, physical writes, flashing, access-check bypass or paired-emulator modification occurred in this follow-up. V1/V2, the installation kit and V4 are unchanged.
