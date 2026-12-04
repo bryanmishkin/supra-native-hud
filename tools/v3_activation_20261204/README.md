@@ -168,3 +168,17 @@ Authoritative existing runs are `external-inquiry-i` (negative),
 `inquiry-audit-i.json`, `inquiry-audit-k2.json`, and `inquiry-audit-l.json`.
 All failed controls, earlier checker mistakes and exact source versions remain
 private; do not overwrite them or put captured native objects/firmware in Git.
+
+The owner-supplied RTI loading instructions prompted an exact **bootloader**
+layout check, distinct from the earlier normal-application loader census:
+
+```sh
+../analysis-venv/bin/python tools/v3_activation_20261204/inspect_agent_layout.py \
+  --decoded ../../outputs/v3-receiver-boot-admission-2026-12-04/decoded-c \
+  --out /absolute/new/agent-layout.json
+```
+
+This validates all58 linked metadata records and reports the2 MiB
+`.mr_rwe__download` reservation. It does not allocate memory, admit a module,
+call a loader or prove that our complete graphics application fits/starts.
+Authoritative private result: `agent-layout-a.json`.

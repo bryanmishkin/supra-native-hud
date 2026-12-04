@@ -1,5 +1,7 @@
 ## External boot-agent contract — 4 December
 
+Owner-supplied RTI guide follow-up: generic INDRT2 connection/module-loading workflow confirmed. Original bootloader metadata has a2 MiB `.mr_rwe__download` reservation (58 linked records verified), despite zero `.download` payload. This is separate from the normal application's previously tested zero-region layout. No client executable, module admission, start or graphics handoff is supplied by the manual or metadata.
+
 [Native owner, configuration and actual reply](V3-AGENT-EXTERNAL-CONTRACT-2026-12-04.md): type2 FEC is the selected driver; the StandardIODevice descriptor is rejected before construction. Original ConfigurationIODevice property0x78 initially returns0. Normal modeled DHCP causes native caller408b8908 →40906e98 to publish192.0.2.2; actual FEC owner receives that value and returns the native INDRT2/rtserv2 availability response to an external printable inquiry. Two positive boots and one no-DHCP negative boot are independently audited, with nine native controls. No host-forced fields, executable transfer, load/start, V3 activation or physical entry is demonstrated. The strongest remaining lead needs a receiver-applicable client/loading contract; normal-HMI integration is independently unresolved. Do not preserve the earlier zero-address condition as a permanent blocker: DHCP resolves it in the disclosed emulator.
 
 ## Bootloader development agent — 4 December

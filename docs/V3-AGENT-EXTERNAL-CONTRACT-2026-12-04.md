@@ -70,11 +70,26 @@ Authoritative audits: `inquiry-audit-i.json`, `inquiry-audit-k2.json`, `inquiry-
 
 No negative result was converted into an externally successful loader claim.
 
+## Owner-supplied RTI manual and bootloader layout
+
+The supplied [RTI Connext7.7 embedded-systems guide, sections3.1 and3.2.3–3.2.5](https://community.rti.com/static/documentation/connext-dds/7.7.0/doc/manuals/connext_dds_professional/getting_started_platforms/embedded_systems_addendum/RTI_ConnextDDS_CoreLibraries_GettingStarted_EmbeddedSystemsAddendum.pdf) documents an INDRT2 connection using `rtserv2 -port udp@<target>`, module loading into separate address spaces, and starting an application's Initial task. Its example first builds a kernel with configured download/core capacity. It supplies client-side workflow, not the client executable, wire protocol, or a Supra-specific admission/integration guarantee. No kernel rebuild from that example was applied.
+
+That concrete prerequisite prompted a new check of the **bootloader**, not a repeat of the normal application's closed loader census. `inspect_agent_layout.py` validates all58 linked section records in original metadata40943e80:
+
+| Bootloader record | Start | Bytes |
+|---|---|---|
+|`.loadertext`|40943e20|0|
+|`.download`|453f8e00|0|
+|`.mr_rwe__download`|453f9000|2,097,152|
+|`.mr__core`|455f9000|2,097,152|
+
+Thus this bootloader has a nonzero2 MiB download-region reservation. Do not transpose the normal application's zero-region result onto it, or treat the zero `.download` payload alone as absence. Conversely, linked metadata does not establish that the external agent will allocate, admit or start a module in that region. It says nothing about loading the complete normal graphics application or integrating the11-region V3 changes. Private result: `agent-layout-a.json`.
+
 ## Remaining activation requirement
 
 The strongest tested lead is now a **reachable native INDRT2 agent in the matching bootloader emulator**, rather than a configured port or a skipped initializer. Its own reply calls for `rtserv2`. No matching installation was found in the retained project, Downloads, Applications or the host's indexed filename search. Those searches are limited to available local/indexed material; they do not establish vendor unavailability.
 
-The next justified experiment needs a compatible, licensed client and its receiver-applicable target load/start contract, or equivalent concrete native contract evidence. It would connect only to this isolated emulator and establish whether the agent admits and starts an appropriate volatile image. **The inquiry does not establish that the agent supports that operation, nor that a generic MULTI example applies to this target.** No improvised executable transfer or client-validation bypass was attempted.
+The next justified experiment needs a compatible, licensed client plus verification of the documented load/start workflow against this receiver, or equivalent concrete native contract evidence. The owner's manual supplies workflow instructions; an actual client is still unavailable locally. The test would connect only to this isolated emulator and establish whether the agent admits and starts an appropriate volatile image. **The inquiry and reserved region do not establish that the agent supports that operation, nor that a generic MULTI example applies to this target.** No improvised executable transfer or client-validation bypass was attempted.
 
 Physical activation still additionally requires:
 
