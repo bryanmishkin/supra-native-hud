@@ -1,5 +1,7 @@
 # V2 full-install preparation — 3 December 2026
 
+Saved: [verified GitHub and private Drive recovery](V2-INSTALL-BACKUP-2026-12-03.md).
+
 The continuous 230×36 V2 upgrade is packaged for a controlled parked installation and acceptance session. It has not been installed. The car was not contacted; installed V1, receiver firmware, the V3 early-capture kit and separate V4 work are unchanged. This release does not supply the unresolved full 408×132 V3 path.
 
 Use the [standalone kit instructions](V2-INSTALL-KIT-README.md) and [persistent upgrade contract](V2-PERSISTENT-UPGRADE.md). The private release is `outputs/v2-install-ready-2026-12-03/release`, relative to the outer workspace. All 15 repaired-V1 rollback/identity files are pinned. Only the resident and worker are replacement targets; startup configuration, wrappers, hook and profile retain their existing bytes.
