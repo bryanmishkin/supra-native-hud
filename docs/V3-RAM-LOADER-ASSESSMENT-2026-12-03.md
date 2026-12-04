@@ -1,5 +1,7 @@
 # Supported RAM-loaded receiver application assessment
 
+Follow-up: [initialized OS namespace and native Mid loader comparison](V3-NONFLASH-ACTIVATION-2026-12-04.md). A real Mid Dynamic Loader has zero `.loadertext` and `.mr_rwe__download`, so those two extents must not be treated as standalone absence evidence. Mid instead has a nonzero1.5MiB download range and an actual loader module/task. Supra's tested boot table and initialized namespace lack that corresponding module/service. GCSConnection is an existing local GPU service, not established application admission.
+
 **No supported RAM application-loading route has been demonstrated on the retained Supra 008 receiver.** The newly investigated ELF reference writes crash-dump headers; it does not accept a program. Exact build metadata and a fresh initialized paired run both show zero loader/download section extents. The system name-lookup fallback is initialized, so this result is **not** explained as a missing name service. Its presence does not establish a loader server, external ingress or permission to execute a new application.
 
 This is a bounded assessment of the concrete leads below. It does not establish that every private vendor interface is absent, nor that changing firmware would automatically solve graphics ownership. No new source-backed external loader candidate was identified for a program-upload experiment.

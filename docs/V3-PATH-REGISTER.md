@@ -1,3 +1,7 @@
+## Non-flashing activation: actual service owners — 4 December
+
+[Initialized namespace and Mid loader comparison](V3-NONFLASH-ACTIVATION-2026-12-04.md): all103 captured Supra OS names resolve through original lookup; loader_pages, __LoaderConnection and VFS are absent in that snapshot. Native GCS registration belongs to GALcore/local GPU IPC. Exact Mid has a Dynamic Loader module and original task reaching both loader registrations, with disclosed OS models and a1.5MiB download range. Supra lacks that configured module and range. Zero loadertext alone is not absence evidence: Mid has zero too. No supported Supra code admission or adapter activation discovered. Reopen only with concrete receiver-matched loader/extension evidence; do not substitute GPU access, generic guides or Mid functionality for Supra availability.
+
 ## Dashboard contention and exact warning return — 4 December
 
 Follow-up: the same compiled adapter's held-lock schedules were re-executed and matched every prior event/final state. Saved paired pixels, source generations and cleanup were independently reanalyzed without overwriting original results. No new activation route or vehicle experiment; see the [bounded verification](HUD-DASHBOARD-CONTENTION-2026-12-04.md#bounded-follow-up-verification).
