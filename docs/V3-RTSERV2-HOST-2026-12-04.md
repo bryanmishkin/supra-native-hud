@@ -1,5 +1,7 @@
 # Supplied rtserv2: verified identity and actual host launch
 
+Saved: [verified GitHub/Drive recovery](V3-RTSERV2-HOST-BACKUP-2026-12-04.md).
+
 **The supplied executable runs, but its normal connection attempt stops at missing MULTI-to-Compiler installation linkage. No INDRT2 handshake or receiver application loading occurred.** The former missing-file prerequisite is resolved. The exact client/receiver pairing remains untested; this result is a host installation boundary, not receiver rejection.
 
 Starting checkpoint: `ae6255e0876cfc76c35d28ccc31ba5ed99b8aad7`, clean `v2-ux`. Installed V1/V2, V4, original receiver inputs and the car were untouched. The existing emulator relay remains available. No new QEMU boot was needed after the host failed before transmitting.
