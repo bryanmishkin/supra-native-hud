@@ -118,5 +118,53 @@ Use new private output paths; each tool refuses existing results:
 
 For the preserved duplicate-region control use `--layout 0 --flash-mib 128
 --observe regions`. For the GIPC condition use layout4/32 MiB with `--observe gipc`. These are test configurations, not
-verified physical-board settings. No packet, application or dashboard is
-uploaded by these tools; native boot success is not a loading demonstration.
+verified physical-board settings. Without the optional inquiry flags below,
+these startup commands send no host packet, application or dashboard.
+Native boot success is not a loading demonstration.
+
+## External agent inquiry
+
+[Measured external response, native address publication and remaining requirements](../../docs/V3-AGENT-EXTERNAL-CONTRACT-2026-12-04.md).
+
+- `boot_agent_probe.py` sends only a printable `help` inquiry to UDP2220 over the
+  isolated loopback Ethernet link. It learns the native peer address from ARP,
+  provides ARP replies for its own address, and retains exact packets and timing.
+  `--dhcp-model` enables a disclosed, bounded DHCP Offer/ACK fixture. No physical
+  interface, arbitrary remote target, program transfer or memory command exists.
+- `observe_boot_agent.py` freezes its source/helper with the run manifest.
+  `fec-owner` observes the actual configuration property owner then external FEC
+  reception. `dhcp-publication` observes the native address setter and its caller
+  then reception. `fec-rx` and `fec-property` are narrower observations. Earlier
+  `rx-gate`, `bindings` and `autoip` modes preserve specific unhit-path controls;
+  they are not preferred positive tests or automatic absence proofs.
+- `verify_agent_inquiry.py` is network-free. It verifies the entire image/source
+  provenance, actual native owner, raw packets/PCAP and response; executes nine
+  original-code controls; checks malformed packet/DHCP inputs. `--expect available`
+  requires the actual agent response and matched DHCP exchange. The default
+  requires the saved no-DHCP ICMP-negative control. Both explicitly report that
+  executable admission and V3 activation were not demonstrated.
+
+Run boots serially, with new private output directories:
+
+```sh
+../analysis-venv/bin/python tools/v3_activation_20261204/observe_boot_agent.py \
+  --workspace ../.. \
+  --decoded ../../outputs/v3-receiver-boot-admission-2026-12-04/decoded-c \
+  --out /absolute/new/agent-dhcp --cache-model --board-model \
+  --layout 4 --flash-mib 32 --observe fec-owner --legacy-inquiry --dhcp-model
+../analysis-venv/bin/python tools/v3_activation_20261204/verify_agent_inquiry.py \
+  --run /absolute/new/agent-dhcp --expect available --out /absolute/new/audit.json
+```
+
+For native publisher observation use `--observe dhcp-publication`. For the
+negative control omit `--dhcp-model` and omit `--expect available`. The observer
+never sets the IP configuration itself. The native agent responds only after
+the modeled DHCP exchange publishes the address through original receiver code.
+The inquiry is not a compatible `rtserv2` client and cannot load an application.
+
+Authoritative existing runs are `external-inquiry-i` (negative),
+`external-inquiry-k` (owner/DHCP/response), and `external-inquiry-l`
+(publisher/DHCP/response) under the boot-agent private evidence root. Audits are
+`inquiry-audit-i.json`, `inquiry-audit-k2.json`, and `inquiry-audit-l.json`.
+All failed controls, earlier checker mistakes and exact source versions remain
+private; do not overwrite them or put captured native objects/firmware in Git.

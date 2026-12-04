@@ -4,7 +4,8 @@
 The only optional image edit is the existing Cortex-A9 cache compatibility
 branch. Hardware pins are modeled through QEMU's GPIO input facility. Native
 resource checks and loading policy remain unchanged. No guest memory/register
-writes, injected calls, vehicle connection or external payload delivery.
+writes, injected calls or vehicle connection. The optional legacy inquiry sends
+only printable protocol-discovery text to the isolated emulator's native agent.
 """
 import argparse
 import hashlib
@@ -52,7 +53,14 @@ def observation(g, mode):
     events = []
     deadline = time.monotonic() + 30
     points = {'driver': [0x40817b34, 0x40817c3c],
-              'gipc': [0x4081f5aa, 0x4081f5b4, 0x4081f65c]}.get(mode, [0x4091f168] * 80)
+              'gipc': [0x4081f5aa, 0x4081f5b4, 0x4081f65c],
+              'bindings': [0x40888ce8, 0x40817b34, 0x40817c3c],
+              'fec-rx': [0x40817b34, 0x40817c3c] + [0x40818c52] * 50,
+              'fec-property': [0x40817b34, 0x40817c3c, 0x4081b5fc] + [0x40818c52] * 50,
+              'fec-owner': [0x40817b34, 0x40817c3c, 0x40906cd6, 0x4092430c, 0x4081b5fc] + [0x40818c52] * 50,
+              'autoip': [0x40817b34, 0x40817c3c, 0x408b3840] + [0x40818c52] * 50,
+              'dhcp-publication': [0x40817b34, 0x40817c3c, 0x40906e98] + [0x40818c52] * 50,
+              'rx-gate': [0x40817b34, 0x40817c3c] + [0x4086b90e] * 50}.get(mode, [0x4091f168] * 80)
     if mode != 'none':
         for bp in points:
             if time.monotonic() >= deadline:
@@ -77,10 +85,44 @@ def observation(g, mode):
                 name = struct.unpack_from('<I', raw, 24)[0]
                 event.update(descriptor_address=hex(desc), descriptor=raw.hex(),
                              name=g.mem(name, 64).split(b'\0', 1)[0].decode('ascii'))
+            if mode == 'rx-gate' and bp == 0x4086b90e:
+                raw = g.mem(regs[7], min(regs[6], 160))
+                event.update(frame_prefix=raw.hex(), frame_bytes=regs[6],
+                             incoming_interface=regs[0], selected_debug_interface=regs[1],
+                             interface_flag=g.mem(regs[5]+0x759, 1).hex())
+                from boot_agent_probe import udp_fields
+                parsed = udp_fields(raw)
+                event['is_inquiry'] = bool(parsed and parsed[0:2] == (40000, 2220))
+            if mode == 'bindings' and bp == 0x40888ce8:
+                event['requested_name'] = g.mem(regs[13]+0x44, 16).split(b'\0', 1)[0].decode('ascii')
+            if mode == 'fec-owner' and bp == 0x4092430c:
+                event.update(property_id=hex(regs[1]), property_owner=hex(regs[0]),
+                             property_callback=hex(regs[3]),
+                             property_owner_prefix=g.mem(regs[0], 256).hex())
+            if mode == 'autoip' and bp == 0x408b3840:
+                event.update(native_configuration_index=hex(regs[6]),
+                             assigned_ipv4=hex(regs[7]), network_interface=hex(regs[11]))
+            if mode == 'dhcp-publication' and bp == 0x40906e98:
+                event.update(interface_index=regs[0], address_value=g.mem(regs[1], 4).hex(),
+                             native_caller_return=hex(regs[14]))
+            if mode in ('fec-property', 'fec-owner') and bp == 0x4081b5fc:
+                event.update(owner=hex(regs[6]),
+                             original_address_property=g.mem(regs[13]+0xc, 4).hex(),
+                             native_network_context=g.mem(0x43a95130, 36).hex())
+            if mode in ('fec-rx', 'fec-property', 'fec-owner', 'autoip', 'dhcp-publication') and bp == 0x40818c52 and regs[3]:
+                address, size, token = struct.unpack('<3I', g.mem(regs[2], 12))
+                raw = g.mem(address, min(size, 160))
+                event.update(frame_prefix=raw.hex(), frame_bytes=size, owner=hex(regs[1]),
+                             owner_configuration=g.mem(regs[1]+0x158, 16).hex(), token=hex(token))
+                from boot_agent_probe import udp_fields
+                parsed = udp_fields(raw)
+                event['is_inquiry'] = bool(parsed and parsed[0:2] == (40000, 2220))
             events.append(event)
             if mode == 'regions' and regs[0]:
                 break
-            if mode == 'regions':
+            if mode in ('rx-gate', 'fec-rx', 'fec-property', 'fec-owner', 'autoip', 'dhcp-publication') and event.get('is_inquiry'):
+                break
+            if mode in ('regions', 'rx-gate', 'fec-rx', 'fec-property', 'fec-owner', 'autoip', 'dhcp-publication'):
                 g.cmd('s')
     else:
         g.send('c')
@@ -90,7 +132,11 @@ def observation(g, mode):
     regs = g.regs()
     snap = {'read_only_observer': True, 'events': events,
             'registers': [hex(x) for x in regs], 'memory': {}}
-    for a, n in ((0x4319f088, 4), (0x431e6c0c, 4), (0x4381dc7c, 20)):
+    for a, n in ((0x4319f088, 4), (0x431e6c0c, 4), (0x4381dc7c, 20),
+                 (0x433d3784, 4), (0x40953d04, 5), (0x40953d20, 5),
+                 (0x4096a324, 8), (0x431eb758, 16),
+                 (0x4096a42c, 5*0x32c),
+                 (0x431ea4d8, 8), (0x43225f80, 4+5*0x9c)):
         snap['memory'][hex(a)] = g.mem(a, n).hex()
     if mode == 'regions':
         table, count, other = struct.unpack('<3I', g.mem(0x433d12e0, 12))
@@ -111,8 +157,13 @@ def main():
     ap.add_argument('--board-model', action='store_true')
     ap.add_argument('--layout', type=int, choices=(0, 4), default=0)
     ap.add_argument('--flash-mib', type=int, choices=(32, 128), default=128)
-    ap.add_argument('--observe', choices=('none', 'regions', 'driver', 'gipc'), default='none')
+    ap.add_argument('--observe', choices=('none', 'regions', 'driver', 'gipc', 'rx-gate', 'bindings', 'fec-rx', 'fec-property', 'fec-owner', 'autoip', 'dhcp-publication'), default='none')
+    ap.add_argument('--legacy-inquiry', action='store_true',
+                    help='Send only a legacy protocol inquiry over the isolated emulator link')
+    ap.add_argument('--dhcp-model', action='store_true',
+                    help='Answer native DHCP with an isolated address-assignment fixture')
     args = ap.parse_args()
+    assert not args.dhcp_model or args.legacy_inquiry
     root, out = args.workspace.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     sections = next(p['boot_sections'] for p in json.loads(
@@ -127,6 +178,7 @@ def main():
         img[s['address']-lo:s['address']-lo+len(b)] = b
     manifest = {'scope': __doc__, 'inputs': sections,
                 'source_sha256': sha(Path(__file__).read_bytes()), 'edits': []}
+    (out/'source.py').write_bytes(Path(__file__).read_bytes())
     if args.cache_model:
         found = list(re.finditer(rb'\xd5\x0a\xe2\xe7\x01\x00\x50\xe3(...)\x0a', img, re.S))
         assert len(found) == 1
@@ -144,6 +196,13 @@ def main():
     gport, qtport = free_port(socket.SOCK_STREAM), free_port(socket.SOCK_STREAM)
     uport, peerport = free_port(socket.SOCK_DGRAM), free_port(socket.SOCK_DGRAM)
     assert gport != qtport and uport != peerport
+    inquiry = None
+    if args.legacy_inquiry:
+        from boot_agent_probe import Inquiry
+        inquiry = Inquiry(peerport, uport, out, dhcp_model=args.dhcp_model)
+        probe_source = Path(__file__).with_name('boot_agent_probe.py').read_bytes()
+        manifest['inquiry_source_sha256'] = sha(probe_source)
+        (out/'probe-source.py').write_bytes(probe_source)
     command = [str(q), '-M', 'minidig', '-smp', '1', '-m', '1G', '-display', 'none',
                '-monitor', 'none', '-serial', f'file:{out}/serial0.txt',
                '-serial', f'file:{out}/serial1.txt']
@@ -163,6 +222,7 @@ def main():
     env.update(overrides)
     manifest.update(argv=command, environment_overrides=overrides,
                     modeled_boot_registers=writes, modeled_strap_layout=args.layout,
+                    modeled_dhcp=args.dhcp_model,
                     physical_layout_verified=False, image_sha256=sha(img),
                     qemu_sha256=sha(q.read_bytes()))
     save(out/'manifest.json', manifest)
@@ -189,6 +249,8 @@ def main():
     try:
         with (out/'stdout.txt').open('x') as stdout, (out/'stderr.txt').open('x') as stderr:
             process = subprocess.Popen(command, cwd=out, env=env, stdout=stdout, stderr=stderr)
+            if inquiry:
+                inquiry.start()
             time.sleep(1)
             if args.layout:
                 with socket.create_connection(('127.0.0.1', qtport), timeout=3) as qt:
@@ -210,11 +272,14 @@ def main():
             save(out/'snapshot.json', snap)
             if args.observe != 'none':
                 assert all(not e.get('boundary_not_reached') for e in snap['events'])
-                expected_count = {'driver': 2, 'gipc': 3}.get(args.observe)
+                expected_count = {'driver': 2, 'gipc': 3, 'bindings': 3}.get(args.observe)
                 assert len(snap['events']) == expected_count if expected_count else bool(snap['events'])
             observer.k.close()
             observer = None
-            time.sleep(5)
+            if inquiry:
+                inquiry.done.wait(timeout=35)
+            else:
+                time.sleep(5)
             result['passed'] = True
     except BaseException as e:
         result['error'] = repr(e)
@@ -229,6 +294,10 @@ def main():
             except subprocess.TimeoutExpired:
                 process.kill()
                 process.wait(timeout=5)
+        if inquiry:
+            probe = inquiry.finish()
+            result['legacy_inquiry_reply'] = probe['reply']
+            result['legacy_inquiry_error'] = probe['error']
         result.update(inputs_unchanged=all(sha(Path(s['file']).read_bytes()) == s['sha256'] for s in sections),
                       only_owned_process_stopped=True, elapsed_seconds=time.monotonic()-started,
                       exit_code=process.returncode if process else None)

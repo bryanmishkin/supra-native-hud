@@ -1,5 +1,7 @@
 # Bootloader development agent: native startup and activation boundary
 
+Follow-up: [external agent reply and native DHCP publication](V3-AGENT-EXTERNAL-CONTRACT-2026-12-04.md) now establish actual emulator reachability. The no-host-request statements below describe this earlier startup experiment. Executable admission and V3 activation remain unproved.
+
 Saved: [verified GitHub/Drive recovery](V3-BOOT-AGENT-BACKUP-2026-12-04.md).
 
 **The bootloader's development agent and driver stack now initialize in the isolated emulator. V3 has not been loaded or activated through that agent.** This is a new, receiver-matched lead beyond the closed diagnostic-download path. The experiment fixes an actual board-model mismatch without suppressing the native resource-registration failure. It does not establish a supported physical loading procedure.
