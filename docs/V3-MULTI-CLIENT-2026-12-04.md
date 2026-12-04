@@ -1,5 +1,7 @@
 # MULTI acquisition and isolated client connection — 4 December
 
+Saved: [verified GitHub/Drive recovery](V3-MULTI-CLIENT-BACKUP-2026-12-04.md).
+
 **A suitable client family and a documented same-platform toolchain are identified, but no licensed client executable has been obtained or tested.** The new loopback relay passes an actual native-agent exchange in the isolated bootloader emulator. This is transport preparation, not INDRT2 negotiation, application admission, load/start or V3 activation.
 
 Starting checkpoint: `d55fd71b8dd9a7b91f831d058c79035b2a8c5964`, branch `v2-ux`, initially clean. Original firmware, installed V1/V2, separate V4 work and the car were unchanged. No vendor form was submitted, agreement accepted, installer downloaded or license installed.
