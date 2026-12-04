@@ -1,5 +1,7 @@
 # Non-flashing activation: initialized namespace and actual loader comparison
 
+Saved: [verified GitHub and private Drive recovery](V3-NONFLASH-ACTIVATION-BACKUP-2026-12-04.md).
+
 **No supported non-flashing activation route for the dashboard adapter is established.** The new evidence identifies the actual owner of the registered graphics connection and a real dynamic-loader implementation in retained BMW Mid firmware. Supra's tested configuration does not instantiate that loader. This closes those specific activation leads; it does not prove every undocumented vendor interface absent.
 
 The externally fed dashboard and its corrected cleanup remain working modified-emulator results. This investigation did not change the adapter, installed V1/V2, the V2 kit, V4, the physical car or original firmware. It preserved newer review commits and the earlier unpublished namespace work.
