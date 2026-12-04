@@ -1,5 +1,7 @@
 # SocketIPC recorder and capture-start feasibility
 
+**Build follow-up:** the owner subsequently updated/reopened Docker. The [separate QNX recorder now builds and passes static ABI/import checks](V3-SOCKETIPC-QNX-BUILD-2026-12-03.md). The historical build blocker below is resolved; startup ordering and runtime execution remain unqualified.
+
 **Decision: the complete-startup recording is not ready under the unchanged-setup constraints.** Two independent prerequisites remain: a usable local licensed SDK execution environment, and an established way to open the separate veom0 recorder before MOST connects. The retained startup configuration supplies no such ordering. Native retry code exists, but no observed natural reconnect trigger/window was recovered. A late temporary capture can measure traffic activity; it cannot currently supply reliably aligned startup registry evidence.
 
 Started from clean `v2-ux` checkpoint `30ebd3413a38fc4059a73ab81df213f1b6f8fde0`, including engineering `2efbf8019d58ea29b81ab5aed557264241ca5dba` and provenance correction `a46d4a98abb8c94e977757b95cdbb1c5d298dac8`. No newer local changes were present. Separate V4 work, installed V1/V2, original firmware and the vehicle were untouched. This report supersedes the conditional capture procedure in [the previous RX report](V3-MOST-RX-2026-12-03.md#6-one-prepared-passive-observation-procedure--not-executed); that procedure is **not an executable next vehicle session**.

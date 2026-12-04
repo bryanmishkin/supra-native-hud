@@ -14,9 +14,15 @@ case "$1" in
     # Run inside the retained licensed QNX 6.5 Linux SDK environment.
     test -n "${QNX_HOST:-}" && test -x "$QNX_HOST/usr/bin/qcc"
     mkdir -p "$2"
-    "$QNX_HOST/usr/bin/qcc" -V4.4.2,gcc_ntoarmv7le -std=gnu99 \
-      -Wall -Wextra -Werror -O2 "$SOURCE/passive_socketipc.c" \
-      -lpcap -lsocket -o "$2/passive_socketipc-qnx"
+    # QNX qcc writes its intermediate object beside the C input. Keep that
+    # beside the new output, never in the read-only source checkout.
+    cp "$SOURCE/passive_socketipc.c" "$2/passive_socketipc.c"
+    (
+      cd "$2"
+      "$QNX_HOST/usr/bin/qcc" -V4.4.2,gcc_ntoarmv7le -v -Wc,-std=gnu99 \
+        -Wall -Wextra -Werror -O2 passive_socketipc.c \
+        -lpcap -lsocket -o passive_socketipc-qnx
+    )
     ;;
   *) echo 'Expected host or qnx' >&2; exit 2 ;;
 esac
