@@ -72,7 +72,7 @@ int main(){
  opts.nowMs=1301;assert(supra::tachBitmapV2Wide(sport,opts)==wide);
  opts.nowMs=999;assert(supra::tachBitmapV2Wide(sport,opts)==wide);
  opts.performanceValidated=false;opts.nowMs=1000;assert(supra::tachBitmapV2Wide(sport,opts)==wide);
- sport.shiftLights=5;opts.shiftMode=supra::V2WideOptions::Flash;
+ sport.shiftLights=5;opts.shiftMode=supra::V2WideOptions::Flash;opts.shiftPhaseValid=true;opts.shiftOnsetMs=1000;
  opts.nowMs=1000;std::vector<unsigned char> flashOn=supra::tachBitmapV2Wide(sport,opts);
  opts.nowMs=1125;p=supra::tachBitmapV2Wide(sport,opts);assert(p!=flashOn);
  for(unsigned y=0;y<36;++y)for(unsigned x=0;x<230;++x)

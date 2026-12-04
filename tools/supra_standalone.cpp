@@ -191,6 +191,7 @@ if(sport){const Sample rawGear=latestFactoryGear();options.gearValidated=false;o
 #else
 (void)sport;
 #endif
+static V2ShiftPhase shiftPhase;if(wide)shiftPhase.apply(u.frame,options);
 return encodeRle(wide?tachBitmapV2Wide(u.frame,options):(v2?tachBitmapV2(u.frame):tachBitmapSport(u.frame)),true);}
 static bool disabled(){const char* p=getenv("SUPRA_HUD_DISABLE_FILE");return p&&*p&&access(p,F_OK)==0;}
 static void heartbeatCheck(){

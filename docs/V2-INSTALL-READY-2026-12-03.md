@@ -1,5 +1,7 @@
 # V2 full-install preparation — 3 December 2026
 
+4 December follow-up: [immediate-ON flashing shift phase](HUD-EXTERNAL-DASHBOARD-2026-12-04.md#v2-shift-light-refinement) passes host tests and a separately built/audited QNX worker. That newer worker is not installed or inserted into this versioned kit. Preserve this release identity; any future kit refresh must repackage and reverify its exact worker.
+
 Saved: [verified GitHub and private Drive recovery](V2-INSTALL-BACKUP-2026-12-03.md).
 
 The continuous 230×36 V2 upgrade is packaged for a controlled parked installation and acceptance session. It has not been installed. The car was not contacted; installed V1, receiver firmware, the V3 early-capture kit and separate V4 work are unchanged. This release does not supply the unresolved full 408×132 V3 path.

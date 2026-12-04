@@ -11,6 +11,8 @@ CXX=${CXX:-c++}
 "$OUT/boost-input"
 "$CXX" -std=c++98 -Wall -Wextra -Werror -Isrc src/hud_core.cpp src/tach_bitmap.cpp tests/test_tach_bitmap.cpp -o "$OUT/bitmap"
 "$OUT/bitmap"
+"$CXX" -std=c++98 -Wall -Wextra -Werror -Isrc src/hud_core.cpp src/tach_bitmap.cpp tests/test_v2_shift_phase.cpp -o "$OUT/shift-phase"
+"$OUT/shift-phase"
 "$CXX" -std=c++98 -Wall -Wextra -Werror -DSUPRA_TEST -Isrc src/hud_core.cpp src/tach_bitmap.cpp src/standalone_wire.cpp src/navigation_guard.cpp tools/supra_standalone.cpp -lpcap -pthread -o "$OUT/worker"
 python3 tests/v2_integration.py "$OUT/worker" "$PROFILE" "$OUT/integration"
 python3 tests/standalone_integration.py "$OUT/worker" "$PROFILE" "$OUT/v1-regression"

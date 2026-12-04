@@ -297,7 +297,7 @@ std::vector<unsigned char> render(const Frame& f,const V2WideOptions& o) {
         roundedV2(p,2+8*i,top,6,10.0-top,0.85,r,g,b);
     }
     bool shift=f.shiftLights>=5;
-    bool on=shift&&(o.shiftMode==V2WideOptions::Steady||(o.nowMs/125)%2==0);
+    bool on=shift&&(o.shiftMode==V2WideOptions::Steady||!o.shiftPhaseValid||o.nowMs<o.shiftOnsetMs||((o.nowMs-o.shiftOnsetMs)/125)%2==0);
     roundedV2(p,215,1,14,7,1.5,on?255:30,on?45:12,on?0:8);
     const Sample& gear=o.gear;
     const bool gearValid=o.gearValidated&&gear.valid&&o.nowMs>=gear.at&&o.nowMs-gear.at<=300&&gear.value>=-3&&gear.value<=8&&gear.value==int(gear.value);
