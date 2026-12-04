@@ -1,5 +1,7 @@
 # Dashboard withdrawal under contention and exact warning return
 
+Saved: [verified GitHub and private Drive recovery](HUD-DASHBOARD-CONTENTION-BACKUP-2026-12-04.md).
+
 The two requested defects are corrected in the modified-emulator adapter. Removal remains pending when its lock attempt fails; STOP cannot complete while the encoded buffer or graphics ownership remains. Deterministic ARM interleavings reproduce both bugs in the previous component and pass against the revised component. A separate normally running paired emulator confirms rendering, factory handoff and complete-display cleanup with the revised build.
 
 The first dashboard returned after the captured refuel warning is now correlated to **upload generation 50, request sequence 51, resource 0x01000008, dashboard frame 19**. It replaces pre-warning generation 26/frame 0. All 408×132 returned pixels match that original B00E upload. Generation 50 was also the last input observed while the warning was active. These are simulated performance values, not vehicle readings.
