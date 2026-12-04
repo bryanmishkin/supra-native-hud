@@ -1,5 +1,7 @@
 # Agent entry point
 
+Current offline follow-up: [V2.1 manual-gear source proof](docs/V2-1-MANUAL-GEAR-SOURCE-2026-12-04.md). Native CAN0F3/3FD source contracts are verified with disclosed fixtures; C0/D09 is a separate, unverified live head-unit candidate. Keep installed V2 gear mapping disabled. Do not interpret raw0 as neutral-only, require movement, or equate the built read-only probe with a verified car mapping. Preserve the retained SPA-owner rejection and12/10-byte boundary.
+
 Current installed reference application: [V2 installed and committed, 4 December](docs/V2-INSTALLED-2026-12-04.md). Read that report before treating the historical V1 baseline as the currently installed bytes. Final restart is owner-confirmed; post-restart SSH inspection and long-drive endurance are not claimed. Preserve exact V1 rollback and current V2.
 
 This repository contains a working vehicle-specific persistent HUD tachometer and substantial earlier research. Start with [APP-STATUS.md](APP-STATUS.md), [docs/AGENT-HANDOFF.md](docs/AGENT-HANDOFF.md), [docs/APP-ARCHITECTURE.md](docs/APP-ARCHITECTURE.md), and [PERSISTENT-INSTALL.md](PERSISTENT-INSTALL.md).
