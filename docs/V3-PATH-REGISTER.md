@@ -1,3 +1,7 @@
+## Independent early capture — 3 December
+
+[Native evidence, implementation and unapplied draft](V3-EARLY-CAPTURE-2026-12-03.md). Prefer original MOST names plus a separate timed recorder dependency; reject replacing MOST with a wrapper whose load failure bypasses its fallback. Native core timeout/AND/dependency preservation and RUN notification behavior execute;28 offline tests and two target audits pass. Plugin previously absent from FIL records is recovered from boot IFS. No vehicle-ready capture plan yet: process-owned QNX name-to-starter pathspace visibility/removal and whole-boot supervision allowance remain unqualified. Exact diff/rollback private; do not install. No endpoint/provider or408×132 result.
+
 ## SocketIPC capture-start feasibility — 3 December
 
 **Target-build follow-up:** [actual QNX recorder artifact and audit](V3-SOCKETIPC-QNX-BUILD-2026-12-03.md). Docker recovered; separate recorder now compiled ARM32/EABI5,60/60 strong direct imports and196/196 strong dependency import occurrences resolve, including eight versioned socket imports.13 host recorder/decoder and four audit tests pass. This resolves only the historical local compilation blocker below. Target runtime execution, pre-connection observation, actual drawing provider and receiver acceptance remain unestablished.

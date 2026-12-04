@@ -17,6 +17,8 @@ On `v2-ux`, read [docs/V2-UX.md](docs/V2-UX.md) first. V2 has explicit bounded t
 
 ## Current V3 evidence
 
+Newest: [independent early-capture implementation](docs/V3-EARLY-CAPTURE-2026-12-03.md). Native core dependency tests and host failure rehearsals pass; both separate QNX binaries build/audit. The exact startup draft is unapplied and not cleared for installation. Verify QNX readiness publication/removal and whole-boot supervision allowance first. The starter plugin is now recovered from retained boot IFS; do not repeat the FIL-only missing-plugin conclusion.
+
 Latest follow-up: [separate QNX SocketIPC recorder is built and statically audited](docs/V3-SOCKETIPC-QNX-BUILD-2026-12-03.md). Docker recovery resolved the local build blocker. Target execution and capture-start ordering remain unqualified; do not treat compilation as vehicle readiness or provider evidence.
 
 Read [SocketIPC capture feasibility](docs/V3-SOCKETIPC-FEASIBILITY-2026-12-03.md) for the remaining ordering requirement. The local build blocker is resolved, but no complete-startup capture is qualified: no established independent early-launch ordering or natural reconnect window. A separate startup-wrapper design is review-only. Do not repoint the V1 resident, treat late PSH/A01 bytes as aligned, or replace provider evidence with more sender-fixture work.

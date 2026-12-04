@@ -1,3 +1,5 @@
+**3 December targeted follow-up:** [early-capture work](V3-EARLY-CAPTURE-2026-12-03.md) recovered and hash-verified `boot/lib/libnbt_starter_plugin-omap.so` from the already retained expanded boot IFS. The historical FIL-only negative below does not mean the plugin is unavailable.
+
 # Head-unit boot, startup services and private storage evidence audit
 
 ## Result

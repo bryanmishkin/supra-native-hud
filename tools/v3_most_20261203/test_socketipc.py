@@ -190,7 +190,7 @@ class Tests(unittest.TestCase):
             # Exercise the C recorder's actual production packet limit.
             source=td/'limit.pcap';source.write_bytes(pcap([(i,16,b'',False) for i in range(65537)]))
             prefix=td/'limit-out'
-            run=subprocess.run([str(binary),'--offline',str(source),str(prefix)],capture_output=True)
+            run=subprocess.run([str(binary),'--offline',str(source),str(prefix),'--max-bytes',str(64*1024*1024)],capture_output=True)
             self.assertEqual(run.returncode,3)
             summary=json.loads(prefix.with_suffix('.events.jsonl').read_text().splitlines()[-1])
             self.assertEqual((summary['packets'],summary['budget_dropped_packets'],summary['reason']),(65536,1,'limit'))

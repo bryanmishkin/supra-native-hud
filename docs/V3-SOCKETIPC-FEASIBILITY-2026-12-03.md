@@ -1,3 +1,5 @@
+**Latest follow-up:** [independent early-capture implementation and native startup qualification](V3-EARLY-CAPTURE-2026-12-03.md). The replacement-wrapper proposal below is superseded by a separate-service draft retaining MOST names; the draft remains unapplied and not vehicle-qualified.
+
 # SocketIPC recorder and capture-start feasibility
 
 **Build follow-up:** the owner subsequently updated/reopened Docker. The [separate QNX recorder now builds and passes static ABI/import checks](V3-SOCKETIPC-QNX-BUILD-2026-12-03.md). The historical build blocker below is resolved; startup ordering and runtime execution remain unqualified.
