@@ -2,6 +2,8 @@
 
 The refreshed, portable V2 upgrade kit is prepared for the reference Supra's next parked installation session. **Not installed.** The owner's request switches work back to V2; the MULTI/license and V3 activation work is paused. No vehicle connection, target command, firmware/startup change or V4 edit occurred.
 
+Saved: [verified GitHub and private Drive recovery](V2-INSTALL-BACKUP-2026-12-04.md).
+
 Starting state: clean `v2-ux` at `3870c6488791e8b47599cf939e38b7a24de7dd0c`. The production changes already present at that checkpoint are preserved. This preparation repackages and verifies them; it does not add another receiver feature or broaden vehicle compatibility. Read [COMPATIBILITY.md](../COMPATIBILITY.md).
 
 ## Ready artifact and behavior
