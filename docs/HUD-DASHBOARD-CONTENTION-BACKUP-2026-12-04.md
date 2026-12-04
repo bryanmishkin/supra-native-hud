@@ -1,5 +1,15 @@
 # Dashboard contention correction — verified recovery
 
+## Bounded follow-up review
+
+Review engineering commit `7c0d74a164028afadd548886ff9094813a72c9e9` is pushed to `origin/v2-ux`; remote readback matches. The adapter itself is unchanged. Compiled ARM contention schedules pass again with identical events, and independent paired-evidence/warning analyses reproduce the original results. The analyzers can now save exclusive review outputs without changing original acceptance files.
+
+[Private review archive](https://drive.google.com/file/d/1FwQ4QMvgLWK4be8s1ROw1qYONSJ5zpek/view?usp=drivesdk): **156,081 bytes**, 32 mapped files / 30 unique payloads, all verified by size and SHA256. Archive SHA256 `09023f8ffec0c64cc67c210d42ed9a96858d73ac8156f0da7e7477ef2538fd59`; Drive readback MD5 `40616697fe3bc3459989b2058e2a77fd` matches locally. Parent and owner-only returned permissions verified. Contains review source, incremental Git bundle from `cce23d0fcc4b248afe4c2ee30af44dba920bcc50`, actual re-executed schedules, provenance checks, failed setup/packaging attempts, overwrite controls, exact warning-return upload/state/screenshot and complete-display baseline/cleanup images. The complete original paired run and firmware dependencies remain in the archive below.
+
+Local receipts: `outputs/v3-dashboard-contention-review-2026-12-04/`. Unrelated unpublished activation research remains preserved in place and is outside this bounded review. No physical activation capability or vehicle-ready package is claimed.
+
+## Original correction and paired experiment
+
 Engineering commit `d05db6e3b5ce9f60c0fa3245b057098bccfb551b` is pushed to `origin/v2-ux`; remote readback matched. Required incremental Git base: `c685d70b0a0199e4c558ff18c7879dea495f4230`. See the [measured correction and physical activation requirements](HUD-DASHBOARD-CONTENTION-2026-12-04.md).
 
 [Private Drive evidence archive](https://drive.google.com/file/d/1bS1tCYKoOLgvx6meHGq4A_MRv35HWQuG/view): **96,401,840 bytes**.
