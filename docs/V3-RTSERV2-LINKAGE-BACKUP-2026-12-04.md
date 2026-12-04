@@ -28,3 +28,7 @@ The archive retains all 3,238 compiler files, exact acquisition/source identitie
 Restore the prior [host evidence archive](V3-RTSERV2-HOST-BACKUP-2026-12-04.md) for the independently pinned Git tree and original owner package used by the auditor. Original receiver and emulator inputs remain in the earlier verified dependency archives. The Wine Docker image is retained locally; its full image bytes are not duplicated here. This turn's dedicated container was stopped after exporting its linked IDE and evidence; unrelated containers were not stopped.
 
 The [measured result](V3-RTSERV2-LINKAGE-2026-12-04.md) is normal installation linkage followed by an actual `rtserv` license failure. This recovery archive is not evidence of a receiver handshake, application loading or physical V3 activation.
+
+## License-options follow-up recovery
+
+Engineering `f1d7d7071e10aa8c69179fd0e054be7313478954` is saved in [this private incremental archive](https://drive.google.com/file/d/1yh-WCc6vzreoy5syNmzF_K_jpnTuZxa5/view?usp=drivesdk). It retains the matched licensing manual and identity, original public request pages, parsed temporary/ARM/MULTI6-7 choices, scoped local-search result, report and a Git bundle based on `ccda07aca05e39d23228a8cd1336f3e35de9e341`. All14 files passed local ZIP readback; Drive size666,705, SHA-256 `f09ccc62e1b9100abe0f7a60c5b60e7436b89001c85d826460607306d8a1604b`, MD5 `3d41a6e0012b1ba7df1090e3ed9890b2`, parent and owner-only returned permission entry were verified. No license acquired, form submitted, new target execution or vehicle change.
