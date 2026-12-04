@@ -1,5 +1,7 @@
 # Current-registry query: partial native trace and observation decision
 
+[Verified source/private evidence recovery](V3-REGISTRY-ADAPTER-BACKUP-2026-12-03.md).
+
 This is Track A of the offline alternatives investigation starting from `a8e3963146981febb9433afbc47d6bd3f9312fea`. **A correlated ordinary-DSI registry query is not established.** The parallel native-query worker was interrupted by a platform content check before completing its request/reply tests. Its source and disassembly are retained privately; they are not counted as successful native execution. The interruption supplied no specific cause or rejected tool operation. No interrupted fixture was rerun or bypassed.
 
 ## Original observation, separately verified

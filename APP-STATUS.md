@@ -1,5 +1,7 @@
 Latest V3 alternatives — [current-registry query](docs/V3-REGISTRY-QUERY-2026-12-03.md) remains partial: original historical0200→1001 verified, existing repository client guard tested unchanged, static shadow request/reply edges retained; native execution was interrupted by a platform check and ordinary-DSI acceptance/fresh-reply correlation remain unproved. [Receiver communication adapters](docs/V3-RECEIVER-ADAPTERS-2026-12-03.md) now have bounded502-descriptor/mirrored-direction coverage and initialized cache/callback ownership. No new custom-artwork consumer, provider registration or full408×132 output. Early-capture engineering is paused; its kit, V1/V2, V4 and the car are unchanged.
 
+Saved alternatives: [verified GitHub and Drive recovery](docs/V3-REGISTRY-ADAPTER-BACKUP-2026-12-03.md).
+
 Previous V3 — [early-capture implementation and native startup decision](docs/V3-EARLY-CAPTURE-2026-12-03.md): native timed-dependency/expiry and RUN interface-loss behavior executed; independent recorder/service built and statically audited;28 offline tests pass. Exact V1-preserving configuration diff and byte-exact rollback are prepared but **unapplied and unqualified for installation**. Remaining prerequisites: QNX process-owned readiness publication/removal and whole-boot supervision allowance. The starter plugin was recovered from the retained boot image. V1/V2, V4, original inputs and the car are unchanged; no provider/full-area HUD claim.
 
 Saved early-capture implementation: [verified GitHub and Drive recovery](docs/V3-EARLY-CAPTURE-BACKUP-2026-12-03.md).

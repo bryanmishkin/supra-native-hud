@@ -1,5 +1,7 @@
 # Remaining receiver communication adapters: bounded coverage
 
+[Verified source/private evidence recovery](V3-REGISTRY-ADAPTER-BACKUP-2026-12-03.md).
+
 **The previously isolated descriptor `0x1EE` is now placed within a completely enumerated 502-record communication table. This closes the first-hop descriptor/owner accounting, not every receiver route. No new artwork-to-graphics-consumer chain or 408×132 input has been established.** The early-capture implementation is unchanged.
 
 ## Inputs and prior coverage
