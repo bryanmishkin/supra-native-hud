@@ -1,5 +1,7 @@
 # External boot-agent reachability — 4 December
 
+Saved: [verified GitHub/Drive recovery](V3-AGENT-NETWORK-BACKUP-2026-12-04.md).
+
 **The original receiver development agent now replies to an external inquiry in the isolated emulator.** Two serial boots receive the native response `INDRT2 protocol required. Use rtserv2 to connect!` followed by `Connection is currently available.` A modeled DHCP server, using ordinary network packets, supplies the missing address configuration. No address, selector, readiness flag or admission result was written into the guest by the observer.
 
 This resolves an actual network activation condition. **It does not demonstrate executable loading, a supported RAM application loader, V3 activation, normal-HMI integration or a physical deployment procedure.** The experiment sent only DHCP/ARP traffic and a printable protocol inquiry. It did not transfer a program or connect a development client.
