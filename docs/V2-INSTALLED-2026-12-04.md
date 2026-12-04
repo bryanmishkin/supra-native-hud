@@ -49,3 +49,5 @@ The available mapped-object output gives complete library basenames, not absolut
 `id` was unavailable; supplementary groups were not recovered. `pidin info` returned an unreliable1979 boot date, so it does not establish OS boot time. Persistent historical fault-file names/sizes/times were inventoried, but their contents were not recopied; current activation/quarantine state was captured. Existing startup PCAP comes from the resident's vlan73 capture, not a new veom0 capture. The live SocketIPC connection establishes neither packet contents nor a drawing-provider registration.
 
 Collection used the existing verified connection only. It launched no new target recorder, changed no configuration, cleared no logs, and opened neither `/dev/starter/watchdog` nor `/dev/starter/processproblems`. The owner separately performed the final restart after this bundle was saved. All private binaries, profiles, original logs and video stay outside Git.
+
+Saved: [verified installed-session and diagnostics recovery](V2-INSTALLED-BACKUP-2026-12-04.md).
