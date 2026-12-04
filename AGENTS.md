@@ -17,6 +17,8 @@ On `v2-ux`, read [docs/V2-UX.md](docs/V2-UX.md) first. V2 has explicit bounded t
 
 ## Current V3 evidence
 
+Newest bounded alternatives: [current-registry query](docs/V3-REGISTRY-QUERY-2026-12-03.md) and [receiver adapters](docs/V3-RECEIVER-ADAPTERS-2026-12-03.md). Query native tests did not complete after a platform interruption; historical NetworkMaster1001 is not a current destination or synthetic-source proof. Preserve client validation and do not claim fresh replies from registry snapshots. Adapter inventory bounds502 descriptors and initialized fixed-data owners; no full-area artwork route or receiver-wide closure. Early-capture engineering remains paused and its kit unchanged.
+
 Newest: [independent early-capture implementation](docs/V3-EARLY-CAPTURE-2026-12-03.md). Native core dependency tests and host failure rehearsals pass; both separate QNX binaries build/audit. The exact startup draft is unapplied and not cleared for installation. Verify QNX readiness publication/removal and whole-boot supervision allowance first. The starter plugin is now recovered from retained boot IFS; do not repeat the FIL-only missing-plugin conclusion.
 
 Latest follow-up: [separate QNX SocketIPC recorder is built and statically audited](docs/V3-SOCKETIPC-QNX-BUILD-2026-12-03.md). Docker recovery resolved the local build blocker. Target execution and capture-start ordering remain unqualified; do not treat compilation as vehicle readiness or provider evidence.
