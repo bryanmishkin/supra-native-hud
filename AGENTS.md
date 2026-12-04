@@ -1,5 +1,7 @@
 # Agent entry point
 
+Current installed reference application: [V2 installed and committed, 4 December](docs/V2-INSTALLED-2026-12-04.md). Read that report before treating the historical V1 baseline as the currently installed bytes. Final restart is owner-confirmed; post-restart SSH inspection and long-drive endurance are not claimed. Preserve exact V1 rollback and current V2.
+
 This repository contains a working vehicle-specific persistent HUD tachometer and substantial earlier research. Start with [APP-STATUS.md](APP-STATUS.md), [docs/AGENT-HANDOFF.md](docs/AGENT-HANDOFF.md), [docs/APP-ARCHITECTURE.md](docs/APP-ARCHITECTURE.md), and [PERSISTENT-INSTALL.md](PERSISTENT-INSTALL.md).
 
 - 19 November installed supervisor correction: read docs/V1-CURRENT-RECOVERY.json and docs/V1-ADMISSION-RECOVERY-2026-11-19.md first. Owner confirmed V1 visible and updating after restart; extended-drive validation remains open. Worker/startup unchanged.

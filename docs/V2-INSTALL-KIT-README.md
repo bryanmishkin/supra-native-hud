@@ -15,6 +15,12 @@ python3 tools/v2_upgrade.py preflight
 
 The second command prints the plan without connecting. The controller needs Python3 and SSH on the laptop, not on the head unit. `manifest.json` pins all15 retained current-V1 files, their installed paths and the two V2 replacement binaries. Every executed phase checks the package. The retained V1 bytes are not a fresh confirmation of the present installation.
 
+## QNX installation support
+
+The corrected kit includes the matching retained QNX 6.5 `sync` utility under `support/`, with its source hash and static dependency audit. The head unit has no executable `sync` command in its normal PATH. The controller copies this utility only into its own staging directory on the first required flush, verifies its SHA256 before every execution, and retains it for commit/recovery after restart. It does not replace a factory command. Read-only preflight does not upload or execute it. Explicit `--sync-tool` and `--sync-sha256` select an already staged verified copy when using an older kit.
+
+A complete, byte-exact interrupted stage can resume with a flush; an incomplete or altered stage is refused. A running resident normally has no terminal `resident.status` file until its clean stop completes; absence before STOP is now handled explicitly, while CLEAN and final cleanup proof remain mandatory.
+
 ## Parked installation, when separately authorized
 
 First confirm both displays normal, V1 visible/updating, and navigation/radio popups closed. Use the existing authenticated, host-verified SSH master. Set `KIT` to this extracted directory, `EVIDENCE` to a new private evidence directory, and `SOCKET` to that verified control socket. The runner refuses a wrong baseline or unknown fault; do not bypass those checks. No command below automatically restarts the car or head unit.

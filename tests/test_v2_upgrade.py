@@ -5,7 +5,7 @@ import sys,json,tempfile,unittest,subprocess,stat
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
-from v2_upgrade import Upgrade,Target,ROOT,STATE,NAMES,MARK,TOKENS,sha
+from v2_upgrade import Upgrade,Target,ROOT,STATE,NAMES,MARK,TOKENS,sha,sync_support
 class Disk:
  def __init__(self):self.files={};self.writes=0;self.fail_at=None;self.live=True
  def mutation(self):
@@ -183,10 +183,50 @@ class Tests(unittest.TestCase):
   self.setup_stage();self.b.files[self.u.stage+'/v2/'+NAMES[0]]=b'bad'
   with self.assertRaises(ValueError):self.u.switch('v2')
   self.u.verify('v1')
+ def test_complete_stage_resume_only_flushes(self):
+  self.u.stage_files();before=dict(self.b.files);writes=self.b.writes
+  with patch.object(self.u,'preflight',return_value={}):self.u.stage_files()
+  self.assertEqual(self.b.files,before);self.assertEqual(self.b.writes,writes+1)
+ def test_partial_stage_resume_refuses_without_changes(self):
+  self.u.stage_files();del self.b.files[self.u.stage+'/v2/'+NAMES[0]]
+  before=dict(self.b.files);writes=self.b.writes
+  with patch.object(self.u,'preflight',return_value={}):
+   with self.assertRaises(KeyError):self.u.stage_files()
+  self.assertEqual(self.b.files,before);self.assertEqual(self.b.writes,writes)
 class LocalRemote:
  def run(self,command,data=None):
   return subprocess.run(['/bin/sh','-c',command],input=data,capture_output=True,timeout=5)
 class TargetFiles(unittest.TestCase):
+ def test_packaged_sync_is_staged_once_and_changed_bytes_refused(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   base=Path(tmp);support=base/'support';support.mkdir();body=b'#!/bin/sh\necho flushed\n';(support/'sync-qnx').write_bytes(body)
+   (base/'sync-tool.json').write_text(json.dumps({'file':'support/sync-qnx','sha256':sha(body)}))
+   self.assertEqual(sync_support(base),body)
+   target=base/'target';target.mkdir();tool=target/'sync-qnx';backend=Target(LocalRemote(),base/'evidence',str(tool),sha(body),body)
+   backend.sync();self.assertEqual(tool.read_bytes(),body);self.assertEqual(stat.S_IMODE(tool.stat().st_mode),0o700)
+   first=tool.stat().st_mtime_ns;backend.sync();self.assertEqual(tool.stat().st_mtime_ns,first)
+   tool.write_bytes(b'unknown');
+   with self.assertRaises(ValueError):backend.sync()
+   self.assertEqual(tool.read_bytes(),b'unknown')
+   (support/'sync-qnx').write_bytes(b'changed')
+   with self.assertRaises(ValueError):sync_support(base)
+ def test_live_resident_has_no_terminal_status_until_stop(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   backend=Target(LocalRemote(),Path(tmp))
+   with patch.object(backend,'exists',side_effect=[False,False,True]),patch.object(backend,'read',return_value=b'STOPPED\n') as read,patch.object(backend,'run',return_value=b'CLEAN\n') as run:
+    backend.stop()
+   run.assert_called_once_with(ROOT+'/supra-resident-qnx --stop '+STATE)
+   read.assert_called_once_with(STATE+'/resident.status')
+ def test_explicit_sync_requires_matching_bytes_every_time(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   base=Path(tmp);tool=base/"flush ' tool";tool.write_text('#!/bin/sh\necho flushed\n');tool.chmod(0o700)
+   backend=Target(LocalRemote(),base/'evidence',str(tool),sha(tool.read_bytes()))
+   backend.sync();tool.write_text('#!/bin/sh\nexit 0\n')
+   with self.assertRaises(ValueError):backend.sync()
+   rows=[json.loads(x) for x in (base/'evidence/commands.jsonl').read_text().splitlines()]
+   self.assertEqual(sum(not r['command'].startswith('cat ') for r in rows),1)
+   with self.assertRaises(ValueError):Target(LocalRemote(),base/'bad','relative','0'*64)
+   with self.assertRaises(ValueError):Target(LocalRemote(),base/'bad',str(tool),None)
  def test_real_shell_backend_exclusive_write_replace_and_permissions(self):
   with tempfile.TemporaryDirectory() as tmp:
    base=Path(tmp);backend=Target(LocalRemote(),base/'evidence')

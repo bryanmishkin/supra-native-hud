@@ -3,7 +3,7 @@
 Stage and freeze are separate. Any interrupted switch stays disabled. Rollback
 accepts only the pinned V1/V2 bytes, never overwrites an unknown binary or fault.
 """
-import argparse,hashlib,json,shlex,time,uuid
+import argparse,hashlib,json,re,shlex,time,uuid
 from pathlib import Path
 from run_v1_validation import Remote
 from verify_current_v1_test_baseline import contract
@@ -21,6 +21,12 @@ def load(kit):
  for version in ('v1','v2'):
   for n,d in m[version].items():need(sha((kit/version/n).read_bytes())==d,'Package changed: '+n)
  return m
+def sync_support(kit):
+ p=kit/'sync-tool.json'
+ if not p.exists():return None
+ m=json.loads(p.read_text());need(m.get('file')=='support/sync-qnx','Unexpected sync support path')
+ body=(kit/m['file']).read_bytes();need(sha(body)==m.get('sha256'),'Packaged sync utility changed')
+ return body
 class Upgrade:
  def __init__(self,backend,kit):
   self.b=backend;self.kit=kit;self.m=load(kit);self.stage=ROOT+'/.v2-upgrade-'+sha((kit/'manifest.json').read_bytes())[:16]
@@ -47,6 +53,9 @@ class Upgrade:
   return {'version':version,'machine_health_verified':True,'visual_verified':False,'restart_verified':False,'target_writes':False}
  def stage_files(self):
   self.preflight('v1')
+  if self.b.exists(self.stage):
+   # Resume only a complete, byte-exact stage; never repair unknown/partial data.
+   self.staged();self.b.sync();return
   self.b.mkdir(self.stage)
   for version in ('v1','v2'):
    self.b.mkdir(self.stage+'/'+version)
@@ -145,7 +154,12 @@ class Upgrade:
   self.b.put(ROOT+'/enabled',TOKENS['enabled'],0o600);self.b.sync()
 
 class Target:
- def __init__(self,remote,out):self.remote=remote;self.out=out;out.mkdir(parents=True,exist_ok=True);self.i=len(list(out.glob('*.stdout')))
+ def __init__(self,remote,out,sync_tool=None,sync_sha256=None,sync_body=None):
+  need((sync_tool is None and sync_sha256 is None) or (isinstance(sync_tool,str) and sync_tool.startswith('/') and bool(re.fullmatch('[0-9a-f]{64}',sync_sha256 or ''))),'Explicit sync tool requires absolute path and SHA256')
+  self.sync_tool=sync_tool;self.sync_sha256=sync_sha256
+  need(sync_body is None or (sync_tool is not None and sha(sync_body)==sync_sha256),'Sync support bytes differ')
+  self.sync_body=sync_body
+  self.remote=remote;self.out=out;out.mkdir(parents=True,exist_ok=True);self.i=len(list(out.glob('*.stdout')))
  def run(self,c,data=None):
   r=self.remote.run(c,data);self.i+=1
   (self.out/('%05d.stdout'%self.i)).write_bytes(r.stdout);(self.out/('%05d.stderr'%self.i)).write_bytes(r.stderr)
@@ -159,22 +173,31 @@ class Target:
   need(self.read(p)==data,'Target write readback differs');self.run('chmod '+oct(mode)[2:]+' '+shlex.quote(p))
  def replace(self,a,b):self.run('mv '+shlex.quote(a)+' '+shlex.quote(b))
  def remove(self,p):self.run('rm '+shlex.quote(p))
- def sync(self):self.run('sync')
+ def sync(self):
+  if self.sync_tool:
+   if self.sync_body is not None and not self.exists(self.sync_tool):self.put(self.sync_tool,self.sync_body,0o700)
+   need(sha(self.read(self.sync_tool))==self.sync_sha256,'Sync tool bytes changed')
+   self.run(shlex.quote(self.sync_tool))
+  else:self.run('sync')
  def stop(self):
   # Repeated freeze is permitted only with independently recorded clean stop.
-  if self.read(STATE+'/resident.status')!=b'STOPPED\n':need(self.run(ROOT+'/supra-resident-qnx --stop '+STATE)==b'CLEAN\n','Stop not acknowledged')
+  if not self.exists(STATE+'/resident.status') or self.read(STATE+'/resident.status')!=b'STOPPED\n':need(self.run(ROOT+'/supra-resident-qnx --stop '+STATE)==b'CLEAN\n','Stop not acknowledged')
   end=time.monotonic()+5
   while time.monotonic()<end:
-   if self.read(STATE+'/resident.status')==b'STOPPED\n':return
+   if self.exists(STATE+'/resident.status') and self.read(STATE+'/resident.status')==b'STOPPED\n':return
    time.sleep(.1)
   raise ValueError('Resident did not finish stopping')
  def wait(self):time.sleep(1.1)
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('phase',choices=['preflight','verify-v1','verify-v2','stage','freeze','switch','arm','commit','rollback','collect','preference','observe']);p.add_argument('--execute',action='store_true');p.add_argument('--kit',type=Path);p.add_argument('--output',type=Path);p.add_argument('--ssh-socket',type=Path);p.add_argument('--head',default='169.254.199.119');p.add_argument('--visual-acceptance-complete',action='store_true');p.add_argument('--shift-mode',choices=['steady','flash']);a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('phase',choices=['preflight','verify-v1','verify-v2','stage','freeze','switch','arm','commit','rollback','collect','preference','observe']);p.add_argument('--execute',action='store_true');p.add_argument('--kit',type=Path);p.add_argument('--output',type=Path);p.add_argument('--ssh-socket',type=Path);p.add_argument('--head',default='169.254.199.119');p.add_argument('--visual-acceptance-complete',action='store_true');p.add_argument('--shift-mode',choices=['steady','flash']);p.add_argument('--sync-tool');p.add_argument('--sync-sha256');a=p.parse_args()
  if not a.execute:print('Offline plan: read-only V1 health preflight; stage exact files; freeze cleanly; switch disabled; arm one boot; normal user restart; test radio/nav return and >=5min; commit; normal restart and verify-v2. Rollback while inhibited restores exact current V1, then normal restart and verify-v1. No restart or connection performed.');return
  need(all((a.kit,a.output,a.ssh_socket)),'Kit, evidence and verified SSH socket required')
  load(a.kit)
- b=Target(Remote(a.ssh_socket,a.head),a.output)
+ body=sync_support(a.kit)
+ if body is not None and a.sync_tool is None and a.sync_sha256 is None:
+  a.sync_tool=ROOT+'/.v2-upgrade-'+sha((a.kit/'manifest.json').read_bytes())[:16]+'/sync-qnx';a.sync_sha256=sha(body)
+ else:body=None
+ b=Target(Remote(a.ssh_socket,a.head),a.output,a.sync_tool,a.sync_sha256,body)
  need(b'QNX hu-omap 6.5.0' in b.run('uname -a'),'Wrong target OS')
  u=Upgrade(b,a.kit)
  # /var release is on the existing writable data filesystem; no factory /opt edits.

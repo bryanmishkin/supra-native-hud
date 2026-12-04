@@ -14,7 +14,7 @@ def package_controller(out):
  shutil.copyfile(root/'docs/V2-INSTALL-KIT-README.md',out/'README.md')
  files=sorted(p for p in out.rglob('*') if p.is_file() and p.name!='SHA256SUMS')
  (out/'SHA256SUMS').write_text(''.join(sha(p)+'  '+p.relative_to(out).as_posix()+'\n' for p in files))
-def prepare(old,current,resident,worker,runtime,out):
+def prepare(old,current,resident,worker,runtime,out,sync_tool=None):
  hashes,paths=contract()
  if sha(current)!=CURRENT_RESIDENT:raise ValueError('Wrong current V1 supervisor')
  for name,digest in hashes.items():
@@ -22,6 +22,8 @@ def prepare(old,current,resident,worker,runtime,out):
   if sha(source)!=digest:raise ValueError('Wrong rollback bytes: '+name)
  audits={name:audit(p,runtime) for name,p in zip(NAMES,(resident,worker))}
  if not all(x['static_gate_passed'] for x in audits.values()):raise ValueError('Target audit failed')
+ sync_audit=audit(sync_tool,runtime) if sync_tool else None
+ if sync_audit and not sync_audit['static_gate_passed']:raise ValueError('Sync utility audit failed')
  out.mkdir(parents=True,exist_ok=False)
  for version in ('v1','v2'):(out/version).mkdir(mode=0o700)
  for name in hashes:
@@ -31,9 +33,14 @@ def prepare(old,current,resident,worker,runtime,out):
  (out/'audits.json').write_text(json.dumps(audits,indent=2)+'\n')
  manifest={'format':'supra-v2-upgrade-1','v1':hashes,'paths':paths,'v2':{n:sha(out/'v2'/n) for n in NAMES},'firmware_modified':False,'native_settings_plugin_included':False,'gear_mapping_verified':False}
  (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+ if sync_tool:
+  (out/'support').mkdir();shutil.copyfile(sync_tool,out/'support/sync-qnx')
+  (out/'sync-tool.json').write_text(json.dumps({'file':'support/sync-qnx','sha256':sha(sync_tool),'source':'Retained licensed QNX SDK; statically audited for the captured target'},indent=2)+'\n')
+  (out/'sync-audit.json').write_text(json.dumps(sync_audit,indent=2)+'\n')
  package_controller(out)
  return manifest
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__)
  for n in ('old-kit','current-resident','resident','worker','runtime','output'):p.add_argument('--'+n,type=Path,required=True)
- a=p.parse_args();print(json.dumps(prepare(a.old_kit,a.current_resident,a.resident,a.worker,a.runtime,a.output),indent=2))
+ p.add_argument('--sync-tool',type=Path)
+ a=p.parse_args();print(json.dumps(prepare(a.old_kit,a.current_resident,a.resident,a.worker,a.runtime,a.output,a.sync_tool),indent=2))

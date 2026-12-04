@@ -1,6 +1,6 @@
 # Persistent installation and rollback
 
-Current installed identity: [V1 baseline](docs/V1-BASELINE.md). The public compiled release supplies runtime components only; fresh installation still requires the target-specific inputs below. The reference car already has an enabled installation: do not rerun fresh preflight/staging over it. Revision08 records are historical; final runtime upgrades are documented in the baseline's private receipts.
+Current installed identity: [V2 installed, 4 December](docs/V2-INSTALLED-2026-12-04.md); [V1 baseline](docs/V1-BASELINE.md) is the preserved historical recovery baseline. The public compiled release supplies runtime components only; fresh installation still requires the target-specific inputs below. The reference car already has an enabled installation: do not rerun fresh preflight/staging over it. Revision08 records are historical; final runtime upgrades are documented in the baseline's private receipts.
 
 The installed app runs continuously; it is not a 30-second demo. Successful acceptance ends with **commit and leave running**, unless the owner requests removal. Earlier RAM-only runners and one-boot research scripts are not substitutes for this installer.
 
