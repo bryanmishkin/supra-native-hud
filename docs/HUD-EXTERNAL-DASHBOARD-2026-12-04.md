@@ -1,5 +1,7 @@
 # Externally driven full-area dashboard — 4 December 2026
 
+Saved: [verified GitHub and private Drive recovery](HUD-EXTERNAL-DASHBOARD-BACKUP-2026-12-04.md).
+
 **Passed in an explicitly modified Supra008 emulator application.** A sender outside the receiver uploaded our performance-dashboard artwork through B00E. The native render task autonomously decoded, replaced and displayed it across408×132, without per-frame debugger calls/writes, forced callbacks, focus changes or STOP cycling. This combines the previously separate external-upload and autonomous-rendering results; it is not another internally generated animation.
 
 The physical receiver, original firmware inputs, installed V1/V2, existing V2 installation kit and V4 were not changed. **No stock binding, supported volatile loader or deployable car package is established.** The earlier stock-interface coverage conclusions remain in force.

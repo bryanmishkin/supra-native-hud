@@ -1,5 +1,7 @@
 Newest V3 — externally fed full-area dashboard: [4 December measured modified-emulator result](docs/HUD-EXTERNAL-DASHBOARD-2026-12-04.md). Actual B00E dashboard uploads autonomously drive the entire408×132 crop, without a debugger, forced callbacks or focus/STOP cycling. Both runs match all24 distinct images; the refuel-warning run accepts93 uploads, displays70 generations with latest-frame handoff, and restores both complete displays exactly. This explicitly changes the emulator application, including RIC owner storage and source-to-renderer binding. It does not establish a stock API, supported RAM loader or car-deployable V3. Original inputs, installed V1/V2 and V4 are unchanged.
 
+Saved: [verified external-dashboard GitHub/Drive recovery](docs/HUD-EXTERNAL-DASHBOARD-BACKUP-2026-12-04.md).
+
 V2 follow-up: flashing shift onset now starts ON immediately; host regressions and a separate QNX worker build/static audit pass. The revised worker remains uninstalled and is not substituted into the existing installation kit.
 
 Current V2 install preparation: [3 December verified candidate](docs/V2-INSTALL-READY-2026-12-03.md). Unverified gear mapping is disabled; raw readings remain logged. Fresh read-only V1 health is required before staging. Updated QNX worker, 24 upgrade tests, six factory returns, 12 combined cases and paired008 rendering/cleanup pass offline. Exact repaired-V1 rollback and a portable kit are prepared; no car changes or persistent-install acceptance claimed. Native settings page excluded. V3 early capture remains paused.
