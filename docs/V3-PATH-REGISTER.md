@@ -1,4 +1,8 @@
-## Supplied client host execution — 4 December
+## Compiler linkage resolved; actual client license boundary — 4 December
+
+[Measured native linkage and client result](V3-RTSERV2-LINKAGE-2026-12-04.md): 3,238 pinned companion compiler files independently verified. Original `gcomplink` accepted the V800 installation for host linkage, created only `.redirect_tools`, and displayed its success acknowledgment; the GUI process itself timed out. All 59 exported IDE files match the expected original-plus-link inventory. Unchanged rtserv2 then exits with status1 and “No licenses available for rtserv” in both15/30-second observations, with zero target traffic. This resolves host installation linkage, not ARM compilation or agent compatibility. A normal rtserv license is the concrete prerequisite for the prepared relay handshake. Preserve exact client/agent version distinction and independent load/start/graphics integration requirements. No V1/V2, V4, firmware or car changes.
+
+## Historical supplied client host execution — 4 December
 
 [Actual launch and measured boundary](V3-RTSERV2-HOST-2026-12-04.md): all57 owner-supplied package files match the pinned Git trees; rtserv2v2.1.0 runs and supplies its actual UDP syntax. A normal15-second connection observation produces the original missing IDE/Compiler linkage error and zero target datagrams, including with the display kept alive for child dialogs. No session/target rejection or licensing checkout was tested. The same source repository has V800/RH850 compiler metadata, not an ARM application toolchain; its use as a host-only companion remains untested. Next prerequisite is a complete normally linked client installation, followed by the prepared emulator handshake and independent load/graphics-integration qualification. Do not repeat target loading fixtures before the host reaches the link. No V1/V2, V4, firmware or car changes.
 

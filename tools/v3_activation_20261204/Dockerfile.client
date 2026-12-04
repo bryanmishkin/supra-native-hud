@@ -5,7 +5,9 @@ FROM supra-hud-build-host:22.04
 RUN dpkg --add-architecture i386 \
     && apt-get update -qq \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-       wine32:i386 wine64 qemu-user-static xvfb xauth
+       wine32:i386 wine64 qemu-user-static xvfb xauth libxtst6
 # Run untrusted host tools non-root with --network none and a private Wine home.
 # The actual measured image was produced by committing an isolated container
 # after these commands, not by claiming an identical Dockerfile build digest.
+# The linkage follow-up added libxtst6 only in its own disposable container for
+# ordinary confirmation-button input. Its exact package and log are private.
