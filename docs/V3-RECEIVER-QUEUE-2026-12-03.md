@@ -1,5 +1,7 @@
 # Receiver side-queue recipient: bounded closure
 
+[Verified source and private evidence recovery](V3-RECEIVER-QUEUE-BACKUP-2026-12-03.md).
+
 The remaining queue-recipient lead is resolved to the existing factory services. Descriptor `0x9B` supplies **check-control text to B011**, not a bitmap or a new drawing service. Original native code selects all 11 distinct queue callbacks; two text records replace the same native text-cache slot in the disclosed fixture. No external custom-artwork admission, display geometry or full 408×132 result is claimed.
 
 This follows the [502-descriptor adapter audit](V3-RECEIVER-ADAPTERS-2026-12-03.md), starting from clean checkpoint `eedc79b85345ebad9af9d3288f24cb3608f7037f`. It does not repeat the completed service validators, converter census, statechart or TestBmp experiments. Startup-capture engineering remains paused.

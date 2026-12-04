@@ -1,5 +1,7 @@
 Latest V3 follow-through — [native receiver queue recipient](docs/V3-RECEIVER-QUEUE-2026-12-03.md): the remaining `0x9B/0xEA` queue lead resolves to the existing B011 check-control text facade. Original worker constructors and all11 unique callback selections execute in a disclosed fixture; two text updates replace one cache slot, with negative controls. Physical heap-pointer translation is unresolved and not substituted. No new artwork/provider/full408×132 path. Track A remains partial; startup-capture engineering stays paused. V1/V2, V4 and the car are unchanged.
 
+Saved queue follow-through: [verified GitHub and Drive recovery](docs/V3-RECEIVER-QUEUE-BACKUP-2026-12-03.md).
+
 Latest V3 alternatives — [current-registry query](docs/V3-REGISTRY-QUERY-2026-12-03.md) remains partial: original historical0200→1001 verified, existing repository client guard tested unchanged, static shadow request/reply edges retained; native execution was interrupted by a platform check and ordinary-DSI acceptance/fresh-reply correlation remain unproved. [Receiver communication adapters](docs/V3-RECEIVER-ADAPTERS-2026-12-03.md) now have bounded502-descriptor/mirrored-direction coverage and initialized cache/callback ownership. No new custom-artwork consumer, provider registration or full408×132 output. Early-capture engineering is paused; its kit, V1/V2, V4 and the car are unchanged.
 
 Saved alternatives: [verified GitHub and Drive recovery](docs/V3-REGISTRY-ADAPTER-BACKUP-2026-12-03.md).
