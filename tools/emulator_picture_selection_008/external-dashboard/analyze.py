@@ -44,6 +44,8 @@ def audit(run):
  final=mail[-1];assert final['decoded']==final['decode_freed']==final['shown']
  assert final['encoded_buffer']==0 and final['buffer_allocations']==final['buffer_frees']
  assert final['valid']==final['length']==0
+ assert final.get('cleanup_pending',0)==final.get('remove_pending',0)==0
+ assert state[-1].get('cleanup_pending',0)==0
  assert all(report[k] for k in ('passed','owned_resources_released'))
  assert all(report['cleanup_displays_equal_baseline'].values())
  for d in baseline:assert Image.open(scene/f'cleared-{d}.png').convert('RGB').tobytes()==baseline[d].tobytes()

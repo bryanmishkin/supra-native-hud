@@ -42,7 +42,7 @@ def exercise(ctx):
   encoded=encode_bgra(images[i].tobytes('raw','BGRA'))
   assert len(encoded)<=65500
   assert call(3,encode_bitmap_body(100,ident,1,(408,132),encoded))==b''
-  owned.add(ident);records[-1].update(frame=i,resource_id=ident,rgba_sha256=hashlib.sha256(images[i].tobytes()).hexdigest(),encoded_sha256=hashlib.sha256(encoded).hexdigest(),encoded_bytes=len(encoded))
+  owned.add(ident);records[-1].update(expected_generation=sum(r['method']==3 for r in records),completed_wall_ns=time.time_ns(),frame=i,resource_id=ident,rgba_sha256=hashlib.sha256(images[i].tobytes()).hexdigest(),encoded_sha256=hashlib.sha256(encoded).hexdigest(),encoded_bytes=len(encoded))
  def capture(label):
   row={'label':label,'monotonic':time.monotonic(),'exports':{}}
   for display in ('hud','cluster'):
@@ -142,7 +142,7 @@ def exercise(ctx):
    exchange(bytes.fromhex('3102a102'));time.sleep(4);capture('cleared');last=state('cleared');heap('cleared')
    report['cleanup_displays_equal_baseline']=displays_equal('baseline','cleared')
    s=last.get('state',{});mb=last['mailbox']
-   report['owned_resources_released']=s.get('private_owners')==0 and s.get('live_gpu_images')==0 and s.get('allocations')==s.get('frees')==2 and mb['decoded']==mb['decode_freed'] and mb['length']==0 and mb['valid']==0 and mb.get('encoded_buffer',0)==0 and mb.get('buffer_allocations')==mb.get('buffer_frees')
+   report['owned_resources_released']=s.get('private_owners')==0 and s.get('live_gpu_images')==0 and s.get('allocations')==s.get('frees')==2 and mb['decoded']==mb['decode_freed'] and mb['length']==0 and mb['valid']==0 and mb.get('encoded_buffer',0)==0 and mb.get('buffer_allocations')==mb.get('buffer_frees') and s.get('cleanup_pending',0)==0 and mb.get('cleanup_pending',0)==0 and mb.get('remove_pending',0)==0
   except BaseException as e:errors.append('display cleanup '+repr(e))
   q.close();report.update(errors=errors,exact_frames=sorted(matches),state_va=state_va)
   for name,data in [('report',report),('observations',observations),('states',states),('heaps',heaps)]:

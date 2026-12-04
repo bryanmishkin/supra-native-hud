@@ -16,14 +16,14 @@ manifest=json.loads((a.build/'patches.json').read_text());n=Resource(code)
 for patch in manifest['patches']:n.u.mem_write(int(patch['address'],16),bytes.fromhex(patch['after']))
 n.u.mem_map(0xf60000,0x10a0000)
 n.u.mem_map(0x2054000,0x1000)
-n.words(0x2054718,0x3000000)
+n.words(0x2054718,APP-0xcf078)
 n.words(APP,0x61a32c);n.words(APP+0x110,0x3020000,CONTROLLER);n.words(CONTROLLER,0x61af38)
 n.words(SERVICE,0x51abcc);n.u.mem_write(SERVICE+0x58,b'\1');n.words(SERVICE+0x5c,100,APP);n.words(SERVICE+0x68,0x3030000)
 stride=struct.unpack_from('<I',code,0x2bf800-65536)[0]
 for i in range(10):n.words(CONTROLLER+0x49c+i*stride+0x1c,0x14000)
 n.words(0xf23a84,SERVICE,SERVICE);n.words(0x4500000+0x88,0x502b80);n.call(0x161e2b)
-mb=0x3000000+manifest['mailbox']['offset'];n.words(mb,0x58444233);rows=[]
-def mailbox():return dict(zip(manifest['mailbox']['fields'],struct.unpack('<30I',n.u.mem_read(mb,120))))
+mb=APP-0xcf078+manifest['mailbox']['offset'];n.words(mb,0x58444233);rows=[]
+def mailbox():return dict(zip(manifest['mailbox']['fields'],struct.unpack('<'+'I'*len(manifest['mailbox']['fields']),n.u.mem_read(mb,manifest['mailbox']['header_bytes']))))
 def message(method,body,label):
  request=0x4600000;wire=0x4700000
  n.u.mem_write(request,bytes(0x30));n.u.mem_write(wire,bytes(16)+body)

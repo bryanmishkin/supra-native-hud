@@ -32,7 +32,7 @@ __asm__(".text\n.arm\n.balign 4\n.global native_call3\n.type native_call3,%funct
 #define WORD(a) (*(u32 *)(a))
 struct State {
  u32 magic, version, widget, phase;             /* 00..0c */
- u32 frames, ticks, divider, limit;             /* 10..1c */
+ u32 frames, ticks, cleanup_pending, cleanup_target; /* 10..1c */
  u32 property, wrappers[3], bitmaps[3], pixels[3]; /*20..44 */
  u32 owners[3], held[3], zero;                  /*48..60 */
  u32 allocations, frees, owned_bytes, live_gpu_images, private_owners; /*64..74*/
@@ -54,6 +54,8 @@ struct Mailbox {
  u32 upload_tls,tick_tls,last_slot,last_width_height,last_kind,remove_tls;
  u32 last_status,owner_vtable,controller,cleanup_generation;
  u8 *bytes;u32 buffer_allocations,buffer_frees;
+ u32 remove_pending,remove_requests,remove_batches,cleanup_pending,cleanup_blocked_uploads;
+ u32 warning_resume_pending,warning_resume_generation,warning_resume_previous,warning_resume_count;
 };
 /* The stock RIC owner is normally statically constructed at2054718. This
  * modified application instead lets its original constructor allocate a larger
@@ -61,7 +63,7 @@ struct Mailbox {
  * its published pointer; the original getter is replaced accordingly. */
 #define RIC_OWNER_SIZE 0x19dba8u
 #define mailbox (*(struct Mailbox*)(WORD(0x2054718u)+RIC_OWNER_SIZE))
-_Static_assert(sizeof(struct Mailbox)==120,"mailbox size");
+_Static_assert(sizeof(struct Mailbox)==156,"mailbox size");
 __attribute__((used)) u32 native_parent_construct_impl(u32 ignored,u32 tls){
  (void)ignored;
  /* Same native graphics allocator as the proven component-owned wrappers.
@@ -84,6 +86,28 @@ __asm__(".text\n.arm\n.balign 4\n.global native_call4\n.type native_call4,%funct
  ".global native_remove\n.type native_remove,%function\n.thumb_func\nnative_remove:\nmov r2,r4\nb.w native_remove_impl\n.size native_remove,.-native_remove\n.arm\n");
 static int take(void){return __atomic_exchange_n(&mailbox.lock,1,__ATOMIC_ACQUIRE)==0;}
 static void give(void){__atomic_store_n(&mailbox.lock,0,__ATOMIC_RELEASE);}
+static int source_owner(u32 app){
+ return app==WORD(0x2054718u)+0xcf078u && WORD(app)==0x61a32cu;
+}
+/* Called with the mailbox lock. Exchange cannot lose a removal published
+ * concurrently: a later bit stays pending for the next lock owner. A fresh
+ * upload drains older removals BEFORE publishing its new generation. */
+static void apply_removals(void){
+ u32 mask=__atomic_exchange_n(&mailbox.remove_pending,0,__ATOMIC_ACQ_REL);
+ if(!mask)return;
+ mailbox.remove_batches++;
+ if(mailbox.id>=0x01000008 && mailbox.id<=0x01000009 &&
+    (mask&(1u<<(mailbox.id-0x01000008)))){
+  mailbox.valid=0;mailbox.removed++;
+ }
+}
+static void record_warning_return(struct State *s){
+ if(mailbox.warning_resume_pending){
+  mailbox.warning_resume_generation=mailbox.generation;
+  mailbox.warning_resume_previous=s->displayed_frame;
+  mailbox.warning_resume_count++;mailbox.warning_resume_pending=0;
+ }
+}
 static int rle_valid(const u8 *b,u32 n){
  u32 i=0,pixels=0;
  while(pixels<W*H){
@@ -102,8 +126,12 @@ __attribute__((used)) u32 native_commit_impl(u32 app,u32 id,u32 kind,u32 tls){
  mailbox.last_status=result;
  /* This call site is after native parser, owner admission and conversion.
   * Guard actual List class, admitted bitmap kind and experiment IDs. */
- if(result || !app || WORD(app)!=0x61a32cu || kind!=1 || (id!=0x01000008 && id!=0x01000009))return result;
+ if(result || !source_owner(app) || kind!=1 || (id!=0x01000008 && id!=0x01000009))return result;
  if(!take()){mailbox.busy++;return result;}
+ apply_removals();
+ if(__atomic_load_n(&mailbox.cleanup_pending,__ATOMIC_ACQUIRE)){
+  mailbox.cleanup_blocked_uploads++;give();return result;
+ }
  mailbox.last_status=result;mailbox.upload_tls=tls;mailbox.owner_vtable=WORD(app);
  u32 controller=WORD(app+0x114),slot=CALL2(0x2beec9u,controller,id);
  mailbox.controller=controller;mailbox.last_slot=slot;
@@ -123,10 +151,11 @@ __attribute__((used)) u32 native_commit_impl(u32 app,u32 id,u32 kind,u32 tls){
 }
 __attribute__((used)) u32 native_remove_impl(u32 app,u32 id,u32 tls){
  u32 result=CALL2(0x2ba351u,app,id);
- if(!result && take()){
+ if(!result && source_owner(app) && id>=0x01000008 && id<=0x01000009){
   mailbox.remove_tls=tls;
-  if(mailbox.app==app && mailbox.id==id){mailbox.valid=0;mailbox.removed++;}
-  give();
+  __atomic_fetch_add(&mailbox.remove_requests,1,__ATOMIC_RELAXED);
+  __atomic_fetch_or(&mailbox.remove_pending,1u<<(id-0x01000008),__ATOMIC_RELEASE);
+  if(take()){apply_removals();give();}
  }
  return result;
 }
@@ -142,6 +171,8 @@ static void assign(u32 widget,u32 prop,u32 *owner,u32 tls) {
 }
 static void cleanup(struct State *s,u32 target_phase) {
  u32 tls=s->native_tls;
+ s->cleanup_pending=1;s->cleanup_target=target_phase;s->phase=4;
+ __atomic_store_n(&mailbox.cleanup_pending,1,__ATOMIC_RELEASE);
  if (s->reentrant) return;
  s->reentrant=1;
  CALL1(0x19fb75u,s->widget);
@@ -169,15 +200,22 @@ static void cleanup(struct State *s,u32 target_phase) {
    if(k){s->frees++;if(s->owned_bytes>=BYTES+0x2c)s->owned_bytes-=BYTES+0x2c;}
   }
  }
- if(pending){s->error=13;target_phase=4;}
-
- s->phase=target_phase;s->cleanup_count++;s->reentrant=0;
+ if(pending)s->error=13;
+ s->reentrant=0;
  if(take()){
+  apply_removals();
   mailbox.valid=0;mailbox.length=0;mailbox.consumed=mailbox.generation;
+  mailbox.warning_resume_pending=0;
   mailbox.cleanup_generation=mailbox.generation;
   if(mailbox.bytes){
    for(u32 j=0;j<CAPACITY;j++)mailbox.bytes[j]=0;
    CALL1(0x13866cu,mailbox.bytes);mailbox.bytes=0;mailbox.buffer_frees++;
+  }
+  /* Completion is published only under the lock, after ALL experiment-owned
+   * storage/holds are gone. Otherwise normal native ticks retry phase4. */
+  if(!pending && !s->private_owners && !s->live_gpu_images && !s->owned_bytes && !mailbox.bytes){
+   __atomic_store_n(&mailbox.cleanup_pending,0,__ATOMIC_RELEASE);
+   s->cleanup_pending=0;s->phase=s->cleanup_target;s->cleanup_count++;
   }
   give();
  }
@@ -225,7 +263,7 @@ static int init(struct State *s,u32 widget) {
   if(CALL1(0x366ce0u,wrapper)!=1){fail(s,8);return 0;}
   s->held[i]=1;s->live_gpu_images++;
  }
- s->frames=0;s->ticks=0;s->tick_progress=0;s->divider=TICK_DIVIDER;s->limit=FRAME_LIMIT;s->phase=1;s->starts++;
+ s->frames=0;s->ticks=0;s->tick_progress=0;s->cleanup_pending=0;s->cleanup_target=0;s->phase=1;s->starts++;
  return 1;
 }
 __attribute__((used)) void native_tick_impl(u32 widget,u32 tls) {
@@ -251,13 +289,15 @@ __attribute__((used)) void native_tick_impl(u32 widget,u32 tls) {
  CALL2(0x191185u,&s->observer_c,0xb9);
  s->observer_count++;
 #endif
- if(s->phase==4){cleanup(s,3);return;}
+ if(s->phase==4 || s->cleanup_pending)cleanup(s,s->cleanup_target);
  /* Some diagnostic paths update the widget directly, bypassing its virtual
   * control callback. A fresh factory command is still observable as dirty. */
  if((s->phase==2 || s->phase==3) && !s->private_owners && ((u8 *)widget)[0x1d]) {
   s->phase=0;s->error=0;
  }
- if((s->phase==1 || s->phase==5) && (((u8 *)widget)[0x1c]!=1 || ((u8 *)widget)[0x18]!=0x5c || ((u8 *)widget)[0x1d])) cleanup(s,0);
+ if(!s->cleanup_pending &&
+    (((s->phase==1 || s->phase==5) && (((u8 *)widget)[0x1c]!=1 || ((u8 *)widget)[0x18]!=0x5c || ((u8 *)widget)[0x1d])) ||
+     (((u8 *)widget)[0x1d] && (((u8 *)widget)[0x1c]!=1 || ((u8 *)widget)[0x18]!=0x5c))))cleanup(s,0);
 #ifdef SPLIT_ORIGINAL_TICK
  /* Diagnostic equivalent of exact008 0x297fe2..0x297ffc. */
  s->last_return=0x101;
@@ -274,15 +314,22 @@ __attribute__((used)) void native_tick_impl(u32 widget,u32 tls) {
  CALL1(0x297fe3u,widget); /* Original tick handles factory selection and STOP. */
 #endif
  s->tick_returns++;
+ if(s->cleanup_pending || s->phase==4)return;
+ /* Even an unselected widget services queued removals. */
+ if(__atomic_load_n(&mailbox.remove_pending,__ATOMIC_ACQUIRE) && take()){
+  apply_removals();give();
+ }
  if(((u8 *)widget)[0x1c]!=1 || ((u8 *)widget)[0x18]!=0x5c)return;
  if(s->phase==0 && !init(s,widget))return;
  if(s->phase!=1 && s->phase!=5)return;
  if(!take())return;
+ apply_removals();
  mailbox.tick_tls=tls;
  if(mailbox.age<0xffffffffu)mailbox.age++;
  u32 blocked=s->observer_a!=0 || !s->observer_b || s->observer_c!=0;
  u32 stale=!mailbox.valid || mailbox.age>=STALE_TICKS;
  if(blocked || stale){
+  if(blocked)mailbox.warning_resume_pending=1;
   CALL1(0x19fcfdu,widget);
   ((u8 *)WORD(widget+0x28))[0x36]=0;((u8 *)WORD(widget+0x2c))[0x36]=0;
   s->phase=5;mailbox.hidden=blocked?2:1;give();return;
@@ -293,6 +340,7 @@ __attribute__((used)) void native_tick_impl(u32 widget,u32 tls) {
   if(s->phase==5 && mailbox.shown){
    CALL1(0x19fcfdu,widget);((u8*)WORD(widget+0x2c))[0x36]=1;
    s->phase=1;mailbox.hidden=0;
+   record_warning_return(s);
   }
   give();return;
  }
@@ -316,6 +364,7 @@ __attribute__((used)) void native_tick_impl(u32 widget,u32 tls) {
  if(s->last_return!=1){give();fail(s,11);return;}
  s->gpu_recreates++;
  assign(widget,s->property,&s->owners[k],tls);
+ record_warning_return(s);
  ((u8*)WORD(widget+0x28))[0x36]=0;((u8*)WORD(widget+0x2c))[0x36]=1;
  mailbox.consumed=mailbox.generation;mailbox.shown++;mailbox.hidden=0;
  s->phase=1;s->displayed_frame=mailbox.consumed;s->frames++;give();
@@ -324,9 +373,10 @@ __attribute__((used)) void native_control_impl(u32 widget,u32 event,u32 data,u32
  struct State *s=state(widget);
  s->native_tls=tls;
  if(s->magic==MAGIC){s->control_entries++;s->last_event=event;s->last_data=data;}
- if(s->magic==MAGIC && event==0xae) {
-  if(s->private_owners)cleanup(s,0);
-  if(!s->private_owners){s->phase=0;s->error=0;}
- }
  CALL3(0x297fffu,widget,event,data);
+ /* Inspect the original control's resulting selection, including STOP with
+  * a queued input but no initialized GPU owners. Never erase pending cleanup
+  * just because the GPU-side release has already finished. */
+ if(s->magic==MAGIC && event==0xae &&
+    (s->private_owners || s->cleanup_pending || ((u8*)widget)[0x1c]!=1 || ((u8*)widget)[0x18]!=0x5c))cleanup(s,0);
 }

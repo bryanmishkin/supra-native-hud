@@ -1,5 +1,7 @@
 # Externally driven full-area dashboard — 4 December 2026
 
+Follow-up: [pending cleanup under contention and exact warning-frame correspondence](HUD-DASHBOARD-CONTENTION-2026-12-04.md). The original runs below verified uncontended cleanup; they did not establish behavior when removal or STOP encountered a held mailbox lock. The follow-up reproduces and fixes those failures, and identifies the exact uploaded frame returned after the warning.
+
 Saved: [verified GitHub and private Drive recovery](HUD-EXTERNAL-DASHBOARD-BACKUP-2026-12-04.md).
 
 **Passed in an explicitly modified Supra008 emulator application.** A sender outside the receiver uploaded our performance-dashboard artwork through B00E. The native render task autonomously decoded, replaced and displayed it across408×132, without per-frame debugger calls/writes, forced callbacks, focus changes or STOP cycling. This combines the previously separate external-upload and autonomous-rendering results; it is not another internally generated animation.

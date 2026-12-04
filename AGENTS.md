@@ -19,6 +19,8 @@ On `v2-ux`, read [docs/V2-UX.md](docs/V2-UX.md) first. V2 has explicit bounded t
 
 ## Current V3 evidence
 
+Newest follow-up: [contention correction and precise warning return](docs/HUD-DASHBOARD-CONTENTION-2026-12-04.md). Preserve pending removal/STOP semantics; GPU ownership alone is not a completion check. Compiled-ARM lock schedules are distinct from normal paired rendering. First warning-return generation 50/frame 19 matches the complete original upload. Physical activation still requires a supported receiver extension and graphics lifecycle access; no car package or stock loader is established.
+
 Newest: [externally fed full-area modified-emulator dashboard](docs/HUD-EXTERNAL-DASHBOARD-2026-12-04.md). B00E source-to-native-renderer adapter passes complete408×132 correspondence, repeated IDs, stale/removal cleanup and captured refuel handoff. This includes receiver application modifications and native-owner relocation in disposable copies. It is not a stock binding, supported loader or deployment package. Preserve the failed source-storage/observer trials and all original inputs.
 
 Latest follow-through: [receiver queue recipient](docs/V3-RECEIVER-QUEUE-2026-12-03.md). The9B/EA lead is B011 check-control text; all11 unique queue callback selections and two text-cache updates execute with original constructors plus disclosed OS models. Do not substitute apparent heap objects for unresolved physical-dump pointers. No new artwork ingress; Track A remains partial, early capture paused.
