@@ -29,3 +29,5 @@ Optional form fields do not need invented values: job title, group, manager, alt
 Owner submission authorization remains pending. The authorization must cover sending the final contact and host information to Green Hills; no message was sent as part of preparation.
 
 Private artifacts: `outputs/v3-rtserv2-license-request-2026-12-04/request-comments.txt`, `verified-form-fields.json`, and `prepared-request-private.json`. The latter includes owner contact data and must stay outside Git.
+
+Recovery: engineering `80a79eec41892a0931ad45d52c79adf27d89988e`; [private prepared-request archive](https://drive.google.com/file/d/116U01X2o105UlXmFldRGf_e-3ye6UzH1/view?usp=drivesdk), 10,223 bytes, SHA-256 `5f484402cd88cacb84efeffc473e4f50c0fbd501603b9d511fed0ce4b4a29353`, MD5 `2a1d0d28898d4da3377412ac7df9a272`. All six payloads passed ZIP readback; Drive hashes, size, parent and owner-only returned permission entry match. The incremental Git bundle requires checkpoint `226d755`. This archive contains preparation only, not a submitted request or issued license.
