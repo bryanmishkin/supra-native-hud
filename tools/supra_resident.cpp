@@ -101,6 +101,7 @@ struct Resident {
 #ifdef SUPRA_V2_RESIDENT
    const char* workerMode="--continuous-v2-wide-combined";
    setenv("SUPRA_V2_SHIFT_MODE_FILE",(root+"/shift-mode").c_str(),1);
+   setenv("SUPRA_V2_BOOST_ERRORS",(root+"/boost-errors.jsonl").c_str(),1);
 #else
    const char* workerMode="--continuous-parked-guidance-stopped";
 #endif

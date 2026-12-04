@@ -17,6 +17,7 @@ static void fail(const char* s){throw std::runtime_error(s);}
 struct Monitor {};
 struct BoostCandidate { unsigned value;BoostCandidate():value(0){} };
 struct BoostReader {
+ void finish(FILE*){}
  unsigned sequence;BoostReader():sequence(0){}
  BoostCandidate sample(const char*,const char*,Monitor&,FILE* f){
   char block[65536];memset(block,'x',sizeof(block));

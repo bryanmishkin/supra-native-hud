@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Offline V2.1 package, exact installed-V2 rollback and original V1 preserved."""
+import argparse,json,shutil
+from pathlib import Path
+from prepare_v2_upgrade import NAMES,sha,package_controller
+from verify_installed_v2_baseline import contract
+from audit_target import audit
+def prepare(baseline,resident,worker,runtime,out):
+ hashes,paths=contract()
+ sync=baseline/'support/sync-qnx'
+ if not sync.is_file() or sha(sync)!='d433e6bf971e62d2e35e8c95a3177a6e53adf6434f3658dbac8abf3fa34fbfe9':raise ValueError('Use the corrected installed-V2 kit with its pinned sync helper')
+ for n in ('sync-tool.json','sync-audit.json'):
+  if not (baseline/n).is_file():raise ValueError('Missing sync helper provenance: '+n)
+ sources={n:baseline/('v2' if n in NAMES else 'v1')/n for n in hashes}
+ for n,p in sources.items():
+  if sha(p)!=hashes[n]:raise ValueError('Wrong installed V2 rollback: '+n)
+ audits={n:audit(p,runtime) for n,p in zip(NAMES,(resident,worker))}
+ if not all(a['static_gate_passed'] for a in audits.values()):raise ValueError('Target audit failed')
+ out.mkdir(parents=True,exist_ok=False)
+ (out/'v1').mkdir();(out/'v2').mkdir()
+ # Historical slot names are retained for the tested transaction controller.
+ # The manifest and README identify v1=installed V2 and v2=candidate V2.1.
+ for n,p in sources.items():shutil.copyfile(p,out/'v1'/n)
+ for n,p in zip(NAMES,(resident,worker)):shutil.copyfile(p,out/'v2'/n)
+ m={'format':'supra-v21-upgrade-1','baseline_version':'2.0','candidate_version':'2.1','v1':hashes,'v2':{n:sha(out/'v2'/n) for n in NAMES},'paths':paths,'firmware_modified':False,'gear_mapping_verified':False,'native_settings_plugin_included':False}
+ (out/'manifest.json').write_text(json.dumps(m,indent=2)+'\n');(out/'audits.json').write_text(json.dumps(audits,indent=2)+'\n')
+ for n in ('support','sync-tool.json','sync-audit.json'):
+  p=baseline/n
+  if p.is_dir():shutil.copytree(p,out/n)
+  else:shutil.copyfile(p,out/n)
+ package_controller(out)
+ root=Path(__file__).resolve().parents[1]
+ shutil.copyfile(root/'docs/V2-1-INSTALL-KIT-README.md',out/'README.md')
+ shutil.copyfile(root/'tools/summarize_boost_diagnostics.py',out/'tools/summarize_boost_diagnostics.py')
+ (out/'SHA256SUMS').write_text(''.join(sha(p)+'  '+p.relative_to(out).as_posix()+'\n' for p in sorted(out.rglob('*')) if p.is_file() and p.name!='SHA256SUMS'))
+ return m
+if __name__=='__main__':
+ p=argparse.ArgumentParser(description=__doc__)
+ for n in ('baseline','resident','worker','runtime','output'):p.add_argument('--'+n,type=Path,required=True)
+ a=p.parse_args();print(json.dumps(prepare(a.baseline,a.resident,a.worker,a.runtime,a.output),indent=2))

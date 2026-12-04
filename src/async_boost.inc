@@ -5,17 +5,19 @@ class AsyncBoost {
  std::string local_,gateway_;FILE* log_;
  bool stopping(){pthread_mutex_lock(&lock_);bool s=stop_;pthread_mutex_unlock(&lock_);return s;}
  static void* run(void* ptr){
-  AsyncBoost& a=*(AsyncBoost*)ptr;BoostReader reader;Monitor pressureOnly;
+  AsyncBoost& a=*(AsyncBoost*)ptr;BoostReader reader;Monitor pressureOnly;bool reportedLogFailure=false,reportedBackgroundFailure=false;
   while(!a.stopping()){
    uint64_t started=now();BoostCandidate value;
    try{
     if(ftell(a.log_)>1048576){if(fflush(a.log_)||ftruncate(fileno(a.log_),0))fail("pressure journal rotation");rewind(a.log_);}
     value=reader.sample(a.local_.c_str(),a.gateway_.c_str(),pressureOnly,a.log_);
-   }catch(...){value=BoostCandidate();}
+    if(ferror(a.log_)&&!reportedLogFailure){reportedLogFailure=true;fprintf(stderr,"pressure RAM journal write failed; diagnostic coverage incomplete\n");}
+   }catch(const std::exception& e){value=BoostCandidate();if(!reportedBackgroundFailure){reportedBackgroundFailure=true;fprintf(stderr,"pressure background error: %s\n",e.what());}}
+   catch(...){value=BoostCandidate();if(!reportedBackgroundFailure){reportedBackgroundFailure=true;fprintf(stderr,"pressure background error: unknown exception\n");}}
    pthread_mutex_lock(&a.lock_);a.latest_=value;pthread_mutex_unlock(&a.lock_);
    while(!a.stopping()&&now()-started<100)usleep(5000);
   }
-  return 0;
+  reader.finish(a.log_);return 0;
  }
 public:
  AsyncBoost():active_(false),stop_(false),log_(0){pthread_mutex_init(&lock_,0);}

@@ -1,0 +1,25 @@
+--- source/passive_socketipc.c
++++ source/passive_socketipc-timed.c
+@@ -69,12 +69,21 @@
+   if(!nonce||strlen(nonce)!=32||strspn(nonce,"0123456789abcdef")!=32||fstat(ready_fd,&fdstat)||!S_ISFIFO(fdstat.st_mode))goto usage;
+   if(fcntl(ready_fd,F_SETFD,FD_CLOEXEC)<0||fcntl(ready_fd,F_SETFL,O_NONBLOCK)<0)goto done;
+  }else if(nonce)goto usage;
++ /* Arm the requested deadline before claiming output. Round positive remaining
++  * seconds up: truncation can erase the intended shutdown margin. The absolute
++  * alarm deadline can exceed the requested main-entry budget by less than 1s. */
++ t=mono();if(t<start||t-start>=seconds-1){reason="initialization_deadline";goto done;}
++ {
++  double remaining=seconds-(t-start);
++  unsigned int alarm_seconds=(unsigned int)remaining;
++  if((double)alarm_seconds<remaining)++alarm_seconds;
++  alarm(alarm_seconds);
++ }
+  /* One prefix is one experiment. Claim persists after any outcome, including
+   * failure/crash. Never remove a stale claim or kill a process by stored PID. */
+  claim=exclusive(argv[3],".claim");if(!claim){perror("claim (existing experiment refused)");goto done;}
+  if(fclose(claim)){claim=NULL;goto done;}claim=NULL;
+  t=mono();if(t<start||t-start>=seconds-1){reason="initialization_deadline";goto done;}
+- alarm((unsigned int)(seconds-(t-start)));
+  events=exclusive(argv[3],".events.jsonl");if(!events)goto done;
+  if(room(events,reserve,SUMMARY_RESERVE+24)<=0){reason="storage_reserve";goto summary;}
+  raw=exclusive(argv[3],".pcap");if(!raw)goto summary;

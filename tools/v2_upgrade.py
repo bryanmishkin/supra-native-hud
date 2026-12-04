@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Existing reference-V1 upgrade. Default is an offline plan; never reboots.
+"""Pinned reference-car upgrade. Default is an offline plan; never reboots.
 Stage and freeze are separate. Any interrupted switch stays disabled. Rollback
-accepts only the pinned V1/V2 bytes, never overwrites an unknown binary or fault.
+accepts only the pinned baseline/candidate, never an unknown binary or fault.
 """
 import argparse,hashlib,json,re,shlex,time,uuid
 from pathlib import Path
 from run_v1_validation import Remote
 from verify_current_v1_test_baseline import contract
+from verify_installed_v2_baseline import contract as installed_v2_contract
 ROOT='/var/opt/supra-hud/v1';STATE='/tmp/supra-hud-v1'
 NAMES=('supra-resident-qnx','supra-standalone-parked-qnx')
 MARK=b'V2 upgrade transaction; startup inhibited\n'
@@ -15,8 +16,12 @@ def sha(b):return hashlib.sha256(b).hexdigest()
 def need(ok,why):
  if not ok:raise ValueError(why)
 def load(kit):
- m=json.loads((kit/'manifest.json').read_text());h,p=contract()
- need(m['format']=='supra-v2-upgrade-1' and m['v1']==h and m['paths']==p,'Wrong V1 contract')
+ m=json.loads((kit/'manifest.json').read_text())
+ need(m.get('format') in ('supra-v2-upgrade-1','supra-v21-upgrade-1'),'Unknown upgrade format')
+ if m['format']=='supra-v21-upgrade-1':
+  h,p=installed_v2_contract();need(m.get('baseline_version')=='2.0' and m.get('candidate_version')=='2.1','Wrong release labels')
+ else:h,p=contract()
+ need(m['v1']==h and m['paths']==p,'Wrong pinned baseline contract')
  need(set(m['v2'])==set(NAMES),'Unexpected replacement inventory')
  for version in ('v1','v2'):
   for n,d in m[version].items():need(sha((kit/version/n).read_bytes())==d,'Package changed: '+n)
@@ -50,7 +55,7 @@ class Upgrade:
   next_sample,next_beat=self.progress();last=self.healthy(version)
   need(next_sample>sample and next_beat>beat,'Heartbeat or RPM acquisition stopped')
   need(first['worker_starts']==last['worker_starts'] and last['uptime_ms']>=first['uptime_ms'],'Worker or boot changed during verification')
-  return {'version':version,'machine_health_verified':True,'visual_verified':False,'restart_verified':False,'target_writes':False}
+  return {'version':self.m.get('candidate_version' if version=='v2' else 'baseline_version',version),'machine_health_verified':True,'visual_verified':False,'restart_verified':False,'target_writes':False}
  def stage_files(self):
   self.preflight('v1')
   if self.b.exists(self.stage):
@@ -98,12 +103,15 @@ class Upgrade:
   self.b.put(ROOT+'/armed',TOKENS['armed'],0o600);self.b.sync();self.disabled();self.b.remove(ROOT+'/disabled');self.b.sync()
  def restore(self):
   self.switch('v1');self.disabled()
-  need(self.b.read(self.stage+'/saved-enabled')==TOKENS['enabled'],'Prior V1 enable token missing')
+  need(self.b.read(self.stage+'/saved-enabled')==TOKENS['enabled'],'Prior enable token missing')
   self.b.put(ROOT+'/enabled',TOKENS['enabled'],0o600);self.b.sync();self.b.remove(ROOT+'/disabled');self.b.sync()
  def collect(self):
   self.verify('v2')
-  for name in ('acceptance.json','heartbeat','resident.status','worker.starts','worker.result','last-result','active.jsonl','previous.jsonl','active.jsonl.pressure.jsonl'):
+  for name in ('acceptance.json','heartbeat','resident.status','worker.starts','worker.result','worker.stderr','last-result','active.jsonl','previous.jsonl','active.jsonl.pressure.jsonl','previous.jsonl.pressure.jsonl'):
    path=STATE+'/'+name
+   if self.b.exists(path):self.b.read(path)
+  for name in ('boost-errors.jsonl','boost-errors.jsonl.previous'):
+   path=ROOT+'/'+name
    if self.b.exists(path):self.b.read(path)
  def preference(self,mode):
   self.verify('v2');need(mode in ('steady','flash'),'Unknown shift mode')
@@ -189,8 +197,11 @@ class Target:
   raise ValueError('Resident did not finish stopping')
  def wait(self):time.sleep(1.1)
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('phase',choices=['preflight','verify-v1','verify-v2','stage','freeze','switch','arm','commit','rollback','collect','preference','observe']);p.add_argument('--execute',action='store_true');p.add_argument('--kit',type=Path);p.add_argument('--output',type=Path);p.add_argument('--ssh-socket',type=Path);p.add_argument('--head',default='169.254.199.119');p.add_argument('--visual-acceptance-complete',action='store_true');p.add_argument('--shift-mode',choices=['steady','flash']);p.add_argument('--sync-tool');p.add_argument('--sync-sha256');a=p.parse_args()
- if not a.execute:print('Offline plan: read-only V1 health preflight; stage exact files; freeze cleanly; switch disabled; arm one boot; normal user restart; test radio/nav return and >=5min; commit; normal restart and verify-v2. Rollback while inhibited restores exact current V1, then normal restart and verify-v1. No restart or connection performed.');return
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('phase',choices=['preflight','verify-v1','verify-v2','verify-baseline','verify-candidate','stage','freeze','switch','arm','commit','rollback','collect','preference','observe']);p.add_argument('--execute',action='store_true');p.add_argument('--kit',type=Path);p.add_argument('--output',type=Path);p.add_argument('--ssh-socket',type=Path);p.add_argument('--head',default='169.254.199.119');p.add_argument('--visual-acceptance-complete',action='store_true');p.add_argument('--shift-mode',choices=['steady','flash']);p.add_argument('--sync-tool');p.add_argument('--sync-sha256');a=p.parse_args()
+ if not a.execute:
+  m=load(a.kit) if a.kit else {}
+  before=m.get('baseline_version','1');after=m.get('candidate_version','2')
+  print('Offline plan: V'+before+' health; stage exact V'+after+' pair; freeze cleanly; switch disabled; arm one boot; owner restart; radio/nav return and >=5min acceptance; commit; owner restart and verify-candidate. Rollback restores exact V'+before+'. No connection or restart performed.');return
  need(all((a.kit,a.output,a.ssh_socket)),'Kit, evidence and verified SSH socket required')
  load(a.kit)
  body=sync_support(a.kit)
@@ -202,7 +213,7 @@ def main():
  u=Upgrade(b,a.kit)
  # /var release is on the existing writable data filesystem; no factory /opt edits.
  result=None
- if a.phase in ('preflight','verify-v1','verify-v2'):result=u.preflight('v2' if a.phase=='verify-v2' else 'v1')
+ if a.phase in ('preflight','verify-v1','verify-v2','verify-baseline','verify-candidate'):result=u.preflight('v2' if a.phase in ('verify-v2','verify-candidate') else 'v1')
  elif a.phase=='stage':u.stage_files()
  elif a.phase=='freeze':u.freeze()
  elif a.phase=='switch':u.switch('v2')

@@ -4,6 +4,7 @@
 #include "navigation_guard.hpp"
 #include "boost_input.hpp"
 #include "background_traffic.hpp"
+#include "boost_diagnostics.hpp"
 #ifdef SUPRA_FACTORY_RPM
 #include "factory_rpm.hpp"
 #endif
@@ -108,10 +109,10 @@ static void connectTo(Fd& s,const char* address,unsigned port,const char* local,
  s.fd=socket(AF_INET,SOCK_STREAM,0);if(s.fd<0||fcntl(s.fd,F_SETFL,O_NONBLOCK)<0)fail("socket");
  sockaddr_in a;memset(&a,0,sizeof(a));a.sin_family=AF_INET;if(local){if(inet_pton(AF_INET,local,&a.sin_addr)!=1||bind(s.fd,(sockaddr*)&a,sizeof(a)))fail("local bind");}
  a.sin_port=htons(port);if(inet_pton(AF_INET,address,&a.sin_addr)!=1)fail("IPv4 address");
- if(connect(s.fd,(sockaddr*)&a,sizeof(a))<0){if(errno!=EINPROGRESS)fail("connect");ready(s.fd,true,deadline,0);int e=0;socklen_t n=sizeof(e);if(getsockopt(s.fd,SOL_SOCKET,SO_ERROR,&e,&n)||e)fail("connect completion");}
+ if(connect(s.fd,(sockaddr*)&a,sizeof(a))<0){if(errno!=EINPROGRESS)fail("connect");ready(s.fd,true,deadline,0);int e=0;socklen_t n=sizeof(e);if(getsockopt(s.fd,SOL_SOCKET,SO_ERROR,&e,&n))fail("connect completion");if(e){errno=e;fail("connect completion");}}
 }
-static void sendBytes(int fd,const Bytes& b,uint64_t deadline,Monitor* m){unsigned at=0;while(at<b.size()){ready(fd,true,deadline,m);if(m)m->guard();ssize_t n=send(fd,&b[at],b.size()-at,0);if(n>0)at+=n;else if(n==0||(errno!=EINTR&&errno!=EAGAIN&&errno!=EWOULDBLOCK))fail("send");}}
-static Bytes receive(int fd,unsigned count,uint64_t deadline,Monitor* m){if(count>65552)fail("read bound");Bytes b(count);unsigned at=0;while(at<count){ready(fd,false,deadline,m);ssize_t n=recv(fd,&b[at],count-at,0);if(n>0)at+=n;else if(n==0||(errno!=EINTR&&errno!=EAGAIN&&errno!=EWOULDBLOCK))fail("receive");}return b;}
+static void sendBytes(int fd,const Bytes& b,uint64_t deadline,Monitor* m){unsigned at=0;while(at<b.size()){ready(fd,true,deadline,m);if(m)m->guard();ssize_t n=send(fd,&b[at],b.size()-at,0);if(n>0)at+=n;else if(n==0||(errno!=EINTR&&errno!=EAGAIN&&errno!=EWOULDBLOCK)){if(n==0)errno=0;fail("send");}}}
+static Bytes receive(int fd,unsigned count,uint64_t deadline,Monitor* m){if(count>65552)fail("read bound");Bytes b(count);unsigned at=0;while(at<count){ready(fd,false,deadline,m);ssize_t n=recv(fd,&b[at],count-at,0);if(n>0)at+=n;else if(n==0||(errno!=EINTR&&errno!=EAGAIN&&errno!=EWOULDBLOCK)){if(n==0)errno=0;fail("receive");}}return b;}
 struct Ric {
  Fd connection;Monitor monitor;unsigned sequence;bool uncertain,cleaning;FILE* log;
  Ric():sequence(0),uncertain(false),cleaning(false),log(0){
@@ -161,31 +162,9 @@ static double rpmSample(const char* local,const char* gateway,uint64_t& stamp,Mo
   }throw;
  }
 }
-static Sample pressureRead(const char* local,const char* gateway,unsigned did,uint64_t deadline,Monitor& monitor,FILE* log){
- uint64_t stamp=now();Fd socket;connectTo(socket,gateway,6801,local,deadline);
- Bytes q;put32(q,5);q.push_back(0);q.push_back(1);q.push_back(0xf4);q.push_back(0x12);q.push_back(0x22);q.push_back(did>>8);q.push_back(did&255);sendBytes(socket.fd,q,deadline,&monitor);
- for(unsigned i=0;i<24;++i){Bytes h=receive(socket.fd,6,deadline,&monitor);unsigned n=read32(h,0),kind=(h[4]<<8)|h[5];if(n<2||n>8192)fail("pressure frame length");Bytes b=receive(socket.fd,n,deadline,&monitor);
-  if(kind==0x12){Bytes ack;put32(ack,2);ack.push_back(0);ack.push_back(0x13);ack.push_back(0);ack.push_back(0xf4);sendBytes(socket.fd,ack,deadline,&monitor);}
-  if(kind!=1||b[0]!=0x12||b[1]!=0xf4)continue;
-  if(log){fprintf(log,"{\"pressure_did\":\"%04x\",\"reply_hex\":\"",did);for(unsigned j=2;j<n&&j<66;++j)fprintf(log,"%02x",unsigned(b[j]));fprintf(log,"\",\"truncated\":%s,\"requested_ms\":%llu,\"received_ms\":%llu}\n",n>66?"true":"false",(unsigned long long)stamp,(unsigned long long)now());fflush(log);}
-  if(n==5&&b[2]==0x7f&&b[3]==0x22&&b[4]==0x78)continue;
-  Sample sample;if(!pressureCandidate(sample,did,&b[2],n-2,stamp,now()))fail("pressure candidate rejected");return sample;
- }fail("pressure frame limit");return Sample();
-}
-struct BoostReader {
- unsigned failures;uint64_t retryAt;BoostReader():failures(0),retryAt(0){}
- BoostCandidate sample(const char* local,const char* gateway,Monitor& monitor,FILE* log){
-  BoostCandidate result;if(now()<retryAt)return result;
-  uint64_t deadline=now()+100;
-  try{result.absolute=pressureRead(local,gateway,0x4205,deadline,monitor,log);result.ambient=pressureRead(local,gateway,0x4201,deadline,monitor,log);failures=0;retryAt=0;}
-  catch(const std::exception&){result=BoostCandidate();if(failures<3)++failures;if(failures>=3)retryAt=now()+1000;monitor.guard();}
-  if(log){if(result.valid())fprintf(log,"{\"boost_candidate\":true,\"absolute_kpa\":%.6f,\"ambient_kpa\":%.6f,\"absolute_ms\":%llu,\"ambient_ms\":%llu}\n",result.absolute.value,result.ambient.value,(unsigned long long)result.absolute.at,(unsigned long long)result.ambient.at);
-   else fprintf(log,"{\"boost_candidate\":false,\"consecutive_failures\":%u}\n",failures);fflush(log);}
-  return result;
- }
-};
+#include "pressure_reader.inc"
 #include "async_boost.inc"
-static Bytes frame(double rpm,uint64_t stamp,bool v2=false,const BoostCandidate* boost=0,FILE* log=0,bool wide=false,bool sport=false){Config c;c.maxRpm=7000;c.shiftRpm=6500;c.thresholdsValidated=true;c.boostValidated=boost!=0;Input in;in.connected=in.ownershipConfirmed=in.overlayStateKnown=true;in.rpm.valid=true;in.rpm.value=rpm;in.rpm.at=stamp;if(boost)boost->apply(in);HudCore core(c);Update u=core.update(in,now());if(u.action!=Present)fail("invalid/stale RPM");if(v2&&log){fprintf(log,"{\"v2_frame\":true,\"boost_visible\":%s,\"boost_psi\":",u.frame.boostVisible?"true":"false");if(u.frame.boostVisible)fprintf(log,"%.6f",u.frame.boostPsi);else fputs("null",log);fputs("}\n",log);fflush(log);}V2WideOptions options;options.nowMs=now();const char* mode=getenv("SUPRA_V2_SHIFT_MODE");if(mode&&!strcmp(mode,"flash"))options.shiftMode=V2WideOptions::Flash;if(wide){bool selected=false;if(readShiftPreference(getenv("SUPRA_V2_SHIFT_MODE_FILE"),selected))options.shiftMode=selected?V2WideOptions::Flash:V2WideOptions::Steady;}
+static Bytes frame(double rpm,uint64_t stamp,bool v2=false,const BoostCandidate* boost=0,FILE* log=0,bool wide=false,bool sport=false){Config c;c.maxRpm=7000;c.shiftRpm=6500;c.thresholdsValidated=true;c.boostValidated=boost!=0;Input in;in.connected=in.ownershipConfirmed=in.overlayStateKnown=true;in.rpm.valid=true;in.rpm.value=rpm;in.rpm.at=stamp;if(boost)boost->apply(in);HudCore core(c);Update u=core.update(in,now());if(u.action!=Present)fail("invalid/stale RPM");if(v2&&log){fprintf(log,"{\"v2_frame\":true,\"boost_visible\":%s,\"boost_psi\":",u.frame.boostVisible?"true":"false");if(u.frame.boostVisible)fprintf(log,"%.6f",u.frame.boostPsi);else fputs("null",log);fprintf(log,",\"monotonic_ms\":%llu,\"absolute_valid\":%s,\"ambient_valid\":%s,\"absolute_ms\":%llu,\"ambient_ms\":%llu}\n",(unsigned long long)now(),boost&&boost->absolute.valid?"true":"false",boost&&boost->ambient.valid?"true":"false",(unsigned long long)(boost?boost->absolute.at:0),(unsigned long long)(boost?boost->ambient.at:0));fflush(log);}V2WideOptions options;options.nowMs=now();const char* mode=getenv("SUPRA_V2_SHIFT_MODE");if(mode&&!strcmp(mode,"flash"))options.shiftMode=V2WideOptions::Flash;if(wide){bool selected=false;if(readShiftPreference(getenv("SUPRA_V2_SHIFT_MODE_FILE"),selected))options.shiftMode=selected?V2WideOptions::Flash:V2WideOptions::Steady;}
 #ifdef SUPRA_FACTORY_RPM
 if(sport){const Sample rawGear=latestFactoryGear();options.gearValidated=false;options.gear=factoryGearDisplay(rawGear);if(log)fprintf(log,"{\"factory_gear\":true,\"raw\":%.0f,\"raw_valid\":%s,\"mapping_validated\":false,\"mapped\":%s,\"gear_sample_ms\":%llu}\n",rawGear.value,rawGear.valid?"true":"false",options.gear.valid?"true":"false",(unsigned long long)rawGear.at);const FactorySportReadings r=latestFactorySport();options.performanceValidated=true;options.horsepower.valid=r.powerValid&&r.powerUnit==2;options.horsepower.value=r.power;options.horsepower.at=r.at;options.torqueLbFt.valid=r.torqueValid&&r.torqueUnit==2;options.torqueLbFt.value=r.torque;options.torqueLbFt.at=r.at;if(log){fprintf(log,"{\"factory_sport\":true,\"power_valid\":%s,\"torque_valid\":%s,\"power\":%.3f,\"torque\":%.3f}\n",options.horsepower.valid?"true":"false",options.torqueLbFt.valid?"true":"false",r.power,r.torque);fflush(log);}}
 #else
