@@ -36,13 +36,13 @@ struct BoostReader {
   try{result.absolute=pressureRead(local,gateway,0x4205,deadline,monitor,log,trace);result.ambient=pressureRead(local,gateway,0x4201,deadline,monitor,log,trace);failures=0;retryAt=0;}
   catch(const std::exception&){failed=true;if(failures<3)++failures;if(failures>=3)retryAt=now()+1000;monitor.guard();}
   uint64_t t=now();std::ostringstream fields;
-  fields<<"\"boost_event\":"<<jsonString(failed?"failure":previousFailures?"recovered":"sample")<<",\"monotonic_ms\":"<<(unsigned long long)t
-   <<",\"wall_epoch\":"<<(long long)time(0)<<",\"worker_pid\":"<<getpid()<<",\"reader_start_ms\":"<<(unsigned long long)session
-   <<",\"cycle\":"<<(unsigned long long)cycle<<",\"cycle_start_ms\":"<<(unsigned long long)start<<",\"cycle_elapsed_ms\":"<<(unsigned long long)(t-start)
-   <<",\"consecutive_failures\":"<<failures<<",\"previous_failures\":"<<previousFailures<<",\"retry_at_ms\":"<<(unsigned long long)retryAt
+  fields<<"\"boost_event\":"<<jsonString(failed?"failure":previousFailures?"recovered":"sample")<<",\"monotonic_ms\":"<<boostUnsigned(t)
+   <<",\"wall_epoch\":"<<boostSigned(time(0))<<",\"worker_pid\":"<<boostSigned(getpid())<<",\"reader_start_ms\":"<<boostUnsigned(session)
+   <<",\"cycle\":"<<boostUnsigned(cycle)<<",\"cycle_start_ms\":"<<boostUnsigned(start)<<",\"cycle_elapsed_ms\":"<<boostUnsigned(t-start)
+   <<",\"consecutive_failures\":"<<boostUnsigned(failures)<<",\"previous_failures\":"<<boostUnsigned(previousFailures)<<",\"retry_at_ms\":"<<boostUnsigned(retryAt)
    <<",\"absolute_obtained\":"<<(result.absolute.valid?"true":"false")<<",\"ambient_obtained\":"<<(result.ambient.valid?"true":"false")
-   <<",\"last_good_absolute_ms\":"<<(unsigned long long)lastGood.absolute.at<<",\"last_good_ambient_ms\":"<<(unsigned long long)lastGood.ambient.at
-   <<",\"persistent_write_errors\":"<<errors.errors()<<","<<trace.fields(t);
+   <<",\"last_good_absolute_ms\":"<<boostUnsigned(lastGood.absolute.at)<<",\"last_good_ambient_ms\":"<<boostUnsigned(lastGood.ambient.at)
+   <<",\"persistent_write_errors\":"<<boostUnsigned(errors.errors())<<","<<trace.fields(t);
   if(failed||previousFailures){if(log)fprintf(log,"{%s}\n",fields.str().c_str());errors.event(fields.str(),t,log);}
   if(failed)result=BoostCandidate();else lastGood=result;
   if(log){if(result.valid())fprintf(log,"{\"boost_candidate\":true,\"absolute_kpa\":%.6f,\"ambient_kpa\":%.6f,\"absolute_ms\":%llu,\"ambient_ms\":%llu,\"cycle\":%llu}\n",result.absolute.value,result.ambient.value,(unsigned long long)result.absolute.at,(unsigned long long)result.ambient.at,(unsigned long long)cycle);

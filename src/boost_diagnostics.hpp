@@ -5,6 +5,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 namespace supra {
+// Avoid the target C++ numeric locale facets: the retained HU runtime can
+// set stream failure on numeric insertion while accepting string insertion.
+inline std::string boostUnsigned(uint64_t value){char text[21];char* p=text+sizeof(text);*--p=0;do{*--p=char('0'+value%10);value/=10;}while(value);return p;}
+inline std::string boostSigned(int64_t value){return value<0?"-"+boostUnsigned(uint64_t(-(value+1))+1):boostUnsigned(uint64_t(value));}
+
 // Only the pressure thread writes these two files. No sync/fsync on the HUD
 // handoff path. Retained across normal worker/boot cycles, not power-loss proof.
 class BoostErrorJournal {
@@ -35,7 +40,7 @@ public:
  }
  void flush(uint64_t at,FILE* ram,bool final=false){
   if(pending_.empty()||disabled_||(!final&&at<next_))return;
-  std::ostringstream b;b<<"{"<<pending_<<",\"persistent_coalesced_events\":"<<suppressed_<<",\"journal_rotations_this_worker\":"<<rotations_<<"}\n";
+  std::ostringstream b;b<<"{"<<pending_<<",\"persistent_coalesced_events\":"<<boostUnsigned(suppressed_)<<",\"journal_rotations_this_worker\":"<<boostUnsigned(rotations_)<<"}\n";
   if(!append(b.str())){++errors_;disabled_=true;fprintf(stderr,"boost diagnostic retention unavailable; pressure/RPM operation continues\n");if(ram){fprintf(ram,"{\"boost_log_error\":true,\"monotonic_ms\":%llu,\"persistent_disabled\":true}\n",(unsigned long long)at);fflush(ram);}}
   else{suppressed_=0;next_=at+1000;}pending_.clear();
  }
@@ -45,10 +50,10 @@ struct PressureTrace {
  PressureTrace():did(0),kind(0),length(0),source(0),destination(0),frames(0),pending(0),requested(0),stage("idle"),error(0){}
  void payload(const unsigned char* p,unsigned n){static const char* h="0123456789abcdef";hex.clear();for(unsigned i=0;i<n&&i<64;++i){hex+=h[p[i]>>4];hex+=h[p[i]&15];}}
  std::string fields(uint64_t t)const{
-  std::ostringstream b;b<<"\"did\":"<<did<<",\"stage\":"<<jsonString(stage)<<",\"reason\":"<<jsonString(reason)<<",\"system_errno\":"<<error
-   <<",\"requested_ms\":"<<(unsigned long long)requested<<",\"elapsed_ms\":"<<(unsigned long long)(t>=requested?t-requested:0)
-   <<",\"enet_kind\":"<<kind<<",\"enet_length\":"<<length<<",\"source\":"<<source<<",\"destination\":"<<destination
-   <<",\"frames_seen\":"<<frames<<",\"pending_responses\":"<<pending<<",\"payload_hex\":"<<jsonString(hex)<<",\"payload_truncated\":"<<(length>66?"true":"false");return b.str();
+  std::ostringstream b;b<<"\"did\":"<<boostUnsigned(did)<<",\"stage\":"<<jsonString(stage)<<",\"reason\":"<<jsonString(reason)<<",\"system_errno\":"<<boostSigned(error)
+   <<",\"requested_ms\":"<<boostUnsigned(requested)<<",\"elapsed_ms\":"<<boostUnsigned(t>=requested?t-requested:0)
+   <<",\"enet_kind\":"<<boostUnsigned(kind)<<",\"enet_length\":"<<boostUnsigned(length)<<",\"source\":"<<boostUnsigned(source)<<",\"destination\":"<<boostUnsigned(destination)
+   <<",\"frames_seen\":"<<boostUnsigned(frames)<<",\"pending_responses\":"<<boostUnsigned(pending)<<",\"payload_hex\":"<<jsonString(hex)<<",\"payload_truncated\":"<<(length>66?"true":"false");return b.str();
  }
 };
 }

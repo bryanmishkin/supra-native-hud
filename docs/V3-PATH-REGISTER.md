@@ -1,5 +1,7 @@
 ## Compiler linkage resolved; actual client license boundary — 4 December
 
+4 December original passive observation: [V2.1 car-session report](V2-1-INSTALLED-2026-12-04.md#passive-capture-before-upgrade).35 original veom0 packets cover both SocketIPC directions, without SYN. Application alignment remains unproved; no registry/provider conclusion. Runner completion marker failed because target shell `printf` is unavailable; preserve the failure and do not repeat automatically. V3 research remains paused.
+
 [Measured native linkage and client result](V3-RTSERV2-LINKAGE-2026-12-04.md): 3,238 pinned companion compiler files independently verified. Original `gcomplink` accepted the V800 installation for host linkage, created only `.redirect_tools`, and displayed its success acknowledgment; the GUI process itself timed out. All 59 exported IDE files match the expected original-plus-link inventory. Unchanged rtserv2 then exits with status1 and “No licenses available for rtserv” in both15/30-second observations, with zero target traffic. This resolves host installation linkage, not ARM compilation or agent compatibility. A normal rtserv license is the concrete prerequisite for the prepared relay handshake. Preserve exact client/agent version distinction and independent load/start/graphics integration requirements. No V1/V2, V4, firmware or car changes.
 
 ## Historical supplied client host execution — 4 December

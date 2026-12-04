@@ -203,6 +203,11 @@ static int workerMain(int argc,char** argv){
   execv(argv[0],argv);return 2;
  }
 #endif
+ if(argc==2 && !strcmp(argv[1],"--self-check-boost-diagnostics")){
+  PressureTrace trace;trace.did=0x4205;trace.requested=4294967296ULL;trace.error=-5;trace.stage="offline_self_check";trace.reason="no vehicle I/O";
+  std::string body="{\"unsigned_max\":"+boostUnsigned(~uint64_t(0))+",\"signed_min\":"+boostSigned(-int64_t(9223372036854775807LL)-1)+","+trace.fields(4294967303ULL)+"}";
+  puts(body.c_str());return body.find("\"did\":16901,")==std::string::npos?2:0;
+ }
  if(argc==2 && !strcmp(argv[1],"--self-check")){
   try{Bytes raw(21600,0);for(unsigned i=3;i<raw.size();i+=4)raw[i]=255;Bytes image=encodeRle(raw,true);if(image.empty())return 2;puts("{\"self_check\":true,\"vehicle_io\":false}");return 0;}catch(...){return 2;}
  }
