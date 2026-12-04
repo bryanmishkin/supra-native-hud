@@ -4,7 +4,7 @@ The worker itself renders, encodes, swaps and cleans its images; no Python drawi
 """
 import os,sys,json,socket,struct,threading,subprocess,time,shutil,hashlib,tempfile
 from pathlib import Path
-root=Path(os.environ['HUD_WORKSPACE']);out=Path(os.environ['HUD_REPLAY_EVIDENCE']);runtime=root/'outputs/hud-full-emulator-008/supra-mid'
+root=Path(os.environ['HUD_WORKSPACE']);out=Path(os.environ['HUD_REPLAY_EVIDENCE']);runtime=Path(os.environ.get('HUD_EMULATOR_WORK',str(root/'outputs/hud-full-emulator-008')))/'supra-mid'
 sys.path.insert(0,str(root/'work/hmiemu-reference'))
 from hmiemu.ports.someip_gate import ric_string
 ports=json.loads((runtime/'run/ports.json').read_text());remote=socket.create_connection(('127.0.0.1',ports['someip']['tcp']['30502']),timeout=8);remote.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1);remote.settimeout(8)

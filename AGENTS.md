@@ -13,6 +13,8 @@ This repository contains a working vehicle-specific persistent HUD tachometer an
 
 ## V2 branch
 
+Current install candidate: read [3 December preparation](docs/V2-INSTALL-READY-2026-12-03.md) and [portable kit instructions](docs/V2-INSTALL-KIT-README.md). Use the gear-gated worker and read-only pre-staging health checks. Preparation does not authorize installation. The earlier bounded-test rules below still apply to RAM trials; the persistent upgrade has its own exact two-binary transaction.
+
 On `v2-ux`, read [docs/V2-UX.md](docs/V2-UX.md) first. V2 has explicit bounded test modes; the default persistent worker still selects V1 sport. Use docs/V2-CAR-TEST.md to pause V1 cleanly, test from RAM, then verify V1 after a normal restart. Never run both workers together or replace installed V1 files for this test. Preserve the Gold Master tag and distinguish synthetic PSI previews from live telemetry. Start within 150 × 36; larger-space experiments need separate proof.
 
 ## Current V3 evidence

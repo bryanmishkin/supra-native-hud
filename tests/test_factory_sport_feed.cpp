@@ -57,7 +57,8 @@ int main(){
  supra::Feed::detached(0,&fresh);assert(!valid(fresh));properties(fresh);assert(!valid(fresh));
  subscriptionAccepted=false;registerFeed(fresh);assert(!fresh.subscribed);properties(fresh);assert(!valid(fresh));
  subscriptionAccepted=true;registerFeed(fresh);properties(fresh);assert(valid(fresh));
- unsigned char gear=7;deliver(fresh,0x228,&gear,1);assert(fresh.gear.valid&&supra::factoryGearDisplay(fresh.gear).value==3);
+ unsigned char gear=7;deliver(fresh,0x228,&gear,1);assert(fresh.gear.valid&&!supra::factoryGearDisplay(fresh.gear).valid);
+ assert(supra::factoryGearDisplay(fresh.gear,true).value==3); // Explicit reference-map fixture only.
  deliver(fresh,0x228,&gear,1,0x5001);assert(fresh.gear.valid);
  deliver(fresh,0x228,&gear,1,0x5000,15);assert(!fresh.gear.valid);
  deliver(fresh,0x228,&gear,1);supra::Feed::detached(0,&fresh);assert(!fresh.gear.valid);

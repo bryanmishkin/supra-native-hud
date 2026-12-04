@@ -12,9 +12,9 @@ inline bool decodeFactoryGear(const nbt::most::View& m,unsigned self,uint64_t at
  if(m.op!=nbt::most::kOpStatus||m.len!=1||!m.data)return true;
  out.value=m.data[0];out.valid=m.data[0]<=15;return true;
 }
-inline Sample factoryGearDisplay(const Sample& raw){
+inline Sample factoryGearDisplay(const Sample& raw,bool mappingValidated=false){
  Sample s=raw;s.valid=false;
- if(!raw.valid||!(raw.value>=0&&raw.value<=15)||raw.value!=int(raw.value))return s;
+ if(!mappingValidated||!raw.valid||!(raw.value>=0&&raw.value<=15)||raw.value!=int(raw.value))return s;
  const int code=int(raw.value);
  // Native speed-lock confirms1=N,3=P. Reference Vehicle enum supplies R/D
  // and numbered forward gears5..12 ->1..8; actual Supra mapping needs capture.

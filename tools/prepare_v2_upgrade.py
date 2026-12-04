@@ -6,6 +6,14 @@ from verify_current_v1_test_baseline import contract,CURRENT_RESIDENT
 from audit_target import audit
 NAMES=('supra-resident-qnx','supra-standalone-parked-qnx')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def package_controller(out):
+ """Make the prepared kit usable without the working checkout; no target I/O."""
+ root=Path(__file__).resolve().parents[1]
+ for name in ('tools/v2_upgrade.py','tools/run_v1_validation.py','tools/verify_current_v1_test_baseline.py','docs/V1-BASELINE.json','docs/V1-CURRENT-RECOVERY.json'):
+  target=out/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(root/name,target)
+ shutil.copyfile(root/'docs/V2-INSTALL-KIT-README.md',out/'README.md')
+ files=sorted(p for p in out.rglob('*') if p.is_file() and p.name!='SHA256SUMS')
+ (out/'SHA256SUMS').write_text(''.join(sha(p)+'  '+p.relative_to(out).as_posix()+'\n' for p in files))
 def prepare(old,current,resident,worker,runtime,out):
  hashes,paths=contract()
  if sha(current)!=CURRENT_RESIDENT:raise ValueError('Wrong current V1 supervisor')
@@ -23,6 +31,7 @@ def prepare(old,current,resident,worker,runtime,out):
  (out/'audits.json').write_text(json.dumps(audits,indent=2)+'\n')
  manifest={'format':'supra-v2-upgrade-1','v1':hashes,'paths':paths,'v2':{n:sha(out/'v2'/n) for n in NAMES},'firmware_modified':False,'native_settings_plugin_included':False,'gear_mapping_verified':False}
  (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+ package_controller(out)
  return manifest
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__)

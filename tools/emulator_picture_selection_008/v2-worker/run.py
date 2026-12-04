@@ -1,13 +1,14 @@
 from pathlib import Path
 import os,sys,subprocess,time,json,socket,threading,shutil,signal
 import argparse
-ap=argparse.ArgumentParser();ap.add_argument('--workspace',type=Path,required=True);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--sport',action='store_true');ap.add_argument('--combined',action='store_true');ap.add_argument('--settings-file-fixture',action='store_true');ap.add_argument('--expire-sport',action='store_true');ap.add_argument('--worker',type=Path,default=Path('outputs/v2-perf-worker-tests-2026-12-01/worker-final'));a=ap.parse_args()
+ap=argparse.ArgumentParser();ap.add_argument('--workspace',type=Path,required=True);ap.add_argument('--emulator-work',type=Path);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--sport',action='store_true');ap.add_argument('--combined',action='store_true');ap.add_argument('--settings-file-fixture',action='store_true');ap.add_argument('--expire-sport',action='store_true');ap.add_argument('--worker',type=Path,default=Path('outputs/v2-perf-worker-tests-2026-12-01/worker-final'));a=ap.parse_args()
 if a.combined:a.sport=True
 if a.expire_sport and not a.sport:ap.error('--expire-sport requires --sport')
-root=a.workspace.resolve();out=a.output.resolve();out.mkdir(parents=True,exist_ok=False);work=root/'outputs/hud-full-emulator-008'
+root=a.workspace.resolve();out=a.output.resolve();out.mkdir(parents=True,exist_ok=False);work=a.emulator_work.resolve() if a.emulator_work else root/'outputs/hud-full-emulator-008'
 source=Path(__file__).resolve().parent
 import hashlib
 image_names=('5ffc.bin','5ffb.bin','5ffe.bin','5ffd.bin','nor.bin','full.bin','k_image.bin')
+(out/'emulator-location.json').write_text(json.dumps({'work':str(work)}))
 (out/'firmware-before.json').write_text(json.dumps({str(p.relative_to(work/'supra-mid')):hashlib.sha256(p.read_bytes()).hexdigest() for p in (work/'supra-mid').rglob('*') if p.name in image_names},indent=2))
 sys.path.insert(0,str(root/'work/hmiemu-reference'))
 from hmiemu.probe import load_controls,plan,Message
@@ -31,7 +32,7 @@ def feed():
 def shot(name):
  for display in ('hud','cluster'):shutil.copyfile(work/f'supra-mid/out/{display}.png',out/f'{name}-{display}.png')
 def client(label):
- p=out/label;p.mkdir(exist_ok=True);e=dict(env,HUD_REPLAY_EVIDENCE=str(p),HUD_WORKSPACE=str(root),HUD_WORKER=str(a.worker.resolve()),HUD_WORKER_SPORT='1' if a.sport else '0',HUD_WORKER_COMBINED='1' if a.combined else '0',HUD_SETTINGS_FILE_FIXTURE='1' if a.settings_file_fixture else '0',HUD_EXPIRE_SPORT='1' if a.expire_sport else '0')
+ p=out/label;p.mkdir(exist_ok=True);e=dict(env,HUD_REPLAY_EVIDENCE=str(p),HUD_WORKSPACE=str(root),HUD_EMULATOR_WORK=str(work),HUD_WORKER=str(a.worker.resolve()),HUD_WORKER_SPORT='1' if a.sport else '0',HUD_WORKER_COMBINED='1' if a.combined else '0',HUD_SETTINGS_FILE_FIXTURE='1' if a.settings_file_fixture else '0',HUD_EXPIRE_SPORT='1' if a.expire_sport else '0')
  with (p/'client.log').open('w') as f:
   process=subprocess.Popen([sys.executable,str(source/'client.py')],env=e,stdout=f,stderr=f)
   cancelled=False;deadline=time.monotonic()+150

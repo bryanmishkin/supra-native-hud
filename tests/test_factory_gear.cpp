@@ -8,7 +8,8 @@ int main(){
  for(unsigned code=0;code<256;++code){
   unsigned char byte=code;m.data=&byte;supra::Sample raw;
   assert(supra::decodeFactoryGear(m,0x205e,1000,raw));assert(raw.valid==(code<=15));
-  supra::Sample display=supra::factoryGearDisplay(raw);assert(display.valid==(code>=1&&code<=12));
+  assert(!supra::factoryGearDisplay(raw).valid);
+  supra::Sample display=supra::factoryGearDisplay(raw,true);assert(display.valid==(code>=1&&code<=12));
   if(code>=5&&code<=12)assert(display.value==code-4);
  }
  unsigned char byte=7;m.data=&byte;supra::Sample raw;

@@ -32,10 +32,44 @@ class Tests(unittest.TestCase):
     data=(v+n).encode();(self.kit/v/n).write_bytes(data);self.m[v][n]=sha(data)
     if v=='v1':self.m['paths'][n]=ROOT+'/'+n;self.b.files[ROOT+'/'+n]=data
   self.b.files[ROOT+'/enabled']=TOKENS['enabled'];self.b.files[ROOT+'/consumed']=TOKENS['consumed']
+  self.b.files[STATE+'/acceptance.json']=json.dumps(dict(worker_running=True,quarantined=False,available=True,worker_starts=1,uptime_ms=1000)).encode()
+  self.b.files[STATE+'/heartbeat']=b'1010';self.b.files[STATE+'/active.jsonl']=b'{"sample_ms":1000}\n'
   (self.kit/'manifest.json').write_text(json.dumps(self.m))
   self.patch=patch('v2_upgrade.contract',return_value=(self.m['v1'],self.m['paths']));self.patch.start();self.addCleanup(self.patch.stop)
   self.u=Upgrade(self.b,self.kit)
  def setup_stage(self):self.u.stage_files();self.u.freeze()
+ def test_preflight_is_read_only(self):
+  before=self.b.writes
+  result=self.u.preflight()
+  self.assertTrue(result['machine_health_verified']);self.assertFalse(result['visual_verified'])
+  self.assertFalse(result['restart_verified']);self.assertEqual(self.b.writes,before);self.assertTrue(self.b.live)
+  self.assertFalse(self.b.exists(self.u.stage))
+ def test_stage_refuses_unhealthy_baseline_before_writes(self):
+  for key,value in [('worker_running',False),('quarantined',True),('available',False)]:
+   with self.subTest(key=key):
+    e=dict(worker_running=True,quarantined=False,available=True,worker_starts=1,uptime_ms=1000);e[key]=value
+    self.b.files[STATE+'/acceptance.json']=json.dumps(e).encode()
+    with self.assertRaises(ValueError):self.u.stage_files()
+    self.assertEqual(self.b.writes,0)
+ def test_preflight_refuses_stalled_rpm(self):
+  self.b.wait=lambda:None
+  with self.assertRaises(ValueError):self.u.preflight()
+  self.assertEqual(self.b.writes,0)
+ def test_preflight_rechecks_fault_and_worker_change(self):
+  wait=self.b.wait
+  def changed():
+   wait();e=json.loads(self.b.read(STATE+'/acceptance.json'));e['worker_starts']+=1
+   self.b.files[STATE+'/acceptance.json']=json.dumps(e).encode()
+  self.b.wait=changed
+  with self.assertRaises(ValueError):self.u.preflight()
+  self.assertEqual(self.b.writes,0)
+  def fault():wait();self.b.files[ROOT+'/disabled']=b'new fault'
+  self.b.wait=fault
+  with self.assertRaises(ValueError):self.u.preflight()
+  self.assertEqual(self.b.read(ROOT+'/disabled'),b'new fault');self.assertEqual(self.b.writes,0)
+ def test_version_verification_never_accepts_other_binary_pair(self):
+  with self.assertRaises(ValueError):self.u.preflight('v2')
+  self.assertEqual(self.b.writes,0)
  def test_upgrade_trial_commit(self):
   self.setup_stage();self.u.switch('v2');self.u.arm()
   self.assertFalse(self.b.exists(ROOT+'/enabled'));self.assertFalse(self.b.exists(ROOT+'/disabled'));self.assertTrue(self.b.exists(ROOT+'/armed'))

@@ -3,7 +3,7 @@ import argparse,json,hashlib,statistics
 from pathlib import Path
 from PIL import Image
 import numpy as np
-p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args();out=a.output;n=out/'normal';r=json.loads((n/'graphical-report.json').read_text());result={'worker_sha256':r['worker_sha256'],'modes':{},'cleanup':{}}
+p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--gear-unverified',action='store_true');a=p.parse_args();out=a.output;n=out/'normal';r=json.loads((n/'graphical-report.json').read_text());result={'worker_sha256':r['worker_sha256'],'modes':{},'cleanup':{}}
 assert not r['cleanup_errors']
 for display in ('hud','cluster'):
  base=np.asarray(Image.open(n/f'graphical-baseline-{display}.png'))
@@ -17,7 +17,9 @@ for mode in ('steady','flash'):
   boost=[row for row in rows if row.get('v2_frame') and row.get('boost_visible')]
   assert boost and all(abs(row['boost_psi']-14.503774)<.00001 for row in boost)
   gear=[row for row in rows if row.get('factory_gear')]
-  assert gear and all(row['raw']==7 and row['mapped'] for row in gear)
+  assert gear and all(row['raw']==7 for row in gear)
+  if a.gear_unverified:assert all(row['raw_valid'] and not row['mapped'] and not row['mapping_validated'] for row in gear)
+  else:assert all(row['mapped'] for row in gear)
  if r.get('sport'):
   performance=[row for row in rows if row.get('factory_sport')]
   assert performance
@@ -56,7 +58,7 @@ for mode in ('steady','flash'):
    if len(xs):
     box=[int(xs.min()),int(ys.min()),int(xs.max()+1),int(ys.max()+1)];assert box in ([409,55,436,63],[401,56,415,63], [422,56,436,63]),box;diffs.append(dict(pixels=int(mask.sum()),bbox=box))
   assert len(diffs)==1;result['flash_difference']=diffs[0]
-before=json.loads((out/'firmware-before.json').read_text());runtime=Path('outputs/hud-full-emulator-008/supra-mid')
+before=json.loads((out/'firmware-before.json').read_text());runtime=Path(json.loads((out/'emulator-location.json').read_text())['work'])/'supra-mid' if (out/'emulator-location.json').exists() else Path('outputs/hud-full-emulator-008/supra-mid')
 assert len(before)==7;result['firmware_unchanged']=all(hashlib.sha256((runtime/f).read_bytes()).hexdigest()==h for f,h in before.items());assert result['firmware_unchanged']
 result['transactions']=len(r['transactions']);assert all(t['return_code']==0 for t in r['transactions'])
 (out/'worker-analysis.json').write_text(json.dumps(result,indent=2));print(json.dumps(result))

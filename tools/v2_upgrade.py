@@ -30,9 +30,23 @@ class Upgrade:
    allowed={d,self.m['v2'].get(n,d)} if mixed else {expected}
    need(sha(self.b.read(self.m['paths'][n])) in allowed,'Installed bytes changed: '+n)
  def disabled(self):need(self.b.read(ROOT+'/disabled')==MARK,'Not this transaction inhibition marker')
+ def healthy(self,version):
+  self.verify(version)
+  need(not self.b.exists(ROOT+'/disabled') and not self.b.exists(ROOT+'/armed'),'Fault/disable or unconsumed trial must be reviewed')
+  need(self.b.read(ROOT+'/enabled')==TOKENS['enabled'],'Expected persistently enabled installation')
+  e=json.loads(self.b.read(STATE+'/acceptance.json'))
+  need(e.get('worker_running') is True and e.get('quarantined') is False and e.get('available') is True,'Expected healthy worker with acknowledged factory idle')
+  need(type(e.get('worker_starts')) is int and e['worker_starts']>0 and type(e.get('uptime_ms')) is int,'Invalid supervisor identity/timing')
+  return e
+ def preflight(self,version='v1'):
+  # Read-only target health check. Never starts, stops, stages or clears faults.
+  first=self.healthy(version);sample,beat=self.progress();self.b.wait()
+  next_sample,next_beat=self.progress();last=self.healthy(version)
+  need(next_sample>sample and next_beat>beat,'Heartbeat or RPM acquisition stopped')
+  need(first['worker_starts']==last['worker_starts'] and last['uptime_ms']>=first['uptime_ms'],'Worker or boot changed during verification')
+  return {'version':version,'machine_health_verified':True,'visual_verified':False,'restart_verified':False,'target_writes':False}
  def stage_files(self):
-  self.verify('v1');need(not self.b.exists(ROOT+'/disabled'),'Existing fault/disable must be reviewed')
-  need(self.b.read(ROOT+'/enabled')==TOKENS['enabled'],'Current V1 is not persistently enabled')
+  self.preflight('v1')
   self.b.mkdir(self.stage)
   for version in ('v1','v2'):
    self.b.mkdir(self.stage+'/'+version)
@@ -156,15 +170,17 @@ class Target:
   raise ValueError('Resident did not finish stopping')
  def wait(self):time.sleep(1.1)
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('phase',choices=['stage','freeze','switch','arm','commit','rollback','collect','preference','observe']);p.add_argument('--execute',action='store_true');p.add_argument('--kit',type=Path);p.add_argument('--output',type=Path);p.add_argument('--ssh-socket',type=Path);p.add_argument('--head',default='169.254.199.119');p.add_argument('--visual-acceptance-complete',action='store_true');p.add_argument('--shift-mode',choices=['steady','flash']);a=p.parse_args()
- if not a.execute:print('Offline plan: stage exact files; freeze cleanly; switch disabled; arm one boot; normal user restart; test radio/nav return and >=5min; commit. Rollback while inhibited restores exact current V1. No restart or connection performed.');return
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('phase',choices=['preflight','verify-v1','verify-v2','stage','freeze','switch','arm','commit','rollback','collect','preference','observe']);p.add_argument('--execute',action='store_true');p.add_argument('--kit',type=Path);p.add_argument('--output',type=Path);p.add_argument('--ssh-socket',type=Path);p.add_argument('--head',default='169.254.199.119');p.add_argument('--visual-acceptance-complete',action='store_true');p.add_argument('--shift-mode',choices=['steady','flash']);a=p.parse_args()
+ if not a.execute:print('Offline plan: read-only V1 health preflight; stage exact files; freeze cleanly; switch disabled; arm one boot; normal user restart; test radio/nav return and >=5min; commit; normal restart and verify-v2. Rollback while inhibited restores exact current V1, then normal restart and verify-v1. No restart or connection performed.');return
  need(all((a.kit,a.output,a.ssh_socket)),'Kit, evidence and verified SSH socket required')
  load(a.kit)
  b=Target(Remote(a.ssh_socket,a.head),a.output)
  need(b'QNX hu-omap 6.5.0' in b.run('uname -a'),'Wrong target OS')
  u=Upgrade(b,a.kit)
  # /var release is on the existing writable data filesystem; no factory /opt edits.
- if a.phase=='stage':u.stage_files()
+ result=None
+ if a.phase in ('preflight','verify-v1','verify-v2'):result=u.preflight('v2' if a.phase=='verify-v2' else 'v1')
+ elif a.phase=='stage':u.stage_files()
  elif a.phase=='freeze':u.freeze()
  elif a.phase=='switch':u.switch('v2')
  elif a.phase=='arm':u.arm()
@@ -173,5 +189,5 @@ def main():
  elif a.phase=='observe':u.observe()
  elif a.phase=='preference':u.preference(a.shift_mode)
  else:u.commit(a.visual_acceptance_complete)
- print(json.dumps({'phase':a.phase,'completed':True,'kit_sha256':sha((a.kit/'manifest.json').read_bytes()),'restart_performed':False}))
+ print(json.dumps({'phase':a.phase,'completed':True,'kit_sha256':sha((a.kit/'manifest.json').read_bytes()),'restart_performed':False,'result':result}))
 if __name__=='__main__':main()

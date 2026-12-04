@@ -31,7 +31,7 @@ for mode in ('paired','positive','vacuum','timeout','partial','slow-pair','drop-
    assert proc.returncode==0 and report['cleanup_verified'] and not server.errors and not server.resources,(mode,report,stderr,server.errors)
    rows=[json.loads(l) for l in (root/'journal').read_text().splitlines()]
    frames=[r for r in rows if r.get('v2_frame')];assert frames
-   gear=[r for r in rows if r.get('factory_gear')];assert gear and all(r['raw']==7 for r in gear)
+   gear=[r for r in rows if r.get('factory_gear')];assert gear and all(r['raw']==7 and r['raw_valid'] and not r['mapped'] and not r['mapping_validated'] for r in gear)
    if mode in ('timeout','partial'):assert all(not r['boost_visible'] for r in frames)
    elif mode=='drop-recover':
     visible=[r['boost_visible'] for r in frames];assert any(visible) and visible[-1]
@@ -43,16 +43,11 @@ for mode in ('paired','positive','vacuum','timeout','partial','slow-pair','drop-
    if mode not in ('signal','yield'):
     assert len(samples)>=15 and max(gaps)<=200,(mode,samples,gaps)
    if mode=='ramp':assert server.uploads>=15
-   # Gear expiry must change only its own nine-pixel-wide top-row box.
+   # Unverified manual mapping stays unavailable even for plausible/stale enums.
    if mode=='gear-stale':
     import numpy as np
-    last=np.frombuffer(server.images[-1],dtype=np.uint8).reshape(36,230,4)
-    isolated=False
-    for raw_image in server.images[:-1]:
-     first=np.frombuffer(raw_image,dtype=np.uint8).reshape(36,230,4)
-     ys,xs=np.where(np.any(first!=last,axis=2))
-     if len(xs) and xs.min()>=201 and xs.max()<210 and ys.min()>=0 and ys.max()<10:isolated=True
-    assert isolated,'No isolated fresh-to-stale gear transition'
+    boxes=[np.frombuffer(raw,dtype=np.uint8).reshape(36,230,4)[:10,201:210].tobytes() for raw in server.images]
+    assert boxes and len(set(boxes))==1,'Unverified raw gear changed display pixels'
    if mode=='menu-file':
     import numpy as np
     isolated=False
