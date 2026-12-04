@@ -1,5 +1,7 @@
 Latest V3 — [separate QNX SocketIPC recorder built and audited](docs/V3-SOCKETIPC-QNX-BUILD-2026-12-03.md): after the owner's Docker recovery, the actual ARM32/EABI5 target builds and passes retained-library, versioned-import and ABI checks.13 offline recorder/decoder groups and four static-audit controls pass. No target execution or live interface opened. Capture-start ordering remains unresolved; no vehicle session or new HUD endpoint is qualified. V1/V2, V4 and the car remain unchanged.
 
+Saved target recorder: [verified GitHub and Drive recovery](docs/V3-SOCKETIPC-QNX-BACKUP-2026-12-03.md).
+
 Previous [capture feasibility decision](docs/V3-SOCKETIPC-FEASIBILITY-2026-12-03.md): exact retry code exists, but no observed natural reconnect window or independent recorder-before-MOST ordering is established. The local build blocker is now resolved; the separate one-shot startup design remains review-only.
 
 Saved capture-feasibility decision: [verified GitHub and Drive recovery](docs/V3-SOCKETIPC-FEASIBILITY-BACKUP-2026-12-03.md).

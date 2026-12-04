@@ -70,3 +70,5 @@ SOCKETIPC_QNX_RECORDER=/private/target/passive_socketipc-qnx ../analysis-venv/bi
 ```
 
 Private evidence is in `outputs/v3-socketipc-qnx-build-2026-12-03/`: all three build logs, actual target and source copy, build manifest, compiler/linker commands, SDK readelf output, library/import/ABI reports, test results and owned-container cleanup records. Original firmware, SDK/license material and generated binaries remain outside Git.
+
+[Verified GitHub and private Drive recovery receipt](V3-SOCKETIPC-QNX-BACKUP-2026-12-03.md).
