@@ -1,5 +1,7 @@
 # Bootloader development agent: native startup and activation boundary
 
+Saved: [verified GitHub/Drive recovery](V3-BOOT-AGENT-BACKUP-2026-12-04.md).
+
 **The bootloader's development agent and driver stack now initialize in the isolated emulator. V3 has not been loaded or activated through that agent.** This is a new, receiver-matched lead beyond the closed diagnostic-download path. The experiment fixes an actual board-model mismatch without suppressing the native resource-registration failure. It does not establish a supported physical loading procedure.
 
 Work starts at checkpoint `2568c4c9f9f621e8c5f1340282e15844e81dbe43`, preserving the working dashboard, V1/V2, V2 installation kit, V4 and original inputs. No vehicle connection, deployment, service restart, physical writes or flashing occurred. No old upload, selector, diagnostic RAM-address or renderer tests were repeated.
