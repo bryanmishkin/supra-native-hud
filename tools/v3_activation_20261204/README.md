@@ -39,3 +39,46 @@ other paired run. Never overwrite a completed scene directory.
 Successful evidence: `namespace-with-loader-server.json`, `services-final/report.json`.
 The original lookup-context failure and traced controls remain retained. No
 firmware, profile, descriptor payloads or generated binaries belong in Git.
+
+## Boot and programming admission follow-up
+
+[Measured result and remaining activation requirement](../../docs/V3-BOOT-ADMISSION-2026-12-04.md).
+These tools never access a device or execute a flash-programming routine:
+
+- `inspect_boot_packages.py` verifies the six selected package members against
+  the retained archive listing, decodes NRV segments, then decodes the embedded
+  eight-section GP bootloader. The native header uses a section count at +0x0c
+  and records at +0x10. `--norboot` identifies the older reference tool for
+  provenance; its incorrect count-as-offset parser is not executed.
+- `verify_boot_source.py` runs original boot-manager copying/decompression to
+  the pre-jump boundary. UART, timer, cache/MMU, secondary-worker management and
+  board-shutdown boundaries are modeled and logged. Original NOR sources are
+  read-only. It verifies eight bootloader and16 application sections exactly;
+  it neither admits custom code nor performs a complete kernel boot.
+- `verify_download_ranges.py` executes26 original-code range/predicate/receive
+  controls. The four receive tests use disclosed synthetic role/status/request
+  data. Native checks remain intact. Only logging/forwarding/outbound delivery
+  boundaries are modeled; no physical connection or programming is performed.
+
+Run from the repository with existing retained inputs and new output directories:
+
+```sh
+../analysis-venv/bin/python tools/v3_activation_20261204/inspect_boot_packages.py \
+  --input ../../outputs/v3-receiver-boot-admission-2026-12-04/exact \
+  --listing ../../outputs/hud-full-archive-2026-11-30/archive-list.txt \
+  --unpacker ../hmiemu-reference/hmiemu/setup/swfl_unpack.py \
+  --norboot ../hmiemu-reference/hmiemu/setup/norboot_unpack.py \
+  --out /absolute/new/decoded
+../analysis-venv/bin/python tools/v3_activation_20261204/verify_boot_source.py \
+  --decoded /absolute/new/decoded \
+  --supra008 ../../outputs/hud-external-command-2026-11-30/decoded008 \
+  --out /absolute/new/native-boot
+../analysis-venv/bin/python tools/v3_activation_20261204/verify_download_ranges.py \
+  --decoded /absolute/new/decoded --out /absolute/new/admission
+```
+
+All three tools refuse existing output directories. Original `decoded` and
+`decoded-b` are retained exploratory decoder results; `decoded-c`, `native-b`
+and `admission-a` contain the successful follow-up. The old reference unpacker's
+zero-section output is a parser limitation, not native rejection. Static source
+addresses and final runtime addresses are distinguished in the report.
