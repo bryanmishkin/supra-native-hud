@@ -1,3 +1,7 @@
+## Receiver side-queue recipient — 3 December
+
+[Native execution and closure](V3-RECEIVER-QUEUE-2026-12-03.md): worker dequeue feeds a16-entry/11-unique-enum dispatcher. Original constructors bind B005/B011/B00A facades; retained mode2 selects B011 for descriptor9B/enumEA. Two synthetic text updates execute to the native text cache and next notification-builder entry. Other queue callbacks are existing typed message/consumption data, a no-op and sleep/wake handling. No resource-bearing artwork ingress or new graphics experiment. Physical dump heap pointers do not resolve linearly; constructor replay uses disclosed allocation/mutex/queue models, not substituted saved objects. Track A remains partial; early capture stays paused. This closes that concrete queue lead, not every receiver path.
+
 ## Registry query and remaining receiver adapters — 3 December
 
 [Track A](V3-REGISTRY-QUERY-2026-12-03.md): original112-entry observation independently contains historical0200→1001, but it has no fresh A01 reply witness. Existing repository client rejects1001 by its destination guard; host negative/positive controls pass without relaxing it. Static A00-source learning, pending-key request builder and internal FB2 reply routing retained. Native request/reply execution stopped at a platform interruption, not a demonstrated native rejection. Ordinary DSI admission, reply delivery and unchanged-state freshness remain unqualified; no correlated vehicle-query plan released.

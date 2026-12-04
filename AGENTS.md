@@ -17,6 +17,8 @@ On `v2-ux`, read [docs/V2-UX.md](docs/V2-UX.md) first. V2 has explicit bounded t
 
 ## Current V3 evidence
 
+Latest follow-through: [receiver queue recipient](docs/V3-RECEIVER-QUEUE-2026-12-03.md). The9B/EA lead is B011 check-control text; all11 unique queue callback selections and two text-cache updates execute with original constructors plus disclosed OS models. Do not substitute apparent heap objects for unresolved physical-dump pointers. No new artwork ingress; Track A remains partial, early capture paused.
+
 Newest bounded alternatives: [current-registry query](docs/V3-REGISTRY-QUERY-2026-12-03.md) and [receiver adapters](docs/V3-RECEIVER-ADAPTERS-2026-12-03.md). Query native tests did not complete after a platform interruption; historical NetworkMaster1001 is not a current destination or synthetic-source proof. Preserve client validation and do not claim fresh replies from registry snapshots. Adapter inventory bounds502 descriptors and initialized fixed-data owners; no full-area artwork route or receiver-wide closure. Early-capture engineering remains paused and its kit unchanged.
 
 Newest: [independent early-capture implementation](docs/V3-EARLY-CAPTURE-2026-12-03.md). Native core dependency tests and host failure rehearsals pass; both separate QNX binaries build/audit. The exact startup draft is unapplied and not cleared for installation. Verify QNX readiness publication/removal and whole-boot supervision allowance first. The starter plugin is now recovered from retained boot IFS; do not repeat the FIL-only missing-plugin conclusion.

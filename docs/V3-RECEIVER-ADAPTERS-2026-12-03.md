@@ -1,5 +1,7 @@
 # Remaining receiver communication adapters: bounded coverage
 
+**Follow-up:** [the downstream queue recipient is now resolved](V3-RECEIVER-QUEUE-2026-12-03.md). Descriptor9B/enumEA reaches existing B011 check-control text handling in a disclosed native fixture. The finite queue table adds no new artwork consumer. The open queue edge below records the earlier audit boundary.
+
 [Verified source/private evidence recovery](V3-REGISTRY-ADAPTER-BACKUP-2026-12-03.md).
 
 **The previously isolated descriptor `0x1EE` is now placed within a completely enumerated 502-record communication table. This closes the first-hop descriptor/owner accounting, not every receiver route. No new artwork-to-graphics-consumer chain or 408×132 input has been established.** The early-capture implementation is unchanged.
