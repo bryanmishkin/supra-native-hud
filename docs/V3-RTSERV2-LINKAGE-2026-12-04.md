@@ -59,3 +59,5 @@ After normal licensing is available, the next executable test is the unchanged c
 There is no newly deployable physical V3 package. Installed V1/V2, physical receiver state and firmware are unchanged. The concrete stopping condition is the observed host `rtserv` license requirement, not a missing compiler-link hypothesis or a conclusion that the receiver rejects this client.
 
 Private evidence is retained in `outputs/v3-rtserv2-linkage-2026-12-04`: complete source manifest and payloads, acquisition script, matched manuals, successful-linkage screenshot, all failed setup attempts, actual client logs, unchanged source snapshots, container configuration/package list, linked IDE export and audit results. Proprietary payloads stay outside Git; prior [host recovery](V3-RTSERV2-HOST-BACKUP-2026-12-04.md) remains a dependency.
+
+[Verified GitHub and private Drive recovery](V3-RTSERV2-LINKAGE-BACKUP-2026-12-04.md).
