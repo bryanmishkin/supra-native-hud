@@ -1,5 +1,7 @@
 Latest V3 — [early-capture implementation and native startup decision](docs/V3-EARLY-CAPTURE-2026-12-03.md): native timed-dependency/expiry and RUN interface-loss behavior executed; independent recorder/service built and statically audited;28 offline tests pass. Exact V1-preserving configuration diff and byte-exact rollback are prepared but **unapplied and unqualified for installation**. Remaining prerequisites: QNX process-owned readiness publication/removal and whole-boot supervision allowance. The starter plugin was recovered from the retained boot image. V1/V2, V4, original inputs and the car are unchanged; no provider/full-area HUD claim.
 
+Saved early-capture implementation: [verified GitHub and Drive recovery](docs/V3-EARLY-CAPTURE-BACKUP-2026-12-03.md).
+
 Latest V3 — [separate QNX SocketIPC recorder built and audited](docs/V3-SOCKETIPC-QNX-BUILD-2026-12-03.md): after the owner's Docker recovery, the actual ARM32/EABI5 target builds and passes retained-library, versioned-import and ABI checks.13 offline recorder/decoder groups and four static-audit controls pass. No target execution or live interface opened. Capture-start ordering remains unresolved; no vehicle session or new HUD endpoint is qualified. V1/V2, V4 and the car remain unchanged.
 
 Saved target recorder: [verified GitHub and Drive recovery](docs/V3-SOCKETIPC-QNX-BACKUP-2026-12-03.md).

@@ -1,5 +1,7 @@
 # Early SocketIPC capture: implementation and bounded startup decision
 
+[Verified engineering and private evidence recovery](V3-EARLY-CAPTURE-BACKUP-2026-12-03.md).
+
 **Decision: an independent-recorder implementation and exact, unapplied configuration draft now exist. Installation remains blocked on target readiness-publication and startup-supervision qualification.** The native dependency tests support retaining `/opt/sys/bin/most`; the replacement-wrapper proposal is not selected. This is capture engineering, not discovery of a drawing provider or full 408×132 rendering.
 
 Started from clean `v2-ux` `98f2d1bfaffbeb44ab0d0cbecccb0b5ab82c830a` (target-build engineering `a064e3846fd0d8396b6b2c45cd34b21f5762a709`). No unpublished/newer changes were present. All actions were local. No vehicle connection, installed V1/V2 changes, deployment, service restart, physical RAM access, receiver change or firmware download occurred. V4 files/workloads were not changed.
