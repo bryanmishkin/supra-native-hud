@@ -1,6 +1,6 @@
 # V2 full-install preparation — 3 December 2026
 
-4 December follow-up: [immediate-ON flashing shift phase](HUD-EXTERNAL-DASHBOARD-2026-12-04.md#v2-shift-light-refinement) passes host tests and a separately built/audited QNX worker. That newer worker is not installed or inserted into this versioned kit. Preserve this release identity; any future kit refresh must repackage and reverify its exact worker.
+Historical candidate: superseded by [4 December preparation](V2-INSTALL-READY-2026-12-04.md), which packages the immediate-ON flashing shift correction. This report and the original kit retain their original hashes and measurements.
 
 Saved: [verified GitHub and private Drive recovery](V2-INSTALL-BACKUP-2026-12-03.md).
 

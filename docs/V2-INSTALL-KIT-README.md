@@ -1,8 +1,8 @@
-# Reference Supra V2 upgrade kit
+# Reference Supra V2 upgrade kit — 4 December 2026
 
 Prepared offline, not installed. This kit upgrades the existing repaired V1 installation to continuous 230×36 V2. It is not a fresh installer, a universal Supra package or a full408×132 V3 release. No receiver firmware or startup configuration change is included. Private captured rollback files must remain outside Git.
 
-V2 includes the wave tach, RPM, PSI and factory sport HP/TQ, one steady/flash shift light, factory radio/navigation priority and automatic return. The shift preference defaults to steady. Gear is deliberately unavailable until the manual-car mapping is verified; raw gear samples remain logged. The native iDrive settings page is not installed by this kit.
+V2 includes the wave tach, RPM, PSI and factory sport HP/TQ, one steady/flash shift light, factory radio/navigation priority and automatic return. The shift preference defaults to steady. Flash mode starts ON at each threshold entry; it does not wait for a global blink phase. The worker targets a 100 ms update interval, suppressing uploads when pixels are unchanged. This is not a measured end-to-end physical latency guarantee. Gear is deliberately unavailable until the manual-car mapping is verified; raw gear samples remain logged. The native iDrive settings page is not installed by this kit.
 
 ## Verify the package offline
 

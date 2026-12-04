@@ -1,12 +1,12 @@
 # V2 upgrade from the current V1
 
-Current release: [3 December preparation](V2-INSTALL-READY-2026-12-03.md), private kit `outputs/v2-install-ready-2026-12-03/release`. Use its worker, controller and [standalone instructions](V2-INSTALL-KIT-README.md). It adds read-only preflight and explicitly disables the unverified manual-car gear map. The 2 December kit/results below remain historical evidence.
+Current release: [4 December preparation](V2-INSTALL-READY-2026-12-04.md), private kit `outputs/v2-install-ready-2026-12-04/release`. Use its worker, controller and [standalone instructions](V2-INSTALL-KIT-README.md). It includes immediate-ON flashing shift onset, read-only preflight and an explicitly disabled unverified manual-car gear map. Earlier kits/results below remain historical evidence.
 
 The continuous V2 candidate uses V1's resident supervisor, startup gates, pre-send hook, acknowledged-idle admission and recovery rules. It presents the 230×36 wave tach with RPM, PSI and factory HP/TQ. It yields before factory radio/navigation activity and starts a new worker after both factory lanes commit idle. The individual bounded worker used during the 2 December radio trial intentionally exited; it could not provide this automatic return by itself.
 
 V1 and receiver firmware have not been changed by this offline preparation. This is a staged installation candidate, not a claim that the persistent V2 upgrade has already passed on-car acceptance. The earlier first-session V1 restoration was verified. After the later radio trial the owner left; a second V1 restoration was not independently verified.
 
-The subsequent [offline hardening pass](V2-HARDENING-2026-12-02.md) fixes commit-time health races and activation-backup durability checks. The 3 December worker additionally gates unverified gear; the resident is byte-identical. Both current artifacts were rebuilt and audited.
+The subsequent [offline hardening pass](V2-HARDENING-2026-12-02.md) fixes commit-time health races and activation-backup durability checks. The 3 December worker additionally gates unverified gear. The 4 December build includes the shift-phase correction in the shared rendering object, so both executable hashes change although the supervisor source is unchanged. Both current artifacts were rebuilt and audited.
 
 ## Implemented and verified offline
 

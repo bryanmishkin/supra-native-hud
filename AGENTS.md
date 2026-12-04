@@ -13,11 +13,13 @@ This repository contains a working vehicle-specific persistent HUD tachometer an
 
 ## V2 branch
 
-Current install candidate: read [3 December preparation](docs/V2-INSTALL-READY-2026-12-03.md) and [portable kit instructions](docs/V2-INSTALL-KIT-README.md). Use the gear-gated worker and read-only pre-staging health checks. Preparation does not authorize installation. The earlier bounded-test rules below still apply to RAM trials; the persistent upgrade has its own exact two-binary transaction.
+Current install candidate: read [4 December preparation](docs/V2-INSTALL-READY-2026-12-04.md) and [portable kit instructions](docs/V2-INSTALL-KIT-README.md). The refreshed kit includes the immediate-ON flashing shift light, gear-gated worker and read-only pre-staging health checks. Preparation does not authorize installation. The earlier bounded-test rules below still apply to RAM trials; the persistent upgrade has its own exact two-binary transaction.
 
 On `v2-ux`, read [docs/V2-UX.md](docs/V2-UX.md) first. V2 has explicit bounded test modes; the default persistent worker still selects V1 sport. Use docs/V2-CAR-TEST.md to pause V1 cleanly, test from RAM, then verify V1 after a normal restart. Never run both workers together or replace installed V1 files for this test. Preserve the Gold Master tag and distinguish synthetic PSI previews from live telemetry. Start within 150 × 36; larger-space experiments need separate proof.
 
 ## Current V3 evidence
+
+Paused at the owner’s request on 4 December; current work is V2 installation preparation. Do not continue MULTI licensing/acquisition or receiver activation research as part of that preparation.
 
 Newest: [actual compiler linkage and license boundary](docs/V3-RTSERV2-LINKAGE-2026-12-04.md). The native linker accepted the pinned companion; its generated configuration is independently verified. The unchanged client then fails normally with “No licenses available for rtserv” in two bounded runs, zero target traffic. Preserve the GUI timeout qualification and failed controls; do not repeat missing-linkage diagnosis or claim receiver rejection. This V800 host companion does not establish an ARM compiler. Continue with the prepared emulator handshake only when normal client licensing is available. No license settings imported from the source installation, no car action.
 
