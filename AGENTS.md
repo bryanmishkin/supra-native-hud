@@ -17,4 +17,6 @@ On `v2-ux`, read [docs/V2-UX.md](docs/V2-UX.md) first. V2 has explicit bounded t
 
 ## Current V3 evidence
 
+Read [SocketIPC capture feasibility](docs/V3-SOCKETIPC-FEASIBILITY-2026-12-03.md) first. No complete-startup capture is qualified under unchanged setup: local SDK engine unavailable, no established independent early-launch ordering or natural reconnect window.13 host test groups pass; no new QNX binary. A separate startup-wrapper design is review-only. Do not repoint the V1 resident, treat late PSH/A01 bytes as aligned, or replace provider evidence with more sender-fixture work.
+
 Read [SocketIPC receive and provider decision](docs/V3-MOST-RX-2026-12-03.md) before further MOST experiments. Original logs prove the connection on veom0, but retained PCAPs do not cover it. No actual drawing provider is established. Native fixture delivery and QNX recorder build boundaries are explicit; do not promote synthetic registrations or host-only validation into car readiness.

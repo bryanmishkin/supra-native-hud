@@ -129,10 +129,12 @@ def inspect(data):
     out['ip_pairs']=[dict(source=k[0],destination=k[1],packets=n) for k,n in others.most_common()]
     streams=[]
     for key,segments in flows.items():
-        # Separate tuple reuse by distinct SYN sequence. Repeated SYN is not new.
+        # A first observed SYN after midstream data starts a separate generation.
+        # Never let earlier unaligned bytes acquire that later boundary witness.
+        # Subsequent repeated SYN sequence is not a new generation.
         generations=[]; current=[]; syn_seq=None
         for s in segments:
-            if s['flags']&2 and syn_seq is not None and syn_seq!=s['seq']:
+            if s['flags']&2 and current and (syn_seq is None or syn_seq!=s['seq']):
                 generations.append(current);current=[]
             if s['flags']&2:syn_seq=s['seq']
             current.append(s)

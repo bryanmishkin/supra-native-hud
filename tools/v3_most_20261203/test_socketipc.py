@@ -12,15 +12,15 @@ from decode_capture import decode
 
 
 def pcap(items):
-    data=struct.pack('<IHHIIII',0xa1b2c3d4,2,4,0,0,65535,1)
+    data=bytearray(struct.pack('<IHHIIII',0xa1b2c3d4,2,4,0,0,65535,1))
     for i,(seq,flags,body,reverse) in enumerate(items):
         src=bytes([160,48,199,253] if reverse else [160,48,199,254])
         dst=bytes([160,48,199,254] if reverse else [160,48,199,253])
         tcp=struct.pack('>HHIIBBHHH',5555 if reverse else 40000,40000 if reverse else 5555,seq,0,0x50,flags,65535,0,0)+body
-        ip=struct.pack('>BBHHHBBH4s4s',0x45,0,20+len(tcp),i,0,64,6,0,src,dst)+tcp
+        ip=struct.pack('>BBHHHBBH4s4s',0x45,0,20+len(tcp),i & 0xffff,0,64,6,0,src,dst)+tcp
         packet=bytes(12)+b'\x08\x00'+ip
         data+=struct.pack('<IIII',1700000000+i,0,len(packet),len(packet))+packet
-    return data
+    return bytes(data)
 
 
 class Tests(unittest.TestCase):
@@ -82,6 +82,31 @@ class Tests(unittest.TestCase):
     def test_capture_container_truncation(self):
         a,_=inspect(pcap([(1,2,b'',False)])[:-1]);self.assertIn('truncated_packet_data',a['errors'])
 
+    def test_late_plausible_a01_and_psh_are_not_boundaries(self):
+        frame=encode(bytes.fromhex('01608200'))
+        # Even genuinely aligned synthetic records at PSH packet boundaries do
+        # not independently establish where the original stream began.
+        with tempfile.TemporaryDirectory() as td:
+            source=Path(td)/'late.pcap'
+            source.write_bytes(pcap([(100,24,frame,True),(100+len(frame),24,frame,True)]))
+            events=[];audit=decode(source,None,events.append,'synthetic_control')
+            self.assertEqual(audit['target_tcp_packets'],2)
+            self.assertFalse(audit['flows'][0]['syn_seen'])
+            self.assertFalse(any(e['kind'] in ('record','registry_snapshot') for e in events))
+            self.assertTrue(any(e['kind']=='stream_not_decoded' for e in events))
+
+    def test_midstream_then_observed_new_connection(self):
+        frame=encode(bytes.fromhex('01608200'))
+        with tempfile.TemporaryDirectory() as td:
+            source=Path(td)/'reconnect.pcap'
+            source.write_bytes(pcap([(900,24,frame,True),(100,18,b'',True),(101,16,frame,True)]))
+            events=[];audit=decode(source,None,events.append,'synthetic_control')
+            self.assertEqual([f['decode_eligible'] for f in audit['flows']],[False,True])
+            rows=[e for e in events if e['kind']=='record']
+            self.assertEqual(len(rows),1)
+            self.assertEqual(rows[0]['provenance'][0]['packet'],3)
+            self.assertEqual(rows[0]['provenance'][0]['generation'],1)
+
     def test_large_feed_provenance(self):
         frame=encode(b'x')
         events,_=self.parse([frame*2000])
@@ -128,12 +153,48 @@ class Tests(unittest.TestCase):
             td=Path(td);source=td/'fixture.pcap';prefix=td/'recorded'
             source.write_bytes(pcap([(100,2,b'',False),(200,18,b'',True),(101,16,frame[:3],False),(104,16,frame[3:],False),(201,16,frame,True)]))
             subprocess.run([str(binary),'--offline',str(source),str(prefix)],check=True)
+            self.assertEqual(prefix.with_suffix('.pcap').read_bytes(),source.read_bytes())
+            self.assertEqual(prefix.with_suffix('.pcap').stat().st_mode & 0o777,0o600)
+            self.assertEqual(prefix.with_suffix('.events.jsonl').stat().st_mode & 0o777,0o600)
             events=[];decode(prefix.with_suffix('.pcap'),prefix.with_suffix('.events.jsonl'),events.append,'synthetic_control')
             rows=[x for x in events if x['kind']=='record']
             self.assertEqual(len(rows),2);self.assertNotEqual(rows[0]['direction'],rows[1]['direction'])
             self.assertEqual(rows[0]['raw_hex'],frame.hex());self.assertIsNotNone(rows[0]['provenance'][0]['monotonic_s'])
             # Never overwrite an original or previous recording.
+            original={p:p.read_bytes() for p in (source,prefix.with_suffix('.pcap'),prefix.with_suffix('.events.jsonl'))}
             self.assertNotEqual(subprocess.run([str(binary),'--offline',str(source),str(prefix)],capture_output=True).returncode,0)
+            self.assertEqual({p:p.read_bytes() for p in original},original)
+
+    def test_recorder_filter_truncation_and_packet_budget(self):
+        root=Path(__file__).resolve().parents[4]
+        binary=Path(os.environ.get('SOCKETIPC_RECORDER',root/'outputs/v3-most-rx-2026-12-03/passive_socketipc-host'))
+        with tempfile.TemporaryDirectory() as td:
+            td=Path(td);source=td/'filter.pcap';prefix=td/'filtered'
+            data=bytearray(pcap([(1,2,b'',False),(2,16,b'',False)]))
+            # Change the second packet's destination port; it must be excluded.
+            struct.pack_into('>H',data,24+70+16+14+20+2,5556)
+            source.write_bytes(data)
+            subprocess.run([str(binary),'--offline',str(source),str(prefix)],check=True)
+            rows=[json.loads(x) for x in prefix.with_suffix('.events.jsonl').read_text().splitlines()]
+            self.assertEqual(rows[-1]['packets'],1)
+            # Original wire length greater than captured length is retained and
+            # reported, never silently promoted to loss-free application bytes.
+            truncated=bytearray(pcap([(1,2,b'',False)]))
+            struct.pack_into('<I',truncated,36,55)
+            source=td/'truncated.pcap';source.write_bytes(truncated);prefix=td/'truncated-out'
+            subprocess.run([str(binary),'--offline',str(source),str(prefix)],check=True)
+            summary=json.loads(prefix.with_suffix('.events.jsonl').read_text().splitlines()[-1])
+            self.assertEqual(summary['truncated_packets'],1)
+            events=[];decode(prefix.with_suffix('.pcap'),prefix.with_suffix('.events.jsonl'),events.append,'synthetic_control')
+            self.assertTrue(any(e['kind']=='stream_not_decoded' for e in events))
+            # Exercise the C recorder's actual production packet limit.
+            source=td/'limit.pcap';source.write_bytes(pcap([(i,16,b'',False) for i in range(65537)]))
+            prefix=td/'limit-out'
+            run=subprocess.run([str(binary),'--offline',str(source),str(prefix)],capture_output=True)
+            self.assertEqual(run.returncode,3)
+            summary=json.loads(prefix.with_suffix('.events.jsonl').read_text().splitlines()[-1])
+            self.assertEqual((summary['packets'],summary['budget_dropped_packets'],summary['reason']),(65536,1,'limit'))
+            self.assertLessEqual(summary['pcap_bytes'],64*1024*1024)
 
 
 if __name__=='__main__':unittest.main()
