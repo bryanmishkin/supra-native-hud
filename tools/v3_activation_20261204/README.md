@@ -182,3 +182,46 @@ This validates all58 linked metadata records and reports the2 MiB
 `.mr_rwe__download` reservation. It does not allocate memory, admit a module,
 call a loader or prove that our complete graphics application fits/starts.
 Authoritative private result: `agent-layout-a.json`.
+
+## Licensed client preparation
+
+[Acquisition, compatibility and measured relay result](../../docs/V3-MULTI-CLIENT-2026-12-04.md).
+The same-platform published toolchain is MULTI6.1.6/ARM INTEGRITY11.0.4;
+compatibility with the receiver's exact INDRT2v2.0.47 is not yet tested. Official
+downloads require recognized entitlement; no client binary is included here.
+
+`agent_udp_relay.py` exposes one loopback UDP endpoint for a separately installed
+client. It is an Ethernet/UDP relay, not rtserv2 or a loader. It uses the existing
+isolated DHCP/ARP model, pins one client, preserves raw evidence and limits
+duration/data. Only unfragmented1–1472-byte UDP payloads are supported. Larger or
+fragmented client traffic would be an explicit unimplemented transport boundary.
+
+Run the serial native transport control in a new private directory:
+
+```sh
+../analysis-venv/bin/python tools/v3_activation_20261204/observe_boot_agent.py \
+  --workspace ../.. \
+  --decoded ../../outputs/v3-receiver-boot-admission-2026-12-04/decoded-c \
+  --out /absolute/new/client-relay --cache-model --board-model \
+  --layout 4 --flash-mib 32 --observe driver --dhcp-model \
+  --client-relay --relay-control
+../analysis-venv/bin/python tools/v3_activation_20261204/verify_client_relay.py \
+  --run /absolute/new/client-relay --out /absolute/new/relay-audit.json
+```
+
+Authoritative run `outputs/v3-multi-client-2026-12-04/relay-b` has two distinct
+host inquiries, each followed by two native replies;21 complete PCAP records.
+The initial `relay-a` runner consumed a duplicate response too early and stopped
+before the second request reached the PCAP. Its failed independent audit and
+source are preserved. The checker now validates ordered distinct request windows.
+Five separate host-only control groups exercise framing, real socket forwarding,
+peer ownership, duration/data bounds, cleanup and overwrite refusal.
+
+For a future licensed-client handshake, omit `--relay-control`, optionally choose
+`--relay-port PORT`, and wait for `relay-ready.json`. Lifetime defaults to45seconds
+and is capped at60seconds. The documented MULTI custom connection shape is
+`rtserv2 -log=client.log 127.0.0.1:PORT`; confirm it with the acquired release.
+No client invocation has been tested. A Linux/Windows VM needs a separately
+qualified local connection to the host endpoint; its localhost is not the Mac's.
+The bounded window is for initial connection qualification, not a promise that
+a complete application download fits. No receiver program is supplied or loaded.

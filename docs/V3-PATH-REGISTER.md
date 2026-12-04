@@ -1,3 +1,7 @@
+## MULTI client acquisition and emulator connection — 4 December
+
+[Measured relay and acquisition decision](V3-MULTI-CLIENT-2026-12-04.md): same-platform partner documentation identifies MULTI6.1.6/ARM INTEGRITY11.0.4, with tools obtained separately from GHS. The official portal requires recognized entitlement; no compatible client binary or open-source replacement has been obtained. The isolated loopback relay carries two distinct host inquiry windows to the native bootloader agent, returns all four replies unchanged and passes an independent21-packet PCAP audit. Five host-only groups cover framing, peer ownership, bounds and cleanup. Preserve the initial duplicate-response test failure; it is not a successful two-request result. No actual rtserv2 session, program admission/start or graphics integration. Next executable prerequisite: a usable licensed client on a supported host; subsequent download and normal-HMI access still require separate evidence. Do not treat a documented package version or generic dynamic-download recipe as an admitted Supra application.
+
 ## External boot-agent contract — 4 December
 
 Owner-supplied RTI guide follow-up: generic INDRT2 connection/module-loading workflow confirmed. Original bootloader metadata has a2 MiB `.mr_rwe__download` reservation (58 linked records verified), despite zero `.download` payload. This is separate from the normal application's previously tested zero-region layout. No client executable, module admission, start or graphics handoff is supplied by the manual or metadata.

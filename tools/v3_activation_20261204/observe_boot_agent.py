@@ -162,8 +162,17 @@ def main():
                     help='Send only a legacy protocol inquiry over the isolated emulator link')
     ap.add_argument('--dhcp-model', action='store_true',
                     help='Answer native DHCP with an isolated address-assignment fixture')
+    ap.add_argument('--client-relay', action='store_true',
+                    help='Expose one bounded loopback UDP client endpoint; no commands generated')
+    ap.add_argument('--relay-control', action='store_true',
+                    help='Verify relay with two host UDP legacy inquiries, not rtserv2')
+    ap.add_argument('--relay-port', type=int, default=0)
+    ap.add_argument('--relay-seconds', type=float, default=45)
     args = ap.parse_args()
-    assert not args.dhcp_model or args.legacy_inquiry
+    assert not args.dhcp_model or args.legacy_inquiry or args.client_relay
+    assert not (args.legacy_inquiry and args.client_relay)
+    assert not args.relay_control or args.client_relay
+    assert not args.client_relay or (args.dhcp_model and args.observe == 'driver')
     root, out = args.workspace.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     sections = next(p['boot_sections'] for p in json.loads(
@@ -196,13 +205,23 @@ def main():
     gport, qtport = free_port(socket.SOCK_STREAM), free_port(socket.SOCK_STREAM)
     uport, peerport = free_port(socket.SOCK_DGRAM), free_port(socket.SOCK_DGRAM)
     assert gport != qtport and uport != peerport
-    inquiry = None
+    inquiry, relay = None, None
     if args.legacy_inquiry:
         from boot_agent_probe import Inquiry
         inquiry = Inquiry(peerport, uport, out, dhcp_model=args.dhcp_model)
         probe_source = Path(__file__).with_name('boot_agent_probe.py').read_bytes()
         manifest['inquiry_source_sha256'] = sha(probe_source)
         (out/'probe-source.py').write_bytes(probe_source)
+    if args.client_relay:
+        from agent_udp_relay import Relay
+        relay = Relay(peerport, uport, out, client_port=args.relay_port,
+                      seconds=args.relay_seconds)
+        for name in ('agent_udp_relay.py', 'boot_agent_probe.py'):
+            source = Path(__file__).with_name(name).read_bytes()
+            manifest[name+'_sha256'] = sha(source)
+            (out/name).write_bytes(source)
+        manifest['client_relay'] = {'endpoint': relay.endpoint, 'seconds': args.relay_seconds,
+                                    'control_queries': args.relay_control}
     command = [str(q), '-M', 'minidig', '-smp', '1', '-m', '1G', '-display', 'none',
                '-monitor', 'none', '-serial', f'file:{out}/serial0.txt',
                '-serial', f'file:{out}/serial1.txt']
@@ -251,6 +270,8 @@ def main():
             process = subprocess.Popen(command, cwd=out, env=env, stdout=stdout, stderr=stderr)
             if inquiry:
                 inquiry.start()
+            if relay:
+                relay.start()
             time.sleep(1)
             if args.layout:
                 with socket.create_connection(('127.0.0.1', qtport), timeout=3) as qt:
@@ -276,7 +297,16 @@ def main():
                 assert len(snap['events']) == expected_count if expected_count else bool(snap['events'])
             observer.k.close()
             observer = None
-            if inquiry:
+            if relay:
+                if args.relay_control:
+                    from agent_udp_relay import inquiry_control
+                    result['relay_control'] = inquiry_control(relay)
+                else:
+                    print(json.dumps({'client_endpoint': relay.endpoint,
+                                      'readiness_file': str(out/'relay-ready.json')}), flush=True)
+                    relay.done.wait(timeout=args.relay_seconds+1)
+                assert relay.error is None, relay.error
+            elif inquiry:
                 inquiry.done.wait(timeout=35)
             else:
                 time.sleep(5)
@@ -298,6 +328,10 @@ def main():
             probe = inquiry.finish()
             result['legacy_inquiry_reply'] = probe['reply']
             result['legacy_inquiry_error'] = probe['error']
+        if relay:
+            relay_result = relay.finish()
+            result['relay_error'] = relay_result['error']
+            result['relay_counts'] = relay_result['counts']
         result.update(inputs_unchanged=all(sha(Path(s['file']).read_bytes()) == s['sha256'] for s in sections),
                       only_owned_process_stopped=True, elapsed_seconds=time.monotonic()-started,
                       exit_code=process.returncode if process else None)
