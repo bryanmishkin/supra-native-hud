@@ -1,5 +1,7 @@
 ## Dashboard contention and exact warning return — 4 December
 
+Follow-up: the same compiled adapter's held-lock schedules were re-executed and matched every prior event/final state. Saved paired pixels, source generations and cleanup were independently reanalyzed without overwriting original results. No new activation route or vehicle experiment; see the [bounded verification](HUD-DASHBOARD-CONTENTION-2026-12-04.md#bounded-follow-up-verification).
+
 [Correction and measured evidence](HUD-DASHBOARD-CONTENTION-2026-12-04.md): atomic pending removals and persistent STOP cleanup close the reproduced lock-contention failures. Exact scheduled ARM cases cover release, withdrawal, cleanup, restart, neighboring IDs and reuse; graphics boundaries are disclosed models. The same component runs normally in the paired emulator: first return is uploaded generation 50/frame 19, independently matched against original request bytes and every pixel in the 408×132 crop. Full-display restoration and zero remaining experiment-owned buffers/graphics references pass. No new stock ingress or loader is established. Physical activation requires supported receiver code admission, renderer/context access, owned-state initialization, callback integration and unload/production arbitration qualification. No startup-capture, registry-query or broader interface work was reopened.
 
 ## External dashboard adapter in a modified emulator — 4 December

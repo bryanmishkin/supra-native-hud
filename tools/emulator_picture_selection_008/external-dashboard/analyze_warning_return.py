@@ -40,7 +40,11 @@ def audit(run):
   actual_screenshot=str(png.resolve()),complete_408x132_pixels_equal_wire=True,pixels_differ_from_pre_warning=True,
   native_generation_frozen_until_png_correspondence=True,
   scope='First native property replacement after the captured refuel warning, with source generation held stable while verifying asynchronous display export. No physical timing or all-alert claim.')
- (scene/'warning-return-acceptance.json').write_text(json.dumps(result,indent=2)+'\n');return result
+ return result
 
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('run',type=Path);a=p.parse_args();print(json.dumps(audit(a.run),indent=2))
+ p=argparse.ArgumentParser();p.add_argument('run',type=Path);p.add_argument('--output',type=Path);a=p.parse_args()
+ result=audit(a.run);output=a.output or a.run/'scene/warning-return-acceptance.json'
+ # A separate review must never overwrite its source evidence or a prior review.
+ with output.open('x' if a.output else 'w') as f:f.write(json.dumps(result,indent=2)+'\n')
+ print(json.dumps(result,indent=2))

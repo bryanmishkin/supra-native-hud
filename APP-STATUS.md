@@ -2,6 +2,8 @@ Newest V3 — [lock-contention cleanup and exact warning return](docs/HUD-DASHBO
 
 Saved: [verified contention and warning-return GitHub/Drive recovery](docs/HUD-DASHBOARD-CONTENTION-BACKUP-2026-12-04.md).
 
+Bounded follow-up: current source/build identities verified; the compiled ARM contention cases rerun with identical events and final state. Independent saved-evidence reanalysis confirms generation 50/frame 19 and complete-display restoration. Review outputs now refuse overwrite. [Verification and unchanged physical activation requirements](docs/HUD-DASHBOARD-CONTENTION-2026-12-04.md#bounded-follow-up-verification). No new paired run or vehicle action.
+
 Newest V3 — externally fed full-area dashboard: [4 December measured modified-emulator result](docs/HUD-EXTERNAL-DASHBOARD-2026-12-04.md). Actual B00E dashboard uploads autonomously drive the entire408×132 crop, without a debugger, forced callbacks or focus/STOP cycling. Both runs match all24 distinct images; the refuel-warning run accepts93 uploads, displays70 generations with latest-frame handoff, and restores both complete displays exactly. This explicitly changes the emulator application, including RIC owner storage and source-to-renderer binding. It does not establish a stock API, supported RAM loader or car-deployable V3. Original inputs, installed V1/V2 and V4 are unchanged.
 
 Saved: [verified external-dashboard GitHub/Drive recovery](docs/HUD-EXTERNAL-DASHBOARD-BACKUP-2026-12-04.md).

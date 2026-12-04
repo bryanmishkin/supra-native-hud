@@ -93,4 +93,16 @@ The retained [RAM-loader assessment](V3-RAM-LOADER-ASSESSMENT-2026-12-03.md) est
 
 ## Reproduction and evidence
 
+### Bounded follow-up verification
+
+Starting at checkpoint `cce23d0fcc4b248afe4c2ee30af44dba920bcc50`, the requested correction was already implemented in engineering commit `d05db6e3b5ce9f60c0fa3245b057098bccfb551b`. The follow-up preserved that adapter and unrelated unpublished activation research. Current adapter source, compiled component, original application and interleaving-verifier hashes match the retained tested identities.
+
+The compiled ARM held-lock schedules were re-executed into a new private directory. Every event and final state matches the earlier successful result, including pending removal, blocked STOP completion, eventual buffer release, combined removal/STOP, restart, neighboring-ID preservation and resource-ID reuse. Four encoded allocations balance four frees; final encoded pointer, owned graphics and pending flags are zero. The first invocation only failed because its new output parent did not exist; no test sequence had begun. The corrected invocation is retained separately.
+
+Independent read-only reanalysis of the original paired evidence again passes 53 uploads, 30 displayed/decoded generations, 24 distinct dashboard images, 161 matching captures and exact restoration of both complete displays. First warning return remains generation 50/frame 19 from request 51, matching the entire uploaded crop. These are rechecks of the saved normally running emulator experiment, not a second physical or paired run. The deterministic lock schedule remains a separate CPU fixture with disclosed graphics boundaries.
+
+Both analyzers now support a new, exclusive review-output path. Repeating a review onto an existing result raises `FileExistsError` and leaves it unchanged. Original acceptance files are not overwritten. Private follow-up receipts are under `outputs/v3-dashboard-contention-review-2026-12-04/`.
+
+The physical activation decision above is unchanged. The demonstrated application changes comprise three TestBmp allocation-size sites, one initialization-length site, two native callback slots, two resource lifecycle call sites, owner construction and getter sites, and the added executable component: **11 changed regions**. A supported non-flashing mechanism would need to admit code and provide equivalent state, upload-lifecycle and render-task integration, plus an unload/restoration contract. No such mechanism is established. STOP releases transient resources and restores the displays; it does not unload the component or undo its application-lifetime owner allocation. The broader activation goal therefore remains unresolved.
+
 See the [tool README](../tools/emulator_picture_selection_008/external-dashboard/README.md). Current controls: `interleavings-release/report.json`, `build-b/adapter-controls.json`. Paired acceptance: `run-a/scene/acceptance.json`, `external-warning.json`, `warning-return-acceptance.json`, `independent-warning-proxy.json`. Original-bug control: `interleavings-baseline/report.json`. The source, failures/controls, raw messages and native observations are retained separately from Git-hosted code.

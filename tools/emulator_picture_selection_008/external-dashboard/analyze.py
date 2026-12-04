@@ -87,5 +87,7 @@ def audit(run):
   limits=['Sampled PNG latency includes export and observer delay; not sensor-to-windshield latency.','Modified emulator application including relocated native RIC owner and added adapter; not a stock external binding.','408x132 B00E input exceeds advertised List dimensions; research only.'])
 
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('run',type=Path);a=p.parse_args();r=audit(a.run)
- (a.run/'scene/acceptance.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps({k:v for k,v in r.items() if k!='wire'},indent=2))
+ p=argparse.ArgumentParser();p.add_argument('run',type=Path);p.add_argument('--output',type=Path);a=p.parse_args();r=audit(a.run)
+ output=a.output or a.run/'scene/acceptance.json'
+ with output.open('x' if a.output else 'w') as f:f.write(json.dumps(r,indent=2)+'\n')
+ print(json.dumps({k:v for k,v in r.items() if k!='wire'},indent=2))

@@ -62,4 +62,6 @@ Additional focused checks, using the new build and a NEW output directory:
 
 Current successful evidence: `outputs/v3-dashboard-contention-2026-12-04/`, buildB, `interleavings-release/report.json`, and `run-a/scene/acceptance.json`, `warning-return-acceptance.json`, `external-warning.json`, `independent-warning-proxy.json`. Forced lock schedules are CPU fixtures; the paired run has no forced locks, debugger writes or host-directed callback execution.
 
+For a later review of saved evidence, both `analyze.py` and `analyze_warning_return.py` accept `--output /absolute/path/to/new-review.json`. The destination must not exist; this mode leaves the original acceptance files untouched. The imported `audit()` functions only read evidence. A reanalysis is not a new paired-emulator run.
+
 Historical successful evidence under `outputs/v3-external-dashboard-2026-12-03/`: `run-g/scene/acceptance.json`, `run-h/scene/acceptance.json`, `run-h/scene/external-warning.json` and `run-h/scene/independent-warning-proxy.json`. BuildE is the executed component; `build-final` emits identical component bytes with corrected manifest descriptions. Failed runsA–F and their exact harness/build versions remain private. Firmware images, patch bytes, target binaries, screenshots and captures belong outside Git.
