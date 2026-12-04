@@ -82,3 +82,41 @@ All three tools refuse existing output directories. Original `decoded` and
 and `admission-a` contain the successful follow-up. The old reference unpacker's
 zero-section output is a parser limitation, not native rejection. Static source
 addresses and final runtime addresses are distinguished in the report.
+
+## Bootloader agent startup
+
+[Native results and activation boundary](../../docs/V3-BOOT-AGENT-2026-12-04.md).
+
+- `verify_boot_agent.py`: original early walker/device constructors, descriptor
+  getters, hardware-ID flash-size selection and GIPC constructor/property tests.
+  Models only fixture memory/CPU inputs; no native callee substitution.
+- `observe_boot_agent.py`: serial, bounded isolated GP boot. Optional one-byte
+  cache compatibility edit; modeled clocks, CFI and GPIO identification inputs.
+  The observer cannot send memory/register writes or injected calls. `driver`
+  checks original initialization; `regions` records actual registration results;
+  `gipc` records lookup/property/module results. All network sockets are loopback.
+  Only its own QEMU process is stopped. No vehicle or other running emulator is used.
+- `audit_boot_agent.py`: reads saved source/image hashes, native events, console
+  outcomes and complete PCAP records. Checks exactly one disclosed image-byte
+  change and unchanged original sections. It makes no connection.
+
+Use new private output paths; each tool refuses existing results:
+
+```sh
+../analysis-venv/bin/python tools/v3_activation_20261204/verify_boot_agent.py \
+  --decoded ../../outputs/v3-receiver-boot-admission-2026-12-04/decoded-c \
+  --out /absolute/new/native
+../analysis-venv/bin/python tools/v3_activation_20261204/observe_boot_agent.py \
+  --workspace ../.. \
+  --decoded ../../outputs/v3-receiver-boot-admission-2026-12-04/decoded-c \
+  --out /absolute/new/boot --cache-model --board-model \
+  --layout 4 --flash-mib 32 --observe driver
+../analysis-venv/bin/python tools/v3_activation_20261204/audit_boot_agent.py \
+  --evidence ../../outputs/v3-boot-agent-activation-2026-12-04 \
+  --out /absolute/new/audit.json
+```
+
+For the preserved duplicate-region control use `--layout 0 --flash-mib 128
+--observe regions`. For the GIPC condition use layout4/32 MiB with `--observe gipc`. These are test configurations, not
+verified physical-board settings. No packet, application or dashboard is
+uploaded by these tools; native boot success is not a loading demonstration.

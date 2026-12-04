@@ -19,6 +19,8 @@ On `v2-ux`, read [docs/V2-UX.md](docs/V2-UX.md) first. V2 has explicit bounded t
 
 ## Current V3 evidence
 
+Newest: [bootloader agent startup](docs/V3-BOOT-AGENT-2026-12-04.md). Use native GPIO identification to qualify the flash layout; changing only CFI size leaves the duplicate PNOR failure. Layout4 is an explicitly modeled control, not a physical identity. Do not suppress resource registration or force GIPC state. Native driver success and DHCP output do not establish external program loading. The next unqualified lead is that actual driver/task and its external contract; keep bootloader and normal HMI integration distinct.
+
 Newest boot activation follow-up: [exact bootloader and native download admission](docs/V3-BOOT-ADMISSION-2026-12-04.md). Original fixed-NOR boot copying is verified; the actual graphics bootloader rejects relevant RAM destinations through its native receiving callback. This is not an external RAM loader or full boot. The eight-section bootloader required correcting the older NOR parser's count/offset confusion; preserve decoded-c/native-b/admission-a and failed exploratory results. Do not reopen this diagnostic-programming path as an activation candidate without new contract evidence.
 
 Newest activation finding: [initialized namespace and actual loader comparison](docs/V3-NONFLASH-ACTIVATION-2026-12-04.md). GCSConnection is local GALcore IPC. Mid has an actual Dynamic Loader module/task; Supra's tested module table and103-entry namespace lack it. Zero loadertext alone is not absence proof. No supported Supra activation route exists in the demonstrated evidence. Reopen with a concrete receiver-matched loading/extension contract, not another generic service census or a Mid loader transplanted into Supra.
