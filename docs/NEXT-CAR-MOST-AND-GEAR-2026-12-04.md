@@ -4,6 +4,8 @@
 
 **Both tasks are retained. MOST startup capture is not yet qualified for a vehicle attempt. The separate DME diagnostic is prepared.** Do not turn a manual midstream recording into completion of task 1, and do not restart the head unit hoping a manually launched recorder will survive.
 
+**5 December addition — step 0 before both tasks:** [pull surviving morning-ride logs](V2-1-INCIDENT-LOG-PULL-2026-12-05.md) before any restart, handoff test or new capture. Owner reports unavailable boost throughout the roughly9 a.m. ride (15 minutes each way) and intermittent disappearance of our performance row; factory speed stayed visible. Preserve evidence from a faulted/stopped worker too. No incident logs have been collected yet. MOST still precedes the separate gear diagnostic after this read-only preservation step.
+
 This preparation started at clean `v2-ux` `62dbc4c4217e1262140681833c43f104e4f412a5`. No vehicle connection, interface capture, deployment, startup edit, service restart, coding or firmware operation occurred. Installed repaired V2.1, exact V2 rollback, V4 and original inputs are unchanged. V3 activation/licensing remains paused; this is observation preparation only.
 
 ## Task 1 — MOST connection/startup capture
