@@ -1,5 +1,7 @@
 # V2.1 manual gear: native sources and separate head-unit observation
 
+Historical preparation report. The subsequent car test and [offline follow-up](V2-1-GEAR-FOLLOWUP-2026-12-04.md) supersede the unexecuted-probe status and proposed next D09 observation below: C0/05/D09 returned identical bytes in neutral, reverse and first. Automatic GP cache publication has since been executed, with the retained SPA-format rejection preserved. Installed software is now repaired V2.1; gear remains disabled. The original fixture results below are preserved as originally qualified.
+
 The original 008 code contains numbered-gear inputs independent of road-speed/RPM ratio calculation. Native execution now identifies **CAN 0x0F3, byte5 low six bits**, and **CAN 0x3FD, byte1 high nibble**, with configuration-dependent selection. These are receiver source contracts, not yet a unique identification of this physical manual car's selected source or a verified V2.1 head-unit feed.
 
 The strongest newly qualified head-unit observation is `CANDevicesHybrid / GearboxProgramDisplay`, FBlock `C0`, function `D09`, at its **registry-resolved instances**. Its actual native Status decoder has been executed. A separate bounded read-only probe has been built for QNX and checked against retained libraries. No deployment or vehicle execution occurred. Do not map any D09 field to a displayed gear until its semantics and manual-car behavior are established.
