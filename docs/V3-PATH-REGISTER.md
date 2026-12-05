@@ -106,6 +106,10 @@ Update: [corrected Testability callback mapping](V3-TRACK-C-CALLBACK-CORRECTION-
 
 # V3 path register
 
+## MOST startup observation preparation — 4 December
+
+[Combined next-car plan](NEXT-CAR-MOST-AND-GEAR-2026-12-04.md): MOST natural connection/startup capture comes before the independent DME5940 manual-gear diagnostic. Manual runner repaired against current V2.1; no weakened checks. Native starter identity now matches a captured installed executable, and original native controls pass. Exact review-only startup diff restores byte-for-byte. Early launch remains unqualified on QNX readiness visibility/removal, whole-boot supervision/ordering and measured timing/storage requirements. Retained RAM5 is14MiB with9.4MiB free; the old4MiB capture budget plus8MiB reserve/headroom does not fit conservative admission. No new original traffic or provider. The35-packet original midstream capture still lacks SYN and is not decoded. Do not resume a sender fixture or substitute another pilot for startup coverage. No startup edits authorized or applied.
+
 Acceptance: external head-unit artwork delivery → stock named-resource admission → native consumer replacement → visible custom 408×132 frames, followed by continuous updates, automatic factory priority and exact cleanup. A debugger-directed call does not satisfy external admission. Installed V1/V2 and the vehicle remain unchanged.
 
 ## MOST backend and destination source — 3 December
