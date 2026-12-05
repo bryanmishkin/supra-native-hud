@@ -1,5 +1,7 @@
 # Next car session: MOST startup first, separate DME gear observation second
 
+[Verified GitHub and private Drive recovery](NEXT-CAR-MOST-AND-GEAR-BACKUP-2026-12-04.md).
+
 **Both tasks are retained. MOST startup capture is not yet qualified for a vehicle attempt. The separate DME diagnostic is prepared.** Do not turn a manual midstream recording into completion of task 1, and do not restart the head unit hoping a manually launched recorder will survive.
 
 This preparation started at clean `v2-ux` `62dbc4c4217e1262140681833c43f104e4f412a5`. No vehicle connection, interface capture, deployment, startup edit, service restart, coding or firmware operation occurred. Installed repaired V2.1, exact V2 rollback, V4 and original inputs are unchanged. V3 activation/licensing remains paused; this is observation preparation only.
