@@ -12,14 +12,16 @@ assert [x.attrib for x in ui.findall('.//checkbox')]==[dict(action='25',id='65',
 assert ui.find('.//hmiState').get('id')=='10' and ui.find('.//raAction').get('id')=='24'
 assert manifest.find('file').text=='{pluginDir}/SupraV22Settings'
 entry=ui.find('.//pluginApp')
-assert (entry.get('insertStateID'),entry.get('insertAfterFocusID'))==('583','699'), 'Expected factory Head-up display placement'
+assert (entry.get('insertStateID'),entry.get('insertAfterFocusID'))==('20','2270'), 'Expected approved Media/Radio placement'
 assert ui.find(".//raDataModel[@id='38']").get('modelType')=='Richtext'
-assert [x.get('action') for x in ui.findall(".//hmiState[@id='11']/components/button")]==['27','28']
+assert not ui.findall(".//hmiState[@id='11']/components/button")
+assert ui.find(".//gauge[@id='71']").attrib==dict(id='71',model='44',action='31',changeAction='30')
+assert ui.find(".//raGaugeModel[@id='44']").attrib==dict(id='44',min='0',max='60',increment='1',value='55')
 a.output.mkdir(parents=True,exist_ok=False)
 for f in source.iterdir():shutil.copyfile(f,a.output/f.name)
 shutil.copyfile(a.binary,a.output/'libSupraV22Settings.so');shutil.copyfile(a.audit,a.output/'abi-audit.json')
 with zipfile.ZipFile(a.output/'SupraV22Settings_ALL_Texts.zip','w',zipfile.ZIP_DEFLATED) as z:
- for language in ('en-US','en-UK'):z.writestr(language+'.txt','100000=English\n1=Performance HUD\n2=Flash shift light\n3=Performance dashboard\n4=Shift light RPM\n5=Decrease by 100 RPM\n6=Increase by 100 RPM\n7=Enable shift light\n')
+ for language in ('en-US','en-UK'):z.writestr(language+'.txt','100000=English\n1=Performance HUD\n2=Flash shift light\n3=Performance dashboard\n4=Shift light RPM\n5=Turn to set RPM. Saves automatically.\n6=Press to finish. Back returns.\n7=Enable shift light\n')
 # The actual native loader rejects an empty ZIP (EOCD only) as a broken image
 # database. Keep one valid transparent resource; the text-only UI does not
 # reference it. This preserves the declared ImageDBFile contract without
@@ -29,5 +31,5 @@ def png_chunk(kind,data):
 transparent_png=b'\x89PNG\r\n\x1a\n'+png_chunk(b'IHDR',struct.pack('>IIBBBBB',1,1,8,6,0,0,0))+png_chunk(b'IDAT',zlib.compress(b'\0\0\0\0\0'))+png_chunk(b'IEND',b'')
 with zipfile.ZipFile(a.output/'SupraV22Settings_ALL_Images.zip','w',zipfile.ZIP_DEFLATED) as z:
  z.writestr(zipfile.ZipInfo('1.png',(1980,1,1,0,0,0)),transparent_png)
-data=dict(schema=1,prototype=True,native_hmi_loaded=False,controller_focus_verified_on_car=False,installed=False,settings_bridge='/var/opt/supra-hud/v1/shift-mode',dashboard_bridge='/var/opt/supra-hud/v1/dashboard-mode',shift_enabled_bridge='/var/opt/supra-hud/v1/shift-light-enabled',shift_rpm_bridge='/var/opt/supra-hud/v1/shift-rpm',shift_rpm=dict(default=6500,minimum=1000,maximum=7000,step=100),worker_opt_in='SUPRA_V2_SHIFT_MODE_FILE',firmware_changed=False,v1_changed=False,entry=dict(factory_state=583,after_focus=699,native_placement_passed=False),emulator_evidence='Instrumented production actions and application-restart persistence passed at the historical Media/Radio insertion. The current factory HUD placement has not passed: Displays state582 has no usable parent in the retained platform fixture. See docs/V2-2-NATIVE-MENU-CONTROLS-2026-12-07.md.',unverified=['Factory HUD entry and Back path','Exact uninstrumented package on target','Physical knob behavior','Installed coding, storage permissions and full-reboot persistence'],deployment='No installation script. Current entry placement remains unqualified; do not install this review package.',sha256={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in a.output.iterdir()})
+data=dict(schema=1,prototype=True,native_hmi_loaded=False,controller_focus_verified_on_car=False,installed=False,settings_bridge='/var/opt/supra-hud/v1/shift-mode',dashboard_bridge='/var/opt/supra-hud/v1/dashboard-mode',shift_enabled_bridge='/var/opt/supra-hud/v1/shift-light-enabled',shift_rpm_bridge='/var/opt/supra-hud/v1/shift-rpm',shift_rpm=dict(default=6500,minimum=1000,maximum=7000,step=100),worker_opt_in='SUPRA_V2_SHIFT_MODE_FILE',firmware_changed=False,v1_changed=False,entry=dict(factory_state=20,after_focus=2270,native_placement_passed=False),emulator_evidence='Instrumented production actions and application-restart persistence passed at the historical Media/Radio insertion. Owner selected the working Media/Radio entry. Instrumented rotary controls passed save-on-turn, Back/reopen, application restart and bounded rapid turns. See docs/V2-2-NATIVE-RPM-SLIDER-2026-12-07.md.',unverified=['Exact uninstrumented package on target','Physical knob behavior','Installed coding, storage permissions and full-reboot persistence'],deployment='No installation script. Native emulator actions passed; physical installation remains unqualified. Do not install this review package.',sha256={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in a.output.iterdir()})
 (a.output/'prototype.json').write_text(json.dumps(data,indent=2));print(json.dumps(data))

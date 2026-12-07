@@ -13,7 +13,11 @@
 #include <stdlib.h>
 namespace bmw {
 class IDispatcher;class Bundle;
-class Parcel {public:void readBool(bool&)const;};
+class Parcel {public:void readBool(bool&)const;
+#ifdef SUPRA_V22_SETTINGS
+ void readInt32(int&)const;
+#endif
+};
 template<class T>class BasicString {T* data;public:BasicString(const T*);BasicString(const BasicString&);~BasicString();};
 enum RHMIInterfaceVersion{RHMI_INTERFACE_VERSION_1=1};
 template<class R,class A1,class A2,class A3,class A4>struct Delegate{void* object;R(*stub)(void*,A1);};
@@ -27,6 +31,7 @@ public:
  void updateModel(unsigned,bool);
 #ifdef SUPRA_V22_SETTINGS
  void updateModel(unsigned,const BasicString<char>&);
+ void updateModel(unsigned,int);
 #endif
  bool onInit();void onFinalize();
 };
@@ -46,7 +51,7 @@ const char* preferencePath(){
 #endif
 }
 #ifdef SUPRA_V22_SETTINGS
-bool dashboard=true,rpmFocused=false,lightEnabled=true;unsigned threshold=supra::ShiftRpmDefault;
+bool dashboard=true,rpmFocused=false,lightEnabled=true;unsigned threshold=supra::ShiftRpmDefault,rpmPreview=supra::ShiftRpmDefault;
 const char* enablePath(){
 #ifdef SUPRA_TEST
  return getenv("SUPRA_TEST_SHIFT_ENABLED_PATH");
@@ -63,16 +68,43 @@ const char* rpmPath(){
  return "/var/opt/supra-hud/v1/shift-rpm";
 #endif
 }
-void rpmModel(bmw::PluginApp* p){supra::readShiftRpmPreference(rpmPath(),threshold);char text[40];snprintf(text,sizeof(text),"Shift light: %u RPM",threshold);p->updateModel(38,bmw::BasicString<char>(text));}
-bool rpmFocus(void* p,const bmw::Parcel& args){if(!active||p!=current)return false;bool v=false;args.readBool(v);rpmFocused=v;if(v)rpmModel((bmw::PluginApp*)p);return true;}
-bool adjustRpm(void* p,int step){
- if(!active||!rpmFocused||p!=current)return false;
- supra::readShiftRpmPreference(rpmPath(),threshold);int next=(int)threshold+step;
- if(next<supra::ShiftRpmMin||next>supra::ShiftRpmMax)return false;
- bool ok=supra::writeShiftRpmPreference(rpmPath(),(unsigned)next);if(ok)threshold=(unsigned)next;rpmModel((bmw::PluginApp*)p);return ok;
+// The native slider reports positions 0..60 (1000..7000 RPM). Each turn
+// applies and atomically saves the setting. Press ends editing; Back returns.
+// Echoing each change into the slider model is unnecessary: the native control
+// already owns its edit position. Only initialization/page entry seeds it.
+void rpmLabel(bmw::PluginApp* p){
+ char text[48];snprintf(text,sizeof(text),"%u RPM",threshold);
+ p->updateModel(38,bmw::BasicString<char>(text));
 }
-bool lowerRpm(void* p,const bmw::Parcel&){return adjustRpm(p,-supra::ShiftRpmStep);}
-bool higherRpm(void* p,const bmw::Parcel&){return adjustRpm(p,supra::ShiftRpmStep);}
+void rpmModel(bmw::PluginApp* p){
+ supra::readShiftRpmPreference(rpmPath(),threshold);rpmPreview=threshold;rpmLabel(p);
+ p->updateModel(44,(int)((threshold-supra::ShiftRpmMin)/supra::ShiftRpmStep));
+}
+bool rpmFocus(void* p,const bmw::Parcel& args){
+ if(!active||p!=current)return false;
+ bool v=false;args.readBool(v);rpmFocused=v;
+ if(v)rpmModel((bmw::PluginApp*)p);
+ return true;
+}
+bool rpmFromAction(const bmw::Parcel& args,unsigned& rpm){
+ int position=-1;args.readInt32(position);
+ if(position<0||position>(supra::ShiftRpmMax-supra::ShiftRpmMin)/supra::ShiftRpmStep)return false;
+ rpm=supra::ShiftRpmMin+(unsigned)position*supra::ShiftRpmStep;return supra::validShiftRpm(rpm);
+}
+bool setRpm(void* p,const bmw::Parcel& args){
+ if(!active||!rpmFocused||p!=current)return false;
+ unsigned next;if(!rpmFromAction(args,next))return false;
+ unsigned saved=0;
+ // Confirming an already saved turn must not rewrite the preference.
+ if(!(supra::readShiftRpmPreference(rpmPath(),saved)&&saved==next) &&
+    !supra::writeShiftRpmPreference(rpmPath(),next)){
+  char text[80];snprintf(text,sizeof(text),"Not saved. Still %u RPM. Press to retry.",threshold);
+  ((bmw::PluginApp*)p)->updateModel(38,bmw::BasicString<char>(text));return false;
+ }
+ threshold=next;rpmPreview=next;rpmLabel((bmw::PluginApp*)p);return true;
+}
+bool previewRpm(void* p,const bmw::Parcel& args){return setRpm(p,args);}
+bool saveRpm(void* p,const bmw::Parcel& args){return setRpm(p,args);}
 
 const char* dashboardPath(){
 #ifdef SUPRA_TEST
@@ -107,7 +139,7 @@ bool init(bmw::PluginApp* app){
  bmw::ActionDelegate a={app,toggle},f={app,focus};app->addHandler(24,a);app->addHandler(10,1,f);
 #ifdef SUPRA_V22_SETTINGS
  rpmFocused=false;threshold=supra::ShiftRpmDefault;
- bmw::ActionDelegate d={app,toggleDashboard},en={app,toggleEnabled},lo={app,lowerRpm},hi={app,higherRpm},rf={app,rpmFocus};app->addHandler(25,d);app->addHandler(29,en);app->addHandler(27,lo);app->addHandler(28,hi);app->addHandler(11,1,rf);
+ bmw::ActionDelegate d={app,toggleDashboard},en={app,toggleEnabled},preview={app,previewRpm},save={app,saveRpm},rf={app,rpmFocus};app->addHandler(25,d);app->addHandler(29,en);app->addHandler(30,preview);app->addHandler(31,save);app->addHandler(11,1,rf);
 #endif
  bool ok=app->onInit();active=ok;if(ok){app->updateModel(34,flash);
 #ifdef SUPRA_V22_SETTINGS

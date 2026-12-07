@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "native_processes": [
+    "577575",
+    "577576"
+  ],
+  "serial_sha256": "425c1cbff4972581088f63c51ff93abcc7467eef7bea7acf36786ef00546e086",
+  "screenshots": [
+    {
+      "file": "02-slider-initial.png",
+      "sha256": "34ab0131718a198c58251889703c18a7b66587966e0b552860fd9106e7d67261",
+      "native_label": "6500 RPM",
+      "native_position": 55
+    },
+    {
+      "file": "03-saved-one-turn.png",
+      "sha256": "ac59011f624a638bd4c09315a19609c82c11efdae1fb93d7c75bafd2abc68e01",
+      "native_label": "6600 RPM",
+      "native_position": 56
+    },
+    {
+      "file": "04-saved-two-turns.png",
+      "sha256": "8103b40a3c2b07e2e279c95234d68603651f276d3e8232ae94c3d97d6a8ae36e",
+      "native_label": "6700 RPM",
+      "native_position": 57
+    },
+    {
+      "file": "05-confirmed.png",
+      "sha256": "8103b40a3c2b07e2e279c95234d68603651f276d3e8232ae94c3d97d6a8ae36e",
+      "native_label": "6700 RPM",
+      "native_position": 57
+    },
+    {
+      "file": "06-saved-decrease.png",
+      "sha256": "ac59011f624a638bd4c09315a19609c82c11efdae1fb93d7c75bafd2abc68e01",
+      "native_label": "6600 RPM",
+      "native_position": 56
+    },
+    {
+      "file": "08-reopened-saved.png",
+      "sha256": "ac59011f624a638bd4c09315a19609c82c11efdae1fb93d7c75bafd2abc68e01",
+      "native_label": "6600 RPM",
+      "native_position": 56
+    },
+    {
+      "file": "08b-restored-6700.png",
+      "sha256": "8103b40a3c2b07e2e279c95234d68603651f276d3e8232ae94c3d97d6a8ae36e",
+      "native_label": "6700 RPM",
+      "native_position": 57
+    },
+    {
+      "file": "11-rpm-after-restart.png",
+      "sha256": "8103b40a3c2b07e2e279c95234d68603651f276d3e8232ae94c3d97d6a8ae36e",
+      "native_label": "6700 RPM",
+      "native_position": 57
+    },
+    {
+      "file": "12-rapid-upper-bound.png",
+      "sha256": "12505b4cff4a00ee458e8c46ec0c2ac42667375cc7e8bf66201489c820c1d6d1",
+      "native_label": "7000 RPM",
+      "native_position": 60
+    },
+    {
+      "file": "13-rapid-return.png",
+      "sha256": "8103b40a3c2b07e2e279c95234d68603651f276d3e8232ae94c3d97d6a8ae36e",
+      "native_label": "6700 RPM",
+      "native_position": 57
+    }
+  ],
+  "scope": "Native HMI actions, save-on-turn rotation, confirm without changing the saved value, Back retaining the last saved turn, application-process restart persistence, rapid turns and upper-bound clamping. Separate visual review required; image checks here establish identity/dimensions only. Not physical knob, whole-head-unit reboot or installation qualification."
+}

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <pluginApps>
-  <pluginApp applicationType="Custom" applicationWeight="200" entryButtonFocusID="32754" insertAfterFocusID="699" insertStateID="583" text="Performance HUD">
+  <pluginApp applicationType="Custom" applicationWeight="200" entryButtonFocusID="32754" insertAfterFocusID="2270" insertStateID="20" text="Performance HUD">
     <entryButton action="5" id="1" model="3"><properties/></entryButton>
-    <actions><hmiAction id="5" target="10"/><raAction id="24"/><raAction id="25"/><hmiAction id="26" target="11"/><raAction id="27"/><raAction id="28"/><raAction id="29"/></actions>
+    <actions><hmiAction id="5" target="10"/><raAction id="24"/><raAction id="25"/><hmiAction id="26" target="11"/><raAction id="30"/><raAction id="31"/><raAction id="29"/></actions>
     <models>
       <textIdModel id="3" textId="1"><synonyms/></textIdModel>
       <raBoolModel id="34"/><raBoolModel id="36"/><textIdModel id="37" textId="3"><synonyms/></textIdModel>
@@ -10,7 +10,7 @@
       <raDataModel id="38" modelType="Richtext"/>
       <textIdModel id="39" textId="4"><synonyms/></textIdModel>
       <textIdModel id="40" textId="5"><synonyms/></textIdModel>
-      <textIdModel id="41" textId="6"><synonyms/></textIdModel>
+      <raGaugeModel id="44" min="0" max="60" increment="1" value="55"/>
       <raBoolModel id="42"/><textIdModel id="43" textId="7"><synonyms/></textIdModel>
     </models>
     <events/>
@@ -21,8 +21,8 @@
       <hmiState id="11" text="Shift light RPM" textModel="39">
         <components>
           <label id="67" model="38" text="Shift light RPM"><properties/></label>
-          <button action="27" id="68" model="40" text="Decrease by 100 RPM"/>
-          <button action="28" id="69" model="41" text="Increase by 100 RPM"/>
+          <gauge id="71" model="44" action="31" changeAction="30"/>
+          <label id="68" model="40" text="Turn to set RPM. Saves automatically."><properties/></label>
         </components>
       </hmiState>
     </hmiStates>
