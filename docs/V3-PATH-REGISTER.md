@@ -1,3 +1,7 @@
+## 7 December — separate incident and gear session; MOST deferred
+
+[Car evidence](V2-1-SATURDAY-LOGS-2026-12-07.md) was preserved first. Owner then completed the separate [manual5940 check](V2-1-MANUAL-GEAR-VERIFIED-2026-12-07.md) and offered a [boost drive/cable observation](V2-1-BOOST-OBSERVATION-2026-12-07.md). No MOST startup recorder, service reconnect or startup change was executed. The rejected draft remains rejected; existing startup/provider evidence is unchanged. A correct manual-gear feed or working disconnected boost interval does not establish a MOST registration or full-area receiver path.
+
 ## Compiler linkage resolved; actual client license boundary — 4 December
 
 ## 7 December — startup capture registration failure
