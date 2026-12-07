@@ -1,5 +1,7 @@
 # Next car session: MOST startup first, separate DME gear observation second
 
+**Superseding 7 December qualification:** [the provider-owned timed startup draft is rejected](V3-MOST-STARTUP-QUALIFICATION-2026-12-07.md). Native load-failure and pre-readiness-exit controls do not release MOST. Do not install the historical draft below. Morning log preservation remains first; gear remains separate.
+
 [Verified GitHub and private Drive recovery](NEXT-CAR-MOST-AND-GEAR-BACKUP-2026-12-04.md).
 
 **Both tasks are retained. MOST startup capture is not yet qualified for a vehicle attempt. The separate DME diagnostic is prepared.** Do not turn a manual midstream recording into completion of task 1, and do not restart the head unit hoping a manually launched recorder will survive.

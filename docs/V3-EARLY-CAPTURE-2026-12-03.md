@@ -1,5 +1,7 @@
 # Early SocketIPC capture: implementation and bounded startup decision
 
+**Superseding 7 December qualification:** [the provider-owned timed startup draft is rejected](V3-MOST-STARTUP-QUALIFICATION-2026-12-07.md). Native load-failure and pre-readiness-exit controls do not release MOST. Do not install the historical draft below. Morning log preservation remains first; gear remains separate.
+
 [Verified engineering and private evidence recovery](V3-EARLY-CAPTURE-BACKUP-2026-12-03.md).
 
 **Decision: an independent-recorder implementation and exact, unapplied configuration draft now exist. Installation remains blocked on target readiness-publication and startup-supervision qualification.** The native dependency tests support retaining `/opt/sys/bin/most`; the replacement-wrapper proposal is not selected. This is capture engineering, not discovery of a drawing provider or full 408×132 rendering.

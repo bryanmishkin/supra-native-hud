@@ -1,0 +1,20 @@
+[virtual=x86,bios +compress] boot = {
+ startup-bios -D 8250.3f8.115200
+ PATH=/proc/boot LD_LIBRARY_PATH=/proc/boot procnto -vv
+}
+[+script] startup-script = {
+ procmgr_symlink ../../proc/boot/libc.so.3 /usr/lib/ldqnx.so.2
+ devc-ser8250 -e -b115200 3f8,4 &
+ waitfor /dev/ser1
+ reopen /dev/ser1
+ pipe &
+ waitfor /dev/pipe
+ display_msg NAMESPACE_RUNTIME_BOOT
+ qnx-name-probe
+ display_msg NAMESPACE_RUNTIME_END
+}
+libc.so
+[data=c]
+devc-ser8250
+pipe
+qnx-name-probe=/output/qnx-name-probe

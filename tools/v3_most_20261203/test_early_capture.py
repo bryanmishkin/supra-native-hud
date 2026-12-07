@@ -106,10 +106,14 @@ class Early(unittest.TestCase):
  def test_configuration_restore_and_baseline_refusal(self):
   from prepare_early_config import prepare,restore
   baseline=ROOT/'outputs/most-canvas-live-2026-11-19/preflight/files/f4afd63f4d9de5a9-starter.cfg'
-  out=self.d/'configuration';m=prepare(baseline,out)
+  out=self.d/'configuration'
+  with self.assertRaisesRegex(ValueError,'REJECTED'):prepare(baseline,out)
+  self.assertFalse(out.exists())
+  m=prepare(baseline,out,reproduce_rejected=True)
+  self.assertFalse(m['installation_eligible'])
   self.assertEqual((out/'restored-check.cfg').read_bytes(),baseline.read_bytes())
   bad=self.d/'unexpected.cfg';bad.write_bytes(baseline.read_bytes()+b' ')
-  with self.assertRaises(AssertionError):prepare(bad,self.d/'refused')
+  with self.assertRaises(AssertionError):prepare(bad,self.d/'refused',reproduce_rejected=True)
   with self.assertRaises(AssertionError):restore(bad,baseline,out/'manifest.json',self.d/'restore-refused')
   self.assertFalse((self.d/'refused').exists());self.assertFalse((self.d/'restore-refused').exists())
  def test_injected_reserve_partial_and_shutdown(self):

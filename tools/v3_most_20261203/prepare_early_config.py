@@ -1,5 +1,6 @@
 """Produce LOCAL review/rollback files only. Never edits an input or vehicle.
-Candidate namespace and startup supervision remain unqualified on QNX.
+The provider-owned timed dependency was rejected by native failure tests on
+2026-12-07. Reproduction is explicit and for evidence only, never installation.
 """
 import argparse,copy,difflib,hashlib,json,re
 from pathlib import Path
@@ -12,7 +13,9 @@ def field(block,tag,text):
  pattern=r'<'+tag+r'(?:\s*/>|>.*?</'+tag+r'>)'
  result,n=re.subn(pattern,'<'+tag+'>'+text+'</'+tag+'>',block,count=1,flags=re.S);assert n==1;return result
 
-def prepare(baseline,out):
+def prepare(baseline,out,*,reproduce_rejected=False):
+ if not reproduce_rejected:
+  raise ValueError('Startup draft REJECTED: provider load failure leaves its timer unarmed; early exit removes monitoring. See V3-MOST-STARTUP-QUALIFICATION-2026-12-07.md. Use explicit research reproduction only.')
  raw=baseline.read_bytes();assert sha(raw)==BASE,'Unexpected retained baseline: refuse'
  text=raw.decode();root=E.fromstring(raw);inventory={}
  for tag in ('Process','Interface','Environment','Package'):
@@ -65,7 +68,8 @@ def prepare(baseline,out):
  (out/'configuration.diff').write_text(''.join(difflib.unified_diff(text.splitlines(True),candidate.splitlines(True),fromfile='retained-v1/starter.cfg',tofile='UNAPPLIED/starter.cfg')))
  manifest=dict(baseline_sha256=BASE,candidate_sha256=sha(result),inventory=inventory,
   allocated=dict(interfaces=list(range(iface,iface+3)),processes=list(range(proc,proc+3)),package=package),
-  status='UNQUALIFIED REVIEW DRAFT; target name-attachment visibility, package completion and supervision budget are not proved',
+  status='REJECTED RESEARCH REPRODUCTION; provider load failure or early exit can prevent the timed dependency from releasing MOST',
+  installation_eligible=False,
   original_most_names_preserved=True,unrelated_entries_preserved=True,byte_exact_restore=True,
   baseline_is_fresh_vehicle_match=False,
   persists=['startup configuration additions until explicitly restored','two new executable files until removed','armed token and consumed marker until removed'],
@@ -82,5 +86,7 @@ def restore(current,baseline,manifest,out):
  assert sha(b)==BASE==m['baseline_sha256'],'Unexpected saved baseline: refuse rollback'
  with out.open('xb') as f:f.write(b)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('baseline',type=Path);p.add_argument('out',type=Path);a=p.parse_args()
- r=prepare(a.baseline,a.out);print(json.dumps({k:v for k,v in r.items() if k!='inventory'}))
+ p=argparse.ArgumentParser();p.add_argument('baseline',type=Path);p.add_argument('out',type=Path)
+ p.add_argument('--reproduce-rejected-draft',action='store_true',help='Offline evidence reproduction only; not an installation candidate')
+ a=p.parse_args()
+ r=prepare(a.baseline,a.out,reproduce_rejected=a.reproduce_rejected_draft);print(json.dumps({k:v for k,v in r.items() if k!='inventory'}))
