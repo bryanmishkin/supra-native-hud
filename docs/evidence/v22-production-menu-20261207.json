@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "production_package": {
+    "libSupraV22Settings.so": "f3bc8195f1c62855fcb3608be58975d8639e4bf69b612fd89ab5896bbfce2512",
+    "SupraV22Settings_ALL_Texts.zip": "0483b651ea73cac5c1b72d7b22394eeb89e9dfeab4bba03d5fefa429f2e71b7f",
+    "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+    "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+    "SupraV22Settings.xml": "13868273fe05f03081c5a8dbea7c756c43c9642f0757f4fae5fbcb836b2306c8"
+  },
+  "native_factory_entry": true,
+  "rotary_save_and_reopen": true,
+  "added_rehearsal_events": false,
+  "direct_callbacks": false,
+  "physical_head_unit": false,
+  "scope": "Exact five-file production package inside the previously disclosed HMI graphics/input/platform emulator accommodations. No instrumented menu or added XML focus events.",
+  "screenshots": {
+    "final-04-rpm-default.png": "34ab0131718a198c58251889703c18a7b66587966e0b552860fd9106e7d67261",
+    "final-07-rpm-reopened.png": "8103b40a3c2b07e2e279c95234d68603651f276d3e8232ae94c3d97d6a8ae36e",
+    "final-02-factory-entry.png": "6ca758081df290af5b0f55e7dd7541f5b3b3bbd66b40cc1f9f763f5f9d5f97c2",
+    "final-08-return-media.png": "6ca758081df290af5b0f55e7dd7541f5b3b3bbd66b40cc1f9f763f5f9d5f97c2",
+    "final-03-main.png": "65e4313ee41186a7a2db201ba6184ed4fe3e44b7eb5acb8ba2180305bfd8433f",
+    "final-06-back-main.png": "31437fd69bbff4b8cc98dc5e79ba15625b58663cbdd8c4bc23d3cde74c5bb212",
+    "final-05-rpm-saved.png": "8103b40a3c2b07e2e279c95234d68603651f276d3e8232ae94c3d97d6a8ae36e",
+    "final-01-media.png": "fe1d5f568d44b4b98dd1279db102b9327a88772155069b5bd2710943b1f99a4b"
+  }
+}

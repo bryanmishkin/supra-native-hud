@@ -2,7 +2,7 @@
 
 These tools are **offline emulator support**, not installable vehicle components.
 The run uses the captured ARM HmiMain3D and native widget/framework libraries.
-See `docs/V2-2-NATIVE-MENU-CONTROLS-2026-12-07.md` for measured results and limits.
+See `docs/V2-2-NATIVE-RPM-SLIDER-2026-12-07.md` for the current save-on-turn slider and `tools/v22_menu_hud/` for combined verification. The earlier menu-controls report preserves historical failed placement/screenshots.
 
 ## Graphics
 

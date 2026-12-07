@@ -1,0 +1,248 @@
+{
+  "passed": true,
+  "geometry": [
+    230,
+    36
+  ],
+  "destination": [
+    207,
+    55
+  ],
+  "controls": 4,
+  "exact_matches": [
+    {
+      "stage": "01-default-steady",
+      "matching_samples": 68,
+      "shift_red": [
+        255
+      ],
+      "examples": [
+        {
+          "sample_ns": 1373920406116291,
+          "frame": "f23e42cf00152338516938fc7650563b669e6be6d9725e182fac2e67e732d45d",
+          "upload": 117,
+          "red": 255,
+          "source_preference_round": 5
+        }
+      ]
+    },
+    {
+      "stage": "02-light-off",
+      "matching_samples": 60,
+      "shift_red": [
+        0
+      ],
+      "examples": [
+        {
+          "sample_ns": 1373929080893250,
+          "frame": "2fa99a46c626580768eed209a44d09673650719951c3855a2b41ec1e4d4bac14",
+          "upload": 207,
+          "red": 0,
+          "source_preference_round": 8
+        }
+      ]
+    },
+    {
+      "stage": "03-light-on",
+      "matching_samples": 59,
+      "shift_red": [
+        255
+      ],
+      "examples": [
+        {
+          "sample_ns": 1373935318176666,
+          "frame": "f23e42cf00152338516938fc7650563b669e6be6d9725e182fac2e67e732d45d",
+          "upload": 273,
+          "red": 255,
+          "source_preference_round": 10
+        }
+      ]
+    },
+    {
+      "stage": "04-flashing",
+      "matching_samples": 114,
+      "shift_red": [
+        30,
+        255
+      ],
+      "examples": [
+        {
+          "sample_ns": 1373943605967916,
+          "frame": "a97724ed94b15d9ea978028deefe9a27aa4f156f9035a4ba2bf302f7e038d6a5",
+          "upload": 411,
+          "red": 30,
+          "source_preference_round": 13
+        },
+        {
+          "sample_ns": 1373943554089583,
+          "frame": "f23e42cf00152338516938fc7650563b669e6be6d9725e182fac2e67e732d45d",
+          "upload": 417,
+          "red": 255,
+          "source_preference_round": 13
+        }
+      ]
+    },
+    {
+      "stage": "05-steady",
+      "matching_samples": 76,
+      "shift_red": [
+        255
+      ],
+      "examples": [
+        {
+          "sample_ns": 1373952720773250,
+          "frame": "f23e42cf00152338516938fc7650563b669e6be6d9725e182fac2e67e732d45d",
+          "upload": 813,
+          "red": 255,
+          "source_preference_round": 16
+        }
+      ]
+    },
+    {
+      "stage": "06-threshold-above",
+      "matching_samples": 64,
+      "shift_red": [
+        30
+      ],
+      "examples": [
+        {
+          "sample_ns": 1373968939765583,
+          "frame": "a97724ed94b15d9ea978028deefe9a27aa4f156f9035a4ba2bf302f7e038d6a5",
+          "upload": 1029,
+          "red": 30,
+          "source_preference_round": 21
+        }
+      ]
+    },
+    {
+      "stage": "07-threshold-active",
+      "matching_samples": 65,
+      "shift_red": [
+        255
+      ],
+      "examples": [
+        {
+          "sample_ns": 1373975333256750,
+          "frame": "f23e42cf00152338516938fc7650563b669e6be6d9725e182fac2e67e732d45d",
+          "upload": 1107,
+          "red": 255,
+          "source_preference_round": 23
+        }
+      ]
+    },
+    {
+      "stage": "09-dashboard-return",
+      "matching_samples": 60,
+      "shift_red": [
+        30
+      ],
+      "examples": [
+        {
+          "sample_ns": 1374024735425500,
+          "frame": "a97724ed94b15d9ea978028deefe9a27aa4f156f9035a4ba2bf302f7e038d6a5",
+          "upload": 1424,
+          "red": 30,
+          "source_preference_round": 39
+        }
+      ]
+    },
+    {
+      "stage": "12-restored-light-off",
+      "matching_samples": 60,
+      "shift_red": [
+        0
+      ],
+      "examples": [
+        {
+          "sample_ns": 1374205999678208,
+          "frame": "2fa99a46c626580768eed209a44d09673650719951c3855a2b41ec1e4d4bac14",
+          "upload": 1585,
+          "red": 0,
+          "source_preference_round": 57
+        }
+      ]
+    },
+    {
+      "stage": "13-restored-threshold-above",
+      "matching_samples": 59,
+      "shift_red": [
+        30
+      ],
+      "examples": [
+        {
+          "sample_ns": 1374214320070416,
+          "frame": "a97724ed94b15d9ea978028deefe9a27aa4f156f9035a4ba2bf302f7e038d6a5",
+          "upload": 1675,
+          "red": 30,
+          "source_preference_round": 60
+        }
+      ]
+    },
+    {
+      "stage": "14-restored-rpm-page",
+      "matching_samples": 64,
+      "shift_red": [
+        30
+      ],
+      "examples": [
+        {
+          "sample_ns": 1374227584479291,
+          "frame": "a97724ed94b15d9ea978028deefe9a27aa4f156f9035a4ba2bf302f7e038d6a5",
+          "upload": 1837,
+          "red": 30,
+          "source_preference_round": 65
+        }
+      ]
+    },
+    {
+      "stage": "15-restored-flashing",
+      "matching_samples": 124,
+      "shift_red": [
+        30,
+        255
+      ],
+      "examples": [
+        {
+          "sample_ns": 1374238150654083,
+          "frame": "a97724ed94b15d9ea978028deefe9a27aa4f156f9035a4ba2bf302f7e038d6a5",
+          "upload": 2023,
+          "red": 30,
+          "source_preference_round": 68
+        },
+        {
+          "sample_ns": 1374238263070791,
+          "frame": "f23e42cf00152338516938fc7650563b669e6be6d9725e182fac2e67e732d45d",
+          "upload": 2029,
+          "red": 255,
+          "source_preference_round": 68
+        }
+      ]
+    }
+  ],
+  "complete_display_cleanup_changed_pixels": {
+    "08-dashboard-off-hud": 0,
+    "08-dashboard-off-cluster": 0,
+    "10-saved-before-restart-hud": 0,
+    "10-saved-before-restart-cluster": 0,
+    "11-restored-off-hud": 0,
+    "11-restored-off-cluster": 0,
+    "16-final-withdrawal-hud": 0,
+    "16-final-withdrawal-cluster": 0
+  },
+  "hmi_application_restart": true,
+  "hud_supervisor_restart": true,
+  "full_head_unit_reboot": false,
+  "restored_preferences": {
+    "dashboard": "off",
+    "shift_light": "off",
+    "shift_mode": "flash",
+    "rpm": 6700
+  },
+  "receiver_inputs_unchanged": true,
+  "transactions": 2967,
+  "uploads": 486,
+  "boundaries": "Native instrumented menu callbacks; observed saved bytes mirrored to real host supervisor/worker; simulated 6500 RPM/gear6/14.503774 PSI; factory lease fixture; unchanged paired008 renderer. Two application environments, no physical head-unit reboot.",
+  "evidence_sha256": "e1e9da086f059f42629310033274f55ba8f5ba137516697f5bae7759296661e8",
+  "observer_rounds": 80,
+  "observer_rejected_interleaved_rounds": 3
+}

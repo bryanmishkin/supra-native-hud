@@ -1,6 +1,6 @@
 # V2.2 native head-unit settings — offline preparation
 
-**Current native follow-up:** [actual controls and saved preferences](V2-2-NATIVE-MENU-CONTROLS-2026-12-07.md) now render and pass controller actions plus an HMI-process restart in the disclosed emulator. The V2.2 candidate now targets the factory HUD settings page (state583, after focus699), but that entry has not passed: the emulator cannot resolve the Displays582 parent. Physical entry, full reboot persistence and permissions remain open. No installation. The earlier bounded fixture results below are historical and distinct.
+**Current follow-up:** the owner selected the working Media/Radio entry. The [native rotary slider](V2-2-NATIVE-RPM-SLIDER-2026-12-07.md) supersedes repeated100-RPM buttons and passes save-on-turn/Back/application restart. See the [installation review](V2-2-INSTALL-REVIEW-2026-12-07.md) for the exact package and remaining physical checks. The target583 placement, earlier binary hash and fixture-only limits below describe historical work; they are not the current candidate.
 
 The separate plugin implements Performance dashboard On/Off, Enable shift light, Flash shift light, and an adjustable shift-light RPM. The normal V2.2 supervisor/worker consume these same saved preferences. Installed repaired V2.1 and the car have not changed.
 
