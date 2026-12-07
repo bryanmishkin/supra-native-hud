@@ -1,5 +1,7 @@
 # V2.2 native head-unit settings — offline preparation
 
+**Native integration follow-up:** [actual HMI emulation](V2-2-NATIVE-HMI-EMULATION-2026-12-07.md) now establishes package discovery, XML component construction and native focus delivery in a representative isolated configuration. The empty image ZIP was rejected by the real loader, fixed and accepted in a fresh run. Graphics are incomplete; readable menus, full native actions and persistence have not passed. The earlier fixture results below remain distinct. No installation.
+
 The separate plugin implements Performance dashboard On/Off, Enable shift light, Flash shift light, and an adjustable shift-light RPM. The normal V2.2 supervisor/worker consume these same saved preferences. Installed repaired V2.1 and the car have not changed.
 
 ## Actual reference implementation
@@ -30,7 +32,7 @@ The target plugin hash is `37095df99f1e5dc6b283b12ac78c6c7556aa8d3a4bd0569308418
 - Constructor/object initialization, allocator, BasicString utilities, missing-file/errno, text formatting and model delivery are disclosed fixture boundaries. Successful preference writes are host-tested, not claimed as QNX filesystem execution.
 - Worker tests change threshold and light enable state while running, verify the selected setting against actual uploaded shift pixels, cover both steady/flash, first-ON onset and cleanup. The stock paired receiver separately validates displayed complete frames; see the upgrade report.
 
-**Not demonstrated:** whole HmiMain3D plugin discovery/dlopen, XML registration, entry focus IDs32754/2270 on this installed head unit, visible settings page, physical knob callbacks, or target permissions allowing both HMI and HUD to share the saved files. The receiver emulator does not host the head-unit menu loader. A callback fixture is not a screenshot of a loaded native menu.
+**Still not demonstrated:** entry focus IDs32754/2270 on this installed head unit, readable complete settings pages, native knob/action operation, persistence through the native UI, or target permissions allowing both HMI and HUD to share the saved files. Whole HmiMain3D plugin discovery and XML construction have since been observed in the disclosed emulator; see the follow-up above. The receiver emulator does not host the head-unit menu loader. A callback fixture is not a screenshot of a loaded native menu.
 
 ## Remaining menu trial requirements
 

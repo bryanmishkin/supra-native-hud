@@ -1,5 +1,5 @@
 """Package the audited settings prototype offline. Does not install a plugin."""
-import argparse,hashlib,json,shutil,zipfile
+import argparse,hashlib,json,shutil,zipfile,struct,zlib
 from pathlib import Path
 from xml.etree import ElementTree as ET
 p=argparse.ArgumentParser(description=__doc__)
@@ -18,6 +18,14 @@ for f in source.iterdir():shutil.copyfile(f,a.output/f.name)
 shutil.copyfile(a.binary,a.output/'libSupraV22Settings.so');shutil.copyfile(a.audit,a.output/'abi-audit.json')
 with zipfile.ZipFile(a.output/'SupraV22Settings_ALL_Texts.zip','w',zipfile.ZIP_DEFLATED) as z:
  for language in ('en-US','en-UK'):z.writestr(language+'.txt','100000=English\n1=Performance HUD\n2=Flash shift light\n3=Performance dashboard\n4=Shift light RPM\n5=Decrease by 100 RPM\n6=Increase by 100 RPM\n7=Enable shift light\n')
-with zipfile.ZipFile(a.output/'SupraV22Settings_ALL_Images.zip','w'):pass
+# The actual native loader rejects an empty ZIP (EOCD only) as a broken image
+# database. Keep one valid transparent resource; the text-only UI does not
+# reference it. This preserves the declared ImageDBFile contract without
+# inventing a visible icon or substituting host-rendered menu pixels.
+def png_chunk(kind,data):
+ return struct.pack('>I',len(data))+kind+data+struct.pack('>I',zlib.crc32(kind+data)&0xffffffff)
+transparent_png=b'\x89PNG\r\n\x1a\n'+png_chunk(b'IHDR',struct.pack('>IIBBBBB',1,1,8,6,0,0,0))+png_chunk(b'IDAT',zlib.compress(b'\0\0\0\0\0'))+png_chunk(b'IEND',b'')
+with zipfile.ZipFile(a.output/'SupraV22Settings_ALL_Images.zip','w',zipfile.ZIP_DEFLATED) as z:
+ z.writestr(zipfile.ZipInfo('1.png',(1980,1,1,0,0,0)),transparent_png)
 data=dict(schema=1,prototype=True,native_hmi_loaded=False,controller_focus_verified_on_car=False,installed=False,settings_bridge='/var/opt/supra-hud/v1/shift-mode',dashboard_bridge='/var/opt/supra-hud/v1/dashboard-mode',shift_enabled_bridge='/var/opt/supra-hud/v1/shift-light-enabled',shift_rpm_bridge='/var/opt/supra-hud/v1/shift-rpm',shift_rpm=dict(default=6500,minimum=1000,maximum=7000,step=100),worker_opt_in='SUPRA_V2_SHIFT_MODE_FILE',firmware_changed=False,v1_changed=False,unverified=['HMI plugin/XML admission','Native focus and action callbacks','Physical knob behavior','Entry focus-ID availability'],deployment='No installation script. This package is not a passed native-HMI load test.',sha256={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in a.output.iterdir()})
 (a.output/'prototype.json').write_text(json.dumps(data,indent=2));print(json.dumps(data))
