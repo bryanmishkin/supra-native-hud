@@ -1,8 +1,16 @@
-# First action next session: preserve the morning ride logs
+# First action next session: preserve Saturday’s four-drive logs
 
 ## Owner observation — not yet corroborated by logs
 
 Reported 5 December 2026, America/Chicago: ride in the **9 a.m. hour**, approximately **15 minutes each way**. The boost reading was unavailable throughout the ride. Our **performance row** occasionally disappeared and returned; the owner confirmed that factory speed remained visible. Exact departure/return times, frequency and durations of the disappearances are not known. Do not assume this was loss of physical engine boost, a factory display reset, a normal handoff, or a confirmed worker crash.
+
+**Owner update, 7 December:** Saturday5 December included **four drives**, including a later round trip to a friend's house. The owner says all four contain error data. Preserve the complete surviving records across all four; the earlier9 a.m./15-minute observations describe only the first round trip. The later departure/return times and individual symptoms remain unconfirmed. Do not assign the first trip's duration to the later trips or assume four separate trip-log files exist.
+
+## Before the owner starts the car
+
+Connect ENET and try the established read-only connection with the **engine off**, after the head unit wakes normally. Do not request an engine start, manual iDrive restart or another drive before the first copies. If normal wake does not provide access, establish what is actually missing before requesting a power-state change. A natural wake may already create new runtime records; record it and retrieve promptly. This does not guarantee Saturday's volatile RAM files survived the intervening sleep.
+
+The current MOST startup draft is **rejected**, not ready to run: see [7 December native qualification](V3-MOST-STARTUP-QUALIFICATION-2026-12-07.md). No startup experiment or configuration change is part of this log pull. Keep the gear check separate and after evidence preservation; do not report MOST completion if deferred.
 
 Expected installation is repaired V2.1: resident `c7f671c4…`, worker `7001ed54…`, exact manifest `2d9812d9…`. The owner called it V2; verify the installed identities at collection rather than assuming the label. No new car connection or log collection occurred during this preparation. Installed software is unchanged.
 
@@ -13,6 +21,12 @@ Use the established parked connection and a **new timestamped Mac evidence direc
 This is a read-only incident collection, not a successful-health acceptance gate. A stopped, unavailable or quarantined worker is evidence to retain; it must not prevent collection of the remaining known files. Record missing/unreadable files individually. Never clear fault/disable/arming markers, truncate logs, consume a token or call an application control socket. Do not open `/dev/starter/watchdog` or `/dev/starter/processproblems`.
 
 The existing `tools/v2_upgrade.py` **collect** phase with the corrected private kit verifies the 15 candidate identities and copies its known worker/pressure journals without requiring a healthy worker. Its existing coverage is insufficient alone for flicker analysis: supplement it with the explicit supervisor, fault, gate and factory records below. Other phases such as observe, freeze, arm and commit are not collection operations and must not be used here. If identity verification fails, preserve the mismatch and continue only separately logged reads of these already-known regular evidence files; no write or identity bypass is authorized.
+
+### All four drives: preserve before selecting a time window
+
+Copy **complete surviving files**, including current/previous journals and every retained fault slot. Do not use tail-only output, select only recent errors, filter to9 a.m., or deduplicate before preserving originals. Retain records outside Saturday too: they identify rotation, boots, worker generations and earlier faults. Save a read-only directory inventory/metadata of the two known HUD evidence directories alongside the copies. If it identifies additional regular log generations or temporary journal/status files, preserve those separately after confirming their type and relevance; never follow a symlink or open a socket/device as a log. Do not clear or rename anything on the head unit.
+
+Existing collection helpers are supplemental, not a claim to have copied every file. Record missing, unreadable, changed and truncated files explicitly. Report the coverage of each of the four drives only after examining original timestamps/generations; a successful copy alone cannot establish four-drive coverage.
 
 ### Copy order and exact known paths
 
@@ -37,7 +51,7 @@ Source verification: `src/boost_diagnostics.hpp`, `src/async_boost.inc`, `src/pr
 - Persistent fault retention is `fault-first.json` plus four rotating recent slots; records can predate the ride, and subsequent events can replace recent slots. First-fault existence is not proof of a new fault this morning. Preserve raw records even if parsing fails. Current counters and last-gate/last-resident files are snapshots, not complete histories.
 - The existing resident `startup.pcap` is a bounded capture on **vlan73**, not veom0 and not the requested MOST startup recording. It may stop retaining packets well before the ride. Its name is not evidence that it covers the incident or the internal SocketIPC connection.
 
-If the car has already restarted or slept, still retrieve surviving persistent files and any remaining RAM files. Report actual oldest/newest events and missing windows; do not promise recovery of both 15-minute legs or treat absent records as absence of the fault.
+If the car has already restarted or slept, still retrieve surviving persistent files and any remaining RAM files. Report actual oldest/newest events and missing windows; do not promise recovery of all four drives or treat absent records as absence of the fault.
 
 ## Offline analysis after retrieval
 
@@ -52,4 +66,4 @@ Save the read-only bundle and hashes **privately to Drive before any later resta
 
 ## Remaining session order
 
-**0. Preserve and review these incident logs. 1. Qualified MOST startup capture, if its existing readiness/boot/storage gates are satisfied. 2. Separate DME manual-gear diagnostic.** The [existing MOST and gear plan](NEXT-CAR-MOST-AND-GEAR-2026-12-04.md) remains in force. Do not let the planned MOST restart destroy retrievable ride evidence, and do not label either diagnostic result as full-area HUD activation.
+**0. Preserve and review all surviving evidence for Saturday’s four drives. 1. MOST startup capture only after a different arrangement passes qualification; the current draft is rejected. 2. Separate DME manual-gear diagnostic.** The [existing MOST and gear plan](NEXT-CAR-MOST-AND-GEAR-2026-12-04.md) remains in force. Do not let the planned MOST restart destroy retrievable ride evidence, and do not label either diagnostic result as full-area HUD activation.
