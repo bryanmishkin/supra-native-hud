@@ -5,12 +5,18 @@
 #include "boost_input.hpp"
 #include "background_traffic.hpp"
 #include "boost_diagnostics.hpp"
+#ifdef SUPRA_V22
+#include "trip_journal.hpp"
+#endif
 #ifdef SUPRA_FACTORY_RPM
 #include "factory_rpm.hpp"
 #endif
 #include <pcap.h>
 #include <pthread.h>
 #include "v2_shift_preference.hpp"
+#ifdef SUPRA_V22
+#include "shift_rpm_preference.hpp"
+#endif
 #include <sys/socket.h>
 #include <sys/select.h>
 #include <sys/un.h>
@@ -164,11 +170,26 @@ static double rpmSample(const char* local,const char* gateway,uint64_t& stamp,Mo
 }
 #include "pressure_reader.inc"
 #include "async_boost.inc"
-static Bytes frame(double rpm,uint64_t stamp,bool v2=false,const BoostCandidate* boost=0,FILE* log=0,bool wide=false,bool sport=false){Config c;c.maxRpm=7000;c.shiftRpm=6500;c.thresholdsValidated=true;c.boostValidated=boost!=0;Input in;in.connected=in.ownershipConfirmed=in.overlayStateKnown=true;in.rpm.valid=true;in.rpm.value=rpm;in.rpm.at=stamp;if(boost)boost->apply(in);HudCore core(c);Update u=core.update(in,now());if(u.action!=Present)fail("invalid/stale RPM");if(v2&&log){fprintf(log,"{\"v2_frame\":true,\"boost_visible\":%s,\"boost_psi\":",u.frame.boostVisible?"true":"false");if(u.frame.boostVisible)fprintf(log,"%.6f",u.frame.boostPsi);else fputs("null",log);fprintf(log,",\"monotonic_ms\":%llu,\"absolute_valid\":%s,\"ambient_valid\":%s,\"absolute_ms\":%llu,\"ambient_ms\":%llu}\n",(unsigned long long)now(),boost&&boost->absolute.valid?"true":"false",boost&&boost->ambient.valid?"true":"false",(unsigned long long)(boost?boost->absolute.at:0),(unsigned long long)(boost?boost->ambient.at:0));fflush(log);}V2WideOptions options;options.nowMs=now();const char* mode=getenv("SUPRA_V2_SHIFT_MODE");if(mode&&!strcmp(mode,"flash"))options.shiftMode=V2WideOptions::Flash;if(wide){bool selected=false;if(readShiftPreference(getenv("SUPRA_V2_SHIFT_MODE_FILE"),selected))options.shiftMode=selected?V2WideOptions::Flash:V2WideOptions::Steady;}
+static Bytes frame(double rpm,uint64_t stamp,bool v2=false,const BoostCandidate* boost=0,FILE* log=0,bool wide=false,bool sport=false){Config c;c.maxRpm=7000;c.shiftRpm=6500;
+#ifdef SUPRA_V22
+static ShiftRpmPreference shiftRpm;if(wide)c.shiftRpm=shiftRpm.refresh(getenv("SUPRA_V22_SHIFT_RPM_FILE"));
+const char* enablePath=getenv("SUPRA_V22_SHIFT_ENABLED_FILE");bool shiftEnabled=!wide||!enablePath||dashboardPreference(enablePath)==1;
+#endif
+c.thresholdsValidated=true;c.boostValidated=boost!=0;Input in;in.connected=in.ownershipConfirmed=in.overlayStateKnown=true;in.rpm.valid=true;in.rpm.value=rpm;in.rpm.at=stamp;if(boost)boost->apply(in);HudCore core(c);Update u=core.update(in,now());if(u.action!=Present)fail("invalid/stale RPM");if(v2&&log){
+#ifdef SUPRA_V22
+fprintf(log,"{\"shift_setting\":true,\"observed_rpm\":%.0f,\"threshold_rpm\":%.0f,\"active\":%s,\"enabled\":%s,\"monotonic_ms\":%llu}\n",rpm,c.shiftRpm,u.frame.shiftLights>=5?"true":"false",shiftEnabled?"true":"false",(unsigned long long)now());
+#endif
+fprintf(log,"{\"v2_frame\":true,\"boost_visible\":%s,\"boost_psi\":",u.frame.boostVisible?"true":"false");if(u.frame.boostVisible)fprintf(log,"%.6f",u.frame.boostPsi);else fputs("null",log);fprintf(log,",\"monotonic_ms\":%llu,\"absolute_valid\":%s,\"ambient_valid\":%s,\"absolute_ms\":%llu,\"ambient_ms\":%llu}\n",(unsigned long long)now(),boost&&boost->absolute.valid?"true":"false",boost&&boost->ambient.valid?"true":"false",(unsigned long long)(boost?boost->absolute.at:0),(unsigned long long)(boost?boost->ambient.at:0));fflush(log);}V2WideOptions options;options.nowMs=now();const char* mode=getenv("SUPRA_V2_SHIFT_MODE");if(mode&&!strcmp(mode,"flash"))options.shiftMode=V2WideOptions::Flash;if(wide){bool selected=false;if(readShiftPreference(getenv("SUPRA_V2_SHIFT_MODE_FILE"),selected))options.shiftMode=selected?V2WideOptions::Flash:V2WideOptions::Steady;}
 #ifdef SUPRA_FACTORY_RPM
 if(sport){const Sample rawGear=latestFactoryGear();options.gearValidated=false;options.gear=factoryGearDisplay(rawGear);if(log)fprintf(log,"{\"factory_gear\":true,\"raw\":%.0f,\"raw_valid\":%s,\"mapping_validated\":false,\"mapped\":%s,\"gear_sample_ms\":%llu}\n",rawGear.value,rawGear.valid?"true":"false",options.gear.valid?"true":"false",(unsigned long long)rawGear.at);const FactorySportReadings r=latestFactorySport();options.performanceValidated=true;options.horsepower.valid=r.powerValid&&r.powerUnit==2;options.horsepower.value=r.power;options.horsepower.at=r.at;options.torqueLbFt.valid=r.torqueValid&&r.torqueUnit==2;options.torqueLbFt.value=r.torque;options.torqueLbFt.at=r.at;if(log){fprintf(log,"{\"factory_sport\":true,\"power_valid\":%s,\"torque_valid\":%s,\"power\":%.3f,\"torque\":%.3f}\n",options.horsepower.valid?"true":"false",options.torqueLbFt.valid?"true":"false",r.power,r.torque);fflush(log);}}
 #else
 (void)sport;
+#endif
+#ifdef SUPRA_V22
+if(wide&&boost){options.gearValidated=true;options.gear=verifiedManualGearDisplay(boost->gear,options.nowMs);if(log)fprintf(log,"{\"manual_gear\":true,\"raw\":%u,\"valid\":%s,\"gear\":%.0f,\"gear_sample_ms\":%llu}\n",boost->gear.raw,options.gear.valid?"true":"false",options.gear.value,(unsigned long long)boost->gear.at);}
+#endif
+#ifdef SUPRA_V22
+options.shiftEnabled=shiftEnabled;
 #endif
 static V2ShiftPhase shiftPhase;if(wide)shiftPhase.apply(u.frame,options);
 return encodeRle(wide?tachBitmapV2Wide(u.frame,options):(v2?tachBitmapV2(u.frame):tachBitmapSport(u.frame)),true);}

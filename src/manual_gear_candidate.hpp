@@ -3,8 +3,9 @@
 #include "hud_core.hpp"
 #include <stddef.h>
 namespace supra {
-// Offline candidate only; not included by the installed worker. DME8xx SGBD
-// names DID5940 as GbxPos_numLvrPos. Exact Supra support remains unmeasured.
+// DME8xx GbxPos_numLvrPos. Reference-car N/R/1-6 verified 7 December 2026.
+// Installed V2.1 remains unchanged. Additional neutral/gate states are not
+// vehicle-validated; the release-specific function below rejects those.
 // This is a lever-position bit field, not Vehicle05/228 or an RPM estimate.
 enum LeverState { LeverUnknown, LeverNeutral, LeverEngaged, LeverSynchronizing,
                   LeverUnlearned };
@@ -36,6 +37,12 @@ inline Sample manualGearDisplay(const ManualLever& s,uint64_t now,
         out.value=s.gear;out.valid=true;
     }
     return out;
+}
+inline Sample verifiedManualGearDisplay(const ManualLever& s,uint64_t now) {
+    const unsigned r=s.raw;
+    const bool verified=r==0x0c||r==0xc0||r==0x81||r==0x82||r==0x84||
+                        r==0x88||r==0x90||r==0xa0;
+    return manualGearDisplay(s,now,verified);
 }
 }
 #endif

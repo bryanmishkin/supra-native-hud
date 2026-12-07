@@ -25,6 +25,7 @@ for failure in (False,True):
   root=Path(tmp)/'release';state=Path(tmp)/'state';root.mkdir(mode=0o700)
   shutil.copy(worker,root/'supra-standalone-parked-qnx');shutil.copy(profile,root/'supra-profile.bin');(root/'shift-mode').write_text('flash\n')
   server=V2Servers('positive',Path(tmp)/'trigger');server.expected_pixels=230*36;server.start()
+  if os.environ.get('SUPRA_TEST_DASHBOARD')=='1':(root/'dashboard-mode').write_text('off\n')
   proc=subprocess.Popen([str(resident.resolve()),str(root),str(state),'test-only'],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
   seq=0
   def command(header,payload=b''):
@@ -44,13 +45,29 @@ for failure in (False,True):
   try:
    wait(lambda:(state/'ready').exists());time.sleep(.25);assert not server.uploads
    state_event(0,True);time.sleep(.25);assert not server.uploads
-   state_event(1,True);wait(lambda:server.uploads>=3)
+   state_event(1,True)
+   if os.environ.get('SUPRA_TEST_DASHBOARD')=='1':
+    time.sleep(.4);assert not server.uploads and not json.loads((state/'acceptance.json').read_text())['worker_running']
+    temp=root/'dashboard-new';temp.write_text('on\n');temp.replace(root/'dashboard-mode')
+    results.append({'case':'saved off on new supervisor startup','no_worker_or_uploads':True})
+   wait(lambda:server.uploads>=3)
    if failure:
     server.mode='lost-remove-ack';stdout,stderr=proc.communicate(timeout=8)
     assert proc.returncode==2 and (root/'disabled').exists(),(stdout,stderr)
     result=json.loads((root/'fault-first.json').read_text());assert not json.loads(result['worker.result'])['cleanup_verified']
     results.append({'case':'uncertain cleanup','quarantined':True})
    else:
+    if os.environ.get('SUPRA_TEST_DASHBOARD')=='1':
+     def setting(value):
+      temp=root/'dashboard-mode.test-new';temp.write_text(value+'\n');temp.replace(root/'dashboard-mode')
+     starts=int((state/'worker.starts').read_text());setting('off')
+     wait(lambda:not server.resources and not json.loads((state/'acceptance.json').read_text())['worker_running'])
+     before=server.uploads;time.sleep(.3);assert server.uploads==before and not (root/'disabled').exists()
+     state_event(0,False);setting('on');time.sleep(.4);assert server.uploads==before
+     state_event(0,True);wait(lambda:server.uploads>before and int((state/'worker.starts').read_text())>starts)
+     setting('invalid');wait(lambda:not server.resources and not json.loads((state/'acceptance.json').read_text())['worker_running']);assert not (root/'disabled').exists()
+     setting('on');wait(lambda:bool(server.resources));assert not (root/'disabled').exists()
+     results.append({'case':'dashboard off/on/invalid preference','clean_withdrawal':True,'factory_priority_preserved':True,'invalid_suppresses_drawing':True,'automatic_return':True})
     for cycle in range(cycles):
      role=1 if cycle%2==0 else 0
      starts=int((state/'worker.starts').read_text());state_event(role,False);before=server.uploads;time.sleep(.35);assert server.uploads==before
@@ -105,4 +122,10 @@ for failure in (False,True):
   finally:
    if proc.poll() is None:proc.terminate();proc.wait(timeout=6)
    server.close()
+   if os.environ.get('SUPRA_TEST_SAVE_LOGS'):
+    saved=Path(os.environ['SUPRA_TEST_SAVE_LOGS'])/('uncertain' if failure else 'normal');saved.mkdir(parents=True,exist_ok=False)
+    for parent in (root,state):
+     for f in parent.rglob('*'):
+      if f.is_file():
+       target=saved/parent.name/f.relative_to(parent);target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(f,target)
 out.write_text(json.dumps(results,indent=2));print(json.dumps(results))

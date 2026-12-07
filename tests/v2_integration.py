@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Loopback-only V2 worker/pressure integration; never connects to a vehicle."""
-import json,struct,subprocess,sys,tempfile,time,socket
+import json,struct,subprocess,sys,tempfile,time,socket,os
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
 from run_v1_validation import worker_result
@@ -13,6 +13,8 @@ class V2Servers(Servers):
   assert kind==1 and q[:2]==b'\xf4\x12'
   if q[2:]==b'\x01\x0c':
    self.rpms+=1;c.sendall(bytes.fromhex('00000006000112f4410c0a28'));return
+  if q[2:]==b'\x22\x59\x40' and os.environ.get('SUPRA_TEST_MANUAL_GEAR')=='1':
+   c.sendall(bytes.fromhex('00000006000112f462594081'));return
   assert q[2:] in (b'\x22\x42\x05',b'\x22\x42\x01');self.pressures+=1
   if self.boost_mode=='timeout' or (self.boost_mode=='recover' and self.pressures<=3):time.sleep(.12);return
   if self.boost_mode=='slow-pair':time.sleep(.035)

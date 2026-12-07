@@ -6,6 +6,9 @@
 #include "factory_stream.hpp"
 #include "worker_outcome.hpp"
 #include "fault_record.hpp"
+#ifdef SUPRA_V22
+#include "dashboard_preference.hpp"
+#endif
 #include <sys/wait.h>
 #include <vector>
 static int unixConnect(const std::string& path){
@@ -28,8 +31,17 @@ static bool privateDir(const std::string& p){struct stat s;return !lstat(p.c_str
 static void saveText(const std::string& path,const std::string& body){std::string temp=path+".new";int fd=open(temp.c_str(),O_WRONLY|O_CREAT|O_TRUNC,0600);if(fd<0)fail("state write");bool ok=write(fd,body.data(),body.size())==(ssize_t)body.size();close(fd);if(!ok||rename(temp.c_str(),path.c_str()))fail("state replace");}
 struct Resident {
  FactoryLease lease;FactoryStream stream;pcap_t* cap;FILE* bootTrace;unsigned traceBytes;int server;pid_t child;std::string root,state,socketPath,lastEvidenceKey;bool quit,cleanAck,admitted,cleanupProven;unsigned starts,cleanStops,lastGeneration,ioRetries,busyRetries;uint64_t started,lastStatus,bootTime,lastFactory,retryAfter,lastEvidence;unsigned evidenceSlot;int lastWaitStatus;
- Resident(const char* r,const char* s):stream(lease),cap(0),bootTrace(0),traceBytes(0),server(-1),child(0),root(r),state(s),quit(false),cleanAck(false),admitted(false),cleanupProven(true),starts(0),cleanStops(0),lastGeneration(0),ioRetries(0),busyRetries(0),started(0),lastStatus(0),bootTime(now()),lastFactory(now()),retryAfter(0),lastEvidence(0),evidenceSlot(0),lastWaitStatus(-1){}
+ Resident(const char* r,const char* s):stream(lease),cap(0),bootTrace(0),traceBytes(0),server(-1),child(0),root(r),state(s),quit(false),cleanAck(false),admitted(false),cleanupProven(true),starts(0),cleanStops(0),lastGeneration(0),ioRetries(0),busyRetries(0),started(0),lastStatus(0),bootTime(now()),lastFactory(now()),retryAfter(0),lastEvidence(0),evidenceSlot(0),lastWaitStatus(-1)
+#ifdef SUPRA_V22
+ ,dashboardState(1),lastPreferenceCheck(0)
+#endif
+ {}
  ~Resident(){if(bootTrace)fclose(bootTrace);if(cap)pcap_close(cap);if(server>=0)close(server);if(!socketPath.empty())unlink(socketPath.c_str());}
+#ifdef SUPRA_V22
+ TripJournal trip;int dashboardState;uint64_t lastPreferenceCheck;
+ void refreshDashboard(){if(lastPreferenceCheck&&now()-lastPreferenceCheck<100)return;lastPreferenceCheck=now();int selected=dashboardPreference((root+"/dashboard-mode").c_str());if(selected!=dashboardState){dashboardState=selected;trip.event("\"dashboard_preference\":"+boostSigned(selected),now());saveText(state+"/dashboard-mode",selected==1?"on\n":selected==0?"off\n":"invalid\n");}}
+ void beginTrip(){dashboardState=1;lastPreferenceCheck=0;std::string base=TripJournal::begin(root,now());if(base.empty())fprintf(stderr,"V2.2 session allocation failed; retained diagnostic coverage unavailable\n");setenv("SUPRA_V22_TRIP_BASE",base.c_str(),1);trip=TripJournal();}
+#endif
  void capture(const char* iface){
  bootTrace=fopen((state+"/startup.pcap").c_str(),"wb");if(!bootTrace)fail("startup trace");
  const uint32_t header[]={0xa1b2c3d4,0x00040002,0,0,65535,1};if(fwrite(header,1,24,bootTrace)!=24)fail("startup trace header");
@@ -56,6 +68,9 @@ struct Resident {
   lastEvidence=stamp;lastEvidenceKey=key;
  }
  void reap(){if(!child)return;int status=0;pid_t got=waitpid(child,&status,WNOHANG);if(got<=0)return;child=0;std::ifstream f((state+"/worker.result").c_str());std::string text((std::istreambuf_iterator<char>(f)),std::istreambuf_iterator<char>());
+#ifdef SUPRA_V22
+  trip.event("\"worker_exit\":true,\"starts\":"+boostUnsigned(starts)+",\"wait_status\":"+boostSigned(status)+",\"result\":"+jsonString(text.substr(0,1024))+",\"stderr_tail\":"+jsonString(recordTail(state+"/worker.stderr",1024)),now());
+#endif
   lastWaitStatus=status;WorkerOutcome outcome=workerOutcome(text);
   bool exited=WIFEXITED(status)&&(WEXITSTATUS(status)==0||WEXITSTATUS(status)==2),clean=outcome.valid&&outcome.clean;
   cleanupProven=exited&&clean;
@@ -78,6 +93,9 @@ struct Resident {
   if(!ok){uint64_t deadline=now()+100;while(child&&now()<deadline){reap();if(child)usleep(1000);}ok=!child&&cleanupProven&&!lease.failed();}
   if(!ok)lease.fault("worker handoff not CLEAN");cleanAck=ok;if(ok)++cleanStops;return ok;}
  void spawn(){
+#ifdef SUPRA_V22
+  if(dashboardState!=1)return;
+#endif
   if(child||!lease.available()||quit||now()<retryAfter||now()-lastFactory<200)return;
 #ifndef SUPRA_TEST
   // Additional boot readiness delay; never grants ownership or assumes idle.
@@ -101,6 +119,10 @@ struct Resident {
 #ifdef SUPRA_V2_RESIDENT
    const char* workerMode="--continuous-v2-wide-combined";
    setenv("SUPRA_V2_SHIFT_MODE_FILE",(root+"/shift-mode").c_str(),1);
+#ifdef SUPRA_V22
+   setenv("SUPRA_V22_SHIFT_RPM_FILE",(root+"/shift-rpm").c_str(),1);
+   setenv("SUPRA_V22_SHIFT_ENABLED_FILE",(root+"/shift-light-enabled").c_str(),1);
+#endif
    setenv("SUPRA_V2_BOOST_ERRORS",(root+"/boost-errors.jsonl").c_str(),1);
 #else
    const char* workerMode="--continuous-parked-guidance-stopped";
@@ -119,7 +141,11 @@ struct Resident {
    bool ok=h[4]=='R'?lease.outgoing(packet):lease.reply(packet);replyText(fd,ok?"OK\n":"ERROR\n");close(fd);return;
   }
 #endif
-  if(!memcmp(h,"ACQUIRE1",8)){unsigned char own[6];if(!readAll(fd,own,6)){close(fd);return;}unsigned ip=(unsigned(own[0])<<24)|(unsigned(own[1])<<16)|(unsigned(own[2])<<8)|own[3];unsigned port=unsigned(own[4])*256+own[5];if(!port){close(fd);return;}stream.registerOwn(ip,port);pump();bool grant=child&&lease.available()&&!quit&&!cleanAck;if(grant)admitted=true;replyText(fd,grant?"GO\n":"WAIT\n");close(fd);return;}
+  if(!memcmp(h,"ACQUIRE1",8)){unsigned char own[6];if(!readAll(fd,own,6)){close(fd);return;}unsigned ip=(unsigned(own[0])<<24)|(unsigned(own[1])<<16)|(unsigned(own[2])<<8)|own[3];unsigned port=unsigned(own[4])*256+own[5];if(!port){close(fd);return;}stream.registerOwn(ip,port);pump();bool grant=child&&lease.available()&&!quit&&!cleanAck;
+#ifdef SUPRA_V22
+refreshDashboard();grant=grant&&dashboardState==1;
+#endif
+if(grant)admitted=true;replyText(fd,grant?"GO\n":"WAIT\n");close(fd);return;}
   if(!memcmp(h,"STOPAPP1",8)){quit=true;replyText(fd,stop()?"CLEAN\n":"UNCERTAIN\n");close(fd);return;}
   if(memcmp(h,"PRE1",4)||h[4]>1||h[5]||h[6]||h[7]){lease.fault("broker event header");stop();close(fd);return;}
   unsigned char size[4];if(!readAll(fd,size,4)){lease.fault("broker event length");stop();close(fd);return;}unsigned n=(unsigned(size[0])<<24)|(unsigned(size[1])<<16)|(unsigned(size[2])<<8)|size[3];
@@ -133,7 +159,12 @@ struct Resident {
  }
  void loop(){
   while(!stopped&&!quit){heartbeat();pump();acceptOne();reap();status();if(lastGeneration!=lease.generation()){lastGeneration=lease.generation();lastFactory=now();}if(!access((root+"/disabled").c_str(),F_OK))quit=true;
-   if(lease.failed()){stop();quit=true;}else spawn();
+   if(lease.failed()){stop();quit=true;}
+#ifdef SUPRA_V22
+   else {refreshDashboard();if(dashboardState!=1)stop();else spawn();}
+#else
+   else spawn();
+#endif
    // Startup deadline applies only before admission. An admitted worker may
    // unlink its socket during clean RPM-failure teardown before waitpid sees exit.
    // Reap/result verification, not the startup watchdog, governs that interval.
@@ -149,6 +180,9 @@ struct Resident {
   bool bootOnly=lease.failed()&&(lease.reason()=="clean I/O retry budget exhausted"||lease.reason()=="factory transport closed")&&!child&&cleanupProven;
   if(!lease.failedRequest.empty())saveText(state+"/failed-factory-request.bin",std::string((const char*)&lease.failedRequest[0],lease.failedRequest.size()));
   if(!lease.failedReply.empty())saveText(state+"/failed-factory-reply.bin",std::string((const char*)&lease.failedReply[0],lease.failedReply.size()));
+#ifdef SUPRA_V22
+  trip.event("\"resident_terminal\":true,\"fault\":"+jsonString(lease.reason())+",\"cleanup_proven\":"+(cleanupProven?"true":"false"),now());
+#endif
   if(lease.failed())evidence("resident_terminal",true);
   if(lease.failed()&&!bootOnly&&!durableRecord(root+"/disabled",lease.reason()+"\n"))fail("persistent disable write");
   std::string terminal=lease.failed()?std::string(bootOnly?"BOOT_INHIBITED: ":"QUARANTINED: ")+lease.reason()+"\n":"STOPPED\n";
@@ -165,7 +199,11 @@ int main(int argc,char** argv){
  signal(SIGPIPE,SIG_IGN);signal(SIGINT,stop);signal(SIGTERM,stop);umask(077);
  try{std::string root=argv[1],state=argv[2];if(!privateDir(root)||(!access((root+"/disabled").c_str(),F_OK)))fail("disabled/insecure release root");if(mkdir(state.c_str(),0700)&&errno!=EEXIST)fail("state directory");if(!privateDir(state))fail("insecure state directory");
   int lock=open((state+"/resident.lock").c_str(),O_WRONLY|O_CREAT|O_EXCL,0600);if(lock<0)fail("existing resident or unresolved state");close(lock);
-  Resident r(argv[1],argv[2]);r.capture(argv[3]);r.bindServer();r.heartbeat();saveText(state+"/ready","CAPTURE_READY\n");r.loop();return r.lease.failed()?2:0;
+  Resident r(argv[1],argv[2]);r.capture(argv[3]);r.bindServer();
+#ifdef SUPRA_V22
+  r.beginTrip();
+#endif
+  r.heartbeat();saveText(state+"/ready","CAPTURE_READY\n");r.loop();return r.lease.failed()?2:0;
  }catch(const std::exception& e){fprintf(stderr,"resident: %s\n",e.what());try{if(privateDir(argv[1]))saveText(std::string(argv[1])+"/last-resident.status",std::string("STARTUP_OR_RUNTIME_EXCEPTION: ")+e.what()+"\n");}catch(...){}return 2;}
 }
 

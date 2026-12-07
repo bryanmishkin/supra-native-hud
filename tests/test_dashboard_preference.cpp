@@ -1,0 +1,4 @@
+#include "dashboard_preference.hpp"
+#include <assert.h>
+#include <stdlib.h>
+int main(){char d[]="/tmp/v22-pref-XXXXXX";assert(mkdtemp(d));std::string p=std::string(d)+"/dashboard-mode";assert(supra::dashboardPreference(p.c_str())==1);assert(supra::writeDashboardPreference(p.c_str(),false));assert(supra::dashboardPreference(p.c_str())==0);assert(supra::writeDashboardPreference(p.c_str(),true));assert(supra::dashboardPreference(p.c_str())==1);unlink(p.c_str());assert(!symlink("/dev/null",p.c_str()));assert(supra::dashboardPreference(p.c_str())<0&&!supra::writeDashboardPreference(p.c_str(),true));unlink(p.c_str());int fd=open(p.c_str(),O_CREAT|O_EXCL|O_WRONLY,0600);assert(fd>=0&&write(fd,"bad\n",4)==4);close(fd);assert(supra::dashboardPreference(p.c_str())<0&&!supra::writeDashboardPreference(p.c_str(),true));unlink(p.c_str());rmdir(d);}

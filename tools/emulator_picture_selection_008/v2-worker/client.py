@@ -50,7 +50,10 @@ pressure=None
 if combined:
  sys.path.insert(0,str(root/'work/supra-native-hud/tests'))
  from v2_integration import V2Servers
- pressure=V2Servers('positive',out/'unused-pressure-trigger')
+ if os.environ.get('HUD_MANUAL_GEAR')=='1':
+  from v22_integration import V22Server
+  pressure=V22Server('gears',out)
+ else:pressure=V2Servers('positive',out/'unused-pressure-trigger')
  ps=socket.socket();ps.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1);ps.bind(('127.0.0.1',6801));ps.listen();ps.settimeout(.1);pressure.sockets.append(ps)
  pt=threading.Thread(target=pressure.serve,args=(ps,pressure.rpm),daemon=True);pt.start();pressure.threads.append(pt)
 temporary=tempfile.TemporaryDirectory(prefix='v2-worker-');short=Path(temporary.name)
@@ -79,17 +82,27 @@ for mode in ('steady','flash'):
   settings=short/(mode+'-shift-mode');settings.write_text(mode+'\n');env['SUPRA_V2_SHIFT_MODE_FILE']=str(settings)
   env['SUPRA_V2_SHIFT_MODE']='flash' if mode=='steady' else 'steady' # prove file takes precedence
   shutil.copyfile(settings,out/settings.name)
+ settings_changes=[];setting_stage=0
+ if os.environ.get('HUD_V22_SETTINGS')=='1':
+  rpm_setting=short/(mode+'-shift-rpm');enable_setting=short/(mode+'-shift-enabled')
+  rpm_setting.write_text('7000\n');enable_setting.write_text('on\n')
+  env['SUPRA_V22_SHIFT_RPM_FILE']=str(rpm_setting);env['SUPRA_V22_SHIFT_ENABLED_FILE']=str(enable_setting)
  if os.environ.get('HUD_EXPIRE_SPORT')=='1':env['SUPRA_TEST_SPORT_STALE']='1'
  else:env.pop('SUPRA_TEST_SPORT_STALE',None)
+ if pressure and os.environ.get('HUD_MANUAL_GEAR')=='1':pressure.begin=time.monotonic()
  proc=subprocess.Popen([str(exe),'--parked-v2-wide-combined-candidate' if combined else '--parked-v2-wide-sport-candidate' if sport else '--parked-v2-wide-guidance-stopped',str(profile),'127.0.0.1','127.0.0.1','127.0.0.1','test-only','5',str(short/(mode+'.jsonl'))],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
  try:
   start=time.monotonic();i=0
   while proc.poll() is None and time.monotonic()-start<12:
+   elapsed=time.monotonic()-start
+   if os.environ.get('HUD_V22_SETTINGS')=='1' and setting_stage<4 and elapsed>=setting_stage+1:
+    path,value=[(rpm_setting,'6500\n'),(enable_setting,'off\n'),(enable_setting,'on\n'),(rpm_setting,'6600\n')][setting_stage]
+    temp=short/'setting-new';temp.write_text(value);temp.replace(path);settings_changes.append(dict(seconds=elapsed,file=path.name,value=value));setting_stage+=1
    time.sleep(.1);snap(f'{mode}-{i:03d}');i+=1
   stdout,stderr=proc.communicate(timeout=3)
   (out/(mode+'-stdout.json')).write_text(stdout);(out/(mode+'-stderr.txt')).write_text(stderr)
   report=json.loads(stdout);assert proc.returncode==0 and report['cleanup_verified'],(report,stderr)
-  cases.append(dict(mode=mode,worker=report))
+  cases.append(dict(mode=mode,worker=report,settings_changes=settings_changes))
  finally:
   if proc.poll() is None:proc.terminate();proc.wait(timeout=5)
   th.join(5);listener.close()
@@ -100,7 +113,7 @@ for mode in ('steady','flash'):
    if pj.exists():shutil.copyfile(pj,out/pj.name)
  time.sleep(15);snap(mode+'-cleared')
 time.sleep(15);snap('cleared');remote.close()
-(out/'graphical-report.json').write_text(json.dumps(dict(transactions=transactions,cases=cases,cleanup_errors=errors,worker_sha256=hashlib.sha256(exe.read_bytes()).hexdigest(),sport=sport,combined=combined,settings_file_fixture=os.environ.get('HUD_SETTINGS_FILE_FIXTURE')=='1',pressure_requests=pressure.pressures if pressure else 0,expire_sport=os.environ.get('HUD_EXPIRE_SPORT')=='1',scope='Actual host-built C++ worker with synthetic telemetry fixtures and test monitor; sport fixtures enter the production property parser/readout aggregator. Byte-preserving external loopback relay into unchanged paired008. No vehicle or actual DSI acquisition.'),indent=2))
+(out/'graphical-report.json').write_text(json.dumps(dict(transactions=transactions,cases=cases,cleanup_errors=errors,worker_sha256=hashlib.sha256(exe.read_bytes()).hexdigest(),sport=sport,combined=combined,settings_file_fixture=os.environ.get('HUD_SETTINGS_FILE_FIXTURE')=='1',pressure_requests=getattr(pressure,'pressures',len(getattr(pressure,'order',[]))) if pressure else 0,manual_gear=os.environ.get('HUD_MANUAL_GEAR')=='1',v22_settings=os.environ.get('HUD_V22_SETTINGS')=='1',expire_sport=os.environ.get('HUD_EXPIRE_SPORT')=='1',scope='Actual host-built C++ worker with synthetic telemetry fixtures and test monitor; sport fixtures enter the production property parser/readout aggregator. Byte-preserving external loopback relay into unchanged paired008. No vehicle or actual DSI acquisition.'),indent=2))
 if pressure:
  pressure.close();assert not pressure.errors,pressure.errors
 temporary.cleanup()

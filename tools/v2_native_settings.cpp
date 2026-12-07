@@ -4,6 +4,10 @@
 // https://github.com/Sq00ky/Supra-iDrive6-Android-Auto
 // Separate prototype app. No firmware, V1, input interception or focus forcing.
 #include "v2_shift_preference.hpp"
+#ifdef SUPRA_V22_SETTINGS
+#include "dashboard_preference.hpp"
+#include "shift_rpm_preference.hpp"
+#endif
 #include <new>
 #include <stdint.h>
 #include <stdlib.h>
@@ -21,6 +25,9 @@ public:
  void addHandler(unsigned,const ActionDelegate&);
  void addHandler(unsigned,unsigned,const ActionDelegate&);
  void updateModel(unsigned,bool);
+#ifdef SUPRA_V22_SETTINGS
+ void updateModel(unsigned,const BasicString<char>&);
+#endif
  bool onInit();void onFinalize();
 };
 }
@@ -31,13 +38,64 @@ const char* preferencePath(){
 #ifdef SUPRA_TEST
  return getenv("SUPRA_TEST_SETTINGS_PATH");
 #else
+#ifdef SUPRA_V22_SETTINGS
+ return "/var/opt/supra-hud/v1/shift-mode";
+#else
  return supra::shiftPreferencePath();
 #endif
+#endif
 }
+#ifdef SUPRA_V22_SETTINGS
+bool dashboard=true,rpmFocused=false,lightEnabled=true;unsigned threshold=supra::ShiftRpmDefault;
+const char* enablePath(){
+#ifdef SUPRA_TEST
+ return getenv("SUPRA_TEST_SHIFT_ENABLED_PATH");
+#else
+ return "/var/opt/supra-hud/v1/shift-light-enabled";
+#endif
+}
+void enabledModel(bmw::PluginApp* p){lightEnabled=supra::dashboardPreference(enablePath())==1;p->updateModel(42,lightEnabled);}
+bool toggleEnabled(void* p,const bmw::Parcel&){if(!active||!focused||p!=current)return false;bool ok=supra::writeDashboardPreference(enablePath(),!lightEnabled);enabledModel((bmw::PluginApp*)p);return ok;}
+const char* rpmPath(){
+#ifdef SUPRA_TEST
+ return getenv("SUPRA_TEST_SHIFT_RPM_PATH");
+#else
+ return "/var/opt/supra-hud/v1/shift-rpm";
+#endif
+}
+void rpmModel(bmw::PluginApp* p){supra::readShiftRpmPreference(rpmPath(),threshold);char text[40];snprintf(text,sizeof(text),"Shift light: %u RPM",threshold);p->updateModel(38,bmw::BasicString<char>(text));}
+bool rpmFocus(void* p,const bmw::Parcel& args){if(!active||p!=current)return false;bool v=false;args.readBool(v);rpmFocused=v;if(v)rpmModel((bmw::PluginApp*)p);return true;}
+bool adjustRpm(void* p,int step){
+ if(!active||!rpmFocused||p!=current)return false;
+ supra::readShiftRpmPreference(rpmPath(),threshold);int next=(int)threshold+step;
+ if(next<supra::ShiftRpmMin||next>supra::ShiftRpmMax)return false;
+ bool ok=supra::writeShiftRpmPreference(rpmPath(),(unsigned)next);if(ok)threshold=(unsigned)next;rpmModel((bmw::PluginApp*)p);return ok;
+}
+bool lowerRpm(void* p,const bmw::Parcel&){return adjustRpm(p,-supra::ShiftRpmStep);}
+bool higherRpm(void* p,const bmw::Parcel&){return adjustRpm(p,supra::ShiftRpmStep);}
+
+const char* dashboardPath(){
+#ifdef SUPRA_TEST
+ return getenv("SUPRA_TEST_DASHBOARD_PATH");
+#else
+ return "/var/opt/supra-hud/v1/dashboard-mode";
+#endif
+}
+void dashboardModel(bmw::PluginApp* p){dashboard=supra::dashboardPreference(dashboardPath())==1;p->updateModel(36,dashboard);}
+bool toggleDashboard(void* p,const bmw::Parcel&){
+ if(!active||!focused||p!=current)return false;
+ bool next=!dashboard;if(!supra::writeDashboardPreference(dashboardPath(),next)){dashboardModel((bmw::PluginApp*)p);return false;}
+ dashboard=next;((bmw::PluginApp*)p)->updateModel(36,dashboard);return true;
+}
+#endif
 bool focus(void* p,const bmw::Parcel& args){
  if(!active||p!=current)return false;
  bool value=false;args.readBool(value);focused=value;
- if(focused){bool saved=false;if(supra::readShiftPreference(preferencePath(),saved))flash=saved;((bmw::PluginApp*)p)->updateModel(34,flash);}return true;
+ if(focused){bool saved=false;if(supra::readShiftPreference(preferencePath(),saved))flash=saved;((bmw::PluginApp*)p)->updateModel(34,flash);
+#ifdef SUPRA_V22_SETTINGS
+ dashboardModel((bmw::PluginApp*)p);enabledModel((bmw::PluginApp*)p);
+#endif
+ }return true;
 }
 bool toggle(void* p,const bmw::Parcel&){
  if(!active||!focused||p!=current)return false;
@@ -47,9 +105,21 @@ bool toggle(void* p,const bmw::Parcel&){
 bool init(bmw::PluginApp* app){
  focused=false;flash=false;supra::readShiftPreference(preferencePath(),flash);
  bmw::ActionDelegate a={app,toggle},f={app,focus};app->addHandler(24,a);app->addHandler(10,1,f);
- bool ok=app->onInit();active=ok;if(ok)app->updateModel(34,flash);return ok;
+#ifdef SUPRA_V22_SETTINGS
+ rpmFocused=false;threshold=supra::ShiftRpmDefault;
+ bmw::ActionDelegate d={app,toggleDashboard},en={app,toggleEnabled},lo={app,lowerRpm},hi={app,higherRpm},rf={app,rpmFocus};app->addHandler(25,d);app->addHandler(29,en);app->addHandler(27,lo);app->addHandler(28,hi);app->addHandler(11,1,rf);
+#endif
+ bool ok=app->onInit();active=ok;if(ok){app->updateModel(34,flash);
+#ifdef SUPRA_V22_SETTINGS
+ dashboardModel(app);enabledModel(app);rpmModel(app);
+#endif
+ }return ok;
 }
-void finalize(bmw::PluginApp* app){focused=false;active=false;app->onFinalize();}
+void finalize(bmw::PluginApp* app){focused=false;active=false;
+#ifdef SUPRA_V22_SETTINGS
+rpmFocused=false;
+#endif
+app->onFinalize();}
 bmw::PluginApp* create(bmw::IDispatcher& d,const char* name,const bmw::Bundle& params,const bmw::Bundle& config){
  if(current)return 0;
  // Framework creates only this separate app object; receiver code is untouched.

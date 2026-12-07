@@ -20,5 +20,9 @@ int main(){
  in.rpm.at=1350;u=core.update(in,1350);assert(u.action==Present&&!u.frame.boostVisible);
  in.manifoldKpa.at=1300;in.ambientKpa.at=1450;in.rpm.at=1450;u=core.update(in,1450);assert(!u.frame.boostVisible);
  in.manifoldKpa.at=1551;in.ambientKpa.at=1550;in.rpm.at=1550;u=core.update(in,1550);assert(!u.frame.boostVisible);
+ //7 December capture: these last-good timestamps were still fresh at the
+ // two observed unavailable frames. Holding does NOT extend the 300ms limit.
+ const uint64_t times[2][3]={{1222500,1222524,1222800},{1256731,1256748,1256968}};
+ for(unsigned i=0;i<2;++i){in.manifoldKpa.valid=in.ambientKpa.valid=true;in.manifoldKpa.value=110;in.ambientKpa.value=100;in.manifoldKpa.at=times[i][0];in.ambientKpa.at=times[i][1];in.rpm.at=times[i][2];assert(core.update(in,times[i][2]).frame.boostVisible);in.rpm.at=times[i][0]+301;assert(!core.update(in,in.rpm.at).frame.boostVisible);}
  return 0;
 }

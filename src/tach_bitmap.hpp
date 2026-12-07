@@ -13,9 +13,9 @@ std::vector<unsigned char> tachBitmapV2(const Frame& frame);
 // Externally rendered 230x36 candidate. Values require validated fresh inputs.
 struct V2WideOptions {
     enum ShiftMode { Steady, Flash };
-    ShiftMode shiftMode; bool menu, simulated, performanceValidated, gearValidated;
+    ShiftMode shiftMode; bool shiftEnabled, menu, simulated, performanceValidated, gearValidated;
     uint64_t nowMs, shiftOnsetMs; bool shiftPhaseValid; Sample horsepower, torqueLbFt, gear;
-    V2WideOptions():shiftMode(Steady),menu(false),simulated(false),performanceValidated(false),gearValidated(false),nowMs(0),shiftOnsetMs(0),shiftPhaseValid(false){}
+    V2WideOptions():shiftMode(Steady),shiftEnabled(true),menu(false),simulated(false),performanceValidated(false),gearValidated(false),nowMs(0),shiftOnsetMs(0),shiftPhaseValid(false){}
 };
 // Owned by a sender session, not by the stateless pixel renderer. Threshold
 // onset, changing mode, clock reversal and a stale gap all restart ON.
@@ -24,7 +24,7 @@ class V2ShiftPhase {
 public:
     V2ShiftPhase():active_(false),onset_(0),last_(0),mode_(V2WideOptions::Steady){}
     void apply(const Frame& f,V2WideOptions& o) {
-        const bool active=f.visible&&f.shiftLights>=5&&f.rpm>=0&&f.rpm<=7700;
+        const bool active=o.shiftEnabled&&f.visible&&f.shiftLights>=5&&f.rpm>=0&&f.rpm<=7700;
         if(active&&(!active_||mode_!=o.shiftMode||o.nowMs<last_||o.nowMs-last_>300))onset_=o.nowMs;
         active_=active;last_=o.nowMs;mode_=o.shiftMode;
         o.shiftPhaseValid=active;o.shiftOnsetMs=onset_;

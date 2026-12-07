@@ -294,17 +294,27 @@ std::vector<unsigned char> render(const Frame& f,const V2WideOptions& o) {
         // It is fixed geometry; RPM sweeps the illuminated front, not a clock.
         const double t=i/23.0,curve=t*t*(3.0-2.0*t);
         const double top=7.0*(1.0-curve);
+#ifdef SUPRA_V22
+        // Reserve a clear gutter before the now-live gear; keep all24 bars.
+        roundedV2(p,2+7.75*i,top,6,10.0-top,0.85,r,g,b);
+#else
         roundedV2(p,2+8*i,top,6,10.0-top,0.85,r,g,b);
+#endif
     }
     bool shift=f.shiftLights>=5;
     bool on=shift&&(o.shiftMode==V2WideOptions::Steady||!o.shiftPhaseValid||o.nowMs<o.shiftOnsetMs||((o.nowMs-o.shiftOnsetMs)/125)%2==0);
-    roundedV2(p,215,1,14,7,1.5,on?255:30,on?45:12,on?0:8);
+    if(o.shiftEnabled)roundedV2(p,215,1,14,7,1.5,on?255:30,on?45:12,on?0:8);
     const Sample& gear=o.gear;
     const bool gearValid=o.gearValidated&&gear.valid&&o.nowMs>=gear.at&&o.nowMs-gear.at<=300&&gear.value>=-3&&gear.value<=8&&gear.value==int(gear.value);
     char gearText[2]={'-',0};
     if(gearValid)gearText[0]=gear.value==-3?'D':gear.value==-2?'P':gear.value==-1?'R':gear.value==0?'N':char('0'+int(gear.value));
+#ifdef SUPRA_V22
+    // N/R/1-6 is self-identifying. Dropping the tiny G avoids a cramped G1 pair.
+    textV2(p,gearText,201,0,3,2,gearValid?255:90,false);
+#else
     textV2(p,"G",196,3,1,1,150,false);
     textV2(p,gearText,205,0,3,2,gearValid?255:90,false);
+#endif
     const char* labels[]={"RPM","PSI","HP","TQ"};
     const int centers[]={28,85,142,201};
     char values[4][16];::snprintf(values[0],16,"%.0f",f.rpm);
@@ -317,9 +327,17 @@ std::vector<unsigned char> render(const Frame& f,const V2WideOptions& o) {
         if(valid[i+2])::snprintf(values[i+2],16,"%.0f",a.value);else ::snprintf(values[i+2],16,"---");
     }
     for(unsigned i=0;i<4;++i){
+#ifdef SUPRA_V22
+        // Three clear rows below tach/gear, then values, then their labels.
+        // This keeps the top gear from looking like a torque value/label pair.
+        textV2(p,values[i],centers[i],13,2,3,valid[i]?255:90,false);
+        textV2(p,labels[i],centers[i],30,1,1,150,false);
+        if(i)colorRect(p,57*i,13,1,15,35,35,35);
+#else
         textV2(p,labels[i],centers[i],11,1,1,150,false);
         textV2(p,values[i],centers[i],19,2,3,valid[i]?255:90,false);
         if(i)colorRect(p,57*i,12,1,22,35,35,35);
+#endif
     }
     if(o.simulated)textV2(p,"SIM",181,10,1,1,180,false);
     return p;

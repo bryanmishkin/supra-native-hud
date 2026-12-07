@@ -6,11 +6,17 @@ class AsyncBoost {
  bool stopping(){pthread_mutex_lock(&lock_);bool s=stop_;pthread_mutex_unlock(&lock_);return s;}
  static void* run(void* ptr){
   AsyncBoost& a=*(AsyncBoost*)ptr;BoostReader reader;Monitor pressureOnly;bool reportedLogFailure=false,reportedBackgroundFailure=false;
+#ifdef SUPRA_V22
+  ManualGearReader gear;
+#endif
   while(!a.stopping()){
    uint64_t started=now();BoostCandidate value;
    try{
     if(ftell(a.log_)>1048576){if(fflush(a.log_)||ftruncate(fileno(a.log_),0))fail("pressure journal rotation");rewind(a.log_);}
     value=reader.sample(a.local_.c_str(),a.gateway_.c_str(),pressureOnly,a.log_);
+#ifdef SUPRA_V22
+    if(!a.stopping())value.gear=gear.sample(a.local_.c_str(),a.gateway_.c_str(),pressureOnly,a.log_);
+#endif
     if(ferror(a.log_)&&!reportedLogFailure){reportedLogFailure=true;fprintf(stderr,"pressure RAM journal write failed; diagnostic coverage incomplete\n");}
    }catch(const std::exception& e){value=BoostCandidate();if(!reportedBackgroundFailure){reportedBackgroundFailure=true;fprintf(stderr,"pressure background error: %s\n",e.what());}}
    catch(...){value=BoostCandidate();if(!reportedBackgroundFailure){reportedBackgroundFailure=true;fprintf(stderr,"pressure background error: unknown exception\n");}}

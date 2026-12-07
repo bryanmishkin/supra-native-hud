@@ -20,6 +20,7 @@ int main(int argc,char** argv){
         assert(!supra::manualGearDisplay(s,1000).valid); // disabled by default
         auto value=supra::manualGearDisplay(s,1000,true);
         assert(value.valid==(valid.count(raw)!=0));
+        assert(supra::verifiedManualGearDisplay(s,1000).valid==(valid.count(raw)!=0&&raw!=0x03&&raw!=0x30));
         if(value.valid){
             assert(supra::manualGearDisplay(s,1300,true).valid);
             assert(!supra::manualGearDisplay(s,1301,true).valid);

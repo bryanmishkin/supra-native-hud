@@ -8,6 +8,7 @@ from pathlib import Path
 from run_v1_validation import Remote
 from verify_current_v1_test_baseline import contract
 from verify_installed_v2_baseline import contract as installed_v2_contract
+from verify_installed_v21_baseline import contract as installed_v21_contract
 ROOT='/var/opt/supra-hud/v1';STATE='/tmp/supra-hud-v1'
 NAMES=('supra-resident-qnx','supra-standalone-parked-qnx')
 MARK=b'V2 upgrade transaction; startup inhibited\n'
@@ -17,8 +18,10 @@ def need(ok,why):
  if not ok:raise ValueError(why)
 def load(kit):
  m=json.loads((kit/'manifest.json').read_text())
- need(m.get('format') in ('supra-v2-upgrade-1','supra-v21-upgrade-1'),'Unknown upgrade format')
- if m['format']=='supra-v21-upgrade-1':
+ need(m.get('format') in ('supra-v2-upgrade-1','supra-v21-upgrade-1','supra-v22-upgrade-1'),'Unknown upgrade format')
+ if m['format']=='supra-v22-upgrade-1':
+  h,p=installed_v21_contract();need(m.get('baseline_version')=='2.1-repaired' and m.get('candidate_version')=='2.2','Wrong release labels')
+ elif m['format']=='supra-v21-upgrade-1':
   h,p=installed_v2_contract();need(m.get('baseline_version')=='2.0' and m.get('candidate_version')=='2.1','Wrong release labels')
  else:h,p=contract()
  need(m['v1']==h and m['paths']==p,'Wrong pinned baseline contract')
@@ -113,6 +116,32 @@ class Upgrade:
   for name in ('boost-errors.jsonl','boost-errors.jsonl.previous'):
    path=ROOT+'/'+name
    if self.b.exists(path):self.b.read(path)
+  if self.m['format']=='supra-v22-upgrade-1':
+   for path in (ROOT+'/dashboard-mode',STATE+'/dashboard-mode',ROOT+'/shift-mode',ROOT+'/shift-rpm',ROOT+'/shift-light-enabled'):
+    if self.b.exists(path):self.b.read(path)
+   names=['index']+[f'trip-{i}{suffix}' for i in range(16) for suffix in ('.start.json','.previous.jsonl','.jsonl')]
+   for name in names:
+    path=ROOT+'/trips-v22/'+name
+    if self.b.exists(path):self.b.read(path)
+ def dashboard(self,mode):
+  self.verify('v2');need(self.m['format']=='supra-v22-upgrade-1' and mode in ('on','off'),'Dashboard preference requires V2.2 and on/off')
+  path=ROOT+'/dashboard-mode';temp=path+'.v22-new'
+  if self.b.exists(path):need(self.b.read(path) in (b'on\n',b'off\n'),'Unknown dashboard preference')
+  need(not self.b.exists(temp),'Unresolved dashboard preference update')
+  self.b.put(temp,(mode+'\n').encode(),0o600);self.b.sync();self.b.replace(temp,path);self.b.sync()
+ def shift_enabled(self,mode):
+  self.verify('v2');need(self.m['format']=='supra-v22-upgrade-1' and mode in ('on','off'),'Shift light preference requires V2.2 and on/off')
+  path=ROOT+'/shift-light-enabled';temp=path+'.v22-new'
+  if self.b.exists(path):need(self.b.read(path) in (b'on\n',b'off\n'),'Unknown shift light preference')
+  need(not self.b.exists(temp),'Unresolved shift light update')
+  self.b.put(temp,(mode+'\n').encode(),0o600);self.b.sync();self.b.replace(temp,path);self.b.sync()
+ def threshold(self,rpm):
+  self.verify('v2');need(self.m['format']=='supra-v22-upgrade-1' and isinstance(rpm,int) and 1000<=rpm<=7000 and rpm%100==0,'Shift RPM must be 1000..7000 in steps of 100 for V2.2')
+  path=ROOT+'/shift-rpm';temp=path+'.v22-new'
+  if self.b.exists(path):
+   old=self.b.read(path);need(len(old)==5 and old[:4].isdigit() and old[4:]==b'\n' and 1000<=int(old)<=7000 and int(old)%100==0,'Unknown shift RPM preference')
+  need(not self.b.exists(temp),'Unresolved shift RPM update')
+  self.b.put(temp,(str(rpm)+'\n').encode(),0o600);self.b.sync();self.b.replace(temp,path);self.b.sync()
  def preference(self,mode):
   self.verify('v2');need(mode in ('steady','flash'),'Unknown shift mode')
   path=ROOT+'/shift-mode';temp=path+'.v2-new'
@@ -197,7 +226,7 @@ class Target:
   raise ValueError('Resident did not finish stopping')
  def wait(self):time.sleep(1.1)
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('phase',choices=['preflight','verify-v1','verify-v2','verify-baseline','verify-candidate','stage','freeze','switch','arm','commit','rollback','collect','preference','observe']);p.add_argument('--execute',action='store_true');p.add_argument('--kit',type=Path);p.add_argument('--output',type=Path);p.add_argument('--ssh-socket',type=Path);p.add_argument('--head',default='169.254.199.119');p.add_argument('--visual-acceptance-complete',action='store_true');p.add_argument('--shift-mode',choices=['steady','flash']);p.add_argument('--sync-tool');p.add_argument('--sync-sha256');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('phase',choices=['preflight','verify-v1','verify-v2','verify-baseline','verify-candidate','stage','freeze','switch','arm','commit','rollback','collect','preference','dashboard','threshold','shift-enabled','observe']);p.add_argument('--execute',action='store_true');p.add_argument('--kit',type=Path);p.add_argument('--output',type=Path);p.add_argument('--ssh-socket',type=Path);p.add_argument('--head',default='169.254.199.119');p.add_argument('--visual-acceptance-complete',action='store_true');p.add_argument('--shift-mode',choices=['steady','flash']);p.add_argument('--dashboard-mode',choices=['on','off']);p.add_argument('--shift-rpm',type=int);p.add_argument('--shift-enabled',choices=['on','off']);p.add_argument('--sync-tool');p.add_argument('--sync-sha256');a=p.parse_args()
  if not a.execute:
   m=load(a.kit) if a.kit else {}
   before=m.get('baseline_version','1');after=m.get('candidate_version','2')
@@ -221,6 +250,9 @@ def main():
  elif a.phase=='rollback':u.restore()
  elif a.phase=='collect':u.collect()
  elif a.phase=='observe':u.observe()
+ elif a.phase=='shift-enabled':u.shift_enabled(a.shift_enabled)
+ elif a.phase=='threshold':u.threshold(a.shift_rpm)
+ elif a.phase=='dashboard':u.dashboard(a.dashboard_mode)
  elif a.phase=='preference':u.preference(a.shift_mode)
  else:u.commit(a.visual_acceptance_complete)
  print(json.dumps({'phase':a.phase,'completed':True,'kit_sha256':sha((a.kit/'manifest.json').read_bytes()),'restart_performed':False,'result':result}))

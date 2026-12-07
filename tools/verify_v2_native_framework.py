@@ -10,7 +10,7 @@ from unicorn.arm_const import UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_AR
 R=[UC_ARM_REG_R0,UC_ARM_REG_R1,UC_ARM_REG_R2,UC_ARM_REG_R3]
 class Machine:
  def __init__(self, paths):
-  self.uc=Uc(UC_ARCH_ARM,UC_MODE_ARM); self.symbols={};self.images=[];self.traps={};self.nexttrap=0x70000000;self.heap=0x60001000;self.models=[];self.used=set()
+  self.uc=Uc(UC_ARCH_ARM,UC_MODE_ARM); self.symbols={};self.images=[];self.traps={};self.nexttrap=0x70000000;self.heap=0x60001000;self.models=[];self.texts=[];self.used=set()
   self.uc.mem_map(0x60000000,0x200000);self.uc.mem_map(0x70000000,0x100000)
   for i,path in enumerate(paths):
    data=path.read_bytes();e=ELFFile(io.BytesIO(data));base=0x10000000+i*0x1000000
@@ -40,6 +40,8 @@ class Machine:
      self.put(addr,value)
   # Only model delivery is substituted; handler registration/dispatch executes ARM.
   self.traps[self.symbols['_ZN3bmw9PluginApp11updateModelEjb']]='model-delivery'
+  if '_ZN3bmw9PluginApp11updateModelEjRKNS_11BasicStringIcEE' in self.symbols:self.traps[self.symbols['_ZN3bmw9PluginApp11updateModelEjRKNS_11BasicStringIcEE']]='text-model-delivery'
+  self.errno=self.alloc(4);self.put(self.errno,2) # QNX ENOENT; disclosed missing-file fixture.
   self.uc.hook_add(UC_HOOK_CODE,self.hook)
  def word(self,p):return struct.unpack('<I',self.uc.mem_read(p,4))[0]
  def put(self,p,v):self.uc.mem_write(p,struct.pack('<I',v&0xffffffff))
@@ -53,7 +55,16 @@ class Machine:
   elif name=='__aeabi_uidivmod':
    assert y;v=x//y;u.reg_write(R[1],x%y)
   elif name=='lstat':v=0xffffffff # Missing preference fixture -> steady default.
+  elif name=='__get_errno_ptr':v=self.errno
+  elif name=='snprintf':
+   fmt=bytearray();at=z
+   while self.uc.mem_read(at,1)!=b'\0':fmt+=self.uc.mem_read(at,1);at+=1
+   assert bytes(fmt)==b'Shift light: %u RPM';value=u.reg_read(R[3]);body=('Shift light: %u RPM'%value).encode();assert len(body)<y;u.mem_write(x,body+b'\0');v=len(body)
   elif name=='model-delivery':self.models.append((y,bool(z)))
+  elif name=='text-model-delivery':
+   at=self.word(z);body=bytearray()
+   while self.uc.mem_read(at,1)!=b'\0':body+=self.uc.mem_read(at,1);at+=1
+   self.texts.append((y,body.decode()))
   elif name=='constructor-fixture':
    self.put(x,self.symbols['_ZTVN3bmw9PluginAppE']+8)
    for off in (0x5c,0xa4):self.put(x+off+4,17);self.put(x+off+0x14,4)
@@ -67,7 +78,7 @@ class Machine:
   self.uc.emu_start(self.symbols[name] if isinstance(name,str) else name,0x700ff000,count=200000)
   assert self.uc.reg_read(UC_ARM_REG_PC)==0x700ff000,'instruction budget exceeded'
   return self.uc.reg_read(R[0])
-def verify(runtime,plugin,hmi):
+def verify(runtime,plugin,hmi,v22=False):
  expected={'libAppFramework.A.so':'ef2488b007d592301d8f21d9aa60771ad552d06b5e97c29e7813e3946644d820','libCoreFramework.A.so':'cb0e488d1ebe2e30de87bb56f0e93d6a2d76b44309b0b47fef5b0b7cec048973'}
  for filename,digest in expected.items():assert hashlib.sha256((runtime/filename).read_bytes()).hexdigest()==digest,filename
  m=Machine([runtime/'libAppFramework.A.so',runtime/'libCoreFramework.A.so',plugin])
@@ -113,17 +124,29 @@ def verify(runtime,plugin,hmi):
   return result,bool(m.uc.mem_read(m.symbols['_ZN12_GLOBAL__N_17focusedE'],1)[0]),m.word(parcel+0x10)
  assert m.call(action,app,24,parcel)==0
  rows.append('action blocked before focus')
- for state,kind,byte,length,wanted in [(10,1,1,1,(1,True,1)),(10,1,0,1,(1,False,1)),(10,1,255,1,(1,True,1)),(10,1,1,0,(1,False,0)),(11,1,1,1,(0,False,0)),(10,2,1,1,(0,False,0))]:
+ for state,kind,byte,length,wanted in [(10,1,1,1,(1,True,1)),(10,1,0,1,(1,False,1)),(10,1,255,1,(1,True,1)),(10,1,1,0,(1,False,0)),(12 if v22 else 11,1,1,1,(0,False,0)),(10,2,1,1,(0,False,0))]:
   got=focus(state,kind,byte,length);assert got==wanted,(got,wanted);rows.append(dict(state=state,kind=kind,byte=byte,length=length,result=got))
  for value in range(256):assert focus(10,1,value)==(1,bool(value),1)
- assert focus(11,1,0)==(0,True,0);assert focus(10,2,0)==(0,True,0)
+ assert focus(12 if v22 else 11,1,0)==(0,True,0);assert focus(10,2,0)==(0,True,0)
  assert focus(10,1,1,0)==(1,False,0)
  rows.append('all 256 bool bytes normalize correctly; unrelated events preserve existing focus; empty event revokes focus')
  assert m.call(action,app,24,parcel)==0;assert m.call(action,app,25,parcel)==0
+ if v22:
+  assert m.call(action,app,29,parcel)==0 and m.call(action,app,27,parcel)==0 and m.call(action,app,28,parcel)==0
+  # Actual second-state registration and Parcel decoding; writes remain host-tested.
+  for value in range(256):
+   focus(11,1,value);assert bool(m.uc.mem_read(m.symbols['_ZN12_GLOBAL__N_110rpmFocusedE'],1)[0])==bool(value)
+  focus(11,1,0);assert m.call(action,app,27,parcel)==0
+  assert m.call(action,app,99,parcel)==0
+
  m.call('_ZN12_GLOBAL__N_18finalizeEPN3bmw9PluginAppE',app)
  assert focus(10,1,1)==(0,False,0);assert m.call(action,app,24,parcel)==0
  rows.append('late focus/action rejected after finalize')
- assert len(m.models)==258 and all(x==(34,False) for x in m.models)
- return dict(passed=True,loader_entry_validation=gates,cases=rows,model_update_count=len(m.models),model_updates_unique=sorted(set(m.models)),external_boundaries=sorted(m.used),inputs={**{str(p):sha for p,e,b,sha in m.images},str(hmi):hashlib.sha256(raw).hexdigest()},native_page_loaded=False,scope='Native ARM plugin init/finalize/focus and captured framework registration/maps/event/action dispatch/Parcel readBool. Captured HMI manager factory block calls compiled create with a pre-resolved pluginAppInfo. Native constructor/BasicString, initial maps, missing file and model delivery are fixtures. No ManagedPluginApp loading, XML parsing, QNX boot, physical input, visible page, or successful toggle-write claim.')
+ if v22:
+  assert len(m.models)==258*3 and set(m.models)=={(34,False),(36,True),(42,True)}
+  assert len(m.texts)==256 and all(x==(38,'Shift light: 6500 RPM') for x in m.texts)
+  assert m.call(action,app,27,parcel)==0 and m.call(action,app,29,parcel)==0
+ else:assert len(m.models)==258 and all(x==(34,False) for x in m.models)
+ return dict(passed=True,loader_entry_validation=gates,cases=rows,model_update_count=len(m.models),text_model_updates=len(m.texts),v22=v22,model_updates_unique=sorted(set(m.models)),external_boundaries=sorted(m.used),inputs={**{str(p):sha for p,e,b,sha in m.images},str(hmi):hashlib.sha256(raw).hexdigest()},native_page_loaded=False,scope='Native ARM plugin init/finalize/focus and captured framework registration/maps/event/action dispatch/Parcel readBool. Captured HMI manager factory block calls compiled create with a pre-resolved pluginAppInfo. Native constructor/BasicString, initial maps, missing file/errno, text formatting and model delivery are fixtures. No ManagedPluginApp loading, XML parsing, QNX boot, physical input, visible page, or successful toggle-write claim.')
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--runtime',type=Path,required=True);p.add_argument('--plugin',type=Path,required=True);p.add_argument('--hmi',type=Path,required=True);a=p.parse_args();print(json.dumps(verify(a.runtime,a.plugin,a.hmi),indent=2))
+ p=argparse.ArgumentParser();p.add_argument('--runtime',type=Path,required=True);p.add_argument('--plugin',type=Path,required=True);p.add_argument('--hmi',type=Path,required=True);p.add_argument('--v22',action='store_true');a=p.parse_args();print(json.dumps(verify(a.runtime,a.plugin,a.hmi,a.v22),indent=2))

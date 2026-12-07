@@ -2,6 +2,9 @@
 #define SUPRA_BOOST_INPUT_HPP
 #include "hud_core.hpp"
 #include <stddef.h>
+#ifdef SUPRA_V22
+#include "manual_gear_candidate.hpp"
+#endif
 namespace supra {
 inline const char* pressureRejection(unsigned did,const unsigned char* p,size_t n,
                                     uint64_t requested,uint64_t received,uint64_t previous=0) {
@@ -34,6 +37,9 @@ inline bool pressureCandidate(Sample& out,unsigned did,const unsigned char* p,
 }
 struct BoostCandidate {
     Sample absolute,ambient;
+#ifdef SUPRA_V22
+    ManualLever gear;
+#endif
     bool valid() const {return absolute.valid&&ambient.valid;}
     void apply(Input& in) const {in.manifoldKpa=absolute;in.ambientKpa=ambient;}
 };

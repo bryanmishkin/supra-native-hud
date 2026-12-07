@@ -16,6 +16,9 @@ static Sample pressureRead(const char* local,const char* gateway,unsigned did,ui
    if(log){fprintf(log,"{\"pressure_did\":\"%04x\",\"reply_hex\":\"%s\",\"truncated\":%s,\"requested_ms\":%llu,\"received_ms\":%llu}\n",did,trace.hex.c_str(),n>66?"true":"false",(unsigned long long)trace.requested,(unsigned long long)now());fflush(log);}
    if(n==5&&b[2]==0x7f&&b[3]==0x22&&b[4]==0x78){++trace.pending;continue;}
    trace.stage="validate";Sample sample;uint64_t received=now();
+   #ifdef SUPRA_V22
+   if(did==0x5940){if(n!=6||b[2]!=0x62||b[3]!=0x59||b[4]!=0x40||received<trace.requested||received-trace.requested>100)fail("gear reply rejected");sample.value=b[5];sample.at=trace.requested;sample.valid=true;trace.stage="accepted";return sample;}
+#endif
    if(!pressureCandidate(sample,did,&b[0]+2,n-2,trace.requested,received)){const char* why=pressureRejection(did,&b[0]+2,n-2,trace.requested,received);fail(why?why:"pressure candidate rejected");}
    trace.stage="accepted";return sample;
   }
@@ -29,9 +32,22 @@ static Sample pressureRead(const char* local,const char* gateway,unsigned did,ui
 }
 struct BoostReader {
  unsigned failures;uint64_t retryAt,cycle,session;BoostErrorJournal errors;BoostCandidate lastGood;
- BoostReader():failures(0),retryAt(0),cycle(0),session(now()){}
+#ifdef SUPRA_V22
+ TripJournal trip;uint64_t nextSummary,nextFailure;unsigned totalFailures,suppressedFailures;bool failureReported;
+#endif
+ BoostReader():failures(0),retryAt(0),cycle(0),session(now())
+#ifdef SUPRA_V22
+ ,nextSummary(0),nextFailure(0),totalFailures(0),suppressedFailures(0),failureReported(false)
+#endif
+ {}
  BoostCandidate sample(const char* local,const char* gateway,Monitor& monitor,FILE* log){
-  BoostCandidate result;errors.flush(now(),log);if(now()<retryAt)return result;
+  BoostCandidate result;errors.flush(now(),log);if(now()<retryAt){
+#ifdef SUPRA_V22
+ return lastGood;
+#else
+ return result;
+#endif
+ }
   uint64_t start=now(),deadline=start+100;++cycle;PressureTrace trace;unsigned previousFailures=failures;bool failed=false;
   try{result.absolute=pressureRead(local,gateway,0x4205,deadline,monitor,log,trace);result.ambient=pressureRead(local,gateway,0x4201,deadline,monitor,log,trace);failures=0;retryAt=0;}
   catch(const std::exception&){failed=true;if(failures<3)++failures;if(failures>=3)retryAt=now()+1000;monitor.guard();}
@@ -44,10 +60,43 @@ struct BoostReader {
    <<",\"last_good_absolute_ms\":"<<boostUnsigned(lastGood.absolute.at)<<",\"last_good_ambient_ms\":"<<boostUnsigned(lastGood.ambient.at)
    <<",\"persistent_write_errors\":"<<boostUnsigned(errors.errors())<<","<<trace.fields(t);
   if(failed||previousFailures){if(log)fprintf(log,"{%s}\n",fields.str().c_str());errors.event(fields.str(),t,log);}
+  #ifdef SUPRA_V22
+  if(failed){++totalFailures;if(t>=nextFailure||totalFailures==1){failureReported=true;trip.event(fields.str()+",\"coalesced_failures\":"+boostUnsigned(suppressedFailures),t);suppressedFailures=0;nextFailure=t+30000;}else ++suppressedFailures;}
+  if(!failed&&(failureReported||t>=nextSummary)){failureReported=false;trip.event(fields.str()+",\"coalesced_failures\":"+boostUnsigned(suppressedFailures)+",\"failures_total\":"+boostUnsigned(totalFailures),t);suppressedFailures=0;nextSummary=t+10000;}
+  // Keep ONLY the previous complete accepted pair, with original timestamps.
+  // HudCore still expires it at 300ms. Protocol/sentinel rejection clears it.
+  if(failed){if(!strcmp(trace.stage,"validate")&&trace.reason!="response_late")lastGood=BoostCandidate();result=lastGood;}else lastGood=result;
+#else
   if(failed)result=BoostCandidate();else lastGood=result;
+#endif
   if(log){if(result.valid())fprintf(log,"{\"boost_candidate\":true,\"absolute_kpa\":%.6f,\"ambient_kpa\":%.6f,\"absolute_ms\":%llu,\"ambient_ms\":%llu,\"cycle\":%llu}\n",result.absolute.value,result.ambient.value,(unsigned long long)result.absolute.at,(unsigned long long)result.ambient.at,(unsigned long long)cycle);
    else fprintf(log,"{\"boost_candidate\":false,\"consecutive_failures\":%u,\"monotonic_ms\":%llu,\"cycle\":%llu}\n",failures,(unsigned long long)t,(unsigned long long)cycle);fflush(log);}
   return result;
  }
- void finish(FILE* log){errors.flush(now(),log,true);}
+ void finish(FILE* log){errors.flush(now(),log,true);
+#ifdef SUPRA_V22
+ trip.event("\"diagnostic_reader_end\":true,\"cycles\":"+boostUnsigned(cycle)+",\"failures_total\":"+boostUnsigned(totalFailures)+",\"coalesced_failures\":"+boostUnsigned(suppressedFailures),now());
+#endif
+ }
 };
+
+#ifdef SUPRA_V22
+// Serialized after pressure reads by the same thread/tester owner. No separate
+// polling process. Unknown, transitional, stale and failed reads are unavailable.
+struct ManualGearReader {
+ uint64_t retryAt,nextSummary;unsigned failures;ManualLever latest;TripJournal trip;
+ ManualGearReader():retryAt(0),nextSummary(0),failures(0){}
+ ManualLever sample(const char* local,const char* gateway,Monitor& monitor,FILE* log){
+  if(now()<retryAt)return latest;
+  PressureTrace trace;ManualLever value;bool failed=false;unsigned previous=failures;
+  try{Sample raw=pressureRead(local,gateway,0x5940,now()+100,monitor,log,trace);value=decodeManualLever((unsigned)raw.value,raw.at);failures=0;retryAt=0;}
+  catch(const std::exception&){failed=true;if(failures<3)++failures;if(failures>=3)retryAt=now()+1000;}
+  uint64_t t=now();
+  if(value.raw!=latest.raw||value.state!=latest.state||t>=nextSummary||(!failed&&previous)){
+   std::string fields="\"gear_event\":true,\"read_failed\":"+std::string(failed?"true":"false")+",\"raw\":"+boostUnsigned(value.raw)+",\"display_valid\":"+(verifiedManualGearDisplay(value,t).valid?"true":"false")+","+trace.fields(t);
+   trip.event(fields,t);if(log)fprintf(log,"{%s}\n",fields.c_str());nextSummary=t+10000;
+  }
+  latest=value;return value;
+ }
+};
+#endif
