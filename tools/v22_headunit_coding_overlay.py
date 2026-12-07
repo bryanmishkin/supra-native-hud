@@ -26,7 +26,14 @@ FEATURES = [
     ("va_ENTWICKLER_MENUE", 0xAEACC, 0x709),
 ]
 # Native CDsiBinaryStream::readCodingBlock switch at 0x688c8.
-PAGE_KEYS = {0x3000: 7, 0x3004: 12, 0x3005: 3, 0x3006: 9, 0x3007: 8}
+PAGE_KEYS = {0x3000: 7, 0x3004: 12, 0x3005: 3, 0x3006: 9, 0x3007: 8, 0x300C: 16}
+# Native HUD page gate: HMI 0x8aa978 -> application variant 0xc788 ->
+# IVA 0x5209 -> VA 0xb13. The second feature exposes the original checkbox
+# (focus 699), which is the settings entry's insertion anchor.
+HUD_FEATURES = [
+    ("va_HUD_VERBAUT", 0xB6E48, 0xB13),
+    ("va_HUD_CB_EIN_AUS", 0xB725C, 0xB19),
+]
 TABLE = 0xDCC50  # recovered from native lookup at 0x71768, not old BMW offsets
 
 
@@ -34,7 +41,7 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def create(source):
+def create(source, hud_settings=False):
     if sha(source) != SOURCE_SHA:
         raise ValueError("Unexpected coding library; fixture is exact-version only")
     result = bytearray(source)
@@ -64,7 +71,7 @@ def create(source):
            "Allow native stream construction when sysetpage attachment is absent")
     change(0x690C4, bytes.fromhex("f0452de9e0409fe5"), bytes.fromhex("0100a0e31eff2fe1"),
            "SysetPageGetSh_getBuffer returns native use-default-pages status 1")
-    for name, descriptor, feature_id in FEATURES:
+    for name, descriptor, feature_id in FEATURES + (HUD_FEATURES if hud_settings else []):
         page, first, last = struct.unpack_from("<HHH", source, descriptor + 8)
         mask, value = source[descriptor + 16:descriptor + 18]
         actual_id, name_pointer = struct.unpack_from("<II", source, descriptor + 20)
@@ -94,11 +101,13 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--hud-settings", action="store_true",
+                        help="Model HUD-installed coding and the native HUD checkbox in this disposable fixture")
     args = parser.parse_args()
     if args.output.exists() or args.manifest.exists():
         parser.error("Refusing to overwrite an output or evidence manifest")
     original = args.source.read_bytes()
-    result, changes = create(original)
+    result, changes = create(original, args.hud_settings)
     manifest = dict(source_sha256=sha(original), output_sha256=sha(result), changes=changes,
                     scope="Disposable emulator F32/ID6-light fixture; not actual Supra coding or a vehicle package",
                     native_menu_verified=False, physical_changes=False)

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <pluginApps>
-  <pluginApp applicationType="Custom" applicationWeight="200" entryButtonFocusID="32754" insertAfterFocusID="2270" insertStateID="20" text="Performance HUD">
+  <pluginApp applicationType="Custom" applicationWeight="200" entryButtonFocusID="32754" insertAfterFocusID="699" insertStateID="583" text="Performance HUD">
     <entryButton action="5" id="1" model="3"><properties/></entryButton>
     <actions><hmiAction id="5" target="10"/><raAction id="24"/><raAction id="25"/><hmiAction id="26" target="11"/><raAction id="27"/><raAction id="28"/><raAction id="29"/></actions>
     <models>

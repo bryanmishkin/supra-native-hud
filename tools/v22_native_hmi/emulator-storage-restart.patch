@@ -1,0 +1,40 @@
+--- a/tools/embed-qnx6-rootfs.py
++++ b/tools/embed-qnx6-rootfs.py
+@@ -1091,6 +1091,12 @@
+             f"{hmi_angle_network_preflight}"
+             f"{otf_agent_start}"
+             f"{hmi_angle_post_otf_preflight}"
++            # Disposable emulator storage context: factory /var volume is absent.
++            # Keep production preference paths; use an isolated QNX filesystem.
++            "/bin/mkdir -p /fs/sda0/var/opt/supra-hud/v1 || exit 1\n"
++            "/bin/ln -sPf /fs/sda0/var /var || exit 1\n"
++            "/bin/ls -ld /var /var/opt/supra-hud/v1 >/dev/ser1 2>&1\n"
++            "echo 'SUPRA_EMULATED_VAR_READY' >/dev/ser1\n"
+             "echo 'Preparing HmiMain3D writable data directories on the root volume' >/dev/ser1\n"
+             "/bin/ls -ld /dev/shmem /fs/sda0/opt/hmi/data /var >/dev/ser1 2>&1\n"
+             "for hmi_data_dir in /fs/sda0/opt/hmi/data/rw /fs/sda0/opt/hmi/data/rw/RHMI-Cache /fs/sda0/opt/hmi/data/rw/RHMI-Cache/FbmTxtPers /fs/sda0/opt/hmi/data/rw/RHMI-Cache/PersistentA4ARes; do\n"
+@@ -1106,6 +1112,24 @@
+             f"/opt/hmi/ID5/bin/HmiMain3D {hmi_communication_args}-ro=/opt/hmi/data/ro/ -rw=/fs/sda0/opt/hmi/data/rw/ -sp=/fs/sda0/opt/hmi/data/rw/ -vp=/opt/hmi/data/ro/ -cp=/opt/hmi/data/ro/ -iba1=/mnt/data/iba/swe1/ -iba2=/mnt/data/iba/anim-all/swe2/ -h=10000 -z=4"
+             f"{hmi_layer_manager_arg} >/dev/ser1 2>&1 &\n"
+             "hmi_pid=$!\n"
++            # One-shot, emulator-only process restart after native menu saves.
++            "(\n"
++            "  while kill -0 $hmi_pid 2>/dev/null; do\n"
++            "    if [ -f /var/opt/supra-hud/v1/emulator-restart-request ] && [ ! -f /var/opt/supra-hud/v1/emulator-restart-done ]; then\n"
++            "      echo 'SUPRA_EMULATED_RESTART_BEGIN' >/dev/ser1\n"
++            "      /bin/mv /var/opt/supra-hud/v1/emulator-restart-request /var/opt/supra-hud/v1/emulator-restart-done || exit 1\n"
++            "      kill -TERM $hmi_pid || exit 1\n"
++            "      restart_wait=0\n"
++            "      while kill -0 $hmi_pid 2>/dev/null; do /boot/bin/sleep 1; restart_wait=$((restart_wait + 1)); if [ $restart_wait -ge 20 ]; then echo 'SUPRA_EMULATED_RESTART_FAIL original_pid_alive' >/dev/ser1; exit 1; fi; done\n"
++            "      echo 'SUPRA_EMULATED_RESTART_OLD_PID_GONE' >/dev/ser1\n"
++            f"      {hmi_rpc_stack_env}{hmi_gpp_preload}exec "
++            f"/opt/hmi/ID5/bin/HmiMain3D {hmi_communication_args}-ro=/opt/hmi/data/ro/ -rw=/fs/sda0/opt/hmi/data/rw/ -sp=/fs/sda0/opt/hmi/data/rw/ -vp=/opt/hmi/data/ro/ -cp=/opt/hmi/data/ro/ -iba1=/mnt/data/iba/swe1/ -iba2=/mnt/data/iba/anim-all/swe2/ -h=10000 -z=4"
++            f"{hmi_layer_manager_arg} >/dev/ser1 2>&1\n"
++            "      exit 1\n"
++            "    fi\n"
++            "    /boot/bin/sleep 1\n"
++            "  done\n"
++            ") &\n"
+             "echo \"HmiMain3D exec process pid=$hmi_pid\" >/dev/ser1\n"
+             "sample_previous=0\n"
+             "for sample_at in 2 4 6 8 10 12 15 20 30 60 65 70 75 80 85 90 120; do\n"
