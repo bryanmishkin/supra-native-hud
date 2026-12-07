@@ -1,0 +1,21 @@
+{
+  "verified": true,
+  "sha256": "aa66c0252791bee96d9f458390bc9481a162af2f6b8d65a07788ca20fd067be5",
+  "bytes": 81464914,
+  "mapped_files": 27529,
+  "symlinks": 8,
+  "distinct_payloads_verified": 10800,
+  "engineering_commit": "05378b749e3b861de6c387832fe1268ceb689b59",
+  "drive_id": "132pgtoJ-zl7DpIZ0_3qJc46pzhB8d5ex",
+  "drive_url": "https://drive.google.com/file/d/132pgtoJ-zl7DpIZ0_3qJc46pzhB8d5ex/view?usp=drivesdk",
+  "permissions": "owner-only",
+  "fresh_download": true,
+  "zip_crc": true,
+  "base_archives_required": [
+    "hmi",
+    "menu",
+    "slider"
+  ],
+  "standalone_recovery": false,
+  "car_changed": false
+}
