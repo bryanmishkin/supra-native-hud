@@ -1,0 +1,7 @@
+SUPRA_NATIVE_STATE seq=15 active=1 focused=0 rpmFocused=0 dashboard=1 enabled=1 flash=0 rpm=6500
+SUPRA_NATIVE_STATE seq=16 active=1 focused=1 rpmFocused=0 dashboard=1 enabled=1 flash=0 rpm=6500
+SUPRA_NATIVE_STATE seq=18 active=1 focused=1 rpmFocused=0 dashboard=1 enabled=1 flash=0 rpm=6500
+SUPRA_NATIVE_STATE seq=19 active=1 focused=0 rpmFocused=0 dashboard=1 enabled=1 flash=0 rpm=6500
+SUPRA_NATIVE_CALLBACK toggleDashboard
+SUPRA_NATIVE_STATE seq=23 active=1 focused=1 rpmFocused=0 dashboard=0 enabled=1 flash=0 rpm=6500
+SUPRA_NATIVE_FILE /var/opt/supra-hud/v1/dashboard-mode off
