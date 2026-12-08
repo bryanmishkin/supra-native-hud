@@ -1,5 +1,7 @@
 # V2.3 persistence correction — prepared offline, 8 December 2026
 
+**Later completed vehicle correction:** [permanent enable and one normal restart are now verified](V2-3-PERMANENT-2026-12-08.md). The preparation/trial statements below describe their earlier checkpoints. No reinstall was required, and the completed car session is disconnected.
+
 The [future upgrade controller now preserves permanent enable](PERSISTENT-UPGRADES-2026-12-08.md) instead of automatically moving to a one-boot trial. This does not retroactively restore the current car's missing setting. **For the current installation, use only this recovery; no full install, file swap or menu session.** The newly packaged correction carries the current controller dependencies; previous archives remain immutable.
 
 The owner reports V2.3 did not return on the next run. This is consistent with the known missing persistent-enable token; it is not evidence that V2.3 binaries or menu installation failed. The agent did not finish the requested permanent installation before ending the car session. The owner's acceptance and request to finish should not have been presented as a successful installation wrap-up with only a one-boot trial remaining.

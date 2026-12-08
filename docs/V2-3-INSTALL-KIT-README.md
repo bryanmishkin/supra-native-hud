@@ -1,6 +1,6 @@
 # V2.3 upgrade and persistence correction
 
-**Current car: V2.3 programs and menus are already installed. Do not run a full install again.** Use the [persistence-only correction](V2-3-PERSISTENCE-RECOVERY-2026-12-08.md): fresh inspection, existing native enable/readback, one owner-performed normal restart, short read-only health and separate visible confirmation. No repeat menu session or five-minute trial. This correction remains unapplied while the owner is away.
+**Current car: V2.3 is permanently enabled and restart-verified.** The [persistence-only correction is completed](V2-3-PERMANENT-2026-12-08.md); the existing programs and menus were preserved. Car access is disconnected. No repeated installation, enable correction, menu session or five-minute trial is pending.
 
 The full-upgrade instructions below apply to a future authorized permanent upgrade from the exact V2.2 baseline, using the current controller. V2.3 combines V2.2.2 quality changes with three230×36 layouts and native menu selection. Existing immutable release archives retain their historical controller and README; use the new controller supplement, not their old automatic one-boot flow.
 

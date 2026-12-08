@@ -1,5 +1,7 @@
 # Preserve permanent startup during HUD upgrades
 
+**Later completed vehicle correction:** [permanent enable and one normal restart are now verified](V2-3-PERMANENT-2026-12-08.md). The preparation/trial statements below describe their earlier checkpoints. No reinstall was required, and the completed car session is disconnected.
+
 The owner explicitly requires an already permanent HUD installation to remain permanent across normal upgrades. The old controller removed `enabled` during the binary swap, armed a one-boot trial, then required a later commit to recreate it. The V2.3 session ended without that final commit. This was an unfinished installation, not a missing native persistence capability.
 
 ## Corrected transaction

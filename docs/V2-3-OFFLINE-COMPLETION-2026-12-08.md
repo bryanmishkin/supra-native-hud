@@ -1,5 +1,7 @@
 # V2.3 persistence and fault recovery — offline completion, 8 December 2026
 
+**Later completed vehicle correction:** [permanent enable and one normal restart are now verified](V2-3-PERMANENT-2026-12-08.md). The preparation/trial statements below describe their earlier checkpoints. No reinstall was required, and the completed car session is disconnected.
+
 The owner's current direction is **away from the car, finish offline**. No vehicle connection, deployment, enable-token write, restart or installed-file change occurred in this follow-up. V4 and the unrelated untracked menu research are unchanged.
 
 ## What prevented the HUD returning

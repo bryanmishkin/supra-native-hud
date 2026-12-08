@@ -1,4 +1,8 @@
-# Current application — V2.3 uncommitted car trial
+# Current application — V2.3 permanently enabled and restart-verified
+
+**8 December current installation:** [V2.3 permanent startup is restored and restart-verified](docs/V2-3-PERMANENT-2026-12-08.md). The existing native enable helper saved the missing setting after exact installed/menu/rollback checks. The owner performed one normal iDrive restart and confirmed V2.3 updating with both displays normal; the short read-only health check passed with advancing RPM/heartbeat. SSH and owned forwards are disconnected. No reinstall, menu change, five-minute test or road-reliability claim. Exact V2.2 rollback, V4 and unpublished menu work remain preserved. No further car action without a new request.
+
+Earlier dated entries below are historical checkpoints; the current installation above takes precedence.
 
 **8 December upgrade-process fix:** [permanent-upgrade policy and implementation](docs/PERSISTENT-UPGRADES-2026-12-08.md) now keep the live enabled setting through file replacement and verify the complete V2.3/menu/rollback before removing transaction inhibition. Normal upgrades no longer depend on a post-restart commit. One-boot trials require explicit opt-in. Offline interruption, rollback, refusal and real host-file tests pass. Current installed V2.3 is unchanged and still needs only the persistence correction at the next authorized connection—no reinstall or repeated five-minute trial.
 

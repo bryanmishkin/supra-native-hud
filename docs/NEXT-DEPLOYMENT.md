@@ -1,4 +1,8 @@
-# V2.3 deployment selection and current trial
+# V2.3 deployment completed — permanent startup verified
+
+**8 December current installation:** [V2.3 permanent startup is restored and restart-verified](V2-3-PERMANENT-2026-12-08.md). The existing native enable helper saved the missing setting after exact installed/menu/rollback checks. The owner performed one normal iDrive restart and confirmed V2.3 updating with both displays normal; the short read-only health check passed with advancing RPM/heartbeat. SSH and owned forwards are disconnected. No reinstall, menu change, five-minute test or road-reliability claim. Exact V2.2 rollback, V4 and unpublished menu work remain preserved. No further car action without a new request.
+
+The selection, trial and preparation entries below record earlier states; the persistence-only correction is completed.
 
 **Upgrade-process correction:** [the current controller preserves permanent startup](PERSISTENT-UPGRADES-2026-12-08.md). `switch` keeps enable; `activate` verifies the complete candidate/menu and rollback, then removes only transaction inhibition. No post-boot commit is needed in the normal future upgrade. The current car already has V2.3 installed; its next session remains the narrow existing-helper persistence correction, not this full-upgrade flow. Frozen archives retain their historical tools; use the current supplement.
 

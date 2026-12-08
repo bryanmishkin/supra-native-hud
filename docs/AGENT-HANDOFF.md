@@ -1,3 +1,7 @@
+**8 December current installation:** [V2.3 permanent startup is restored and restart-verified](V2-3-PERMANENT-2026-12-08.md). The existing native enable helper saved the missing setting after exact installed/menu/rollback checks. The owner performed one normal iDrive restart and confirmed V2.3 updating with both displays normal; the short read-only health check passed with advancing RPM/heartbeat. SSH and owned forwards are disconnected. No reinstall, menu change, five-minute test or road-reliability claim. Exact V2.2 rollback, V4 and unpublished menu work remain preserved. No further car action without a new request.
+
+Earlier deployment-selection and handoff notes follow.
+
 **Next deployment selected,8 December:** use [the combined V2.3 package](NEXT-DEPLOYMENT.md) with the approved Wave/Converge/Orbit menus on top of all V2.2.1 stabilization and V2.2.2 quality changes. Exact package identities and installed-V2.2 rollback are pinned in [NEXT-DEPLOYMENT.json](NEXT-DEPLOYMENT.json). Pull logs first at the next authorized car session; installed V2.2 is unchanged. Do not deploy the earlier standalone candidates.
 
 Historical handoff notes follow; the selected deployment above takes precedence.

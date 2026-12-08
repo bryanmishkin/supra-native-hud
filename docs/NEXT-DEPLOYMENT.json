@@ -2,7 +2,7 @@
   "format": "supra-next-deployment-1",
   "selected_on": "2026-12-08",
   "version": "2.3",
-  "status": "installed_one_boot_trial_permanent_acceptance_incomplete",
+  "status": "installed_permanently_enabled_normal_restart_verified",
   "installed_baseline": "2.2",
   "owner_approved_layouts": true,
   "reconciled_checkpoint": "488474463b293d6d9ef60c101ae567dadd8717cb",
@@ -71,12 +71,12 @@
     "untracked tools/v22_settings_ux research",
     "historical V2.2.1/V2.2.2 standalone packages"
   ],
-  "permanently_enabled": false,
-  "current_report": "docs/V2-3-CAR-TRIAL-2026-12-08.md",
+  "permanently_enabled": true,
+  "current_report": "docs/V2-3-PERMANENT-2026-12-08.md",
   "car_session_ended": true,
-  "next_boot_autostart_expected": false,
+  "next_boot_autostart_expected": true,
   "offline_persistence_recovery": "docs/V2-3-PERSISTENCE-RECOVERY-2026-12-08.md",
-  "persistence_recovery_applied": false,
+  "persistence_recovery_applied": true,
   "offline_completion_report": "docs/V2-3-OFFLINE-COMPLETION-2026-12-08.md",
   "recovery_session_order": [
     "inspect exact dormant V2.3/menu/rollback and missing-enable state",
@@ -87,6 +87,18 @@
   "repeat_extended_trial_required": false,
   "permanent_upgrade_policy": "docs/PERSISTENT-UPGRADES-2026-12-08.md",
   "normal_upgrade_preserves_enable": true,
-  "current_car_action": "persistence-only recovery; no full install",
-  "current_recovery_kit": "outputs/v23-upgrade-startup-fix-20261208/recovery-kit"
+  "current_car_action": "none; session complete and disconnected",
+  "current_recovery_kit": "outputs/v23-upgrade-startup-fix-20261208/recovery-kit",
+  "physical_restart_owner_confirmed": true,
+  "post_restart_machine_health_verified": true,
+  "road_endurance_verified": false,
+  "persistence_correction": {
+    "date": "2026-12-08",
+    "normal_restart_count": 1,
+    "installed_binaries_or_menu_replaced": false,
+    "enable_only_mutation": true,
+    "disconnected_utc": "2026-12-08T17:10:55Z",
+    "private_evidence": "outputs/v23-persistence-car-20261208T170452Z",
+    "prior_trial_report": "docs/V2-3-CAR-TRIAL-2026-12-08.md"
+  }
 }
