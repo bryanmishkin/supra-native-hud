@@ -1,0 +1,31 @@
+{
+  "release_version": "2.0.1",
+  "internal_version": "2.3.1",
+  "source_commit": "0473769b33c88efe36a4370cc1fc1d8f3d923c72",
+  "archives": [
+    {
+      "archive": "Supra-HUD-2.0.1-Runtime.zip",
+      "sha256": "7dadb2ee83193c1c34514aad7c3208d47cb9dec64c40ad44c41cb9d4e4633b0f",
+      "bytes": 353790,
+      "files": 21,
+      "archive_readback_verified": true
+    },
+    {
+      "archive": "Supra-HUD-2.0.1-Upgrade-Tools.zip",
+      "sha256": "ef572daf186dca574475a48931d7778312bf892aec1e34269f72afa01678e952",
+      "bytes": 49091,
+      "files": 25,
+      "archive_readback_verified": true
+    }
+  ],
+  "worker_sha256": "9e76ee379ebd3b189bf554b00fe2b0351cebf988d314a7614e100bdd3b815bf6",
+  "application_components": 8,
+  "production_menu_files": 5,
+  "production_source_inputs_verified": 68,
+  "private_inputs_included": false,
+  "binary_rebuild": false,
+  "github_download_readback_verified": true,
+  "github_latest_tag": "v2.0.1",
+  "original_v200_assets_unchanged": true,
+  "main_documentation_commit": "601998f74d492df75097729f0c512adb3b60e7e7"
+}
