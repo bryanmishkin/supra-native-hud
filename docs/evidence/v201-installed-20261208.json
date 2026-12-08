@@ -1,0 +1,83 @@
+{
+  "format": "supra-v201-vehicle-install-1",
+  "public_version": "2.0.1",
+  "internal_version": "2.3.1",
+  "prior_public_version": "2.0.0",
+  "prior_internal_version": "2.3",
+  "engineering_commit": "99e6e9964d30462846c5a5cc98f19d923f8f71ad",
+  "reviewed_checkpoint": "aa8f9ddc75d54c6287653588647f772104c40a7c",
+  "settings": {
+    "dashboard-mode": "on",
+    "shift-mode": "flash",
+    "shift-rpm": "6700",
+    "shift-light-enabled": "on",
+    "dashboard-style": "1",
+    "tach-color": "5",
+    "enabled": "SUPRA-PERSISTENT-1"
+  },
+  "installed_hashes": {
+    "libsupra-navigation-handoff-experimental.so": "1014c6db92db42a8a282f2f83a9783d2997c8d374db5ce0725d2d3b6c029c63a",
+    "nav-after.cfg": "ce96f552e23bd2ddbe8690ff6d385999c38724df3b14e20b5fa146528354647c",
+    "nav-before.cfg": "ca4d6a6c907debf20681fa2679db75b1912e638862e0eae2843cb60c72890835",
+    "supra-hmi-start-qnx": "39b10dcce62c61008b7ec9bfc1ffa99f4ad3dfd066645144bcaf64a756887817",
+    "supra-nav-start-qnx": "bc8664099f5685f63b062fda67833cd8e5686fe90163867a38d3177fe66c3279",
+    "supra-persistent-state-qnx": "18654d2f2e602236bdc0108cb4264abd517113e4d7460600a415aed9e3b6695a",
+    "supra-profile.bin": "f621e800338a3225f9fecf20f98b6938034aafb4f6bebb208e1ea156b89f4791",
+    "supra-resident-qnx": "bef7f6faff2c648566ac0959dc0c93a65a845d73ce3317793a85c5af0f2805af",
+    "supra-standalone-parked-qnx": "9e76ee379ebd3b189bf554b00fe2b0351cebf988d314a7614e100bdd3b815bf6",
+    "supra-startup-transaction-qnx": "60953d24d25b4cc375c39f90229e9f77721ccf365a2209aa132f1c349f6925fb",
+    "supra-system-transaction-qnx": "65474c2b9cb97d06763bf202524d2a118d78647dc147213d56863df37b06cebd",
+    "system-after.cfg": "813ee236ccf33eea80842ac9da0783c95fba895acd9f8f40048a0db53904a65c",
+    "system-before.cfg": "8d99223442a822973547ba0522e2e58ecdc908a5aaf86cb5f6ff868cf7b14772",
+    "installed-nav.cfg": "ce96f552e23bd2ddbe8690ff6d385999c38724df3b14e20b5fa146528354647c",
+    "installed-system.cfg": "813ee236ccf33eea80842ac9da0783c95fba895acd9f8f40048a0db53904a65c"
+  },
+  "timing": {
+    "sha256": "58f9bfca38a29c43a5fff70c5e464f4995aea1082f37fb9d7120c15db513141a",
+    "receipt_to_selection_ack_ms": {
+      "count": 550,
+      "minimum": 9,
+      "median": 11.0,
+      "p95": 15,
+      "maximum": 26
+    },
+    "consumed_receipt_gaps_ms": {
+      "count": 1269,
+      "minimum": 1,
+      "median": 12,
+      "p95": 14,
+      "maximum": 26
+    },
+    "over_50ms": 0,
+    "malformed_complete_lines": [],
+    "incomplete_final_line": true,
+    "complete_startup_coverage_proven": false,
+    "engine_source_age_known": false,
+    "physical_latency_known": false,
+    "caveat": "Consumed samples only; gaps may skip callbacks. ACK excludes scanout. A bounded/rotated journal is a window, not proof of complete source history.",
+    "rpm_range": [
+      647.0,
+      674.0
+    ],
+    "window_ms": 15174,
+    "frames": 1270,
+    "installed_worker_sha256": "9e76ee379ebd3b189bf554b00fe2b0351cebf988d314a7614e100bdd3b815bf6",
+    "method": "Read-only retained journal from installed worker after normal owner restart. No temporary worker, preference change, rev instruction or new recording process."
+  },
+  "completed_utc": "2026-12-08T20:38:55.237749+00:00",
+  "logs_saved_before_stop": true,
+  "target_self_checks_passed": true,
+  "native_clean_stop": true,
+  "owner_confirmed_clear": true,
+  "permanent_enable_preserved_through_transaction": true,
+  "owner_normal_restart_confirmed": true,
+  "post_restart_identity_health_progression_verified": true,
+  "post_restart_settings_exact": true,
+  "rollback_retained": true,
+  "access_disconnected": true,
+  "menu_or_startup_file_changes": false,
+  "five_minute_test_performed": false,
+  "new_navigation_radio_handoff_test_performed": false,
+  "raw_evidence": "Private v231-install-car-20261208T202922Z; not published",
+  "public_release_assets_changed": false
+}

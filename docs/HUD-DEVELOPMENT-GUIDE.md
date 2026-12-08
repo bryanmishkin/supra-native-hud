@@ -1,10 +1,10 @@
 # HUD development guide: capabilities, limits and evidence
 
-This is the working guide for agents and developers extending **Supra Performance HUD 2.0 (internal V2.3)**. Start with [current status](../APP-STATUS.md) and [agent rules](../AGENTS.md). It consolidates findings; original dated reports, failed attempts and private evidence remain authoritative for their exact scope.
+This is the working guide for agents and developers extending **Supra Performance HUD 2.0.1 (internal 2.3.1)**. Start with [current status](../APP-STATUS.md) and [agent rules](../AGENTS.md). It consolidates findings; original dated reports, failed attempts and private evidence remain authoritative for their exact scope.
 
 ## Release and repository map
 
-The deployable reference is the immutable [v2.0.0 tag](https://github.com/bryanmishkin/supra-native-hud/tree/v2.0.0), commit `deb80ea14cb2e783361517609a96affc64ac91e1`. Active HUD engineering is on `v2-ux`; the default branch hosts the current landing documentation without merging unrelated research. V4 is on `v4-live-navigation`. Inspect newer commits and unpublished work before acting.
+The current release is [v2.0.1](https://github.com/bryanmishkin/supra-native-hud/tree/v2.0.1), the exact installed faster worker with unchanged support/menu. The original recovery reference is the immutable [v2.0.0 tag](https://github.com/bryanmishkin/supra-native-hud/tree/v2.0.0), commit `deb80ea14cb2e783361517609a96affc64ac91e1`. Active HUD engineering is on `v2-ux`; the default branch hosts the current landing documentation without merging unrelated research. V4 is on `v4-live-navigation`. Inspect newer commits and unpublished work before acting.
 
 The reference target is a 2026 GR Supra 3.0 Premium 6MT, NBTevo_T24081I / QNX 6.5 ARM32 little-endian. Target matching, compilation, emulator behavior and vehicle acceptance are separate. Preserve internal filenames and plugin identity; public versioning does not change accepted runtime bytes.
 
@@ -41,13 +41,17 @@ These bounded negatives do not prove mathematical impossibility. Firmware modifi
 
 ## Telemetry and display contract
 
-Reuse the [architecture](APP-ARCHITECTURE.md), existing factory feeds and single asynchronous diagnostic owner. EngineSpeed2/sport polls target 100 ms; units/scales target 1000 ms. A notification can wake drawing earlier. Separate acquisition, source age, serialization, receiver rendering and physical scanout when reporting latency.
+Reuse the [architecture](APP-ARCHITECTURE.md), existing factory feeds and single asynchronous diagnostic owner. Released EngineSpeed2/sport polls target 100 ms; units/scales target 1000 ms. A notification can wake drawing earlier. The [experimental faster RPM path](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.1/docs/HUD-RPM-TIMING-2026-12-08.md) adds response pacing and callback wakes behind explicit compile flags; it is installed as the separate 2.0.1 worker patch on the reference car, but is not part of immutable public 2.0 assets. EngineSpeed2 timestamps are local receipt times, not ECU acquisition times. Separate acquisition, source age, serialization, receiver rendering and physical scanout when reporting latency, particularly shift-light accuracy.
+
+The [8 December vehicle comparison](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.1/docs/HUD-RPM-CAR-2026-12-08.md) subsequently measured the 10 ms candidate: consumed receipt-gap p95 15 ms and receipt-to-selection-ACK p95/max 17/27 ms. The [worker-only patch](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.1/docs/NEXT-V2-RPM-UPGRADE.md) adopts that setting and fixes single-clock ACK logging. The authorized reference-car upgrade has now completed: [2.0.1 installation](V2-0-1-INSTALLED-2026-12-08.md). Its idle receipt-gap p95/max were 14/26 ms; receipt-to-ACK p95/max were 15/26 ms across 550 selections. Public 2.0 release assets retain their original cadence. Never equate the faster receipt cadence with established ECU source age or physical scanout.
 
 The verified DME 5940 payload mapping is `0c → N`, `c0 → R`, `81/82/84/88/90/a0 → 1/2/3/4/5/6`. This mapping belongs to the pinned reference identity. Transitional/invalid/stale replies must remain unavailable; do not reinterpret the old automatic-style Vehicle228 signal as a forward gear. The cluster's stationary gear display was confirmed by original readings and the owner.
 
 Pressure requires a complete valid pair with original timestamps; retaining a pair across a missed cycle does not extend its freshness. Gear and pressure share the existing owner so a second client does not compete with production polling. RPM freshness also governs the shift light. Invalid settings retain the last accepted preference; default behavior is explicit.
 
 HP/TQ are supplied by the factory sport feed, not measured wheel output. No ethanol controller is installed or integrated. Do not market speculative inputs as released features.
+
+The [source-age and 25/50 ms qualification](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.1/docs/HUD-RPM-SOURCE-AGE-2026-12-08.md) adds exact native-consumer evidence, original receipt-cadence analysis, missed/first-flash accounting, cached-source and delayed-graphics controls, and native receiver rendering/cleanup under the fast candidate. Passing responsive host timing does not qualify engine acquisition age or physical scanout. Matching unsolicited Status cannot be distinguished from GET replies by a nonexistent request token; response pacing is not a universal single-outstanding-RPC guarantee.
 
 ## Modified full-area adapter: exact remaining gap
 
