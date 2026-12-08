@@ -42,6 +42,8 @@ The [latest retained-log hardening review](docs/RECENT-LOG-HARDENING-2026-12-08.
 
 The owner subsequently reported boost and gear unavailable at departure while using installed 2.0.1. Fresh incident logs have not been collected; this is an open reliability incident, separate from the earlier successful installation/timing checks.
 
+During the current trip the owner also reported at least one brief disappearance of "the entire thing," followed by a quick return. Duration, event time and whether factory speed disappeared are unconfirmed. Track this as a separate display-dropout symptom, without inferring that boost/gear recovered or that a worker restarted. [Current-trip incident and next log correlation](docs/CURRENT-TRIP-DROPOUT-2026-12-08.md). No new vehicle evidence or runtime change accompanies this report.
+
 ## Public 2.1 development (offline)
 
 The next candidate adds per-position metric selection in the existing Media/Radio menu, 13 colors, selected-only service01 reads through the existing diagnostic owner, and correlated per-metric timing logs. The installed/released 2.0.1 remains unchanged. Previously read oil/coolant temperature, system voltage, speed and atmospheric pressure are available in the candidate; intake temperature, throttle, pedal D/E and calculated load remain diagnostic candidates. [Implementation, qualification and remaining gates](docs/PUBLIC-2.1-METRICS-2026-12-08.md). Internal build flags are V24; do not confuse this with historical internal V2.1. Native menu selection/reopen and seven host worker cases passed. Code is pushed and the private archive passed complete downloaded readback; this is not yet an installation kit.
