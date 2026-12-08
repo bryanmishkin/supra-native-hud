@@ -77,11 +77,13 @@ std::vector<unsigned char> renderV23(const Frame& f,const V2WideOptions& o){
  std::vector<unsigned char> p(W*H*4,0);for(unsigned i=3;i<p.size();i+=4)p[i]=255;
  if(!f.visible||!(f.rpm>=0&&f.rpm<=7700))return p;
  const V23Values v(f,o);
- const unsigned threshold=o.shiftRpm>=1000&&o.shiftRpm<=7000?o.shiftRpm:6500;
- unsigned count=(unsigned)(f.rpm*24/threshold);if(count>24)count=24;
+ // Full-scale RPM comes from the same core configuration as the tach. Moving
+ // the shift-light threshold must never stretch or truncate the RPM scale.
+ if(o.tachMaxRpm<1000||o.tachMaxRpm>20000)return p;
+ unsigned count=(unsigned)(f.rpm*24/o.tachMaxRpm);if(count>24)count=24;
  bool on=o.shiftEnabled&&f.shiftLights>=5&&(o.shiftMode==V2WideOptions::Steady||!o.shiftPhaseValid||o.nowMs<o.shiftOnsetMs||((o.nowMs-o.shiftOnsetMs)/125)%2==0);
  if(o.dashboardStyle==2){
-  for(unsigned i=0;i<12;++i){bool lit=i*2<count;double top=1+(11-i)*.35;
+  for(unsigned i=0;i<12;++i){bool lit=(i+1)*2<=count;double top=1+(11-i)*.35;
    v23Bar(p,2+i*7.8,top,6,7-top,o.tachColor,lit,false);
    v23Bar(p,222-i*7.8,top,6,7-top,o.tachColor,lit,false);}
   v.draw(p,0,41,11,3,2);textV2(p,v.labels[0],83,14,1,1,150,false);

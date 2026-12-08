@@ -253,7 +253,7 @@ fflush(log);
 #ifdef SUPRA_V22
 options.shiftMode=preferences.flash?V2WideOptions::Flash:V2WideOptions::Steady;
 #ifdef SUPRA_V23
-options.dashboardStyle=preferences.style;options.tachColor=preferences.color;options.shiftRpm=preferences.rpm;
+options.dashboardStyle=preferences.style;options.tachColor=preferences.color;options.shiftRpm=preferences.rpm;options.tachMaxRpm=(unsigned)c.maxRpm;
 #ifdef SUPRA_V24
 for(unsigned i=0;i<5;++i)options.metricSlots[i]=preferences.display.slots[i];
 if(boost)options.extra=boost->extra;

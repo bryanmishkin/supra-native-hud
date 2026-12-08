@@ -1,0 +1,25 @@
+{
+  "scope": "Offline renderer correction; installed 2.0.1 and vehicle unchanged",
+  "full_scale_rpm": 7000,
+  "source": "Existing HudCore Config.maxRpm, explicitly passed to layout renderer",
+  "threshold_choices_tested": 61,
+  "layouts_tested": 3,
+  "rpm_points_per_layout": 10,
+  "complete_frame_invariance_comparisons": 1830,
+  "old_renderer_fails_regression": true,
+  "other_tests": [
+    "Maximum and alternate-maximum endpoint",
+    "Paired Converge bars remain incomplete below maximum",
+    "Above-maximum clamp within existing accepted RPM range",
+    "Independent threshold onset and flash",
+    "Invalid-scale and hidden-frame controls",
+    "150 metric/layout choices and 13 colors",
+    "Existing shift, preference and logging controls",
+    "Legacy layout regression"
+  ],
+  "target_worker_sha256": "d73542eab12af32d6c8a547830802a560f23c3be04d959ed981c24c412b20082",
+  "static_gate_passed": true,
+  "target_execution": false,
+  "paired_receiver_test": false,
+  "car_changed": false
+}
