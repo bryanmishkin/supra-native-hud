@@ -34,6 +34,8 @@ The [8 December timing experiment](docs/HUD-RPM-TIMING-2026-12-08.md) adds opt-i
 
 The [expanded source-age qualification](docs/HUD-RPM-SOURCE-AGE-2026-12-08.md) passes 88 responsive-source crossings with maximum 22.70 ms, including immediate first flash, and native paired008 rendering/complete-display cleanup. It also retains failures: a 20 ms modeled source cache misses 25 ms p95, and 5 ms per graphics transaction exceeds 50 ms. Original receipts commonly arrive about 101 ms apart but do not reveal ECU acquisition time. The exact native consumer has no acquisition timestamp. Offline functional tests are finished; physical 25/50 ms timing and native request load remain unqualified. Installed 2.0 is unchanged.
 
+The [next-car timing card](docs/NEXT-CAR-RPM-TIMING.md) and private pinned kit are prepared offline: logs first, exact current health, released/10 ms/5 ms/first-flash comparison, isolated 1500 RPM preferences, 32 seconds of drawing windows, then one normal restart to resume unchanged released 2.0. It is a temporary operator-controlled measurement session, not an upgrade or an engine-to-visible qualification claim.
+
 ## Research boundaries
 
 V3 activation work is paused at the owner's request. Externally supplied 408×132 dashboards work continuously in an **explicitly modified emulator application**, with bounded cleanup/warning-return evidence. No stock external full-area Supra route, supported physical activation procedure or car-deployable V3 package has been demonstrated.
