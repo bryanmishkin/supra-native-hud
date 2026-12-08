@@ -71,7 +71,7 @@ class Tests(unittest.TestCase):
   with self.assertRaises(ValueError):self.u.preflight('v2')
   self.assertEqual(self.b.writes,0)
  def test_upgrade_trial_commit(self):
-  self.setup_stage();self.u.switch('v2');self.u.arm()
+  self.setup_stage();self.u.switch('v2');self.u.arm(temporary_trial=True)
   self.assertFalse(self.b.exists(ROOT+'/enabled'));self.assertFalse(self.b.exists(ROOT+'/disabled'));self.assertTrue(self.b.exists(ROOT+'/armed'))
   self.b.files[ROOT+'/consumed']=self.b.files.pop(ROOT+'/armed')
   self.b.files[STATE+'/acceptance.json']=json.dumps(dict(quarantined=False,worker_running=True,worker_starts=3,clean_stops=2,uptime_ms=301000,navigation_idle_commits=2,navigation_active_commits=1,radio_idle_commits=2,radio_active_commits=1)).encode()
@@ -82,7 +82,7 @@ class Tests(unittest.TestCase):
   with self.assertRaises(ValueError):self.u.commit(False)
   self.u.commit(True);self.assertEqual(self.b.read(ROOT+'/enabled'),TOKENS['enabled'])
  def prepared_trial(self):
-  self.setup_stage();self.u.switch('v2');self.u.arm()
+  self.setup_stage();self.u.switch('v2');self.u.arm(temporary_trial=True)
   self.b.files[ROOT+'/consumed']=self.b.files.pop(ROOT+'/armed')
   e=dict(quarantined=False,worker_running=True,worker_starts=3,clean_stops=2,uptime_ms=1000,navigation_idle_commits=2,navigation_active_commits=1,radio_idle_commits=2,radio_active_commits=1)
   self.b.files[STATE+'/acceptance.json']=json.dumps(e).encode();self.u.observe()
@@ -129,15 +129,17 @@ class Tests(unittest.TestCase):
   self.setup_stage();self.b.files[self.u.stage+'/saved-enabled']=b'partial'
   with self.assertRaises(ValueError):self.u.switch('v2')
   self.assertEqual(self.b.read(ROOT+'/enabled'),TOKENS['enabled'])
- def test_saved_token_synced_before_live_removal(self):
+ def test_saved_token_synced_and_permanent_enable_never_removed(self):
   self.setup_stage();events=[]
   original_put=self.b.put;original_remove=self.b.remove;original_sync=self.b.sync
   def put(p,b,m):events.append(('put',p));original_put(p,b,m)
   def remove(p):events.append(('remove',p));original_remove(p)
   def sync():events.append(('sync',None));original_sync()
   self.b.put=put;self.b.remove=remove;self.b.sync=sync;self.u.switch('v2')
-  saved=events.index(('put',self.u.stage+'/saved-enabled'));removed=events.index(('remove',ROOT+'/enabled'))
-  self.assertIn(('sync',None),events[saved+1:removed])
+  saved=events.index(('put',self.u.stage+'/saved-enabled'))
+  self.assertIn(('sync',None),events[saved+1:])
+  self.assertNotIn(('remove',ROOT+'/enabled'),events)
+  self.assertEqual(self.b.read(ROOT+'/enabled'),TOKENS['enabled'])
  def test_switch_cuts_restore_exact_v1(self):
   self.setup_stage();initial=dict(self.b.files)
   self.u.switch('v2');count=self.b.writes
@@ -152,7 +154,7 @@ class Tests(unittest.TestCase):
   self.setup_stage();self.u.switch('v2');initial=dict(self.b.files)
   for cut in range(1,5):
    self.b.files=dict(initial);self.b.writes=0;self.b.fail_at=cut
-   try:self.u.arm()
+   try:self.u.arm(temporary_trial=True)
    except OSError:pass
    self.b.fail_at=None
    if not self.b.exists(ROOT+'/disabled'):self.u.freeze()
@@ -172,7 +174,7 @@ class Tests(unittest.TestCase):
   self.assertEqual(self.b.read(p),b'unexpected')
  def test_fault_marker_never_removed(self):
   self.setup_stage();self.b.files[ROOT+'/disabled']=b'uncertain cleanup'
-  for fn in (lambda:self.u.switch('v2'),self.u.arm,self.u.restore):
+  for fn in (lambda:self.u.switch('v2'),lambda:self.u.arm(temporary_trial=True),self.u.restore):
    with self.assertRaises(ValueError):fn()
   self.assertEqual(self.b.read(ROOT+'/disabled'),b'uncertain cleanup')
  def test_without_freeze_cannot_swap(self):

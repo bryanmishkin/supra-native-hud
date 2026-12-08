@@ -84,5 +84,9 @@
     "owner ordinary iDrive restart",
     "read-only verify-running and separate owner visible-update confirmation"
   ],
-  "repeat_extended_trial_required": false
+  "repeat_extended_trial_required": false,
+  "permanent_upgrade_policy": "docs/PERSISTENT-UPGRADES-2026-12-08.md",
+  "normal_upgrade_preserves_enable": true,
+  "current_car_action": "persistence-only recovery; no full install",
+  "current_recovery_kit": "outputs/v23-upgrade-startup-fix-20261208/recovery-kit"
 }

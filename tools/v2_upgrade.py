@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Pinned reference-car upgrade. Default is an offline plan; never reboots.
-Stage and freeze are separate. Any interrupted switch stays disabled. Rollback
-accepts only the pinned baseline/candidate, never an unknown binary or fault.
+Stage and freeze are separate. Permanent startup is retained during switching;
+the transaction's inhibition prevents startup until exact activation checks pass.
+Trials require an explicit opt-in. Rollback accepts only the pinned versions.
 """
 import argparse,hashlib,json,re,shlex,time,uuid
 from pathlib import Path
@@ -86,6 +87,7 @@ class Upgrade:
  def switch(self,version):
   self.staged();self.disabled();self.verify('v1',mixed=True)
   # Archive activation before switching; disabled always wins across power loss.
+  # Never remove a permanent installation's enable token merely to upgrade it.
   for name,token in TOKENS.items():
    p=ROOT+'/'+name
    if self.b.exists(p):
@@ -94,7 +96,7 @@ class Upgrade:
     if not self.b.exists(dest):self.b.put(dest,token,0o600)
     need(self.b.read(dest)==token,'Saved activation token differs; retain live token')
     self.b.sync()
-    self.b.remove(p)
+    if name!='enabled':self.b.remove(p)
   for n in NAMES:
    desired=(self.kit/version/n).read_bytes();p=ROOT+'/'+n
    if self.b.read(p)==desired:continue
@@ -102,15 +104,48 @@ class Upgrade:
    if self.b.exists(temp):need(self.b.read(temp)==desired,'Unknown partial staging file');self.b.remove(temp)
    self.b.put(temp,desired,0o700);self.b.sync();self.b.replace(temp,p);self.b.sync()
   self.verify(version)
- def arm(self):
-  self.disabled();self.verify('v2')
+ def activate(self,companion=None):
+  self.staged();self.verify('v2')
+  need(self.b.read(self.stage+'/saved-enabled')==TOKENS['enabled'],'Prior permanent startup was not verified')
+  need(self.b.read(ROOT+'/enabled')==TOKENS['enabled'],'Permanent startup changed; use reviewed recovery')
+  need(not self.b.exists(ROOT+'/armed'),'Pending trial must be reviewed')
+  if self.b.exists(ROOT+'/consumed'):
+   need(self.b.read(ROOT+'/consumed')==TOKENS['consumed'],'Unknown consumed token')
+  if self.m['format']=='supra-v23-upgrade-1':
+   need(companion is not None and companion.u is self,'Exact companion menu verification required')
+   companion.verify();companion.original(companion.backup)
+   need(b'rdonly' in self.b.run('df -g /fs/sda0'),'Menu filesystem is not read-only')
+  inhibited=self.b.exists(ROOT+'/disabled')
+  if inhibited:
+   self.disabled();self.b.sync()
+   # Recheck immediately before releasing only our inhibition. A fault is
+   # never equivalent to the transaction's temporary marker.
+   need(self.b.read(ROOT+'/enabled')==TOKENS['enabled'],'Permanent startup changed during activation')
+   self.disabled();self.b.remove(ROOT+'/disabled')
+  # Also flush on a retry after the unlink succeeded but its reply/sync was lost.
+  self.b.sync()
+  need(not self.b.exists(ROOT+'/disabled'),'Inhibition remains; preserve state')
+  need(self.b.read(ROOT+'/enabled')==TOKENS['enabled'],'Permanent enable readback changed')
+  return {'permanent_startup_preserved':True,'already_activated':not inhibited,
+          'trial_armed':False,'restart_performed':False,'runtime_verified':False}
+ def arm(self,temporary_trial=False):
+  need(temporary_trial,'Permanent upgrades use activate; a temporary trial requires explicit opt-in')
+  self.staged();self.disabled();self.verify('v2')
+  need(not any(self.b.exists(ROOT+'/'+n) for n in ('armed','consumed')),'Activation already present')
+  if self.b.exists(ROOT+'/enabled'):
+   need(self.b.read(ROOT+'/enabled')==TOKENS['enabled'] and
+        self.b.read(self.stage+'/saved-enabled')==TOKENS['enabled'],'Permanent startup backup differs')
+   self.b.sync();self.disabled();self.b.remove(ROOT+'/enabled');self.b.sync()
   need(not any(self.b.exists(ROOT+'/'+n) for n in TOKENS),'Activation already present')
   # One-boot arm is durable before removing our exact marker, never a fault marker.
   self.b.put(ROOT+'/armed',TOKENS['armed'],0o600);self.b.sync();self.disabled();self.b.remove(ROOT+'/disabled');self.b.sync()
  def restore(self):
   self.switch('v1');self.disabled()
   need(self.b.read(self.stage+'/saved-enabled')==TOKENS['enabled'],'Prior enable token missing')
-  self.b.put(ROOT+'/enabled',TOKENS['enabled'],0o600);self.b.sync();self.b.remove(ROOT+'/disabled');self.b.sync()
+  if self.b.exists(ROOT+'/enabled'):
+   need(self.b.read(ROOT+'/enabled')==TOKENS['enabled'],'Unknown permanent startup state')
+  else:self.b.put(ROOT+'/enabled',TOKENS['enabled'],0o600)
+  self.b.sync();self.disabled();self.b.remove(ROOT+'/disabled');self.b.sync()
  def collect(self):
   self.verify('v2')
   for name in ('acceptance.json','heartbeat','resident.status','worker.starts','worker.result','worker.stderr','last-result','active.jsonl','previous.jsonl','active.jsonl.pressure.jsonl','previous.jsonl.pressure.jsonl'):
@@ -209,7 +244,7 @@ class Target:
   with (self.out/'commands.jsonl').open('a') as f:f.write(json.dumps({'command':c,'returncode':r.returncode})+'\n')
   need(r.returncode==0,'Target command failed; retain evidence and inhibition');return r.stdout
  def read(self,p):return self.run('cat '+shlex.quote(p))
- def exists(self,p):return self.run('if [ -e '+shlex.quote(p)+' ]; then echo yes; else echo no; fi').strip()==b'yes'
+ def exists(self,p):return self.run('if [ -e '+shlex.quote(p)+' ] || [ -L '+shlex.quote(p)+' ]; then echo yes; else echo no; fi').strip()==b'yes'
  def mkdir(self,p):self.run('umask 077; mkdir '+shlex.quote(p))
  def put(self,p,data,mode):
   self.run('set -C; umask 077; cat > '+shlex.quote(p),data)
@@ -232,18 +267,26 @@ class Target:
   raise ValueError('Resident did not finish stopping')
  def wait(self):time.sleep(1.1)
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('phase',choices=['preflight','verify-v1','verify-v2','verify-baseline','verify-candidate','stage','freeze','switch','arm','commit','rollback','collect','preference','dashboard','threshold','shift-enabled','observe']);p.add_argument('--execute',action='store_true');p.add_argument('--kit',type=Path);p.add_argument('--output',type=Path);p.add_argument('--ssh-socket',type=Path);p.add_argument('--head',default='169.254.199.119');p.add_argument('--visual-acceptance-complete',action='store_true');p.add_argument('--shift-mode',choices=['steady','flash']);p.add_argument('--dashboard-mode',choices=['on','off']);p.add_argument('--shift-rpm',type=int);p.add_argument('--shift-enabled',choices=['on','off']);p.add_argument('--sync-tool');p.add_argument('--sync-sha256');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('phase',choices=['preflight','verify-v1','verify-v2','verify-baseline','verify-candidate','stage','freeze','switch','activate','arm','commit','rollback','collect','preference','dashboard','threshold','shift-enabled','observe']);p.add_argument('--execute',action='store_true');p.add_argument('--kit',type=Path);p.add_argument('--menu-package',type=Path);p.add_argument('--temporary-trial',action='store_true');p.add_argument('--output',type=Path);p.add_argument('--ssh-socket',type=Path);p.add_argument('--head',default='169.254.199.119');p.add_argument('--visual-acceptance-complete',action='store_true');p.add_argument('--shift-mode',choices=['steady','flash']);p.add_argument('--dashboard-mode',choices=['on','off']);p.add_argument('--shift-rpm',type=int);p.add_argument('--shift-enabled',choices=['on','off']);p.add_argument('--sync-tool');p.add_argument('--sync-sha256');a=p.parse_args()
+ need(a.phase!='arm' or a.temporary_trial,'Permanent upgrades use activate; arm requires --temporary-trial')
  if not a.execute:
   m=load(a.kit) if a.kit else {}
   before=m.get('baseline_version','1');after=m.get('candidate_version','2')
-  print('Offline plan: V'+before+' health; stage exact V'+after+' pair; freeze cleanly; switch disabled; arm one boot; owner restart; radio/nav return and >=5min acceptance; commit; owner restart and verify-candidate. Rollback restores exact V'+before+'. No connection or restart performed.');return
+  flow=('explicit temporary trial; arm one boot; separate trial acceptance/commit required' if a.temporary_trial else 'retain permanent startup; verify complete binaries/menu; activate; owner normal restart; short verify-candidate health and separate visible confirmation')
+  print('Offline plan: V'+before+' health; stage exact V'+after+' pair; freeze cleanly; switch disabled; '+flow+'. Rollback restores exact V'+before+'. No connection or restart performed.');return
  need(all((a.kit,a.output,a.ssh_socket)),'Kit, evidence and verified SSH socket required')
- load(a.kit)
+ manifest=load(a.kit)
+ backend=Target
+ if a.phase=='activate' and manifest['format']=='supra-v23-upgrade-1':
+  need(a.menu_package is not None,'V2.3 activation requires the exact menu package')
+  from v22_menu_install import MenuTarget
+  from v23_menu_upgrade import MenuUpgrade,load_package
+  load_package(a.menu_package);backend=MenuTarget
  body=sync_support(a.kit)
  if body is not None and a.sync_tool is None and a.sync_sha256 is None:
   a.sync_tool=ROOT+'/.v2-upgrade-'+sha((a.kit/'manifest.json').read_bytes())[:16]+'/sync-qnx';a.sync_sha256=sha(body)
  else:body=None
- b=Target(Remote(a.ssh_socket,a.head),a.output,a.sync_tool,a.sync_sha256,body)
+ b=backend(Remote(a.ssh_socket,a.head),a.output,a.sync_tool,a.sync_sha256,body)
  need(b'QNX hu-omap 6.5.0' in b.run('uname -a'),'Wrong target OS')
  u=Upgrade(b,a.kit)
  # /var release is on the existing writable data filesystem; no factory /opt edits.
@@ -252,7 +295,8 @@ def main():
  elif a.phase=='stage':u.stage_files()
  elif a.phase=='freeze':u.freeze()
  elif a.phase=='switch':u.switch('v2')
- elif a.phase=='arm':u.arm()
+ elif a.phase=='activate':result=u.activate(MenuUpgrade(b,a.menu_package,u) if manifest['format']=='supra-v23-upgrade-1' else None)
+ elif a.phase=='arm':u.arm(a.temporary_trial)
  elif a.phase=='rollback':u.restore()
  elif a.phase=='collect':u.collect()
  elif a.phase=='observe':u.observe()

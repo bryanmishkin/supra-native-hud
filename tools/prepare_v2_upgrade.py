@@ -3,18 +3,18 @@
 import argparse,hashlib,json,shutil
 from pathlib import Path
 from verify_current_v1_test_baseline import contract,CURRENT_RESIDENT
-from audit_target import audit
 NAMES=('supra-resident-qnx','supra-standalone-parked-qnx')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def package_controller(out):
  """Make the prepared kit usable without the working checkout; no target I/O."""
  root=Path(__file__).resolve().parents[1]
- for name in ('tools/v2_upgrade.py','tools/run_v1_validation.py','tools/verify_current_v1_test_baseline.py','tools/verify_installed_v2_baseline.py','tools/verify_installed_v21_baseline.py','tools/verify_installed_v22_baseline.py','docs/V1-BASELINE.json','docs/V1-CURRENT-RECOVERY.json'):
+ for name in ('tools/v2_upgrade.py','tools/run_v1_validation.py','tools/verify_current_v1_test_baseline.py','tools/verify_installed_v2_baseline.py','tools/verify_installed_v21_baseline.py','tools/verify_installed_v22_baseline.py','tools/v22_menu_install.py','tools/v23_menu_upgrade.py','docs/V1-BASELINE.json','docs/V1-CURRENT-RECOVERY.json','docs/PERSISTENT-UPGRADES-2026-12-08.md'):
   target=out/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(root/name,target)
  shutil.copyfile(root/'docs/V2-INSTALL-KIT-README.md',out/'README.md')
  files=sorted(p for p in out.rglob('*') if p.is_file() and p.name!='SHA256SUMS')
  (out/'SHA256SUMS').write_text(''.join(sha(p)+'  '+p.relative_to(out).as_posix()+'\n' for p in files))
 def prepare(old,current,resident,worker,runtime,out,sync_tool=None):
+ from audit_target import audit  # Required for binary packaging, not host-controller copying.
  hashes,paths=contract()
  if sha(current)!=CURRENT_RESIDENT:raise ValueError('Wrong current V1 supervisor')
  for name,digest in hashes.items():

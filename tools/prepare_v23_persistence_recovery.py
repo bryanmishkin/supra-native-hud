@@ -25,7 +25,8 @@ def prepare(hud, menu, out):
     paths = [('tools/'+name, REPO/'tools'/name) for name in TOOLS]
     paths += [('docs/'+name, REPO/'docs'/name) for name in
               ('V1-BASELINE.json', 'V1-CURRENT-RECOVERY.json',
-               'V2-3-PERSISTENCE-RECOVERY-2026-12-08.md')]
+               'V2-3-PERSISTENCE-RECOVERY-2026-12-08.md',
+               'PERSISTENT-UPGRADES-2026-12-08.md')]
     # Only files required by the exact verifier/rollback are included. No
     # installation, remount, startup edit or target binary upload is performed.
     paths.append(('hud-upgrade/manifest.json', hud/'manifest.json'))
