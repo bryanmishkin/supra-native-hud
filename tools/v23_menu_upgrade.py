@@ -23,15 +23,19 @@ def load_package(package):
  for n,h in BASELINE.items():need(sha((package/'rollback'/n).read_bytes())==h,'Changed baseline: '+n)
  return m
 class MenuUpgrade(Menu):
+ stage_label='v23'
+ baseline_label='v22'
+ def load(self,package):return load_package(package)
+ def baseline(self):return BASELINE
  def __init__(self,backend,package,upgrade):
-  self.b=backend;self.p=package;self.u=upgrade;self.m=load_package(package)
+  self.b=backend;self.p=package;self.u=upgrade;self.m=self.load(package)
   self.tag=sha((package/'menu-install.json').read_bytes())[:16]
-  self.stage=PARENT+'/.supra-v23-menu-'+self.tag
-  self.backup=PARENT+'/.supra-v22-menu-backup-'+self.tag
-  self.retired=PARENT+'/.supra-v23-menu-retired-'+self.tag
+  self.stage=PARENT+'/.supra-'+self.stage_label+'-menu-'+self.tag
+  self.backup=PARENT+'/.supra-'+self.baseline_label+'-menu-backup-'+self.tag
+  self.retired=PARENT+'/.supra-'+self.stage_label+'-menu-retired-'+self.tag
  def original(self,path):
   need(set(self.b.inventory(path))==set(FILES),'Unknown or partial original menu')
-  for n,h in BASELINE.items():need(sha(self.b.regular(path+'/'+n))==h,'Changed original menu: '+n)
+  for n,h in self.baseline().items():need(sha(self.b.regular(path+'/'+n))==h,'Changed original menu: '+n)
  def preflight(self):
   self.u.verify('v1');self.runtime();self.original(DEST)
   need(not any(self.b.exists(x) for x in (self.stage,self.backup,self.retired)),'Existing menu transaction needs review')

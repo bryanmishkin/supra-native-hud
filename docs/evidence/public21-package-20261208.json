@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-08",
+  "public_candidate": "2.1-candidate",
+  "internal_candidate": "2.4",
+  "baseline": "public2.0.1/internal2.3.1",
+  "kit": {
+    "sha256": "70bb6e7f54c7ddfb488c6bd02f5608a6ad1486e1074c434bb3e5560a33da584e",
+    "bytes": 767510,
+    "files": 56,
+    "review_candidate": true,
+    "target_io": false,
+    "new_native_menu_to_paired_receiver_completed": false
+  },
+  "static_audits": {
+    "supra-resident-qnx": {
+      "sha256": "bef7f6faff2c648566ac0959dc0c93a65a845d73ce3317793a85c5af0f2805af",
+      "passed": true,
+      "unresolved_strong_imports": []
+    },
+    "supra-standalone-parked-qnx": {
+      "sha256": "0e2cf7dadc91ddc6b192b500f9f062ea4b8204f0cd763d4e38f54377a4ec862a",
+      "passed": true,
+      "unresolved_strong_imports": []
+    },
+    "libSupraV22Settings.so": {
+      "sha256": "00106ef7ed7999c6b5cc3683eabec4a72f1715927b2868e9b6e44c327c79bbce",
+      "passed": true,
+      "unresolved_strong_imports": []
+    }
+  },
+  "offline_unique_transaction_tests": 246,
+  "new_candidate_tests": 16,
+  "portable_default_plans_passed": true,
+  "full_kit_checksums_verified": true,
+  "retained_failed_attempts": [
+    "Shared menu passed incorrectly to executable audit; corrected to dedicated menu audit.",
+    "Host combined test misplaced assertion; corrected and rerun."
+  ],
+  "installed": false,
+  "released": false,
+  "hardware_access": false,
+  "settings_and_permanent_enable_preserved_in_offline_tests": true,
+  "remaining": [
+    "New complete native-menu-to-paired-receiver integration",
+    "QNX worker loader/logger/diagnostic runtime self-check before freezing installed HUD",
+    "Original current-trip logs for4:50/5:18/5:19 symptom correlation",
+    "Separate parked-car authorization and one normal restart verification"
+  ],
+  "private_recovery": "Pending upload/readback; follow-up record required"
+}

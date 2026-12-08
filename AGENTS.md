@@ -8,7 +8,7 @@ Read [current status](APP-STATUS.md), the [HUD development guide](docs/HUD-DEVEL
 - Original public **2.0.0 is internal V2.3**, released at tag `v2.0.0` (`deb80ea14cb2e783361517609a96affc64ac91e1`). Preserve exact binaries, internal paths/plugin names and immutable release assets.
 - The reference car now runs **2.0.1/internal 2.3.1**, the worker-only timing patch, permanently enabled and restart-verified. Published `v2.0.0` stays unchanged. Its session is closed; no reinstall, persistence repair or five-minute test is pending. See `docs/V2-0-1-INSTALLED-2026-12-08.md`.
 - `v2-ux` holds active HUD engineering. Default `main` has current landing documentation but is not the 2.0 source baseline; use the release tag for reproducible builds. V4 has its own `v4-live-navigation` branch and owner.
-- Public2.1 development uses internal `SUPRA_V24`/`SUPRA_V24_SETTINGS`, separate `display-profile-v21` preferences and selected-only standard diagnostics. It is not installed or packaged for deployment. Read `docs/PUBLIC-2.1-METRICS-2026-12-08.md`; preserve installed2.0.1 and its immutable release.
+- Public2.1 development uses internal `SUPRA_V24`/`SUPRA_V24_SETTINGS`, separate `display-profile-v21` preferences and selected-only standard diagnostics. The exact offline review/upgrade kit is prepared, not installed or released. Read `docs/PUBLIC-2.1-PACKAGE-2026-12-08.md` and its remaining qualification gates; preserve installed2.0.1 and its immutable release.
 - Inspect current HEAD, status and worktrees before editing. Preserve newer work, `tools/v22_settings_ux/`, menu-placement research, V4, private rollback and original inputs. Never merge unrelated research to update the landing page.
 
 ## Scope and authority

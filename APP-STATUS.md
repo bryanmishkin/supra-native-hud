@@ -42,7 +42,7 @@ The [latest retained-log hardening review](docs/RECENT-LOG-HARDENING-2026-12-08.
 
 The owner subsequently reported boost and gear unavailable at departure while using installed 2.0.1. Fresh incident logs have not been collected; this is an open reliability incident, separate from the earlier successful installation/timing checks.
 
-During the current trip the owner also reported at least one brief disappearance of "the entire thing," followed by a quick return. Duration, event time and whether factory speed disappeared are unconfirmed. Track this as a separate display-dropout symptom, without inferring that boost/gear recovered or that a worker restarted. [Current-trip incident and next log correlation](docs/CURRENT-TRIP-DROPOUT-2026-12-08.md). No new vehicle evidence or runtime change accompanies this report.
+During the current trip the owner reported brief disappearance and return, with approximate owner-clock references **4:50,5:18 and5:19**. The earlier untimed report may overlap these events. Duration, target-clock correlation and whether factory speed disappeared are unconfirmed. Track this as a separate display-dropout symptom, without inferring that boost/gear recovered or that a worker restarted. [Current-trip incident and next log correlation](docs/CURRENT-TRIP-DROPOUT-2026-12-08.md). No new vehicle evidence or runtime change accompanies this report.
 
 ## Public 2.1 development (offline)
 
@@ -51,6 +51,8 @@ The next candidate adds per-position metric selection in the existing Media/Radi
 The [tach-scale correction](docs/TACH-MAX-SCALE-2026-12-08.md) now uses the core’s 7,000 RPM maximum independently of the shift-light threshold. All three layouts pass endpoint and threshold-invariance tests; a new worker build/static audit passed. It remains offline and does not alter installed 2.0.1.
 
 The [warning-band restoration](docs/TACH-WARNING-COLORS-2026-12-08.md) restores the three high-RPM color bands in Wave, Converge and Orbit. Public2.1 adds **Tach warning colors** with an independent 13-color choice for each band. Defaults are Amber, Orange and Red; the base tach color and shift-light controls remain independent. Existing public2.1 profiles inherit defaults without losing metric choices. This remains an offline candidate, not an installed or released change.
+
+The [exact2.0.1 →2.1 candidate kit](docs/PUBLIC-2.1-PACKAGE-2026-12-08.md) is now assembled privately with the tested worker/menu and byte-exact installed rollback. Its offline transaction suite passed246 unique tests, including16 new candidate checks and real host filesystem upgrade/menu/rollback ordering. Permanent enable and all preferences are preserved; the old menu must be restored before old-worker rollback can re-enable startup. Default tools only print offline plans. This is a prepared review kit, not new target execution: complete new native-menu-to-paired-receiver integration and physical QNX worker checks remain separate qualification gates. Logs come first at the next authorized connection, including all three incident windows.
 
 ## Research boundaries
 
