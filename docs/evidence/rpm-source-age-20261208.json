@@ -1,0 +1,391 @@
+{
+  "scope": "Host production feed/worker; known modeled source clock; loopback peer selection observation after explicit per-RPC processing delay; excludes native/physical scanout",
+  "target": {
+    "p95_ms": 25,
+    "maximum_ms": 50
+  },
+  "percentile": "nearest rank",
+  "cases": [
+    {
+      "case": "steady",
+      "mode": "steady",
+      "source_cache_ms": 0,
+      "service_ms": 3,
+      "peer_processing_delay_per_rpc_ms": 0,
+      "segments": 4,
+      "seconds_per_segment": 8,
+      "complete_on_windows": 44,
+      "missed": 0,
+      "first_frame_off": 0,
+      "source_crossing_to_peer_selection_observation_ms": {
+        "n": 44,
+        "min": 5.180000066757202,
+        "median": 9.310499906539917,
+        "p95": 13.533999919891357,
+        "max": 15.717999935150146
+      },
+      "receipt_to_peer_selection_observation_ms": {
+        "n": 2492,
+        "min": 0.7809998989105225,
+        "median": 1.9844999313354492,
+        "p95": 2.8949999809265137,
+        "max": 4.482000112533569
+      },
+      "source_age_at_peer_selection_observation_ms": {
+        "n": 2492,
+        "min": 4.117000102996826,
+        "median": 5.616999983787537,
+        "p95": 6.525000095367432,
+        "max": 8.82800006866455
+      },
+      "matched_rpm_regions": 2492,
+      "all_cleanup_verified": true,
+      "target_met": true
+    },
+    {
+      "case": "flash",
+      "mode": "flash",
+      "source_cache_ms": 0,
+      "service_ms": 3,
+      "peer_processing_delay_per_rpc_ms": 0,
+      "segments": 4,
+      "seconds_per_segment": 8,
+      "complete_on_windows": 44,
+      "missed": 0,
+      "first_frame_off": 0,
+      "source_crossing_to_peer_selection_observation_ms": {
+        "n": 44,
+        "min": 4.83899998664856,
+        "median": 8.988999962806702,
+        "p95": 14.528000116348267,
+        "max": 22.70300006866455
+      },
+      "receipt_to_peer_selection_observation_ms": {
+        "n": 2557,
+        "min": 0.7739999294281006,
+        "median": 1.936000108718872,
+        "p95": 3.117000102996826,
+        "max": 48.265000104904175
+      },
+      "source_age_at_peer_selection_observation_ms": {
+        "n": 2557,
+        "min": 4.193000078201294,
+        "median": 5.584000110626221,
+        "p95": 6.775000095367432,
+        "max": 56.265000104904175
+      },
+      "matched_rpm_regions": 2557,
+      "all_cleanup_verified": true,
+      "target_met": true
+    },
+    {
+      "case": "delay-2",
+      "mode": "flash",
+      "source_cache_ms": 0,
+      "service_ms": 3,
+      "peer_processing_delay_per_rpc_ms": 2,
+      "segments": 2,
+      "seconds_per_segment": 8,
+      "complete_on_windows": 22,
+      "missed": 0,
+      "first_frame_off": 0,
+      "source_crossing_to_peer_selection_observation_ms": {
+        "n": 22,
+        "min": 17.062999963760376,
+        "median": 26.575500011444092,
+        "p95": 36.092000007629395,
+        "max": 36.170000076293945
+      },
+      "receipt_to_peer_selection_observation_ms": {
+        "n": 950,
+        "min": 10.196000099182129,
+        "median": 16.108500003814697,
+        "p95": 20.68400001525879,
+        "max": 44.276000022888184
+      },
+      "source_age_at_peer_selection_observation_ms": {
+        "n": 950,
+        "min": 14.196000099182129,
+        "median": 19.794999957084656,
+        "p95": 24.105000019073486,
+        "max": 47.276000022888184
+      },
+      "matched_rpm_regions": 950,
+      "all_cleanup_verified": true,
+      "target_met": false
+    },
+    {
+      "case": "delay-5",
+      "mode": "flash",
+      "source_cache_ms": 0,
+      "service_ms": 3,
+      "peer_processing_delay_per_rpc_ms": 5,
+      "segments": 1,
+      "seconds_per_segment": 8,
+      "complete_on_windows": 11,
+      "missed": 0,
+      "first_frame_off": 0,
+      "source_crossing_to_peer_selection_observation_ms": {
+        "n": 11,
+        "min": 33.181999921798706,
+        "median": 54.70900011062622,
+        "p95": 69.6949999332428,
+        "max": 69.6949999332428
+      },
+      "receipt_to_peer_selection_observation_ms": {
+        "n": 211,
+        "min": 24.441999912261963,
+        "median": 29.835000038146973,
+        "p95": 34.674999952316284,
+        "max": 38.645999908447266
+      },
+      "source_age_at_peer_selection_observation_ms": {
+        "n": 211,
+        "min": 27.441999912261963,
+        "median": 33.28600001335144,
+        "p95": 38.503000020980835,
+        "max": 42.645999908447266
+      },
+      "matched_rpm_regions": 211,
+      "all_cleanup_verified": true,
+      "target_met": false
+    },
+    {
+      "case": "cache-10",
+      "mode": "flash",
+      "source_cache_ms": 10,
+      "service_ms": 3,
+      "peer_processing_delay_per_rpc_ms": 0,
+      "segments": 2,
+      "seconds_per_segment": 8,
+      "complete_on_windows": 22,
+      "missed": 0,
+      "first_frame_off": 0,
+      "source_crossing_to_peer_selection_observation_ms": {
+        "n": 22,
+        "min": 6.359999895095825,
+        "median": 14.790000081062317,
+        "p95": 20.217999935150146,
+        "max": 20.55900001525879
+      },
+      "receipt_to_peer_selection_observation_ms": {
+        "n": 1278,
+        "min": 0.8389999866485596,
+        "median": 2.0325000286102295,
+        "p95": 3.2079999446868896,
+        "max": 10.496000051498413
+      },
+      "source_age_at_peer_selection_observation_ms": {
+        "n": 1278,
+        "min": 4.611999988555908,
+        "median": 9.992000102996826,
+        "p95": 14.280999898910522,
+        "max": 22.01200008392334
+      },
+      "matched_rpm_regions": 1278,
+      "all_cleanup_verified": true,
+      "target_met": true
+    },
+    {
+      "case": "cache-20",
+      "mode": "flash",
+      "source_cache_ms": 20,
+      "service_ms": 3,
+      "peer_processing_delay_per_rpc_ms": 0,
+      "segments": 2,
+      "seconds_per_segment": 8,
+      "complete_on_windows": 22,
+      "missed": 0,
+      "first_frame_off": 0,
+      "source_crossing_to_peer_selection_observation_ms": {
+        "n": 22,
+        "min": 8.355000019073486,
+        "median": 17.387500047683716,
+        "p95": 29.621999979019165,
+        "max": 34.16100001335144
+      },
+      "receipt_to_peer_selection_observation_ms": {
+        "n": 848,
+        "min": 0.747999906539917,
+        "median": 2.009500026702881,
+        "p95": 3.502000093460083,
+        "max": 10.648000001907349
+      },
+      "source_age_at_peer_selection_observation_ms": {
+        "n": 848,
+        "min": 4.477999925613403,
+        "median": 9.984500050544739,
+        "p95": 15.890000104904175,
+        "max": 28.681999921798706
+      },
+      "matched_rpm_regions": 848,
+      "all_cleanup_verified": true,
+      "target_met": false
+    },
+    {
+      "case": "cache-100",
+      "mode": "flash",
+      "source_cache_ms": 100,
+      "service_ms": 3,
+      "peer_processing_delay_per_rpc_ms": 0,
+      "segments": 1,
+      "seconds_per_segment": 8,
+      "complete_on_windows": 11,
+      "missed": 0,
+      "first_frame_off": 0,
+      "source_crossing_to_peer_selection_observation_ms": {
+        "n": 11,
+        "min": 25.503000020980835,
+        "median": 74.25600004196167,
+        "p95": 109.71799993515015,
+        "max": 109.71799993515015
+      },
+      "receipt_to_peer_selection_observation_ms": {
+        "n": 113,
+        "min": 1.128000020980835,
+        "median": 2.437999963760376,
+        "p95": 8.283999919891357,
+        "max": 8.806999921798706
+      },
+      "source_age_at_peer_selection_observation_ms": {
+        "n": 113,
+        "min": 5.128000020980835,
+        "median": 13.549000024795532,
+        "p95": 66.06900000572205,
+        "max": 90.79999995231628
+      },
+      "matched_rpm_regions": 113,
+      "all_cleanup_verified": true,
+      "target_met": false
+    },
+    {
+      "case": "slow-service",
+      "mode": "flash",
+      "source_cache_ms": 0,
+      "service_ms": 35,
+      "peer_processing_delay_per_rpc_ms": 0,
+      "segments": 1,
+      "seconds_per_segment": 8,
+      "complete_on_windows": 11,
+      "missed": 0,
+      "first_frame_off": 0,
+      "source_crossing_to_peer_selection_observation_ms": {
+        "n": 11,
+        "min": 42.424999952316284,
+        "median": 88.35199999809265,
+        "p95": 172.9869999885559,
+        "max": 172.9869999885559
+      },
+      "receipt_to_peer_selection_observation_ms": {
+        "n": 133,
+        "min": 1.130000114440918,
+        "median": 2.427000045776367,
+        "p95": 52.8510000705719,
+        "max": 138.03800010681152
+      },
+      "source_age_at_peer_selection_observation_ms": {
+        "n": 133,
+        "min": 37.13000011444092,
+        "median": 41.52999997138977,
+        "p95": 91.8510000705719,
+        "max": 178.03800010681152
+      },
+      "matched_rpm_regions": 133,
+      "all_cleanup_verified": true,
+      "target_met": false
+    }
+  ],
+  "note": "Older per-segment field names say selection_request; at_ms includes the disclosed modeled peer processing delay. This aggregate names the actual boundary.",
+  "physical_target_met": false,
+  "native_source_audit": {
+    "input_sha256": {
+      "captured_hmi": "fe770d1957fdfcd250d1f8cf7fba0e9a7c25e8c053e59f04f3274055fedda935",
+      "captured_hmibase": "14d7681c9aa012d91c6ae5192c1dbbdb0b2c1f293f38382383d9ebe485503bfa",
+      "version_matched_jacinto_not_live_hash_match": "7771e818482a39b3a3207b99230af8fbdcf3d0cb972ea6dbcb1fc3e827f94d4e"
+    },
+    "native_decoder_cases": 527,
+    "raw_kind": "u16 big-endian; payload consumes two bytes; no acquisition timestamp",
+    "repeated_value": "Repeated native decoder calls notify; identical numeric values do not establish unchanged source age",
+    "native_boundaries": [
+      "in-memory IHmiStream",
+      "validity/notification/error sinks",
+      "native UInt16 reader"
+    ],
+    "original_log": {
+      "sha256": "4d198d1b5724146896c2fe3fede7f24d81bbcedf8d81f739a84085acdb630b9a",
+      "samples": 1196,
+      "own_gets": 12,
+      "window_ms": [
+        954817,
+        1074783
+      ],
+      "receipt_gaps_ms": {
+        "n": 1195,
+        "minimum": 1,
+        "median": 101,
+        "p95": 102,
+        "maximum": 145
+      },
+      "after_last_own_get_plus_1s": {
+        "samples": 1065,
+        "receipt_gaps_ms": {
+          "n": 1064,
+          "minimum": 96,
+          "median": 101.0,
+          "p95": 102,
+          "maximum": 142
+        }
+      },
+      "equal_adjacent_values": 250,
+      "scope": "Original local receipt timestamps; no ECU clock, acquisition timestamp, other-client requests or physical display clock"
+    },
+    "producer_age_established": false,
+    "unresolved": "Actual upstream Vehicle.EngineSpeed2 measurement/filter/cache clock and GET refresh semantics; Jacinto log callback is not a producer",
+    "physical_25ms_50ms_qualified": false
+  },
+  "native_receiver": {
+    "cases": [
+      {
+        "mode": "steady",
+        "worker": {
+          "reason": "duration_complete",
+          "frames": 440,
+          "cleanup_verified": true,
+          "factory_activity": false,
+          "monitor_unknown": false,
+          "automatic_resume": false,
+          "shared_instance_preserved": true
+        },
+        "matched_complete_frame_observations": 409,
+        "distinct_matched_frames": 18,
+        "both_displays_exactly_restored": true
+      },
+      {
+        "mode": "flash",
+        "worker": {
+          "reason": "duration_complete",
+          "frames": 454,
+          "cleanup_verified": true,
+          "factory_activity": false,
+          "monitor_unknown": false,
+          "automatic_resume": false,
+          "shared_instance_preserved": true
+        },
+        "matched_complete_frame_observations": 437,
+        "distinct_matched_frames": 24,
+        "both_displays_exactly_restored": true
+      }
+    ],
+    "unchanged_receiver_inputs": true,
+    "physical_timing_proven": false,
+    "scope": "Native paired008 frame matches under fast host worker; modeled source/ignition/diagnostics/admission; PNG observations are not scanout timing"
+  },
+  "native_receiver_causality": {
+    "causal_complete_frame_matches": 879,
+    "distinct_hashes": 42,
+    "no_match_before_first_selection": true,
+    "scope": "content identity with preceding upload/selection; repeated identical pixels do not identify a new source generation"
+  },
+  "target_artifacts": "Unchanged experimental QNX candidates and static audits from HUD-RPM-TIMING-2026-12-08.md; target execution not performed",
+  "current_base_commit": "b1a828a74cefcd2f1b0edbb97109c8617a4c6979"
+}

@@ -28,6 +28,13 @@ int main(){
  start=supra::clockMs();assert(!supra::waitFactoryRpm(f.sample.at,5));assert(supra::clockMs()-start>=4&&supra::clockMs()-start<80);
  deliver(f,0xcd0,rpm,1);assert(supra::waitFactoryRpm(f.sample.at,100));
  supra::Feed::detached(0,&f);assert(supra::waitFactoryRpm(0,5));
+ // Contract limitation: a matching unsolicited Status has no correlation
+ // token. It can release pending even with no answer to the earlier GET.
+ // Retain this control rather than claiming a strict single in-flight RPC.
+ registerFeed(f);counts.clear();f.lastRequest=0;run(f,25000);
+ assert(counts[0xcd0]==1&&f.pendingRpm);
+ for(unsigned i=0;i<3;++i){deliver(f,0xcd0,rpm,2);run(f,100000);}
+ assert(counts[0xcd0]==4&&f.pendingRpm&&f.sample.valid);
  supra::feed=0;puts("Fast RPM pending/reply/error/detach/wake/timeout controls passed.");
 }
 #endif

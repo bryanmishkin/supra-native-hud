@@ -32,6 +32,8 @@ These are distinct scopes. No five-minute vehicle endurance test was performed f
 
 The [8 December timing experiment](docs/HUD-RPM-TIMING-2026-12-08.md) adds opt-in response-paced RPM polling and callback-driven worker wakes. Responsive modeled-source/loopback threshold timing improved from median 63.96 ms to 10.06 ms; this is not engine-to-windshield latency. Cached-source controls demonstrate why faster requests alone do not establish an accurate shift cue. QNX candidate workers compile and pass static ABI/import checks, but have not executed on the target or been installed. Default cadence, installed/public 2.0, menus and startup remain unchanged. Source acquisition age and physical visibility remain the qualification gap.
 
+The [expanded source-age qualification](docs/HUD-RPM-SOURCE-AGE-2026-12-08.md) passes 88 responsive-source crossings with maximum 22.70 ms, including immediate first flash, and native paired008 rendering/complete-display cleanup. It also retains failures: a 20 ms modeled source cache misses 25 ms p95, and 5 ms per graphics transaction exceeds 50 ms. Original receipts commonly arrive about 101 ms apart but do not reveal ECU acquisition time. The exact native consumer has no acquisition timestamp. Offline functional tests are finished; physical 25/50 ms timing and native request load remain unqualified. Installed 2.0 is unchanged.
+
 ## Research boundaries
 
 V3 activation work is paused at the owner's request. Externally supplied 408×132 dashboards work continuously in an **explicitly modified emulator application**, with bounded cleanup/warning-return evidence. No stock external full-area Supra route, supported physical activation procedure or car-deployable V3 package has been demonstrated.

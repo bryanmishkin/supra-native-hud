@@ -49,6 +49,8 @@ Pressure requires a complete valid pair with original timestamps; retaining a pa
 
 HP/TQ are supplied by the factory sport feed, not measured wheel output. No ethanol controller is installed or integrated. Do not market speculative inputs as released features.
 
+The [source-age and 25/50 ms qualification](HUD-RPM-SOURCE-AGE-2026-12-08.md) adds exact native-consumer evidence, original receipt-cadence analysis, missed/first-flash accounting, cached-source and delayed-graphics controls, and native receiver rendering/cleanup under the fast candidate. Passing responsive host timing does not qualify engine acquisition age or physical scanout. Matching unsolicited Status cannot be distinguished from GET replies by a nonexistent request token; response pacing is not a universal single-outstanding-RPC guarantee.
+
 ## Modified full-area adapter: exact remaining gap
 
 The external-dashboard adapter retains uploaded encoded input, hands fresh generations to the native renderer, binds/replaces the inactive image resource, invalidates the scene, and releases owned input/graphics during withdrawal. It reuses existing native rendering/thread context and replacement machinery but supplies a new connection between upload ownership and the full-area consumer.

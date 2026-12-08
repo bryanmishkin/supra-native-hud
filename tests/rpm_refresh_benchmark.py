@@ -2,7 +2,7 @@
 No car, native MOST service or physical receiver is contacted. The source clock,
 cache and serial service latency are fixture assumptions, never measured ECU rates.
 """
-import argparse, hashlib, json, os, resource, statistics, subprocess, time
+import argparse, hashlib, json, math, os, resource, statistics, subprocess, time
 from pathlib import Path
 from v22_integration import V22Server
 
@@ -13,18 +13,34 @@ def region(p, x0, y0, x1, y1):
 
 def stats(v):
     v=sorted(v)
-    return dict(n=len(v),min=v[0],median=statistics.median(v),p95=v[int((len(v)-1)*.95)],max=v[-1]) if v else None
+    return dict(n=len(v),min=v[0],median=statistics.median(v),p95=v[math.ceil(len(v)*.95)-1],max=v[-1]) if v else None
+
+def crossings_for(frames, start, end):
+    """Only complete source ON windows; never silently omit a missed cue."""
+    rows=[]
+    for onset in range(start+337, int(end), 674):
+        if onset+337>end: break
+        candidates=[s for s in frames if onset<=s['at_ms']<onset+337 and s['source_ms']>=onset]
+        first=next((s for s in candidates if s['shift_on']),None)
+        rows.append(dict(onset_ms=onset, missed=first is None,
+                         first_frame_on=bool(candidates and candidates[0]['shift_on']),
+                         latency_ms=None if first is None else first['at_ms']-onset))
+    return rows
 
 class Records(list):
     def __init__(self,s,reference): super().__init__(); self.s=s; self.reference=reference
     def append(self,row):
         super().append(row); method,body=row
+        request_ms=clock()
+        # Disclosed receiver processing delay for EVERY RPC, not a hidden
+        # change to the worker's acknowledgement/ownership checks.
+        if self.s.processing_delay_ms: time.sleep(self.s.processing_delay_ms/1000)
         if method!=14: return
         rid=int.from_bytes(body[32:36],'big'); pixels=self.s.resources.get(rid)
         if pixels is None: return
         key=region(pixels,0,11,46,36); assert key in self.reference,'unrecognized RPM pixels'
         rpm=self.reference[key]
-        self.s.selections.append(dict(at_ms=clock(),rpm=rpm,shift_on=pixels[(3*230+220)*4]==255,
+        self.s.selections.append(dict(at_ms=clock(),request_ms=request_ms,rpm=rpm,shift_on=pixels[(3*230+220)*4]==255,
                                       pixels_sha256=hashlib.sha256(pixels).hexdigest()))
 
 def run(args):
@@ -37,6 +53,7 @@ def run(args):
     modes=[('responsive',0,3,0),('cached-100ms',100,3,0),('slow-service',0,35,0)]
     if args.modes: modes=[m for m in modes if m[0] in args.modes]
     if args.controls: modes=[('source-loss',0,3,900)]
+    if args.source_period_ms is not None: modes=[('custom-source',args.source_period_ms,args.service_ms,0)]
     seen={}
     for mode,period,service,cutoff in modes*args.repeats:
         for interval in args.intervals:
@@ -46,11 +63,11 @@ def run(args):
             # Keep the Unix control socket path short, without weakening ownership.
             import tempfile,shutil
             root=Path(tempfile.mkdtemp(prefix='hud-rate-'))
-            server=V22Server('gears',root);server.selections=[];server.requests=Records(server,reference)
+            server=V22Server('gears',root);server.selections=[];server.processing_delay_ms=args.processing_delay_ms;server.requests=Records(server,reference)
             worker=args.workers/f'worker-{interval}';server.start()
             env=dict(os.environ,SUPRA_TEST_DSI_LOG=str(root/'dsi.jsonl'),
                      SUPRA_TEST_SOURCE_PERIOD_MS=str(period),SUPRA_TEST_SERVICE_MS=str(service),
-                     SUPRA_TEST_SOURCE_STOP_MS=str(cutoff),SUPRA_V2_SHIFT_MODE='steady')
+                     SUPRA_TEST_SOURCE_STOP_MS=str(cutoff),SUPRA_V2_SHIFT_MODE=args.shift_mode)
             try:
                 before_cpu=resource.getrusage(resource.RUSAGE_CHILDREN)
                 p=subprocess.run([str(worker.resolve()),'--parked-v2-wide-combined-candidate',str(args.profile.resolve()),
@@ -74,20 +91,27 @@ def run(args):
                     candidates=[r for r in replies if r['sample_ms']==entry['sample_ms'] and r['rpm']==pixel['rpm']]
                     assert len(candidates)==1,(pixel,entry,candidates)
                     sample=candidates[0]
-                    assert pixel['shift_on']==(pixel['rpm']>=6500),pixel
+                    # An OFF phase is expected in flash mode; below-threshold
+                    # light is never accepted. The first ON frame is checked
+                    # separately against each source epoch, including misses.
+                    assert not pixel['shift_on'] or pixel['rpm']>=6500,pixel
+                    if args.shift_mode=='steady': assert pixel['shift_on']==(pixel['rpm']>=6500),pixel
                     assert sample['source_ms']<=sample['received_ms']<=pixel['at_ms']<=entry['ack_ms']+2
                     ages.append(pixel['at_ms']-sample['source_ms'])
                     after_receive.append(pixel['at_ms']-sample['sample_ms'])
                     correlated.append(dict(pixel,source_ms=sample['source_ms'],sample_ms=sample['sample_ms']))
                 # Check ON crossings against the fixture engine clock, not merely
                 # the last request/receipt. Cached mode intentionally delays it.
-                crossings=[]
-                for onset in range(start+337,int(server.selections[-1]['at_ms']),674):
-                    first=next((s for s in correlated if onset<=s['at_ms']<onset+337 and s['shift_on']),None)
-                    if first: crossings.append(first['at_ms']-onset)
+                windows=crossings_for(correlated,start,server.selections[-1]['at_ms'])
+                crossings=[w['latency_ms'] for w in windows if not w['missed']]
+                timing=stats(crossings)
+                missed=sum(w['missed'] for w in windows)
+                first_off=sum(not w['first_frame_on'] for w in windows)
                 source_epochs={r['source_ms'] for r in replies}
                 row=dict(mode=mode,poll_ms=interval,duration=args.duration,frames=result['frames'],
                          repetition=seen[key],
+                         shift_mode=args.shift_mode,processing_delay_per_rpc_ms=args.processing_delay_ms,
+                         source_cache_ms=period,service_ms=service,
                          worker_cpu_seconds=after_cpu.ru_utime+after_cpu.ru_stime-before_cpu.ru_utime-before_cpu.ru_stime,
                          rpm_requests=sum(r['function']==0xcd0 for r in reqs),
                          sport_requests=sum(r['function']==0xc7b for r in reqs),
@@ -96,12 +120,15 @@ def run(args):
                          rpm_reply_rtt_ms=stats([r['received_ms']-r['request_ms'] for r in replies]),
                          receive_to_selection_request_ms=stats(after_receive),
                          source_age_at_selection_ms=stats(ages),
-                         threshold_crossing_to_selection_ms=stats(crossings),
+                         threshold_crossing_to_selection_ms=timing,
+                         complete_on_windows=len(windows),missed_on_windows=missed,first_frame_off=first_off,
+                         target_25ms_p95_50ms_max_pass=bool(timing and not missed and not first_off and timing['p95']<=25 and timing['max']<=50),
                          complete_rpm_pixel_matches=len(correlated),cleanup=True,
                          scope='host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout')
                 summary.append(row);print(json.dumps(row),flush=True)
                 (root/'selections.json').write_text(json.dumps(server.selections,indent=2))
                 (root/'correlated.json').write_text(json.dumps(correlated,indent=2))
+                (root/'crossings.json').write_text(json.dumps(windows,indent=2))
             finally:
                 server.close()
                 (root/'selections.json').write_text(json.dumps(server.selections,indent=2))
@@ -115,4 +142,8 @@ if __name__=='__main__':
     p.add_argument('--duration',type=int,default=4);p.add_argument('--controls',action='store_true')
     p.add_argument('--modes',nargs='+',choices=['responsive','cached-100ms','slow-service'])
     p.add_argument('--repeats',type=int,default=1)
+    p.add_argument('--shift-mode',choices=['steady','flash'],default='steady')
+    p.add_argument('--processing-delay-ms',type=float,default=0)
+    p.add_argument('--source-period-ms',type=int)
+    p.add_argument('--service-ms',type=int,default=3)
     run(p.parse_args())
