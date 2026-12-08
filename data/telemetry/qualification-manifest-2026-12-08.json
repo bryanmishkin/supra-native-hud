@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "status": "offline_manifest_not_executed",
+  "target": "reference DME logical0x12 via existing diagnostic owner",
+  "preconditions": [
+    "Current vehicle-session authorization",
+    "Reference identity and installed health preserved",
+    "Existing production diagnostic owner controls scheduling",
+    "Bounded sampled capture and original response retention"
+  ],
+  "scope": "One request for each of the41 advertised but individually untested Mode01 PIDs; per-sensor support fields decoded before promoting a metric.",
+  "prohibited_expansion": "No arbitrary16-bit DID sweep, alternate diagnostic session, unlock, routine, write, dynamic DID definition or parallel client.",
+  "requests": [
+    {
+      "service": "01",
+      "pid": "01",
+      "request_hex": "01 01",
+      "name": "MIL, DTC count and readiness since reset",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "03",
+      "request_hex": "01 03",
+      "name": "Fuel-system operating status",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "04",
+      "request_hex": "01 04",
+      "name": "Calculated engine load",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "06",
+      "request_hex": "01 06",
+      "name": "Short-term fuel trim, bank 1",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "07",
+      "request_hex": "01 07",
+      "name": "Long-term fuel trim, bank 1",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "0B",
+      "request_hex": "01 0B",
+      "name": "Intake manifold absolute pressure",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "0E",
+      "request_hex": "01 0E",
+      "name": "Ignition timing advance",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "0F",
+      "request_hex": "01 0F",
+      "name": "Intake air temperature",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "11",
+      "request_hex": "01 11",
+      "name": "Absolute throttle position",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "13",
+      "request_hex": "01 13",
+      "name": "Oxygen-sensor presence bitmap",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "15",
+      "request_hex": "01 15",
+      "name": "Bank 1 sensor 2 oxygen voltage and associated trim",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "1C",
+      "request_hex": "01 1C",
+      "name": "OBD compliance standard",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "1F",
+      "request_hex": "01 1F",
+      "name": "Engine run time since start",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "21",
+      "request_hex": "01 21",
+      "name": "Distance with malfunction lamp active",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "23",
+      "request_hex": "01 23",
+      "name": "Fuel-rail pressure",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "2E",
+      "request_hex": "01 2E",
+      "name": "Commanded evaporative purge",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "2F",
+      "request_hex": "01 2F",
+      "name": "Fuel-tank level",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "30",
+      "request_hex": "01 30",
+      "name": "Warm-ups since trouble codes cleared",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "31",
+      "request_hex": "01 31",
+      "name": "Distance since trouble codes cleared",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "34",
+      "request_hex": "01 34",
+      "name": "Bank 1 sensor 1 lambda and oxygen-sensor current",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "3C",
+      "request_hex": "01 3C",
+      "name": "Catalyst temperature, bank 1 sensor 1",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "41",
+      "request_hex": "01 41",
+      "name": "Readiness status for this drive cycle",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "43",
+      "request_hex": "01 43",
+      "name": "Absolute engine load",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "44",
+      "request_hex": "01 44",
+      "name": "Commanded equivalence ratio",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "45",
+      "request_hex": "01 45",
+      "name": "Relative throttle position",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "46",
+      "request_hex": "01 46",
+      "name": "Ambient air temperature",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "47",
+      "request_hex": "01 47",
+      "name": "Absolute throttle position B",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "49",
+      "request_hex": "01 49",
+      "name": "Accelerator pedal position D",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "4A",
+      "request_hex": "01 4A",
+      "name": "Accelerator pedal position E",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "4C",
+      "request_hex": "01 4C",
+      "name": "Commanded throttle actuator",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "51",
+      "request_hex": "01 51",
+      "name": "Fuel-type classification",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "56",
+      "request_hex": "01 56",
+      "name": "Long-term secondary oxygen-sensor fuel trim, bank 1",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "62",
+      "request_hex": "01 62",
+      "name": "Actual engine torque as percent of reference",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "63",
+      "request_hex": "01 63",
+      "name": "Engine reference torque",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "67",
+      "request_hex": "01 67",
+      "name": "Extended coolant temperatures",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "68",
+      "request_hex": "01 68",
+      "name": "Extended intake-air temperatures",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "8E",
+      "request_hex": "01 8E",
+      "name": "Engine friction torque as percent of reference",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "93",
+      "request_hex": "01 93",
+      "name": "Cumulative engine hours with continuous malfunction indicator active",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "9D",
+      "request_hex": "01 9D",
+      "name": "Engine and vehicle fuel mass-flow rates",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "9E",
+      "request_hex": "01 9E",
+      "name": "Engine exhaust mass-flow rate",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    },
+    {
+      "service": "01",
+      "pid": "A6",
+      "request_hex": "01 A6",
+      "name": "Odometer",
+      "gate": "advertised_in_recorded_support_map",
+      "decoder_status": "reference_definition_requires_target_payload_validation"
+    }
+  ]
+}
