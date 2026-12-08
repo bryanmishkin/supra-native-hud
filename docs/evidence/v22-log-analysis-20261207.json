@@ -1,0 +1,43 @@
+{
+  "scope": "Offline analysis of saved car-session copies; installed software unchanged",
+  "source_copies": 82,
+  "malformed_or_partial_selected_jsonl": 0,
+  "nonconflicting_duplicate_timestamp_lines": 113,
+  "v22_final_boot": {
+    "pressure_failures": 4,
+    "pressure_recoveries": 1,
+    "unavailable_frames": 24,
+    "first_unavailable_ms": 47033,
+    "last_unavailable_ms": 49378,
+    "numeric_return_ms": 49479,
+    "first_unavailable_to_numeric_return_ms": 2446,
+    "gear_read_failures": 2,
+    "worker_restart_during_dropout": false
+  },
+  "v22_trip_records": [
+    133,
+    19
+  ],
+  "v22_exit_records_missing_terminal_reason": 6,
+  "legacy_v21": {
+    "retained_connection_failures": 123,
+    "retained_failed_cycles": [
+      98,
+      220
+    ],
+    "first_local": "2026-12-07T17:41:11-06:00",
+    "last_local": "2026-12-07T17:43:19-06:00",
+    "last_starts_counter": 48,
+    "last_clean_stops_counter": 41,
+    "fault_excerpt_unique_frame_records": 491,
+    "fault_excerpt_numeric_boost_records": 0
+  },
+  "claims_excluded": [
+    "complete Saturday drive logs",
+    "physical display outage duration",
+    "gear polling caused pressure failure",
+    "full-row loss during final-boot pressure outage",
+    "long-drive boost repair",
+    "vehicle changes during analysis"
+  ]
+}
