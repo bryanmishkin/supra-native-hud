@@ -52,3 +52,7 @@ Failed fixture attempts remain private: an initial Mac clock-domain mismatch, an
 ## Remaining physical failure boundary
 
 The client recovery defect is corrected and exercised offline. The long retained connection-refused incident was already retrying and eventually recovered within the same worker. Consequently this change cannot honestly be called a complete fix for a gateway that remains unavailable throughout a drive. Establishing the gateway's readiness/rejection cause still requires evidence of that state, or an independently qualified factory source that avoids this diagnostic dependency. The current drive's retained logs must first distinguish recurrence of261 from a different failure. No driving interaction, vehicle connection, activation attempt, restart or settings change was requested or performed this turn.
+
+## Verified private recovery
+
+Engineering commit `bc3a163933fec4a1cd4240ab465c21627ee7fa13` is pushed on `v2-ux`. The private `Supra-Diagnostic-Recovery-2026-12-08.zip` is7,576,748 bytes, SHA256 `70d57dbec6af6feaf707ccb27b16409831741ad9d6ec36760eeb3aed991ee1de`. Owner-only Drive metadata, a complete fresh download, ZIP integrity and all2,545 manifest members were verified. It retains cited originals/PCAP, analysis, failed fixture controls, final and baseline source, target artifacts/audits and the incremental Git bundle. The bundle explicitly requires baseline `17313853ebcf760f4ab50960d504d03d44d78587`. Immutable release tags and the separate V4 branch were verified unchanged; unpublished `tools/v22_settings_ux/` remains untouched.
