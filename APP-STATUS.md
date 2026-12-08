@@ -1,4 +1,6 @@
-# Current installed application — repaired V2.1
+# Current installed application: V2.2
+
+**Offline appearance candidate:** [Basic, Orbit, Converge and shared tach color](docs/V2-HUD-APPEARANCE-CANDIDATE.md) adds three views, six saved color presets and bottom-row Basic gear on the isolated `feature/tach-views-and-color` branch. Renderer, preference and menu callback host tests pass. Actual worker integration stops before its first frame because this host denies AF_UNIX sockets. The new controls still require QNX build, native HMI and paired receiver verification; the old four-preference bridge does not cover them. This is not an installed release.
 
 **7 December offline V2.2.1 candidate:** [diagnostic and logging stabilization](docs/V2-2-1-STABILIZATION-2026-12-07.md) reuses one sequential diagnostic connection with error reset, short-outage retry recovery, earlier pressure publication and logging-failure isolation. Exit logs retain parsed reasons/tails. Twelve fault controls, factory return, target build/static audit and90 complete paired008 frame matches pass; exact V2.2 rollback is packaged. Installed V2.2, its menus and the car remain unchanged. No target execution or resolution of the physical intermittent dropout is claimed. [Next-session kit](docs/V2-2-1-INSTALL-KIT-README.md). [GitHub and private Drive recovery verified](docs/V2-2-1-BACKUP-2026-12-07.md).
 

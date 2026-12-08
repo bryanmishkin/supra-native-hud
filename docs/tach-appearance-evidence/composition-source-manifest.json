@@ -1,0 +1,309 @@
+{
+  "input_kind": "Actual C++ renderer PNG exports",
+  "native_size": [
+    230,
+    36
+  ],
+  "hud_resampling": "integer nearest neighbor only",
+  "main_scale": 3,
+  "color_example_scale": 2,
+  "synthetic_readings": true,
+  "receiver_emulator_validation": false,
+  "vehicle_validation": false,
+  "source_frames": {
+    "Basic-Cyan-normal.png": {
+      "sha256": "dd4f7acd496f1442c5013618ae91b59d28ef05dcd8f48447c4c015835d124b05",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Basic-Cyan-shift.png": {
+      "sha256": "22ed347c9ef9955daa7199d6d6bab34e8adfa739e30c30caa8a84266248c8547",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Basic-White-normal.png": {
+      "sha256": "5dde0ff952f491573e6b6e01b52320152f13320eea86f7f29795b6ab604d3a05",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Basic-White-shift.png": {
+      "sha256": "dcc3f17dd744cb79f12e3cdf07d736af892873827c103ba302aca9ff1a08cbd5",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Basic-Green-normal.png": {
+      "sha256": "13991cd28dc531ab2ccb034834ebf1dec428bf72083d1a032877929e91be4aff",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Basic-Green-shift.png": {
+      "sha256": "57d5eb92ed095b735f44370de06519c3283a9b771884f6d81f7f0f7515243bb9",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Basic-Amber-normal.png": {
+      "sha256": "073b634edf6ea2dddbde62324db54919979b346b18d6272c2f2a9d71e2c878bf",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Basic-Amber-shift.png": {
+      "sha256": "253b04376f9949a541ab3fdde3028f823fc4f847cdb27c3036dd835bfd5cdb3b",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Basic-Blue-normal.png": {
+      "sha256": "5b63b35db7a5a9f6df55c06d1096809cab3e63fb43b5843356bf6156e2e3b9a1",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Basic-Blue-shift.png": {
+      "sha256": "1d7ff32f1b0cbb60fcea8b85aa9191ed9f5c104b2017b54fdbd4166403607004",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Basic-Purple-normal.png": {
+      "sha256": "f27e6f9c4dba471061758227c5da1c6f8443dbfc27ddd19c3db59fde63382f1e",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Basic-Purple-shift.png": {
+      "sha256": "fc481cd66e4f1f1e27099d8210d7d99a975f20643a6dcfcdbbf2aeeac4203e01",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Orbit-Cyan-normal.png": {
+      "sha256": "846bb267ca2964bd01b13154651e6af682a235650c028d5e150af3587e566959",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Orbit-Cyan-shift.png": {
+      "sha256": "c15471306baa466d7547fb2426183a4ddc61847db9a528013d1098cb78457457",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Orbit-White-normal.png": {
+      "sha256": "a680679f53c0d51a3f23dd6739c332bb9b8bc593659534ee5193c90bf7ec7479",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Orbit-White-shift.png": {
+      "sha256": "1dadc0a7119a279c8509eb06162ef0350c8f9d2f993e9a641833bffffa94bc18",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Orbit-Green-normal.png": {
+      "sha256": "75d557e6ac5656f882b2acd36161368f8fc84571ce5ba6b1e842d3c464a1af12",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Orbit-Green-shift.png": {
+      "sha256": "d08e2e026a16c582811ce5b8368f0029b408718866b905b0b213c40974538ed3",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Orbit-Amber-normal.png": {
+      "sha256": "a5d388bd63eab8e599af06a748b271fb1d5ea4eda3ba4378a4b52d912d8d7e46",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Orbit-Amber-shift.png": {
+      "sha256": "d0c2a542ea948c8fd66ed25b3e264bbbb31df37cf0e15a7dd27c7895818b7c96",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Orbit-Blue-normal.png": {
+      "sha256": "bb62cda08023bab7f8b6155d903dde887d11309562b6d251c3b2a6d4d062c4d1",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Orbit-Blue-shift.png": {
+      "sha256": "153aacd3ca222d4387a7b8b19932f548b6b187adc0b7cc2d054462720407a895",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Orbit-Purple-normal.png": {
+      "sha256": "300b117b26a0ca94e97a2d2010acd1ffd3826bcbc0a1740718eb106275787774",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Orbit-Purple-shift.png": {
+      "sha256": "2c6a02aafdb440ac8fedceba215d07bd31e1b564c2816b79fbc171a420b58cdc",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Converge-Cyan-normal.png": {
+      "sha256": "bd2a0965172f004626df0a0decf21bc5152b1e1f970c0f01c59eedf00b17f4ec",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Converge-Cyan-shift.png": {
+      "sha256": "3d9de8b76f032fe6a6da104cdbe007cfc98e5049151ddfbf4f9d49f1b0f691d0",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Converge-White-normal.png": {
+      "sha256": "255ca4c7d41f95e2614951914239dbbd9c8c362703b758cf7d37d5e2e58efd83",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Converge-White-shift.png": {
+      "sha256": "b3e31b4481159119fb691e73f4ad2df1beebb8e124cfdb9f06f9147368776ed4",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Converge-Green-normal.png": {
+      "sha256": "814e5e4eeb2242095f5e6a6be6134c1a1103ecc281f10fcd3f8d5b03d2e17efe",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Converge-Green-shift.png": {
+      "sha256": "ee440e8c30099ebc05a1e0599c6e8264eed51af0b63548586f24364d3567ed68",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Converge-Amber-normal.png": {
+      "sha256": "c5051b3fd44e363939aea271501c90342a789c920f30436ef9b696c45ca15a8d",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Converge-Amber-shift.png": {
+      "sha256": "0caf94606f3b77865532a675ad5a569684eceae549d56d7ec09e7c1abd3bb928",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Converge-Blue-normal.png": {
+      "sha256": "69050b5f0c48e03dc1d86d53295fcd03cf6b8112ba3e1a2351284fb5dc95c0de",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Converge-Blue-shift.png": {
+      "sha256": "5312c903cee51419c9c80aa6a795296931cbc00b991cefc6020ca1126d220ec9",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Converge-Purple-normal.png": {
+      "sha256": "2b9a692ad202812c9e156c26efe466824e3fb172a31e405130271d1d931949cc",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    },
+    "Converge-Purple-shift.png": {
+      "sha256": "e1a5e5f9d4a02535c7127edfa5d7936c2e1394e9d17cbc45c7a247fdbc951346",
+      "size": [
+        230,
+        36
+      ],
+      "matched_bgra_when_present": true
+    }
+  },
+  "output_sha256": {
+    "tach-basic-normal-and-shift.png": "9c6b476de23788d2f02a5af16b533e2b35ec84f8d860c4bb7fbb5474e278f389",
+    "tach-converge-normal-and-shift.png": "c5264620f9ae5fc860bbf420a94794ef291bf0ed138b3b0c53ac0730f314b8cd",
+    "tach-orbit-normal-and-shift.png": "a6afd446c9ff9c46371595a032c70e49f75fc9d02f549ce8ad6817b1c7c53c97",
+    "tach-views-and-colors.png": "d40610bc956c306a63549ecdab28d6373ec27ee7abf9984cd3b37a6c9f9828cf"
+  }
+}

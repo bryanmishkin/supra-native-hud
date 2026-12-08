@@ -2,7 +2,12 @@
 <pluginApps>
   <pluginApp applicationType="Custom" applicationWeight="200" entryButtonFocusID="32754" insertAfterFocusID="2270" insertStateID="20" text="Performance HUD">
     <entryButton action="5" id="1" model="3"><properties/></entryButton>
-    <actions><hmiAction id="5" target="10"/><raAction id="24"/><raAction id="25"/><hmiAction id="26" target="11"/><raAction id="30"/><raAction id="31"/><raAction id="29"/></actions>
+    <actions>
+      <hmiAction id="5" target="10"/><raAction id="24"/><raAction id="25"/><hmiAction id="26" target="11"/><raAction id="30"/><raAction id="31"/><raAction id="29"/>
+      <hmiAction id="80" target="12"/><hmiAction id="81" target="13"/>
+      <raAction id="82"/><raAction id="83"/><raAction id="84"/>
+      <raAction id="85"/><raAction id="86"/><raAction id="87"/><raAction id="88"/><raAction id="89"/><raAction id="90"/>
+    </actions>
     <models>
       <textIdModel id="3" textId="1"><synonyms/></textIdModel>
       <raBoolModel id="34"/><raBoolModel id="36"/><textIdModel id="37" textId="3"><synonyms/></textIdModel>
@@ -12,11 +17,49 @@
       <textIdModel id="40" textId="5"><synonyms/></textIdModel>
       <raGaugeModel id="44" min="0" max="60" increment="1" value="55"/>
       <raBoolModel id="42"/><textIdModel id="43" textId="7"><synonyms/></textIdModel>
+      <textIdModel id="91" textId="8"><synonyms/></textIdModel>
+      <textIdModel id="92" textId="9"><synonyms/></textIdModel>
+      <raDataModel id="93" modelType="Richtext"/><raDataModel id="94" modelType="Richtext"/>
+      <textIdModel id="95" textId="10"><synonyms/></textIdModel>
+      <textIdModel id="96" textId="11"><synonyms/></textIdModel>
+      <textIdModel id="97" textId="12"><synonyms/></textIdModel>
+      <textIdModel id="98" textId="13"><synonyms/></textIdModel>
+      <textIdModel id="99" textId="14"><synonyms/></textIdModel>
+      <textIdModel id="100" textId="15"><synonyms/></textIdModel>
+      <textIdModel id="101" textId="16"><synonyms/></textIdModel>
+      <textIdModel id="102" textId="17"><synonyms/></textIdModel>
+      <textIdModel id="103" textId="18"><synonyms/></textIdModel>
     </models>
     <events/>
     <hmiStates>
       <hmiState id="10" text="Performance HUD" textModel="3">
-        <components><checkbox action="25" id="65" model="36" text="Performance dashboard" textModel="37"/><checkbox action="29" id="70" model="42" text="Enable shift light" textModel="43"/><checkbox action="24" id="64" model="34" text="Flash shift light" textModel="35"/><button action="26" id="66" model="39" text="Shift light RPM"/></components>
+        <components>
+          <checkbox action="25" id="65" model="36" text="Performance dashboard" textModel="37"/>
+          <button action="80" id="110" model="91" text="Dashboard style"/>
+          <button action="81" id="111" model="92" text="Tach color"/>
+          <checkbox action="29" id="70" model="42" text="Enable shift light" textModel="43"/>
+          <checkbox action="24" id="64" model="34" text="Flash shift light" textModel="35"/>
+          <button action="26" id="66" model="39" text="Shift light RPM"/>
+        </components>
+      </hmiState>
+      <hmiState id="12" text="Dashboard style" textModel="91">
+        <components>
+          <label id="112" model="93" text="Selected dashboard style"><properties/></label>
+          <button action="82" id="113" model="95" text="Basic"/>
+          <button action="83" id="114" model="96" text="Orbit"/>
+          <button action="84" id="115" model="97" text="Converge"/>
+        </components>
+      </hmiState>
+      <hmiState id="13" text="Tach color" textModel="92">
+        <components>
+          <label id="116" model="94" text="Selected tach color"><properties/></label>
+          <button action="85" id="117" model="98" text="Cyan"/>
+          <button action="86" id="118" model="99" text="White"/>
+          <button action="87" id="119" model="100" text="Green"/>
+          <button action="88" id="120" model="101" text="Amber"/>
+          <button action="89" id="121" model="102" text="Blue"/>
+          <button action="90" id="122" model="103" text="Purple"/>
+        </components>
       </hmiState>
       <hmiState id="11" text="Shift light RPM" textModel="39">
         <components>

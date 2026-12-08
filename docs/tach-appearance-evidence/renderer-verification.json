@@ -1,0 +1,35 @@
+{
+  "baseline": "63a9638d43276a19a6abb11fedbf3d2ec57c1e04",
+  "host_cxx_standard": "c++98",
+  "warnings": "-Wall -Wextra -Werror",
+  "checks": {
+    "appearance_freshness_palette_shift_geometry": "passed",
+    "existing_v22_basic_layout": "passed",
+    "legacy_bitmap_regression": "passed",
+    "legacy_shift_phase": "passed",
+    "legacy_exact_comparisons": 24,
+    "rle_roundtrip_frames": 36,
+    "rle_bytes_min": 7264,
+    "rle_bytes_max": 8256,
+    "glyph_geometry_regeneration": "byte-identical",
+    "address_undefined_sanitizers": "passed with detect_leaks=0",
+    "leak_sanitizer": "unavailable: ptrace environment fatal error"
+  },
+  "limits": [
+    "Synthetic host renderings only",
+    "No target build by renderer subtask",
+    "No receiver emulator run",
+    "No vehicle or optical check"
+  ],
+  "source_sha256": {
+    "src/tach_bitmap.cpp": "d25c630f0581f8ff9e0a118dbb4156049c83121f019355f0c789bc6b171a8c67",
+    "src/tach_bitmap.hpp": "391ba7ac40553a52ef95435d3d940f44b70dbadfc6dc5441041363cf6dcc80dd",
+    "src/tach_v22_views.inc": "53389941d8d8d947fecb996cf9b0dcf830ef2ae1add2c211b136915c79b16c81",
+    "src/tach_digit_atlas.hpp": "08414989cf3acde420f3e3503314eeb9c44938dca354f14e32b331e0119d1d54",
+    "src/tach_arc_geometry.hpp": "708b103ea79ce8c3caf2a8085c783d6a3745ef7aca33fa7e841f5169af2e7fd0",
+    "tools/generate_tach_digit_atlas.py": "0ae9f4e8b2358092cdeea1a36ac3e8eea1624718c6cdadca40bd60ca9572940d",
+    "tools/tach_appearance_demo.cpp": "affe3d19880d6ec09b0c636ce119617d3a6fc850c58be7c408a8f5453afa5f86",
+    "tests/test_tach_appearance.cpp": "4ffc763a7758ad9e579a58770f1dcdaa2af0c633e93135167eab3d4c118e49c2",
+    "licenses/tach-digit-atlas.txt": "abcc9656f5d0f4baa9a79b339d8ce56324035c75f2f5557d9dc8e1800694362d"
+  }
+}

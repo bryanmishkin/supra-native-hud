@@ -1,0 +1,10 @@
+{
+  "baseline": "63a9638d43276a19a6abb11fedbf3d2ec57c1e04",
+  "documented_host_commands": "passed",
+  "documented_preview_commands": "passed",
+  "preview_regeneration": "byte-identical",
+  "renderer_source_hashes": "all match retained evidence",
+  "preview_sha256": "d40610bc956c306a63549ecdab28d6373ec27ee7abf9984cd3b37a6c9f9828cf",
+  "source_review": "No blocking integration or default-setting defect found in a second-agent review of menu, preferences, XML, packager, worker and resident propagation.",
+  "scope": "Offline feature candidate; no QNX target build, native HMI or receiver execution, vehicle installation or optical result."
+}

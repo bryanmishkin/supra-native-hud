@@ -123,6 +123,8 @@ struct Resident {
 #ifdef SUPRA_V22
    setenv("SUPRA_V22_SHIFT_RPM_FILE",(root+"/shift-rpm").c_str(),1);
    setenv("SUPRA_V22_SHIFT_ENABLED_FILE",(root+"/shift-light-enabled").c_str(),1);
+   setenv("SUPRA_V22_DASHBOARD_STYLE_FILE",(root+"/dashboard-style").c_str(),1);
+   setenv("SUPRA_V22_TACH_COLOR_FILE",(root+"/tach-color").c_str(),1);
 #endif
    setenv("SUPRA_V2_BOOST_ERRORS",(root+"/boost-errors.jsonl").c_str(),1);
 #else

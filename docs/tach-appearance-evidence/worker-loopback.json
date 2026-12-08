@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "status": "blocked",
+  "integration_passed": false,
+  "parent_revision": "63a9638d43276a19a6abb11fedbf3d2ec57c1e04",
+  "scope": "Actual host worker intended to send RLE32 uploads to synthetic loopback peers. The run stopped before its first upload.",
+  "compiler": {
+    "identification": "c++ (Debian 14.2.0-19) 14.2.0",
+    "language": "C++98",
+    "note": "Only pre-existing misleading-indentation warnings in compact legacy source are suppressed. No capture library implementation is linked."
+  },
+  "build": {
+    "succeeded": true,
+    "capture_fixture_command": "cc -Wall -Wextra -Werror -I../deps/libpcap -c tests/no_capture_pcap.c -o build/tach-menu/no_capture_pcap.o",
+    "worker_command": "c++ -std=c++98 -Wall -Wextra -Werror -Wno-misleading-indentation -DSUPRA_TEST -DSUPRA_V22 -DSUPRA_FACTORY_RPM -Ivendor/nbt/src -Isrc -I../deps/libpcap src/hud_core.cpp src/tach_bitmap.cpp src/standalone_wire.cpp src/navigation_guard.cpp tools/supra_standalone.cpp tests/factory_rpm_stub.cpp build/tach-menu/no_capture_pcap.o -pthread -o build/tach-menu/worker",
+    "macros": [
+      "SUPRA_TEST",
+      "SUPRA_V22",
+      "SUPRA_FACTORY_RPM"
+    ],
+    "include_directories": [
+      "vendor/nbt/src",
+      "src",
+      "../deps/libpcap"
+    ],
+    "public_pcap_header_reference": "bbcbc917",
+    "worker_sha256": "0cdfe699d3d443fedf055b0670204ba53dd97c885cdd4825dd089ef747279706",
+    "capture_fixture_object_sha256": "a32c0b6db17bf61aefbe3b05cadba36183dbcb796d5bbf6ee2d9504376480d9a",
+    "capture_fixture_source_sha256": "44c80aff23b466a78269b56357356cc84a91280c59f8d9bfcd76b7b64ab63d13"
+  },
+  "attempted_run": {
+    "harness_command": "python3 tests/test_tach_appearance_loopback.py build/tach-menu/worker build/tach-menu/appearance-loopback",
+    "harness_exit_code": 1,
+    "worker_arguments": [
+      "build/tach-menu/worker",
+      "--parked-v2-wide-combined-candidate",
+      "<temporary-directory>/SYNTHETIC-LOOPBACK-ONLY.shp",
+      "127.0.0.1",
+      "127.0.0.1",
+      "127.0.0.1",
+      "test-only",
+      "8",
+      "<temporary-directory>/journal-1"
+    ],
+    "path_normalization": "The randomly allocated TemporaryDirectory prefix has been consistently replaced with <temporary-directory>; fixed argument values are unchanged.",
+    "relevant_environment": {
+      "SUPRA_V22_DASHBOARD_STYLE_FILE": "<temporary-directory>/dashboard-style",
+      "SUPRA_V22_TACH_COLOR_FILE": "<temporary-directory>/tach-color",
+      "SUPRA_V22_SHIFT_RPM_FILE": "<temporary-directory>/shift-rpm",
+      "SUPRA_V22_SHIFT_ENABLED_FILE": "<temporary-directory>/shift-enabled",
+      "SUPRA_V2_SHIFT_MODE": "steady",
+      "SUPRA_V2_BOOST_ERRORS": "<temporary-directory>/boost-1.jsonl"
+    },
+    "initial_setting_bytes": {
+      "dashboard_style": "absent",
+      "tach_color": "absent",
+      "shift_rpm": "7000\n",
+      "shift_enabled": "off\n"
+    },
+    "loopback_listeners": [
+      {
+        "address": "127.0.0.1",
+        "port": 30502
+      },
+      {
+        "address": "127.0.0.1",
+        "port": 6801
+      }
+    ],
+    "worker_stdout": {
+      "reason": "handoff socket",
+      "frames": 0,
+      "cleanup_verified": true,
+      "factory_activity": false,
+      "monitor_unknown": false,
+      "automatic_resume": false,
+      "shared_instance_preserved": true
+    },
+    "worker_stderr": "",
+    "evidence_paths": [
+      "build/tach-menu/appearance-loopback/failed-worker.stdout",
+      "build/tach-menu/appearance-loopback/failed-worker.stderr"
+    ],
+    "limit": "cleanup_verified=true describes a zero-frame exit. It does not demonstrate post-display resource cleanup.",
+    "current_test_script_sha256": "a6401ede6fbcbb4f989e3f5b8cd25c2953cbede1da39bc1c2be12c56dbef39bf",
+    "post_run_script_change": "After retaining the failed run, exception handling was added so future failures also write summary.json with passed=false. The worker was not rerun after that reporting-only change."
+  },
+  "independent_unix_socket_probe": {
+    "operation": "socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)",
+    "creation_succeeded": false,
+    "exception_type": "PermissionError",
+    "errno": 1,
+    "error_name": "EPERM",
+    "message": "Operation not permitted",
+    "note": "The isolated probe fails during socket creation, before bind or listen. The mandatory worker handoff control was not bypassed."
+  },
+  "separately_passed_supporting_checks": {
+    "structural_profile": {
+      "kind": "ZEROED SYNTHETIC STRUCTURAL SHP1 FIXTURE",
+      "sha256": "bb6e64f180c0b21a6c2b0fc8f7b6e223db088ad46512b4a8a245fd466c5ff7da",
+      "construction": "Payloads start at zero; only mandatory SHP1 identifiers, types, lengths and fixed host-parser fields are set.",
+      "parser_build": "c++ -std=c++98 -Wall -Wextra -Werror -Wno-misleading-indentation -Isrc src/standalone_wire.cpp tests/native_wire_probe.cpp -o build/tach-menu/wire-probe",
+      "parser_command": "build/tach-menu/wire-probe --profile build/tach-menu/synthetic-profile-check.shp",
+      "parser_stdout": "10 7\n",
+      "parser_exit_code": 0,
+      "temporary_profile_removed_after_check": true,
+      "limit": "Host structural parsing only; no private profile was used and no native receiver admission is established."
+    },
+    "pixel_region_classifier": {
+      "cases": 18,
+      "passed": true,
+      "input": "Normal synthetic C++ preview frames: three styles multiplied by six palette colors.",
+      "method": "Convert the local canonical BGRA preview to the channel order returned by the corrected RLE decoder, then identify tach region and palette independently of renderer calls.",
+      "limit": "The classifier was checked against local preview files. These files were not received from this blocked worker run."
+    }
+  },
+  "unestablished": [
+    "Live saved-preference changes in actual worker uploads",
+    "Worker restart loading saved appearance",
+    "Resource cleanup after displaying an image",
+    "Native HMI acceptance",
+    "QNX target execution",
+    "Receiver or vehicle acceptance"
+  ],
+  "target_connections": false,
+  "packet_capture_performed": false,
+  "capture_contract": "tests/no_capture_pcap.c aborts if a packet-capture function is called. It is a link-only test fixture, not capture evidence.",
+  "host_menu_preference_document_review": {
+    "file": "docs/V2-HUD-APPEARANCE-CANDIDATE.md",
+    "reproduction_commands_match": true,
+    "note": "Preference test uses strict C++98 with no warning suppression. Native V2.2 callback test defines SUPRA_TEST and SUPRA_V22_SETTINGS in its source and uses only -Wno-misleading-indentation for unchanged legacy headers. Alternate build output directory names in the document do not change the test.",
+    "legacy_v2_regression_command": "c++ -std=c++98 -Wall -Wextra -Werror -Wno-misleading-indentation -Isrc tests/test_v2_native_settings.cpp -o build/tach-menu/native-v2 && build/tach-menu/native-v2",
+    "legacy_v2_regression_passed": true
+  }
+}

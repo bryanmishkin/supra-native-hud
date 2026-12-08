@@ -16,6 +16,7 @@
 #include "v2_shift_preference.hpp"
 #ifdef SUPRA_V22
 #include "shift_rpm_preference.hpp"
+#include "appearance_preference.hpp"
 #endif
 #include <sys/socket.h>
 #include <sys/select.h>
@@ -190,6 +191,12 @@ if(wide&&boost){options.gearValidated=true;options.gear=verifiedManualGearDispla
 #endif
 #ifdef SUPRA_V22
 options.shiftEnabled=shiftEnabled;
+options.maxRpm=c.maxRpm;options.shiftRpm=c.shiftRpm;
+if(wide){
+ static DashboardStylePreference dashboardStyle;static TachColorPreference tachColor;
+ options.dashboardStyle=dashboardStyle.refresh(getenv("SUPRA_V22_DASHBOARD_STYLE_FILE"));
+ options.tachColor=tachColor.refresh(getenv("SUPRA_V22_TACH_COLOR_FILE"));
+}
 #endif
 static V2ShiftPhase shiftPhase;if(wide)shiftPhase.apply(u.frame,options);
 return encodeRle(wide?tachBitmapV2Wide(u.frame,options):(v2?tachBitmapV2(u.frame):tachBitmapSport(u.frame)),true);}

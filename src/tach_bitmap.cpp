@@ -1,5 +1,9 @@
 #include "tach_bitmap.hpp"
 #include <cstdio>
+#ifdef SUPRA_V22
+#include "tach_digit_atlas.hpp"
+#include "tach_arc_geometry.hpp"
+#endif
 namespace supra {
 namespace {
 const unsigned W=150,H=36;
@@ -274,6 +278,9 @@ void roundedV2(std::vector<unsigned char>& p,double x,double y,double w,double h
         for(unsigned k=0;k<3;++k)p[n+k]=(c[k]*hits+p[n+k]*(16-hits)+8)/16;
     }
 }
+#ifdef SUPRA_V22
+#include "tach_v22_views.inc"
+#endif
 }
 std::vector<unsigned char> render(const Frame& f,const V2WideOptions& o) {
     std::vector<unsigned char> p(W*H*4,0);
@@ -286,6 +293,10 @@ std::vector<unsigned char> render(const Frame& f,const V2WideOptions& o) {
         textV2(p,"FLASH",173,21,2,2,255,false);
         return p;
     }
+#ifdef SUPRA_V22
+    renderSelectedV22(p,f,o);
+    return p;
+#else
     for(unsigned i=0;i<24;++i) {
         unsigned char r=90,g=210,b=255;
         if(i>=18){r=255;g=i>=22?40:(i>=20?100:170);b=0;}
@@ -341,6 +352,7 @@ std::vector<unsigned char> render(const Frame& f,const V2WideOptions& o) {
     }
     if(o.simulated)textV2(p,"SIM",181,10,1,1,180,false);
     return p;
+#endif
 }
 } // wide_v2
 std::vector<unsigned char> tachBitmapV2Wide(const Frame& f,const V2WideOptions& o) { return wide_v2::render(f,o); }

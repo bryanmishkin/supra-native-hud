@@ -1,0 +1,254 @@
+[
+  {
+    "file": "Basic-Amber-normal.bgra",
+    "sha256": "2588a1a07075b879de52b6bf502718dee04b255eecb2e1c8eb36aff9151bfa56",
+    "raw_bytes": 33120,
+    "rle_bytes": 7264,
+    "roundtrip": true
+  },
+  {
+    "file": "Basic-Amber-shift.bgra",
+    "sha256": "4b62ace2c077774dd75fb743360411e3c299d0e52328a3906e45de4908b0ef9d",
+    "raw_bytes": 33120,
+    "rle_bytes": 7344,
+    "roundtrip": true
+  },
+  {
+    "file": "Basic-Blue-normal.bgra",
+    "sha256": "3d4a075a8e133c164f576ef38fd6d7fce5e39a448d132639a823ba058458e640",
+    "raw_bytes": 33120,
+    "rle_bytes": 7264,
+    "roundtrip": true
+  },
+  {
+    "file": "Basic-Blue-shift.bgra",
+    "sha256": "e47a4ac6bb6e6674ccf8356b34ff9aa611bc1baa578f4dc009530d2645073f2c",
+    "raw_bytes": 33120,
+    "rle_bytes": 7344,
+    "roundtrip": true
+  },
+  {
+    "file": "Basic-Cyan-normal.bgra",
+    "sha256": "a75c899a02c166a296a6843c38781263d17636153efd9ae1aadba12d0ff41baf",
+    "raw_bytes": 33120,
+    "rle_bytes": 7264,
+    "roundtrip": true
+  },
+  {
+    "file": "Basic-Cyan-shift.bgra",
+    "sha256": "01e65a675958e4efe7047d3b05752007f673607703dc3a9ba19755f866328d78",
+    "raw_bytes": 33120,
+    "rle_bytes": 7344,
+    "roundtrip": true
+  },
+  {
+    "file": "Basic-Green-normal.bgra",
+    "sha256": "68c10f40985bb779657fe6d1e9584be6afb03ad0935012384811b13d234e45d0",
+    "raw_bytes": 33120,
+    "rle_bytes": 7264,
+    "roundtrip": true
+  },
+  {
+    "file": "Basic-Green-shift.bgra",
+    "sha256": "3d5961a6db5c0e39d09805a6b446959d3e9a43ebac200af734945e320cf1bcc6",
+    "raw_bytes": 33120,
+    "rle_bytes": 7344,
+    "roundtrip": true
+  },
+  {
+    "file": "Basic-Purple-normal.bgra",
+    "sha256": "ecfdd0c40f1421293026e9c64b748da80f91c8a68fdc2b1f6d1dafc00226ec63",
+    "raw_bytes": 33120,
+    "rle_bytes": 7264,
+    "roundtrip": true
+  },
+  {
+    "file": "Basic-Purple-shift.bgra",
+    "sha256": "12b3d33081039a671e9e97192042ae82683bcda8e68386c348b21654a12faf2d",
+    "raw_bytes": 33120,
+    "rle_bytes": 7344,
+    "roundtrip": true
+  },
+  {
+    "file": "Basic-White-normal.bgra",
+    "sha256": "93d6afa6bc1250f5164150a3b50016cf0e49dcd03811cf700f146e82d46d176d",
+    "raw_bytes": 33120,
+    "rle_bytes": 7264,
+    "roundtrip": true
+  },
+  {
+    "file": "Basic-White-shift.bgra",
+    "sha256": "b8ec1f8e217151d4876360ea44236356af37397c25fa4f1365592cf9dae092d7",
+    "raw_bytes": 33120,
+    "rle_bytes": 7344,
+    "roundtrip": true
+  },
+  {
+    "file": "Converge-Amber-normal.bgra",
+    "sha256": "378cab9ec7417300b575ce42f82d11d95d31ec4ba759c737d98578372fa82fe3",
+    "raw_bytes": 33120,
+    "rle_bytes": 7792,
+    "roundtrip": true
+  },
+  {
+    "file": "Converge-Amber-shift.bgra",
+    "sha256": "0c011f227d5f34af050ecd82398f6696ba3c214c6b2980f617cb6b43a77390b1",
+    "raw_bytes": 33120,
+    "rle_bytes": 8256,
+    "roundtrip": true
+  },
+  {
+    "file": "Converge-Blue-normal.bgra",
+    "sha256": "802dfa14dc4c196ec8583edba4bca6f3b77071bff68066f51161bc9d1f9cf79b",
+    "raw_bytes": 33120,
+    "rle_bytes": 7792,
+    "roundtrip": true
+  },
+  {
+    "file": "Converge-Blue-shift.bgra",
+    "sha256": "d0d581959ed650206648e27e1239bd92413b919287f03239ff901670e36df3c9",
+    "raw_bytes": 33120,
+    "rle_bytes": 8256,
+    "roundtrip": true
+  },
+  {
+    "file": "Converge-Cyan-normal.bgra",
+    "sha256": "fa9c3a273b61fc12a3112190f625f9d06c7c29388953f11893fd6774ffc85a1c",
+    "raw_bytes": 33120,
+    "rle_bytes": 7792,
+    "roundtrip": true
+  },
+  {
+    "file": "Converge-Cyan-shift.bgra",
+    "sha256": "d1cdc25d71d48d35c493b77bd514f74f1607b118ba8888c58add10ede37837ff",
+    "raw_bytes": 33120,
+    "rle_bytes": 8256,
+    "roundtrip": true
+  },
+  {
+    "file": "Converge-Green-normal.bgra",
+    "sha256": "ab7e83e0ea01beeca2dfd4ea62584851f436c6caad285d46c733356bf9340041",
+    "raw_bytes": 33120,
+    "rle_bytes": 7792,
+    "roundtrip": true
+  },
+  {
+    "file": "Converge-Green-shift.bgra",
+    "sha256": "45ea5b88212ae5c9ab8793b6265eb4723ac8e63bdc39feaca4ee205d969892c9",
+    "raw_bytes": 33120,
+    "rle_bytes": 8256,
+    "roundtrip": true
+  },
+  {
+    "file": "Converge-Purple-normal.bgra",
+    "sha256": "68f8b546ca3408fb5625b86cd8afa60d5e442845e0b64847fbe0f41848f05f63",
+    "raw_bytes": 33120,
+    "rle_bytes": 7792,
+    "roundtrip": true
+  },
+  {
+    "file": "Converge-Purple-shift.bgra",
+    "sha256": "9ebfa2a7bdb25bb29cd0e3e185840f9771bcb017f95c07f49765c7435c2d32f9",
+    "raw_bytes": 33120,
+    "rle_bytes": 8256,
+    "roundtrip": true
+  },
+  {
+    "file": "Converge-White-normal.bgra",
+    "sha256": "49a0aa5c66be300d3083f07c0b248e1974cdce66fccc43e757449f093d4d87d4",
+    "raw_bytes": 33120,
+    "rle_bytes": 7792,
+    "roundtrip": true
+  },
+  {
+    "file": "Converge-White-shift.bgra",
+    "sha256": "37ed30bfd5867f09444c655b8f14c1af5b930497c683ab44ad2bd6fdde1c4308",
+    "raw_bytes": 33120,
+    "rle_bytes": 8256,
+    "roundtrip": true
+  },
+  {
+    "file": "Orbit-Amber-normal.bgra",
+    "sha256": "1bffa902ee768a76a8dbc2aa7b71c4e1268493a7ab5e47e8d081f7525d7c36a1",
+    "raw_bytes": 33120,
+    "rle_bytes": 7408,
+    "roundtrip": true
+  },
+  {
+    "file": "Orbit-Amber-shift.bgra",
+    "sha256": "7295a856846a8425de93ce354449252f472e37d22c14f10d3908eb401a633725",
+    "raw_bytes": 33120,
+    "rle_bytes": 7856,
+    "roundtrip": true
+  },
+  {
+    "file": "Orbit-Blue-normal.bgra",
+    "sha256": "079c40fb84dbeab5ee19e16608a038b6146348567ae7b5ae530e2fb54da287b2",
+    "raw_bytes": 33120,
+    "rle_bytes": 7408,
+    "roundtrip": true
+  },
+  {
+    "file": "Orbit-Blue-shift.bgra",
+    "sha256": "cb25f1eed7e72764b1b7b3782299f040b55328449009449293253c9bee124582",
+    "raw_bytes": 33120,
+    "rle_bytes": 7856,
+    "roundtrip": true
+  },
+  {
+    "file": "Orbit-Cyan-normal.bgra",
+    "sha256": "84a92a0a83e7447c95b7ae6ec197165dc051b1d40f6e37a13bcb09733aa41e5d",
+    "raw_bytes": 33120,
+    "rle_bytes": 7408,
+    "roundtrip": true
+  },
+  {
+    "file": "Orbit-Cyan-shift.bgra",
+    "sha256": "13e9e909a8862b9f8b0e3e1f9a4593998093b535243519702b71bc16b007d597",
+    "raw_bytes": 33120,
+    "rle_bytes": 7856,
+    "roundtrip": true
+  },
+  {
+    "file": "Orbit-Green-normal.bgra",
+    "sha256": "e590c08e5366a7a09e8a9bf3859ac8fa17d3d97d323fe14dcf444f7eb803f0ab",
+    "raw_bytes": 33120,
+    "rle_bytes": 7408,
+    "roundtrip": true
+  },
+  {
+    "file": "Orbit-Green-shift.bgra",
+    "sha256": "dd63b9693de809a75faec579c8d5bf68341fc25f20c40c965bff407b418e6a2f",
+    "raw_bytes": 33120,
+    "rle_bytes": 7856,
+    "roundtrip": true
+  },
+  {
+    "file": "Orbit-Purple-normal.bgra",
+    "sha256": "d2fa96e8bd0392c2d70d05d3948062f0a7cd652c4ee0083a4b0189382d578044",
+    "raw_bytes": 33120,
+    "rle_bytes": 7408,
+    "roundtrip": true
+  },
+  {
+    "file": "Orbit-Purple-shift.bgra",
+    "sha256": "9e18845c92bd566385ffc9d5449a39108006d01fbeac699225dc868c43ec0688",
+    "raw_bytes": 33120,
+    "rle_bytes": 7856,
+    "roundtrip": true
+  },
+  {
+    "file": "Orbit-White-normal.bgra",
+    "sha256": "8e8aeadc8077fa89446c361a8de023bceb58ef29a4f1f1549445746c9a1b3dd6",
+    "raw_bytes": 33120,
+    "rle_bytes": 7408,
+    "roundtrip": true
+  },
+  {
+    "file": "Orbit-White-shift.bgra",
+    "sha256": "d7bc6038563d6350a1f34a6b0670373f087afe694f4194c8d05579e55fdda2dd",
+    "raw_bytes": 33120,
+    "rle_bytes": 7856,
+    "roundtrip": true
+  }
+]

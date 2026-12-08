@@ -1,0 +1,12 @@
+{
+  "xml_identities_unique": true,
+  "all_xml_references_resolve": true,
+  "style_choices": 3,
+  "color_choices": 6,
+  "packager_syntax_valid": true,
+  "native_hmi_execution": false,
+  "host_preference_test": "passed",
+  "host_v22_callback_test": "passed",
+  "host_v2_legacy_regression": "passed",
+  "compiler_note": "GCC strict C++98. Native callback tests suppress only pre-existing misleading-indentation warnings in legacy preference headers; new preference test needs no suppression."
+}
