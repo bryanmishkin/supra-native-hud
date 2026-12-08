@@ -1,5 +1,7 @@
 # Current application — V2.3 permanently enabled and restart-verified
 
+**Public version mapping:** [release 2.0.0](docs/RELEASE-2.0.md) packages the exact internal V2.3 binaries and production menu. Preserve internal names/hashes and private installation evidence; this is not a downgrade to the historical internal V2.0 build.
+
 **8 December current installation:** [V2.3 permanent startup is restored and restart-verified](docs/V2-3-PERMANENT-2026-12-08.md). The existing native enable helper saved the missing setting after exact installed/menu/rollback checks. The owner performed one normal iDrive restart and confirmed V2.3 updating with both displays normal; the short read-only health check passed with advancing RPM/heartbeat. SSH and owned forwards are disconnected. No reinstall, menu change, five-minute test or road-reliability claim. Exact V2.2 rollback, V4 and unpublished menu work remain preserved. No further car action without a new request.
 
 Earlier dated entries below are historical checkpoints; the current installation above takes precedence.

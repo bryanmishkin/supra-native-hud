@@ -1,6 +1,6 @@
 # Equipment and setup
 
-This guide prepares you for the **Supra native HUD tachometer**. Start with the [current baseline](V1-BASELINE.md) and [compatibility record](../COMPATIBILITY.md). The verified reference is a 2026 Toyota GR Supra 3.0 Premium six-speed manual with NBT Evo `NBTevo_T24081I`. Compatibility with another car must be established before installation.
+This guide prepares you for the **Supra native HUD tachometer**. Start with [release 2.0 (internal V2.3)](RELEASE-2.0.md) and [compatibility record](../COMPATIBILITY.md). The verified reference is a 2026 Toyota GR Supra 3.0 Premium six-speed manual with NBT Evo `NBTevo_T24081I`. Compatibility with another car must be established before installation.
 
 ## What to have ready
 
@@ -10,7 +10,7 @@ This guide prepares you for the **Supra native HUD tachometer**. Start with the 
 | USB-C or USB-A Ethernet adapter, if needed | Required only if the computer has no Ethernet socket. |
 | Laptop with a working SSH client | Transfers files, checks the target and runs installation/rollback tools. |
 | Authorized SSH access to the head unit | ENET connectivity alone does not enable SSH. Establish supported access separately. |
-| Compiled runtime package and checksums | Obtain from the [V1 release](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v1-baseline-2026-11-18). |
+| Compiled runtime package and checksums | Obtain from the [2.0 release](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.0.0). |
 | Target-specific installation inputs and backups | Verified drawing profile, runtime audit, original startup files and installer state; see [installation](../PERSISTENT-INSTALL.md). These are not included in the public ZIP. |
 
 The laptop and ENET cable are installation/diagnostic equipment. The app runs on the head unit afterward and reads the factory RPM feed without either connected. A QNX compiler is needed only to rebuild the source, not to use the supplied binaries.
@@ -39,6 +39,6 @@ For a missing or stopped tach, [collect logs before resetting](OPERATIONS.md). D
 
 ## Download contents and limits
 
-The public runtime ZIP includes the native worker, resident supervisor, startup/transaction helpers and navigation handoff library. Its manifest contains file hashes and source provenance. Verify `SHA256SUMS` after extracting it. Keep `THIRD_PARTY_NOTICES.md` and the bundled upstream license with the binaries.
+The public runtime ZIP includes the native worker, resident supervisor, startup/transaction helpers, navigation handoff library and five-file production settings menu. Its manifest contains file hashes and source provenance. Verify `SHA256SUMS` after extracting it. Keep `THIRD_PARTY_NOTICES.md` and the bundled upstream license with the binaries.
 
 A source ZIP from GitHub is not a compiled application. Conversely, the compiled runtime ZIP alone is not a universal installer: do not copy it onto an unaudited vehicle and assume startup routing, drawing resources or cleanup are compatible. Original project files have no additional blanket public license grant; see [notices](../THIRD_PARTY_NOTICES.md).
