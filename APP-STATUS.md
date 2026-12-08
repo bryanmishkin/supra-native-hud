@@ -38,6 +38,8 @@ The [installed-worker check](docs/V2-0-1-INSTALLED-2026-12-08.md) measured a 15.
 
 Earlier [host/source-age](docs/HUD-RPM-SOURCE-AGE-2026-12-08.md) and [timing fixtures](docs/HUD-RPM-TIMING-2026-12-08.md) remain scoped to their original evidence. Cached-source and delayed-graphics controls still show why engine-to-visible 25/50 ms remains unqualified.
 
+The [latest retained-log hardening review](docs/RECENT-LOG-HARDENING-2026-12-08.md) found six pre-2.0.1 mismatched diagnostic replies after reconnection; all were rejected. Reproducing those cross-request sequences is an additional 2.1 qualification gate. Recent logging/cleanup evidence is improved, but physical dropout elimination remains unproven.
+
 ## Public 2.1 development (offline)
 
 The next candidate adds per-position metric selection in the existing Media/Radio menu, 13 colors, selected-only service01 reads through the existing diagnostic owner, and correlated per-metric timing logs. The installed/released 2.0.1 remains unchanged. Previously read oil/coolant temperature, system voltage, speed and atmospheric pressure are available in the candidate; intake temperature, throttle, pedal D/E and calculated load remain diagnostic candidates. [Implementation, qualification and remaining gates](docs/PUBLIC-2.1-METRICS-2026-12-08.md). Internal build flags are V24; do not confuse this with historical internal V2.1. Native menu selection/reopen and seven host worker cases passed. Code is pushed and the private archive passed complete downloaded readback; this is not yet an installation kit.
