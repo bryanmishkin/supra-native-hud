@@ -1,6 +1,6 @@
 # Current HUD status — 8 December 2026
 
-**Supra Performance HUD 2.0 is published. It is the exact internal V2.3 build.** The reference car is permanently enabled and restart-verified; car access is disconnected. No reinstall or persistence correction remains pending.
+**Supra Performance HUD 2.0 remains the published release (internal V2.3). The reference car now runs the worker-only 2.0.1 timing patch (internal V2.3.1), permanently enabled and verified through one normal restart.** Settings are unchanged and access is disconnected. No further installation or car check is pending. [2.0.1 installation and timing evidence](docs/V2-0-1-INSTALLED-2026-12-08.md).
 
 [Download 2.0](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.0.0) · [Release notes](docs/RELEASE-2.0.md) · [Install](docs/INSTALL-2.0.md) · [Upgrade](docs/UPGRADE-2.0.md)
 
@@ -10,10 +10,10 @@
 | --- | --- |
 | Reference | 2026 GR Supra 3.0 Premium, six-speed manual; NBTevo_T24081I, QNX 6.5 ARM32 little-endian |
 | Release source | `v2.0.0` → `deb80ea14cb2e783361517609a96affc64ac91e1` |
-| Runtime | Exact accepted internal V2.3 worker/resident and production menu; release packaging did not rebuild them |
+| Reference runtime | Installed 2.0.1/internal 2.3.1 worker; unchanged released supervisor and native menu. Published 2.0 assets remain exact internal V2.3 |
 | Startup | Saved permanent enable and one normal owner-operated iDrive restart, followed by exact read-only identities and advancing RPM/heartbeat |
 | Owner observation | Updating HUD with both displays normal after that restart |
-| Recovery | Exact prior V2.2 HUD/menu rollback retained privately; earlier V1/V2.1 baselines preserved |
+| Recovery | Exact 2.0 worker rollback retained locally and in the installation stage; prior V2.2 HUD/menu and earlier baselines preserved privately |
 | Vehicle changes now | None; session closed |
 
 The [permanent-installation record](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V2-3-PERMANENT-2026-12-08.md) supersedes the earlier one-boot trial and missing-enable reports. The [upgrade process correction](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/PERSISTENT-UPGRADES-2026-12-08.md) preserves an existing permanent setting rather than removing it during a normal upgrade.
@@ -28,13 +28,13 @@ The [permanent-installation record](https://github.com/bryanmishkin/supra-native
 
 These are distinct scopes. No five-minute vehicle endurance test was performed for the final correction. Extended road reliability and elimination of every boost dropout remain unproven. If another incident occurs, preserve surviving logs before restart; bounded retention does not guarantee complete records for every trip.
 
-## Measured RPM improvement and next V2 candidate
+## Measured RPM improvement and installed 2.0.1
 
 The [8 December car comparison](docs/HUD-RPM-CAR-2026-12-08.md) completed four temporary eight-second runs after saving logs. At 10 ms minimum request spacing, consumed RPM receipt-gap p95 improved from 101 to 15 ms; receipt-to-selection-ACK p95/max were 17/27 ms. All four cases cleaned up, with zero recorded intervals above 50 ms across 1,145 selected observations. A one-millisecond double-clock logging inconsistency was retained and explicitly bounded; visual first-flash onset was not observed. This does not measure ECU acquisition age or windshield scanout.
 
-The owner requested adding the improvement to V2. The [next candidate](docs/NEXT-V2-RPM-UPGRADE.md), public 2.0.1 candidate/internal 2.3.1, selects 10 ms response pacing and callback wakeups and corrects the logging clock read. It changes only the worker, retaining the exact released supervisor, menus, startup, settings and rollback. The new target worker compiles and passes versioned ABI/import checks; 147 transaction/persistence tests and steady/flash/source-loss/handoff/STOP controls pass offline. All 1,215 new timing records pass the strict analyzer. The portable worker-only kit is prepared with exact 2.0 rollback. This rebuilt binary remains separate from the vehicle-tested precursor: it has not executed on the car and is not publicly released.
+The owner authorized the [worker-only 2.0.1 patch](docs/NEXT-V2-RPM-UPGRADE.md). It selects 10 ms response pacing/callback wakeups and fixes single-clock ACK logging. The exact rebuilt worker passed both QNX self-checks, was installed using the normal permanent transaction, and was verified after one owner-operated restart. All six preferences, native menus, supervisor, profile and startup files were preserved; exact 2.0 rollback is retained. No one-boot trial or five-minute test was used.
 
-The session ended with the unchanged released 2.0 restored by one normal owner restart, exact read-only checks and advancing RPM/heartbeat. Permanent startup is intact. The owner's independently selected Violet color was retained; other saved preferences matched. Temporary files were removed and vehicle access is disconnected. The [previous timing card](docs/NEXT-CAR-RPM-TIMING.md) is now a completed-session procedure, not another pending car test.
+The [installed-worker check](docs/V2-0-1-INSTALLED-2026-12-08.md) measured a 15.174-second idle journal window: receipt-gap p95/max 14/26 ms; receipt-to-selection-ACK p95/max 15/26 ms, with zero >50 ms intervals across 550 selections. Strict timestamp validation passed; one partial trailing line was excluded explicitly. ECU source age, physical scanout and shift-crossing behavior were not measured in this check. Vehicle access is closed and the owner is finished at the car. Public `v2.0.0` assets remain unchanged; 2.0.1 has not been published as a GitHub release.
 
 Earlier [host/source-age](docs/HUD-RPM-SOURCE-AGE-2026-12-08.md) and [timing fixtures](docs/HUD-RPM-TIMING-2026-12-08.md) remain scoped to their original evidence. Cached-source and delayed-graphics controls still show why engine-to-visible 25/50 ms remains unqualified.
 
