@@ -45,3 +45,7 @@ python3 tools/v23_persistence_recovery.py enable \
 ```
 
 Actual execution additionally requires `--execute`, `--owner-accepted-recorded-trial`, an already verified `--ssh-socket`, and a new `--output` evidence directory. The tool does not establish its own network connection. After exact enable readback, report persistent activation saved separately from the owner's later normal restart result. If fresh state differs, stop at that specific difference; do not turn this into another generic installation or manufacture missing machine evidence.
+
+## Verified recovery copy
+
+Engineering commit `37a08821a39cb5c3ba83d39aad37fa1a5a5a553f` is pushed and matched against remote `v2-ux`. The [private offline recovery supplement](https://drive.google.com/file/d/1Xx_h0f8n5oLso8WzvNy3BYinZojee9_l/view) contains changed source/docs, test receipts, source hashes and an incremental Git bundle from `1a63c4b`. It is 54,656 bytes, SHA-256 `4d7e30e50653b40ec6a57a667f7a7e8dc6de6b8c974f29cbf68face5adc02fa6`. Local CRC/hashes, owner-only Drive metadata and a complete downloaded readback including all 15 payloads passed. This later receipt is outside the immutable supplement. The exact private V2.3 kit and previous vehicle evidence remain in their earlier verified archives. Recovery has not been applied to the vehicle.
