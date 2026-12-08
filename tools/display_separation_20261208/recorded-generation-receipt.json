@@ -1,0 +1,1025 @@
+{
+  "source_commit": "b0ee8da3d877e0cdb908fc67763e9ee966083465",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "build_flags": [
+    "-std=c++98",
+    "-O1",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-DSUPRA_V22"
+  ],
+  "runtime_sanitizers": {
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "leak_check_scope": "LeakSanitizer disabled for this ptrace executor; ASan and UBSan enabled.",
+  "source_sha256": {
+    "src/tach_bitmap.cpp": "321bc80893559fb1af14a5229684e5cdd47adcc685770b2e582648ec5a5ce95d",
+    "src/tach_bitmap.hpp": "2b2fb12fb39672cbcc76df025de5c79bc39b6da78f3dd7d5921771e9974d2ea2",
+    "src/v23_bitmap.inc": "10374ebe8ebbbc0198a8d42db4f9948432d96f735e7ea69df2524f7a7ee8d7af",
+    "src/hud_core.cpp": "981091b56c5367260a6ba7faca5d27c8c453809400e305a780b0a7f012ff23d1",
+    "src/hud_core.hpp": "324845a1bbf8746955ffe1564a9851a7fe7562fea094e565e0f3253595f27c0f",
+    "src/standalone_wire.cpp": "c2fc9b1f95190f5bc5e91a769db4214f2d51ae14ebb13a868e0eb1ecb9e3cdae",
+    "src/standalone_wire.hpp": "9309d5a69db5561f56f2a6b37866318eb562b36b705099987147d56bc19b68de",
+    "tools/display_separation_20261208/render_routing_frames.cpp": "5b1d69af7ac5882b9d1ff035906b809cffd008e51eaab328df32ebb493a01b53",
+    "tools/display_separation_20261208/prepare_geometry_controls.py": "c0698a6b1fbb5bb350d16054a141c7bd328e99b87b1b61fe3263b390d197d328"
+  },
+  "frames": {
+    "narrow-000": {
+      "row": {
+        "key": "narrow-000",
+        "width": "150",
+        "height": "36",
+        "rpm": "1800",
+        "boost_psi": "1",
+        "power": "150",
+        "torque": "180",
+        "gear": "1",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "b3a0909e06328b910265ee5923bca2292ac4c723e9ba7164d5606fc0e17d17bb",
+      "rle_sha256": "f3e9db924c1ec2475e3b8e80d703c1a186d91272dfdd5d66599fbffdc3e723a4"
+    },
+    "wide-000": {
+      "row": {
+        "key": "wide-000",
+        "width": "230",
+        "height": "36",
+        "rpm": "1800",
+        "boost_psi": "1",
+        "power": "150",
+        "torque": "180",
+        "gear": "1",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "c50625cae8f10797316ea2755326147fcf8a7a26848b3e66944199a0df8a6d41",
+      "rle_sha256": "a17567bcbb283567047e93c6a41a4ec48f87d7e2dab22ec340cca063c7de5288"
+    },
+    "narrow-001": {
+      "row": {
+        "key": "narrow-001",
+        "width": "150",
+        "height": "36",
+        "rpm": "1943",
+        "boost_psi": "1.5",
+        "power": "157",
+        "torque": "188",
+        "gear": "2",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "a2237c5bb740c10ce41ca3284cc26ebc72646c3cd795c9a4666f350e57884c81",
+      "rle_sha256": "b17381aa0814e225b8740b8c0e56e0326999416af108d1c365025cc383def120"
+    },
+    "wide-001": {
+      "row": {
+        "key": "wide-001",
+        "width": "230",
+        "height": "36",
+        "rpm": "1943",
+        "boost_psi": "1.5",
+        "power": "157",
+        "torque": "188",
+        "gear": "2",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "6460e2829d604804bd0b33f19c1a6f2b332e2449651ba1e3931f70d30927cead",
+      "rle_sha256": "0214d83598a3fa12c86455841a53be90260f91cc7f646e129b4efe33bf6c2c6b"
+    },
+    "narrow-002": {
+      "row": {
+        "key": "narrow-002",
+        "width": "150",
+        "height": "36",
+        "rpm": "2086",
+        "boost_psi": "2",
+        "power": "164",
+        "torque": "196",
+        "gear": "3",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "0dede7e9a7e18b97ea270487a3d283cbf6f76e3775940097a0577d906c11ce89",
+      "rle_sha256": "2e5fe5bb85a1f5ec2d74a065bc0086f8007403726a38b354564f3fdc08fa967f"
+    },
+    "wide-002": {
+      "row": {
+        "key": "wide-002",
+        "width": "230",
+        "height": "36",
+        "rpm": "2086",
+        "boost_psi": "2",
+        "power": "164",
+        "torque": "196",
+        "gear": "3",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "1957b76d23253ae0569ab2eba65147c8fcb4ae082ef87e5a38177b990670c2e3",
+      "rle_sha256": "97b8be65bb575a7343c7c899b33d8e6d10834eac867af1b71d712d071777c876"
+    },
+    "narrow-003": {
+      "row": {
+        "key": "narrow-003",
+        "width": "150",
+        "height": "36",
+        "rpm": "2229",
+        "boost_psi": "2.5",
+        "power": "171",
+        "torque": "204",
+        "gear": "4",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "8fefd1d5a01a6302dee94d7162572d011b31560e9374f065d92fca92ff4a50a0",
+      "rle_sha256": "69af6104c7f025026d22589342d7ac4995ae0632095e6702d26921bb3a8a0029"
+    },
+    "wide-003": {
+      "row": {
+        "key": "wide-003",
+        "width": "230",
+        "height": "36",
+        "rpm": "2229",
+        "boost_psi": "2.5",
+        "power": "171",
+        "torque": "204",
+        "gear": "4",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "27978c3c1450a42e9844ee16086c97e940a93f12f7170420980ae582e2031a05",
+      "rle_sha256": "202ab02c716093c71651fb144972a17a87bae5599913892f7cea265cb2017f28"
+    },
+    "narrow-004": {
+      "row": {
+        "key": "narrow-004",
+        "width": "150",
+        "height": "36",
+        "rpm": "2372",
+        "boost_psi": "3",
+        "power": "178",
+        "torque": "212",
+        "gear": "5",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "4c2866fd31e163215d4e47d8a57fa083041d30ed276bd55f19078d3effa0804c",
+      "rle_sha256": "980de541a45d3e9285d50d68badf683879698afa93e5d334cb73e36213d35f52"
+    },
+    "wide-004": {
+      "row": {
+        "key": "wide-004",
+        "width": "230",
+        "height": "36",
+        "rpm": "2372",
+        "boost_psi": "3",
+        "power": "178",
+        "torque": "212",
+        "gear": "5",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "8d03730787dfa0982fc30800c4c1099195c9b20d31f998d17276386b75bfc049",
+      "rle_sha256": "f52f8cfbab2bab59fa7f10b2c201438c403531852a169bea2cdef75af0273218"
+    },
+    "narrow-005": {
+      "row": {
+        "key": "narrow-005",
+        "width": "150",
+        "height": "36",
+        "rpm": "2515",
+        "boost_psi": "3.5",
+        "power": "185",
+        "torque": "220",
+        "gear": "6",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "732c3c92f547c4e3e24377f037248377023d883218d030b338d691ee7935e7fa",
+      "rle_sha256": "2434178170747be610f06baa546fe251c04f05d06f7331241773b1225dfd92e3"
+    },
+    "wide-005": {
+      "row": {
+        "key": "wide-005",
+        "width": "230",
+        "height": "36",
+        "rpm": "2515",
+        "boost_psi": "3.5",
+        "power": "185",
+        "torque": "220",
+        "gear": "6",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "f32c2df3e43ed6fc2be64f7f5bd5a69d84adb590e2b91ee3fb3461e2e607a626",
+      "rle_sha256": "0f613870c71495e4607eaa1071085165281ecb324d8d80b59b94eb553d133c8e"
+    },
+    "narrow-006": {
+      "row": {
+        "key": "narrow-006",
+        "width": "150",
+        "height": "36",
+        "rpm": "2658",
+        "boost_psi": "4",
+        "power": "192",
+        "torque": "228",
+        "gear": "1",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "56aaade98afc6b6faaa962bb1708f3a077cc37a2cbdf9ddb2aca91ff15462dad",
+      "rle_sha256": "a5c972ad1d8261fa815cf7146efd2ec6a1425b6cd09d97a58e1fedf533558595"
+    },
+    "wide-006": {
+      "row": {
+        "key": "wide-006",
+        "width": "230",
+        "height": "36",
+        "rpm": "2658",
+        "boost_psi": "4",
+        "power": "192",
+        "torque": "228",
+        "gear": "1",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "ca126f40d59255f652374b2170825600769000cc0f6e92a205fd7d9ef7468d72",
+      "rle_sha256": "db2638e0765bf771e9ddfec2b561f2961094d8c38c63a14aa4e09182cd5b6190"
+    },
+    "narrow-007": {
+      "row": {
+        "key": "narrow-007",
+        "width": "150",
+        "height": "36",
+        "rpm": "2801",
+        "boost_psi": "4.5",
+        "power": "199",
+        "torque": "236",
+        "gear": "2",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "cdca7cf2c55ab44692d49ff6c1c93fc81983291cadd8da26b0e97d9e9961f2f0",
+      "rle_sha256": "fde16723cf8692071fadb5c599c871c1b056998d189daa2710a55ef83525943b"
+    },
+    "wide-007": {
+      "row": {
+        "key": "wide-007",
+        "width": "230",
+        "height": "36",
+        "rpm": "2801",
+        "boost_psi": "4.5",
+        "power": "199",
+        "torque": "236",
+        "gear": "2",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "bd8c86c76ca2c5b6d106fa39c9b0b096172c01c422a36bb083409e03a5b9cd9e",
+      "rle_sha256": "8803c40c28ff4c05fd6dc930b387a3efcd02ca7ce857d9632c18c809db88c93e"
+    },
+    "narrow-008": {
+      "row": {
+        "key": "narrow-008",
+        "width": "150",
+        "height": "36",
+        "rpm": "2944",
+        "boost_psi": "5",
+        "power": "206",
+        "torque": "244",
+        "gear": "3",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "8e6a08be2b95b57635bf9b8640e39a4792a4700ba5725a9d47407d92d9bacc28",
+      "rle_sha256": "0cf4e899b949d53e4877349401caf4b93b10e8edd502180b627872c27ffbe06f"
+    },
+    "wide-008": {
+      "row": {
+        "key": "wide-008",
+        "width": "230",
+        "height": "36",
+        "rpm": "2944",
+        "boost_psi": "5",
+        "power": "206",
+        "torque": "244",
+        "gear": "3",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "79689ecf31c9ea78efc52282c80b8e0643ebdf5de5eb35bd5febf21b549e63f8",
+      "rle_sha256": "8c438db720de89a6bdc65898db67ef32d0b43c3a9e89fc916f45bd0f8b6e96d2"
+    },
+    "narrow-009": {
+      "row": {
+        "key": "narrow-009",
+        "width": "150",
+        "height": "36",
+        "rpm": "3087",
+        "boost_psi": "5.5",
+        "power": "213",
+        "torque": "252",
+        "gear": "4",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "293bed31e88341c447520156ec4fc8225fe22dbe2f01bfe2a436f0ae71290334",
+      "rle_sha256": "f925a4013e88ad032b2ceeb2d7bd78fce9f1e0a64de04bef82a10364fe9cd56d"
+    },
+    "wide-009": {
+      "row": {
+        "key": "wide-009",
+        "width": "230",
+        "height": "36",
+        "rpm": "3087",
+        "boost_psi": "5.5",
+        "power": "213",
+        "torque": "252",
+        "gear": "4",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "dcf817be33d0ccf92396c2bb590b5e322ab186fd7dcfad5c4a5a7b0a91eac457",
+      "rle_sha256": "45b7581b675d296878fdf0767964f1feea3c02dcc2b776b2ed945bacc122c232"
+    },
+    "narrow-010": {
+      "row": {
+        "key": "narrow-010",
+        "width": "150",
+        "height": "36",
+        "rpm": "3230",
+        "boost_psi": "6",
+        "power": "220",
+        "torque": "260",
+        "gear": "5",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "c422f2da313981f5df667f7def9efa2b33438f77ac08e24eb7c0ef250e227e0b",
+      "rle_sha256": "bf50b9c7c5f0079c82f433a2e24a7a481e61377513f9cda1b47b6a2086fc8df7"
+    },
+    "wide-010": {
+      "row": {
+        "key": "wide-010",
+        "width": "230",
+        "height": "36",
+        "rpm": "3230",
+        "boost_psi": "6",
+        "power": "220",
+        "torque": "260",
+        "gear": "5",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "dc4316ebc63a65870413471ed93dd0ef2e658e88683ba94226414bf2d171efae",
+      "rle_sha256": "335bb55a94421cffd41fef958912b0e5b2be4ff6408050c6b0511b6625869c5f"
+    },
+    "narrow-011": {
+      "row": {
+        "key": "narrow-011",
+        "width": "150",
+        "height": "36",
+        "rpm": "3373",
+        "boost_psi": "6.5",
+        "power": "227",
+        "torque": "268",
+        "gear": "6",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "de9189a8b7113962aaa7a8aa7c15520c40747c0305357d916563cb441759f391",
+      "rle_sha256": "2b6329a75d6ef67732301fa396819979649652c5920b6a766570e383b8aec275"
+    },
+    "wide-011": {
+      "row": {
+        "key": "wide-011",
+        "width": "230",
+        "height": "36",
+        "rpm": "3373",
+        "boost_psi": "6.5",
+        "power": "227",
+        "torque": "268",
+        "gear": "6",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "84c676bec7861e3e4aebaa7710ed74817fb17a0588c39d204d10b783ab5654ec",
+      "rle_sha256": "4e9b762d7197e004e337aa5515998e67ec2db7b324ac9a729c7e104950f8c714"
+    },
+    "narrow-012": {
+      "row": {
+        "key": "narrow-012",
+        "width": "150",
+        "height": "36",
+        "rpm": "3516",
+        "boost_psi": "7",
+        "power": "234",
+        "torque": "276",
+        "gear": "1",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "29d535ba47d30be86e945845c8cd82e03e48f3da1e0e4af289f695bde95dafdb",
+      "rle_sha256": "f633f0bb665bd1aeda3b94ccd98f9ed390eba41e49fdbac2feaf2255e7b7fda3"
+    },
+    "wide-012": {
+      "row": {
+        "key": "wide-012",
+        "width": "230",
+        "height": "36",
+        "rpm": "3516",
+        "boost_psi": "7",
+        "power": "234",
+        "torque": "276",
+        "gear": "1",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "5f9fce24505f2474dd7656e5aee1fa78a98af9af642c4be65fd4f0ddad7881c8",
+      "rle_sha256": "556a02e64ba8a47a7ad66e437875995e5aa9d4fd4dfa13ed4db62cb7fcbd84f6"
+    },
+    "narrow-013": {
+      "row": {
+        "key": "narrow-013",
+        "width": "150",
+        "height": "36",
+        "rpm": "3659",
+        "boost_psi": "7.5",
+        "power": "241",
+        "torque": "284",
+        "gear": "2",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "22cffe6fb7dd089cd1bb21e8248868b7524168f88ee5f3987f54e8cc5f656659",
+      "rle_sha256": "777564944212b541c0ab4f8bde8cbac0a48e98ffd6a79823dd6634b5b2fe3d9f"
+    },
+    "wide-013": {
+      "row": {
+        "key": "wide-013",
+        "width": "230",
+        "height": "36",
+        "rpm": "3659",
+        "boost_psi": "7.5",
+        "power": "241",
+        "torque": "284",
+        "gear": "2",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "06fac1d220ac2ff71215f64755c7022d1c48435b394dee953643e9bea3cece5b",
+      "rle_sha256": "854f0dfa31babdcc9ad13208cc39031ffc43c0ecdd34cf3c9e81da8c31c09cfa"
+    },
+    "narrow-014": {
+      "row": {
+        "key": "narrow-014",
+        "width": "150",
+        "height": "36",
+        "rpm": "3802",
+        "boost_psi": "8",
+        "power": "248",
+        "torque": "292",
+        "gear": "3",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "b1bc57d53cd66588b080fbda22a06e09b704019f0c5425e6e316f12194086b65",
+      "rle_sha256": "2fd2bb4bf18bc81212dc66a9b274f5855a6c9ef7f784882792835166333930c6"
+    },
+    "wide-014": {
+      "row": {
+        "key": "wide-014",
+        "width": "230",
+        "height": "36",
+        "rpm": "3802",
+        "boost_psi": "8",
+        "power": "248",
+        "torque": "292",
+        "gear": "3",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "672c46ce3b508c0701ca56e8b72e9802ffae17bf2117778e495badca30cfbc71",
+      "rle_sha256": "7656d75fc6ad8a71a8fe6118487b8de4008e93c2eb4cb6c01cdb7de5f8759235"
+    },
+    "narrow-015": {
+      "row": {
+        "key": "narrow-015",
+        "width": "150",
+        "height": "36",
+        "rpm": "3945",
+        "boost_psi": "8.5",
+        "power": "255",
+        "torque": "300",
+        "gear": "4",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "23294dca26449628c8f969400b16d58f8daf21c2bb56b92b7c0c9c467ffb4a11",
+      "rle_sha256": "cf372f6518b3cdb716e1c6a1ed36d66311499b07603166003f5ea4932bdb72f7"
+    },
+    "wide-015": {
+      "row": {
+        "key": "wide-015",
+        "width": "230",
+        "height": "36",
+        "rpm": "3945",
+        "boost_psi": "8.5",
+        "power": "255",
+        "torque": "300",
+        "gear": "4",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "fb6f08bc32a6ebd00ad9fbcc9518c6a992c8145dbc4ad641fc9e7ea330d769c5",
+      "rle_sha256": "f02cbe6fc556662f3edd66ed8c67b0fb07bb88782da2646b0296b2110fc2f922"
+    },
+    "narrow-016": {
+      "row": {
+        "key": "narrow-016",
+        "width": "150",
+        "height": "36",
+        "rpm": "4088",
+        "boost_psi": "9",
+        "power": "262",
+        "torque": "308",
+        "gear": "5",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "0c79dc761e96052b8dc9798e3033d6de89c8fe55c749ce4aa081ad5b422b1c9c",
+      "rle_sha256": "9bf651e125688d2ff4768db3ad7c3ba320d61271a98ce2437aa900263b2818d3"
+    },
+    "wide-016": {
+      "row": {
+        "key": "wide-016",
+        "width": "230",
+        "height": "36",
+        "rpm": "4088",
+        "boost_psi": "9",
+        "power": "262",
+        "torque": "308",
+        "gear": "5",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "c92480874b84a4f8bd185c16c4c6a19d8df4f3de5674bd5bfe019480681f3854",
+      "rle_sha256": "460fcd0a24f08b26a15f15d80b825b54c9558aed8dbb9664086e4694cd90ac71"
+    },
+    "narrow-017": {
+      "row": {
+        "key": "narrow-017",
+        "width": "150",
+        "height": "36",
+        "rpm": "4231",
+        "boost_psi": "9.5",
+        "power": "269",
+        "torque": "316",
+        "gear": "6",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "0b6f13e4fb7ea640ef8028a3fc88c4813ec6cf92f2a4c9bb82b8e5263d94f7af",
+      "rle_sha256": "5325508bb3508c0881cb058d35d0d3f17fe5f7c827b62ce3c8f3ff05c673ad85"
+    },
+    "wide-017": {
+      "row": {
+        "key": "wide-017",
+        "width": "230",
+        "height": "36",
+        "rpm": "4231",
+        "boost_psi": "9.5",
+        "power": "269",
+        "torque": "316",
+        "gear": "6",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "025c9aab9dfc012bac3615d0435e70aa47bcdd42c4a1053d8939e811f55eb3e7",
+      "rle_sha256": "846890abfc814e7980b2f42d19353becd1fb46edf60782386f3b35f66dd456f0"
+    },
+    "narrow-018": {
+      "row": {
+        "key": "narrow-018",
+        "width": "150",
+        "height": "36",
+        "rpm": "4374",
+        "boost_psi": "10",
+        "power": "276",
+        "torque": "324",
+        "gear": "1",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "6a791bf8f8b7ef12421cfa8c6edb7bc39289c4a56789077c7b944e78df1386ae",
+      "rle_sha256": "20ddad9278ffd2121f594039e708226a3187d4c4d1beca3cbec90019b9c8aa4b"
+    },
+    "wide-018": {
+      "row": {
+        "key": "wide-018",
+        "width": "230",
+        "height": "36",
+        "rpm": "4374",
+        "boost_psi": "10",
+        "power": "276",
+        "torque": "324",
+        "gear": "1",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "559d836e93129cce67fd62fa880d79562d82d9d336bd0a96be80467f2db502fc",
+      "rle_sha256": "74402aca570d4d1181133fea406bde5d41036ec4bee6d2f5404e31fbfa941c02"
+    },
+    "narrow-019": {
+      "row": {
+        "key": "narrow-019",
+        "width": "150",
+        "height": "36",
+        "rpm": "4517",
+        "boost_psi": "10.5",
+        "power": "283",
+        "torque": "332",
+        "gear": "2",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "6dd7c604f6ebaa09735da388e255a5823afeb0e97cb6327dd41efb8492bba432",
+      "rle_sha256": "db4bcb5c7572584e127605ad546df66df8a4a97e94726875951e55e13fcae5e4"
+    },
+    "wide-019": {
+      "row": {
+        "key": "wide-019",
+        "width": "230",
+        "height": "36",
+        "rpm": "4517",
+        "boost_psi": "10.5",
+        "power": "283",
+        "torque": "332",
+        "gear": "2",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "ad5b2cb3d55178d18350e73f6150bd474da9f6a7bc37f83e4a84782ea8cce1c4",
+      "rle_sha256": "d5f134b049c4a4caccab951f0793e201d5d210a4ab0d67639691651f3a21e845"
+    },
+    "narrow-020": {
+      "row": {
+        "key": "narrow-020",
+        "width": "150",
+        "height": "36",
+        "rpm": "4660",
+        "boost_psi": "11",
+        "power": "290",
+        "torque": "340",
+        "gear": "3",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "5ad27938d365fe0ad23d71d6f1c8c358a12d807084fd0a7a2d9bed20c60ecc13",
+      "rle_sha256": "5563595a557b4e9af3276bcca7dab10af4a4c6dd9bc35b3f36f18d0e1f4ae31b"
+    },
+    "wide-020": {
+      "row": {
+        "key": "wide-020",
+        "width": "230",
+        "height": "36",
+        "rpm": "4660",
+        "boost_psi": "11",
+        "power": "290",
+        "torque": "340",
+        "gear": "3",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "1c8d6d57aea251c0cedf0aa782dea54eef656049b20ce039697fe723cdb516e7",
+      "rle_sha256": "d1f0650b7180d9f1b6b1cba904c7666fd2240779835a9dbc1a290a785776db46"
+    },
+    "narrow-021": {
+      "row": {
+        "key": "narrow-021",
+        "width": "150",
+        "height": "36",
+        "rpm": "4803",
+        "boost_psi": "11.5",
+        "power": "297",
+        "torque": "348",
+        "gear": "4",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "67c0ae8c16b5498ef8111c0d19a35094c5b40f1af3eef4409df457533125e914",
+      "rle_sha256": "20d88ee3959e1b6ffe3728cab43d4a5be942668b7252e3ed0ed4c9ebd93be504"
+    },
+    "wide-021": {
+      "row": {
+        "key": "wide-021",
+        "width": "230",
+        "height": "36",
+        "rpm": "4803",
+        "boost_psi": "11.5",
+        "power": "297",
+        "torque": "348",
+        "gear": "4",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "700c0fcb458fbbbf2be0658919d1d9254d154fb4a8fded96c8013b3252dbc412",
+      "rle_sha256": "6ad1abb40a2dc05c289110c1573ec950f690a9bfd979f0d865b92dc1fa43d21c"
+    },
+    "narrow-022": {
+      "row": {
+        "key": "narrow-022",
+        "width": "150",
+        "height": "36",
+        "rpm": "4946",
+        "boost_psi": "12",
+        "power": "304",
+        "torque": "356",
+        "gear": "5",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "52873845833e7307045191dd77feecf4bde12400ecb60ca78a05bf0722dc4995",
+      "rle_sha256": "01ff5c2e7cc10762943982ab2ec78b704c0a618250a1728a4d3a99b37275111a"
+    },
+    "wide-022": {
+      "row": {
+        "key": "wide-022",
+        "width": "230",
+        "height": "36",
+        "rpm": "4946",
+        "boost_psi": "12",
+        "power": "304",
+        "torque": "356",
+        "gear": "5",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "0273865507663e9b5b49bc7e02e0121b6d9011f0348f47c0348fcf8cb696c3c7",
+      "rle_sha256": "2de33597450439ee01aecde7768ca67ee62fce965adf824f14ef98c4f2cd5b7e"
+    },
+    "narrow-023": {
+      "row": {
+        "key": "narrow-023",
+        "width": "150",
+        "height": "36",
+        "rpm": "5089",
+        "boost_psi": "12.5",
+        "power": "311",
+        "torque": "364",
+        "gear": "6",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "1909ab65e0f9834d0a2e3e23116a73d4f9dc8be04b78d9f65f6f159dd2dcf1a2",
+      "rle_sha256": "06bb6156361793cf991ce910ee9474c446ab059b877e7c2a1c8279c06d5ec631"
+    },
+    "wide-023": {
+      "row": {
+        "key": "wide-023",
+        "width": "230",
+        "height": "36",
+        "rpm": "5089",
+        "boost_psi": "12.5",
+        "power": "311",
+        "torque": "364",
+        "gear": "6",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "d0a27e8748e6fcd98ef60142d65495b6fc3674c8463f02234407093cfa27c1d4",
+      "rle_sha256": "ffdcb3788273687a5859b9d1df518e0944bbcff5650dd3591f9fde612518b239"
+    },
+    "narrow-024": {
+      "row": {
+        "key": "narrow-024",
+        "width": "150",
+        "height": "36",
+        "rpm": "5232",
+        "boost_psi": "13",
+        "power": "318",
+        "torque": "372",
+        "gear": "1",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "80401a2a4d7ff22eee68d243de93ef0384b7e4f102f7e7943936e7350d30db5a",
+      "rle_sha256": "ee9cc684c85f29e4881619ab5ebb4fc69dd00983dcf605911afbbc08721085a1"
+    },
+    "wide-024": {
+      "row": {
+        "key": "wide-024",
+        "width": "230",
+        "height": "36",
+        "rpm": "5232",
+        "boost_psi": "13",
+        "power": "318",
+        "torque": "372",
+        "gear": "1",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "7a49ab134ea3ee05b8917088f44ba17018671aeb20e411db56e04c20bce22e5d",
+      "rle_sha256": "4509200d168543019a1d833980679354ac4d9ad9cb68bff97a1dc3fe7b107a5f"
+    },
+    "narrow-025": {
+      "row": {
+        "key": "narrow-025",
+        "width": "150",
+        "height": "36",
+        "rpm": "5375",
+        "boost_psi": "13.5",
+        "power": "325",
+        "torque": "380",
+        "gear": "2",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "09274e6c1afb896d4e151724e417938af04f7c6bc74105e7fa65336427743341",
+      "rle_sha256": "7fecc2935fdcdaa3043783ae4a68594819f8245d72283d23dfa02e7888db66a8"
+    },
+    "wide-025": {
+      "row": {
+        "key": "wide-025",
+        "width": "230",
+        "height": "36",
+        "rpm": "5375",
+        "boost_psi": "13.5",
+        "power": "325",
+        "torque": "380",
+        "gear": "2",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "614ab70f0f1ad3cce6146537df1f00d16e8b8907267f30383db08a859274893e",
+      "rle_sha256": "831bb38c48bf05ced4b97dfe3d31ac7781c0f46c12788cfb3d866daa315384dd"
+    },
+    "narrow-026": {
+      "row": {
+        "key": "narrow-026",
+        "width": "150",
+        "height": "36",
+        "rpm": "5518",
+        "boost_psi": "14",
+        "power": "332",
+        "torque": "388",
+        "gear": "3",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "2ec339c907d8bb732a8b85ac77e01223d37540385ca84f86080c120413f0cfec",
+      "rle_sha256": "61a2b669cf511807aef059a4d43ed65405c91903ef28f2d05aef5cf8870f4332"
+    },
+    "wide-026": {
+      "row": {
+        "key": "wide-026",
+        "width": "230",
+        "height": "36",
+        "rpm": "5518",
+        "boost_psi": "14",
+        "power": "332",
+        "torque": "388",
+        "gear": "3",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "fdcd7bfe316a1942fc2d6855083c0794d8a095eee19fb009932cb4b0bba5a084",
+      "rle_sha256": "fefacf58b2d55a441bf2c14ea2477249b388f638566febad6f402a817ffdeee9"
+    },
+    "narrow-027": {
+      "row": {
+        "key": "narrow-027",
+        "width": "150",
+        "height": "36",
+        "rpm": "5661",
+        "boost_psi": "14.5",
+        "power": "339",
+        "torque": "396",
+        "gear": "4",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "7693a88d8740cc371382166057a1e6ae1ddf72b83f8046325b3b26f5e7c7b7fd",
+      "rle_sha256": "3aa8424036c625debdfb649d3abaa57ba995587dab6ff5228cc3a7f772887ecb"
+    },
+    "wide-027": {
+      "row": {
+        "key": "wide-027",
+        "width": "230",
+        "height": "36",
+        "rpm": "5661",
+        "boost_psi": "14.5",
+        "power": "339",
+        "torque": "396",
+        "gear": "4",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "85647b8a84580c963023266b26c87709b6fa1253f916262233f3ae1042b0beb8",
+      "rle_sha256": "23edb066937549fa743a788165b67e92af1101f4ae0f15fba38f2e73e897a78d"
+    },
+    "narrow-028": {
+      "row": {
+        "key": "narrow-028",
+        "width": "150",
+        "height": "36",
+        "rpm": "5804",
+        "boost_psi": "15",
+        "power": "346",
+        "torque": "404",
+        "gear": "5",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "9c409e0f0c264cacd21ddee572de77bb9f81088c7741051f1225394673365aa9",
+      "rle_sha256": "d541451a802b8135d91db50fc80f7e9ba07185bcd9de49eaf142969c83476a7d"
+    },
+    "wide-028": {
+      "row": {
+        "key": "wide-028",
+        "width": "230",
+        "height": "36",
+        "rpm": "5804",
+        "boost_psi": "15",
+        "power": "346",
+        "torque": "404",
+        "gear": "5",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "193e548266376bba97cdc34534d08e8b0dc2df5da3bff0687bbb91769ed27c9f",
+      "rle_sha256": "e6a487218422e22ccd33097b39bf1ad35f05ad876735fed080482c4a6821c42f"
+    },
+    "narrow-029": {
+      "row": {
+        "key": "narrow-029",
+        "width": "150",
+        "height": "36",
+        "rpm": "5947",
+        "boost_psi": "15.5",
+        "power": "353",
+        "torque": "412",
+        "gear": "6",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "7902a3791c79728eb3759395183f68482e744cc46872b0109daa76b63aad33d1",
+      "rle_sha256": "7ae5f33e047dfc862ce76cab7f98741e257baa91f01ad50369c761db6d70bad1"
+    },
+    "wide-029": {
+      "row": {
+        "key": "wide-029",
+        "width": "230",
+        "height": "36",
+        "rpm": "5947",
+        "boost_psi": "15.5",
+        "power": "353",
+        "torque": "412",
+        "gear": "6",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "7b04c68eeeb7f63bea30f312193d3c6c842362ef1ffa3ec757e5cba9625601b4",
+      "rle_sha256": "baaf228007d6b46a26cc4167b2caf4ac0389bc182ae81fd47a33d4ab1467116c"
+    },
+    "narrow-030": {
+      "row": {
+        "key": "narrow-030",
+        "width": "150",
+        "height": "36",
+        "rpm": "6090",
+        "boost_psi": "16",
+        "power": "360",
+        "torque": "420",
+        "gear": "1",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "6d6407eb93cffc11a0af0aeeecfea5f9074e7138790d4505c22bfdad72eff256",
+      "rle_sha256": "544f0b55c279effc29bca0c755fc82ced9d3b2310b6a372fc7825572b7d5ba49"
+    },
+    "wide-030": {
+      "row": {
+        "key": "wide-030",
+        "width": "230",
+        "height": "36",
+        "rpm": "6090",
+        "boost_psi": "16",
+        "power": "360",
+        "torque": "420",
+        "gear": "1",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "bc36806d35d725858e3d992c48ab50bde2ee15a9127d352dd2075c11beb67e63",
+      "rle_sha256": "f5e3cd871066721bfcb4ba970f9bcf80a71579c32cd2a11e8ce7443dfbb19be0"
+    },
+    "narrow-031": {
+      "row": {
+        "key": "narrow-031",
+        "width": "150",
+        "height": "36",
+        "rpm": "6233",
+        "boost_psi": "16.5",
+        "power": "367",
+        "torque": "428",
+        "gear": "2",
+        "source": "current_150px_V2_renderer"
+      },
+      "raw_sha256": "80495309bedcd244884e9938f4b579cb67325efd847c1fc3b4f7d92a5e49f51d",
+      "rle_sha256": "4ec7195a45ca8c246a1b1a86e219b986e58a45a256a7b2f615d961d0ccfed2f0"
+    },
+    "wide-031": {
+      "row": {
+        "key": "wide-031",
+        "width": "230",
+        "height": "36",
+        "rpm": "6233",
+        "boost_psi": "16.5",
+        "power": "367",
+        "torque": "428",
+        "gear": "2",
+        "source": "current_SUPRA_V22_Wave"
+      },
+      "raw_sha256": "414b4283180658297c6a341ee5a0a7d6bef6e223066ea5c0f4e185237201a219",
+      "rle_sha256": "ff323063d5b134a92aa4848c368993ce9d5ab497d0107b0bde6be03ad4975f1a"
+    },
+    "geometry231-014": {
+      "row": {
+        "key": "geometry231-014",
+        "width": "231",
+        "height": "36",
+        "rpm": "3802",
+        "boost_psi": "8",
+        "power": "248",
+        "torque": "292",
+        "gear": "3",
+        "source": "derived_current230_plus_opaque_black_right_column"
+      },
+      "raw_sha256": "e0dc96f6c746efea0fdb81700a56836716d82bba67c272e72c119cc0d6106def",
+      "rle_sha256": "b02889030947644865a1102e6182671c0b6e169ee2cff247b256d66c72c00381"
+    },
+    "geometry231-015": {
+      "row": {
+        "key": "geometry231-015",
+        "width": "231",
+        "height": "36",
+        "rpm": "3945",
+        "boost_psi": "8.5",
+        "power": "255",
+        "torque": "300",
+        "gear": "4",
+        "source": "derived_current230_plus_opaque_black_right_column"
+      },
+      "raw_sha256": "b3d04399378e3e6b839c3b1f20b3e658eced8115ee0e3a56bf583e0ea621ac1e",
+      "rle_sha256": "230ead59e12e9c5e226d1aa85050132cdac92cff644102112c706ad8b08a85e8"
+    }
+  },
+  "scope": "64 current C++ source-rendered150/230px fixtures from actual HudCore inputs and production encodeRle. Two231px derivatives use one opaque black column and existing Python codec. No target or vehicle execution.",
+  "transformation": {
+    "source_receipt_sha256": "60ae3b28f2b4af777f8e3b8d2802b7b45e0c435c269479e009dbbc60a53849a4",
+    "changes": "Machine-specific source paths replaced with repository-relative names. Hashes, build flags, input values and all66frameidentities unchanged."
+  }
+}

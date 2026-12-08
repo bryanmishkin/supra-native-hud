@@ -1,0 +1,36 @@
+{
+  "backend": "graphics processor: llvmpipe (LLVM 19.1.7, 256 bits) / 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1",
+  "renderer_statistics_samples": 11,
+  "waiting_piece_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "renderer_errors_or_fallback": [],
+  "unrendered_chunks_at_end": 0,
+  "statistics": [
+    "renderer stats: 10.0 s: 22 draws (2/s), 5 frames the unit finished (0.5/s), 5 pictures saved (0.5/s), waiting pieces 0; seconds in read 0.01 state 0.04 memory 0.00 draw 0.12 read-back 0.02, files (in their thread) 0.08; records S 1641 M 21 D 22",
+    "renderer stats: 10.0 s: 515 draws (51/s), 23 frames the unit finished (2.3/s), 21 pictures saved (2.1/s), waiting pieces 0; seconds in read 0.06 state 0.10 memory 0.00 draw 0.25 read-back 0.06, files (in their thread) 0.39; records S 22702 M 280 D 515",
+    "renderer stats: 10.0 s: 54 draws (5/s), 2 frames the unit finished (0.2/s), 2 pictures saved (0.2/s), waiting pieces 0; seconds in read 0.00 state 0.01 memory 0.00 draw 0.02 read-back 0.01, files (in their thread) 0.03; records S 2336 M 4 D 54",
+    "renderer stats: 10.0 s: 0 draws (0/s), 0 frames the unit finished (0.0/s), 0 pictures saved (0.0/s), waiting pieces 0; seconds in read 0.00 state 0.00 memory 0.00 draw 0.00 read-back 0.01, files (in their thread) 0.00; records S 0 M 0 D 0",
+    "renderer stats: 10.0 s: 727 draws (73/s), 122 frames the unit finished (12.2/s), 48 pictures saved (4.8/s), waiting pieces 0; seconds in read 0.01 state 0.29 memory 0.00 draw 0.36 read-back 0.06, files (in their thread) 0.14; records S 48299 M 75 D 727",
+    "renderer stats: 10.0 s: 7 draws (1/s), 1 frames the unit finished (0.1/s), 1 pictures saved (0.1/s), waiting pieces 0; seconds in read 0.00 state 0.00 memory 0.00 draw 0.00 read-back 0.01, files (in their thread) 0.00; records S 564 M 0 D 7",
+    "renderer stats: 10.0 s: 69 draws (7/s), 3 frames the unit finished (0.3/s), 3 pictures saved (0.3/s), waiting pieces 0; seconds in read 0.00 state 0.02 memory 0.00 draw 0.03 read-back 0.01, files (in their thread) 0.06; records S 3246 M 9 D 69",
+    "renderer stats: 10.0 s: 23 draws (2/s), 1 frames the unit finished (0.1/s), 1 pictures saved (0.1/s), waiting pieces 0; seconds in read 0.00 state 0.00 memory 0.00 draw 0.01 read-back 0.01, files (in their thread) 0.02; records S 1071 M 1 D 23",
+    "renderer stats: 10.0 s: 0 draws (0/s), 0 frames the unit finished (0.0/s), 0 pictures saved (0.0/s), waiting pieces 0; seconds in read 0.00 state 0.00 memory 0.00 draw 0.00 read-back 0.01, files (in their thread) 0.00; records S 0 M 0 D 0",
+    "renderer stats: 10.0 s: 95 draws (9/s), 6 frames the unit finished (0.6/s), 6 pictures saved (0.6/s), waiting pieces 0; seconds in read 0.00 state 0.03 memory 0.00 draw 0.04 read-back 0.02, files (in their thread) 0.06; records S 5122 M 8 D 95",
+    "renderer stats: 10.0 s: 30 draws (3/s), 2 frames the unit finished (0.2/s), 2 pictures saved (0.2/s), waiting pieces 0; seconds in read 0.00 state 0.01 memory 0.00 draw 0.01 read-back 0.01, files (in their thread) 0.02; records S 1621 M 2 D 30"
+  ],
+  "sources": {
+    "boot-events.jsonl": "d2006eaec5df6bd480208666fd6a585111c8817d5357d0e505ee1ed31126d958",
+    "emulator-logs/render_notes.txt": "dac334b8b7000be0992ff2afd69f988ed6b440f3773918eac443e33f08605859"
+  }
+}

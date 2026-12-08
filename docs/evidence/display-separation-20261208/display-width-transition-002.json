@@ -1,0 +1,392 @@
+{
+  "schema": 1,
+  "run": "display-width-transition-002",
+  "private_result_sha256": "868a88dab578ad17e80a92b1479d010b9b0caea58fc3f9f1c2d2c42563b75e56",
+  "private_run_receipt_sha256": "6746ec6c3d424b79d93352d478656a8d6901d1f8cdbbab86353983fe568532aa",
+  "sanitization": "Selected fields only. Private request/response bodies, original profile-derived graph bodies, local runtime paths and executed arguments are omitted. Original classification and goal flags are retained verbatim.",
+  "run_receipt": {
+    "client_exit": 0,
+    "boot_exit": 0,
+    "error": null,
+    "seconds": 112.27231156699986,
+    "all_eight_runtime_images_unchanged": true,
+    "original_baseline_unchanged": true,
+    "unrendered_chunks_at_end": 0,
+    "scope": "Fresh retained prepared008 baseline; normal external ignition CAN and local Guidance ingress; recorded Linux EGL context and destination-clear host corrections; no debugger, additional firmware changes, or vehicle access."
+  },
+  "execution_pass": true,
+  "failure": null,
+  "hud_only_demonstrated": false,
+  "cluster_only_demonstrated": false,
+  "whole_display_restored": {
+    "hud": true,
+    "cluster": true
+  },
+  "cleanup_errors": [],
+  "final_cleanup": {
+    "errors": [],
+    "factory_baseline": {
+      "pass": true,
+      "observations": 20,
+      "seconds": 2.048478380000006,
+      "differences": {
+        "hud": {
+          "pixels": 0,
+          "bbox": null
+        },
+        "cluster": {
+          "pixels": 0,
+          "bbox": null
+        }
+      }
+    },
+    "resources_absent": true
+  },
+  "source_frames": {
+    "wide-016": {
+      "raw_sha256": "c92480874b84a4f8bd185c16c4c6a19d8df4f3de5674bd5bfe019480681f3854",
+      "rle_sha256": "460fcd0a24f08b26a15f15d80b825b54c9558aed8dbb9664086e4694cd90ac71",
+      "rgb_sha256": "b831584c667a8c254cb0f25ce7d3cd11881d9c611091b76c36201788e74354a3",
+      "row": {
+        "key": "wide-016",
+        "width": "230",
+        "height": "36",
+        "rpm": "4088",
+        "boost_psi": "9",
+        "power": "262",
+        "torque": "308",
+        "gear": "5",
+        "source": "current_SUPRA_V22_Wave"
+      }
+    },
+    "geometry231-014": {
+      "raw_sha256": "e0dc96f6c746efea0fdb81700a56836716d82bba67c272e72c119cc0d6106def",
+      "rle_sha256": "b02889030947644865a1102e6182671c0b6e169ee2cff247b256d66c72c00381",
+      "rgb_sha256": "469678a8dfaaf1c82770edc386f80ef9157fa112557441cdc4fb78c37988e775",
+      "row": {
+        "key": "geometry231-014",
+        "width": "231",
+        "height": "36",
+        "rpm": "3802",
+        "boost_psi": "8",
+        "power": "248",
+        "torque": "292",
+        "gear": "3",
+        "source": "derived_current230_plus_opaque_black_right_column"
+      }
+    },
+    "wide-018": {
+      "raw_sha256": "559d836e93129cce67fd62fa880d79562d82d9d336bd0a96be80467f2db502fc",
+      "rle_sha256": "74402aca570d4d1181133fea406bde5d41036ec4bee6d2f5404e31fbfa941c02",
+      "rgb_sha256": "2d6d3aefee5800a45d65ff1e8c622f72c0723fcb1d6d5c2fdd844abf9cf7e700",
+      "row": {
+        "key": "wide-018",
+        "width": "230",
+        "height": "36",
+        "rpm": "4374",
+        "boost_psi": "10",
+        "power": "276",
+        "torque": "324",
+        "gear": "1",
+        "source": "current_SUPRA_V22_Wave"
+      }
+    }
+  },
+  "profile_sha256": "f621e800338a3225f9fecf20f98b6938034aafb4f6bebb208e1ea156b89f4791",
+  "plan_sha256": "56bad39bc0c1f8af03545ac9d74340286be5b4d80d6063c429caef40e4c59eae",
+  "plan_scope": "One continuous normal external B006 graph,230pxA ->231pxB ->230pxC. No graph withdrawal between phases. Original strict classifier retained; independently audit placement and HUD baseline while retaining native cluster framing differences.",
+  "client_source_sha256": "5dbb6b18e373a32c95d5d9c297c18fb495ca971770ede55c67e25ff658781577",
+  "source_generation_receipt_sha256": "60ae3b28f2b4af777f8e3b8d2802b7b45e0c435c269479e009dbbc60a53849a4",
+  "codec_sources_sha256": {
+    "tools/ric_road_list.py": "41e9e2a2b4ced5b207a965cf4bced854cfb50927e9f4ca49b3efd8652690bae1",
+    "tools/ric_resource.py": "b9d48520abbcadb808528c96414d5448b69a9c7d39e397909fee05ecfa93bc67",
+    "tools/ric_rle32.py": "cb9561b09ca3c2a8ebad5e3338c0fc45f05c3a779e86df6f7dffdec37732129c"
+  },
+  "factory_reference_png_sha256": {
+    "hud": "b0ed6e81789489a7494377c9fa99e06d2268b042fd062b11911d17fca3b009e5",
+    "cluster": "2897e46a4c12374b7cc4ea0f5498c6b41f15577ce86330e477124ce2444177ac"
+  },
+  "scope": "Synthetic source-rendered frames through normal loopback Guidance ingress. Complete source matches and full non-target factory-baseline equality required for a selective result. No physical vehicle, DME, native worker/menu, physical latency, or persistence claim. Firmware identities and orchestration belong to the enclosing run receipt.",
+  "transaction_count": 39,
+  "transaction_method_counts": {
+    "1": 1,
+    "10": 3,
+    "11": 2,
+    "12": 2,
+    "14": 4,
+    "2": 12,
+    "3": 3,
+    "4": 3,
+    "8": 3,
+    "9": 6
+  },
+  "cases": [
+    {
+      "name": "continuous-width-230-231-230",
+      "definition": {
+        "name": "continuous-width-230-231-230",
+        "goal": "observe",
+        "required_control": false,
+        "grouping": "single",
+        "phases": [
+          [
+            "wide-016"
+          ],
+          [
+            "geometry231-014"
+          ],
+          [
+            "wide-018"
+          ]
+        ],
+        "basis": "Actual008 shared row-fit code rejects231 in the HUD230px container. Test reversibility under one graph using distinct current C++ source-rendered tach frames. The231image is a230image plus one opaque black right column, encoded by existing Python codec. No destination-selector claim; do not silently override the strict outside-source-pixel classifier."
+      },
+      "cleanups": [
+        {
+          "errors": [],
+          "factory_baseline": {
+            "pass": true,
+            "observations": 20,
+            "seconds": 2.3527780280001025,
+            "differences": {
+              "hud": {
+                "pixels": 0,
+                "bbox": null
+              },
+              "cluster": {
+                "pixels": 0,
+                "bbox": null
+              }
+            }
+          },
+          "resources_absent": true
+        }
+      ],
+      "goal_met": null,
+      "phases": [
+        {
+          "phase": 0,
+          "sources": [
+            "wide-016"
+          ],
+          "classification": "both",
+          "goal": "observe",
+          "goal_met": null,
+          "stable_observations": 14,
+          "observed_seconds": 2.420209302000103,
+          "complete_source_matches": {
+            "hud": {
+              "wide-016": [
+                [
+                  207,
+                  55,
+                  437,
+                  91
+                ]
+              ]
+            },
+            "cluster": {
+              "wide-016": [
+                [
+                  937,
+                  87,
+                  1167,
+                  123
+                ]
+              ]
+            }
+          },
+          "differences_from_factory": {
+            "hud": {
+              "pixels": 2420,
+              "bbox": [
+                209,
+                55,
+                422,
+                90
+              ]
+            },
+            "cluster": {
+              "pixels": 2420,
+              "bbox": [
+                939,
+                87,
+                1152,
+                122
+              ]
+            }
+          },
+          "pixels_changed_outside_complete_sources": {
+            "hud": 0,
+            "cluster": 0
+          },
+          "captures": {
+            "hud": {
+              "file": "continuous-width-230-231-230-phase-00-hud.png",
+              "png_sha256": "f5d3b2457c4cd92c019b47e884ae73a9b76cb03deadf78124f660bc37c23be66",
+              "rgb_sha256": "373701b4b8d8709e4023ded14f72455ccb2b6cd1d2b2400eb7d4c540bb8653d8",
+              "size": [
+                480,
+                240
+              ]
+            },
+            "cluster": {
+              "file": "continuous-width-230-231-230-phase-00-cluster.png",
+              "png_sha256": "ab2c1752e1abbb4fde15f71b4913f19e08d3a0ca33435436ee7a6f0baea1ee62",
+              "rgb_sha256": "b6c0b3074741bb5677e7d272048e1f5ee23a7a5d31ff836684aa5f59f0905b6b",
+              "size": [
+                1280,
+                480
+              ]
+            }
+          },
+          "road_body_sha256": "80769e25bcabaa832f621a0ed6ffe8a452356c220e86c0b352bae7f4902af3f5"
+        },
+        {
+          "phase": 1,
+          "sources": [
+            "geometry231-014"
+          ],
+          "classification": "cluster_only",
+          "goal": "observe",
+          "goal_met": null,
+          "stable_observations": 14,
+          "observed_seconds": 2.4270980930000405,
+          "complete_source_matches": {
+            "hud": {
+              "geometry231-014": []
+            },
+            "cluster": {
+              "geometry231-014": [
+                [
+                  937,
+                  87,
+                  1168,
+                  123
+                ]
+              ]
+            }
+          },
+          "differences_from_factory": {
+            "hud": {
+              "pixels": 0,
+              "bbox": null
+            },
+            "cluster": {
+              "pixels": 2408,
+              "bbox": [
+                939,
+                87,
+                1152,
+                122
+              ]
+            }
+          },
+          "pixels_changed_outside_complete_sources": {
+            "hud": 0,
+            "cluster": 0
+          },
+          "captures": {
+            "hud": {
+              "file": "continuous-width-230-231-230-phase-01-hud.png",
+              "png_sha256": "ba9c08eb28f8df1ae1a3d36f9d83dac192af3243ccb9ed09453565f2be7b2e04",
+              "rgb_sha256": "1d773c790ee1a38ce79ae2d29e3e703748933b50853445d677b85c1c9fe78e8e",
+              "size": [
+                480,
+                240
+              ]
+            },
+            "cluster": {
+              "file": "continuous-width-230-231-230-phase-01-cluster.png",
+              "png_sha256": "7b17c6fbd28c336b7a796198628067ddf3cae385943365ac2e4c2aa8814c23b0",
+              "rgb_sha256": "dab326d2d4d49dfc204b43e0a8dbbf534ed4c1a903ac8ba4d94b86138114a0e5",
+              "size": [
+                1280,
+                480
+              ]
+            }
+          },
+          "road_body_sha256": "36c61419c13596294fce571f5d17a5f40029c8e309921b15fa2209b0c9724c2d"
+        },
+        {
+          "phase": 2,
+          "sources": [
+            "wide-018"
+          ],
+          "classification": "both",
+          "goal": "observe",
+          "goal_met": null,
+          "stable_observations": 14,
+          "observed_seconds": 2.542369459999918,
+          "complete_source_matches": {
+            "hud": {
+              "wide-018": [
+                [
+                  207,
+                  55,
+                  437,
+                  91
+                ]
+              ]
+            },
+            "cluster": {
+              "wide-018": [
+                [
+                  937,
+                  87,
+                  1167,
+                  123
+                ]
+              ]
+            }
+          },
+          "differences_from_factory": {
+            "hud": {
+              "pixels": 2321,
+              "bbox": [
+                209,
+                55,
+                422,
+                90
+              ]
+            },
+            "cluster": {
+              "pixels": 2321,
+              "bbox": [
+                939,
+                87,
+                1152,
+                122
+              ]
+            }
+          },
+          "pixels_changed_outside_complete_sources": {
+            "hud": 0,
+            "cluster": 0
+          },
+          "captures": {
+            "hud": {
+              "file": "continuous-width-230-231-230-phase-02-hud.png",
+              "png_sha256": "9cb10565da42c256bbe3f7e58b40328f98db770637fc6dfc1da95a912e7dd3bc",
+              "rgb_sha256": "cf1091a4bfeba15b42483c26dd2054a28b00025853aa65ab75d894ebf19fc0eb",
+              "size": [
+                480,
+                240
+              ]
+            },
+            "cluster": {
+              "file": "continuous-width-230-231-230-phase-02-cluster.png",
+              "png_sha256": "35f26254f9a7f3d8169eb7f39ed896c6ca79e451c1d1057e15514ffb030ce712",
+              "rgb_sha256": "ccee9d34e2f8af641325b2e65e6b8957bb0aaa2b28d94d4b916201a22144c65c",
+              "size": [
+                1280,
+                480
+              ]
+            }
+          },
+          "road_body_sha256": "80769e25bcabaa832f621a0ed6ffe8a452356c220e86c0b352bae7f4902af3f5"
+        }
+      ]
+    }
+  ]
+}

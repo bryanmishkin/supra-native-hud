@@ -1,0 +1,150 @@
+{
+  "passed": true,
+  "image_sha256": "4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e",
+  "initializer": "0x1a0b4a",
+  "intercepted_boundary": "0x1911ee",
+  "recorded_registration_count": 553,
+  "selection_registrations": [
+    {
+      "signal": "0x1da",
+      "event": "0x16c",
+      "event_name": "evKS_NaviDisable",
+      "value": 0,
+      "value_pointer": "0x51741d",
+      "call_site": "0x1a1e00"
+    },
+    {
+      "signal": "0x1da",
+      "event": "0x16d",
+      "event_name": "evKS_NaviEnable",
+      "value": 1,
+      "value_pointer": "0x51741c",
+      "call_site": "0x1a1e0c"
+    },
+    {
+      "signal": "0x188",
+      "event": "0x7a",
+      "event_name": "evHc_HS_NaviOff",
+      "value": 0,
+      "value_pointer": "0x51741d",
+      "call_site": "0x1a1e86"
+    },
+    {
+      "signal": "0x188",
+      "event": "0x7b",
+      "event_name": "evHc_HS_NaviOn",
+      "value": 1,
+      "value_pointer": "0x51741c",
+      "call_site": "0x1a1e92"
+    }
+  ],
+  "chart_transition_count": 10052,
+  "chart_state_count": 2736,
+  "cluster_disable_raised_event_closure": [
+    {
+      "event": "0x16c",
+      "transitions": [
+        {
+          "index": 435,
+          "required_states": [
+            "TS_KombiSelection.r.KS.Navi.KS_Navi_Enable"
+          ],
+          "forbidden_states": [],
+          "guards": [],
+          "target_states": [
+            "TS_KombiSelection.r.KS.Navi.KS_Navi_Disable"
+          ],
+          "raised_events": [
+            "0x813"
+          ],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "event": "0x813",
+      "transitions": [
+        {
+          "index": 2690,
+          "required_states": [
+            "Logic_Navi.r.L.r1.Navi_On"
+          ],
+          "forbidden_states": [],
+          "guards": [],
+          "target_states": [
+            "Logic_Navi.r.L.r1.Navi_Off"
+          ],
+          "raised_events": [
+            "0xa62",
+            "0x13ac"
+          ],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "event": "0xa62",
+      "transitions": [
+        {
+          "index": 3848,
+          "required_states": [
+            "Logic_Navi.r.L.r3.Navi_LastShow"
+          ],
+          "forbidden_states": [],
+          "guards": [],
+          "target_states": [
+            "Logic_Navi.r.L.r3.Navi_LastHide"
+          ],
+          "raised_events": [],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "event": "0x13ac",
+      "transitions": [
+        {
+          "index": 8835,
+          "required_states": [
+            "WS_Navi.r.WS.Fading.Navi_FadeIn"
+          ],
+          "forbidden_states": [],
+          "guards": [],
+          "target_states": [
+            "WS_Navi.r.WS.Fading.Navi_FadeOut"
+          ],
+          "raised_events": [],
+          "actions": [
+            {
+              "id": "0x40a",
+              "entry": "0x2a7cc0"
+            }
+          ]
+        },
+        {
+          "index": 8836,
+          "required_states": [
+            "WS_Navi.r.WS.Fading.Navi_FadeOut"
+          ],
+          "forbidden_states": [],
+          "guards": [],
+          "target_states": [
+            "WS_Navi.r.WS.Fading.Navi_FadeOut"
+          ],
+          "raised_events": [],
+          "actions": [
+            {
+              "id": "0x40a",
+              "entry": "0x2a7cc0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "code_patches": 0,
+  "image_bytes_unchanged": true,
+  "external_ingress_executed": false,
+  "rendered_pixels": false,
+  "scope": "Original registration initializer executed; registration storage and event dispatch intercepted. Validated static chart closure shows a cluster navigation gate separate from the HUD selection registration. No factory input producer, externally admitted setting command, full state-engine execution, rendered separation or preservation of other factory navigation is proved here."
+}

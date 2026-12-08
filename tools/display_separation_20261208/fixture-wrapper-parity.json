@@ -1,0 +1,58 @@
+{
+  "fixture_wrapper_parity_pass": true,
+  "source_commit": "b0ee8da3d877e0cdb908fc67763e9ee966083465",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "wrapper_sha256": "96eb30a80e49a1f31bffbaac4425f50af19ed729d52cff4f3323bd8cadccf2af",
+  "original_generation_receipt_sha256": "60ae3b28f2b4af777f8e3b8d2802b7b45e0c435c269479e009dbbc60a53849a4",
+  "reproduction_generation_receipt_sha256": "9c4e36e183fff1f6da3d129116701bf9ea6c4aded74a6178eaa9009de16e6040",
+  "source_identity_count": 9,
+  "source_hashes_by_filename": {
+    "tach_bitmap.cpp": "321bc80893559fb1af14a5229684e5cdd47adcc685770b2e582648ec5a5ce95d",
+    "tach_bitmap.hpp": "2b2fb12fb39672cbcc76df025de5c79bc39b6da78f3dd7d5921771e9974d2ea2",
+    "v23_bitmap.inc": "10374ebe8ebbbc0198a8d42db4f9948432d96f735e7ea69df2524f7a7ee8d7af",
+    "hud_core.cpp": "981091b56c5367260a6ba7faca5d27c8c453809400e305a780b0a7f012ff23d1",
+    "hud_core.hpp": "324845a1bbf8746955ffe1564a9851a7fe7562fea094e565e0f3253595f27c0f",
+    "standalone_wire.cpp": "c2fc9b1f95190f5bc5e91a769db4214f2d51ae14ebb13a868e0eb1ecb9e3cdae",
+    "standalone_wire.hpp": "9309d5a69db5561f56f2a6b37866318eb562b36b705099987147d56bc19b68de",
+    "render_routing_frames.cpp": "5b1d69af7ac5882b9d1ff035906b809cffd008e51eaab328df32ebb493a01b53",
+    "prepare_geometry_controls.py": "c0698a6b1fbb5bb350d16054a141c7bd328e99b87b1b61fe3263b390d197d328"
+  },
+  "frame_count": 66,
+  "verified_source_file_hash_count": 132,
+  "all_frame_metadata_equal": true,
+  "frames_csv_byte_identical": true,
+  "geometry_receipt_byte_identical": true,
+  "all_three_commands_exit_zero": true,
+  "sanitizers": {
+    "address": true,
+    "undefined_behavior": true,
+    "leak_check_disabled": true
+  },
+  "logs": {
+    "0.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "0.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "1.stdout": {
+      "bytes": 65,
+      "sha256": "7516c83e7d03d8225d2a2241daf86042e433f45f356f6fa0b7285c2a5f915f07"
+    },
+    "1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "2.stdout": {
+      "bytes": 69,
+      "sha256": "dc7bb5dbee3a01a990cea4deb459d430f1dac6282090119d5a65a3d1fab2b92e"
+    },
+    "2.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "scope": "Executed the packaged portable wrapper against the same current source commit after receiver runs. All 66 BGRA and RLE fixture pairs, metadata, CSV and geometry receipt match the frozen inputs used by the receiver experiments. This is offline fixture reproduction, not another receiver or vehicle run. LeakSanitizer remains disabled for the ptrace executor; ASan and UBSan are enabled."
+}

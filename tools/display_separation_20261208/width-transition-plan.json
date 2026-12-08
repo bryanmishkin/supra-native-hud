@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "scope": "One continuous normal external B006 graph,230pxA ->231pxB ->230pxC. No graph withdrawal between phases. Original strict classifier retained; independently audit placement and HUD baseline while retaining native cluster framing differences.",
+  "cases": [
+    {
+      "name": "continuous-width-230-231-230",
+      "goal": "observe",
+      "required_control": false,
+      "grouping": "single",
+      "phases": [["wide-016"], ["geometry231-014"], ["wide-018"]],
+      "basis": "Actual008 shared row-fit code rejects231 in the HUD230px container. Test reversibility under one graph using distinct current C++ source-rendered tach frames. The231image is a230image plus one opaque black right column, encoded by existing Python codec. No destination-selector claim; do not silently override the strict outside-source-pixel classifier."
+    }
+  ]
+}

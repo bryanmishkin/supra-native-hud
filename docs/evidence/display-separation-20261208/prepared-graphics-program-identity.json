@@ -1,0 +1,10 @@
+{
+  "full_image_sha256": "11070f9efedca6ca8393ae52ea2f5d05cc160a2a48b120ee3d9715b00d087f59",
+  "app_offset_in_full_image": "0x9000000",
+  "app_bytes": 12870136,
+  "original_app_sha256": "4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e",
+  "runtime_app_slice_sha256": "4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e",
+  "equal": true,
+  "basis": "Pinned g30_high recipe HMI_VA_OFFSET0x8ff0000; original HMI application begins atVA0x10000. Corresponding original boot member is49800000.bin. Full RAM image loader address0x10800000.",
+  "scope": "Read-only byte comparison; no runtime debugger or firmware modification."
+}

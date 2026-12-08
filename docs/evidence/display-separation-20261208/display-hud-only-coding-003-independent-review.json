@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "run": "display-hud-only-coding-003",
+  "comparison_run": "display-width-transition-002",
+  "review_method": "Read-only independent byte hashing, complete before/after input comparison, original graphics slice hashing, fixture hashing, and direct Pillow RGB comparisons of saved frames. No receiver actions or input edits.",
+  "mutation_scope": {
+    "prepared_image_sha256": "4b56d003c0249ddaf1366c95f227001fe5948885ba7127651d409bb68f1c0018",
+    "variant_image_sha256": "4e418f8d414837c0d4bc200860bf0f9fc03843d2f98d9253f051bc8a8db2a078",
+    "actual_changed_byte_count": 1,
+    "actual_changed_file_offset": "0x12d920",
+    "before": "0x19",
+    "after": "0x18",
+    "all_eight_runtime_files_independently_hashed": true,
+    "all_eight_prepared_baseline_files_independently_hashed": true,
+    "runtime_files_match_before_and_after_receipts": true,
+    "prepared_baseline_inputs_preserved": true,
+    "only_initial_input_difference_from_run002": "k_image.bin"
+  },
+  "graphics_application": {
+    "container": "full.bin",
+    "file_offset": "0x9000000",
+    "bytes": 12870136,
+    "independently_computed_sha256": "4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e",
+    "matches_exact_original_application": true
+  },
+  "same_as_run002": {
+    "client_source": true,
+    "support_profile": true,
+    "source_generation_receipt": true,
+    "three_codec_sources": true,
+    "wide_016_all_source_metadata_and_hashes": true,
+    "wide_018_all_source_metadata_and_hashes": true,
+    "full_factory_hud_baseline_rgb": true,
+    "full_factory_cluster_baseline_rgb": true
+  },
+  "saved_pixels": {
+    "source_dimensions": [
+      230,
+      36
+    ],
+    "hud_source_rectangle": [
+      207,
+      55,
+      437,
+      91
+    ],
+    "both_raw_bgra_and_rle_fixture_hashes_verified": true,
+    "both_complete_hud_source_rectangles_equal_original_source_rgb": true,
+    "hud_pixels_changed_outside_source_rectangle_each_phase": [
+      0,
+      0
+    ],
+    "full_cluster_pixels_changed_from_baseline_each_phase": [
+      0,
+      0
+    ],
+    "cleared_hud_equals_full_baseline_rgb": true,
+    "cleared_cluster_equals_full_baseline_rgb": true
+  },
+  "claim_limits": [
+    "HUD-only custom rendering is demonstrated in this specific synthetic factory configuration.",
+    "The entire receiver is not an unadapted stock-firmware environment. The graphics application is exactly original, while the paired lab uses documented timing, coding, memory, and host-renderer accommodations.",
+    "The coding field affects broader cluster navigation and can also clear cluster profile bit2. It is not a tach-specific application destination flag or a demonstrated ordinary user toggle.",
+    "Factory preservation refers to the observed complete baseline images. Active route guidance, phone, warning, and other factory-content transitions were not exercised by this test.",
+    "The test used two distinct synthetic C++ source-rendered frames. It did not execute the production worker, real vehicle telemetry, sustained animation, latency, persistence, or a physical vehicle deployment."
+  ],
+  "main_report_wording_review": {
+    "passed": true,
+    "blocking_accuracy_issues": [],
+    "reviewed_report_sha256": "c28efc4034590f5a76bc79e5ab09a30b0db9156a61fbd7515cf44ea0fac5f63d",
+    "reviewed_app_status_sha256": "474706fe2593888de0fc13294515de6e7e45719ecb3b8db90ca33a74eb474415",
+    "qualification": "Main report distinguishes unchanged original graphics, adapted paired lab, geometry workaround, broader synthetic factory coding, unresolved runtime selector, initial strict failures, and bounded factory-content coverage.",
+    "minor_app_status_clarity_suggestion": "State 308 successful transactions across 17 captured phases, and all three runs restored both complete baselines; this avoids implying every phase met its strict visual goal or had an intermediate cleanup."
+  }
+}

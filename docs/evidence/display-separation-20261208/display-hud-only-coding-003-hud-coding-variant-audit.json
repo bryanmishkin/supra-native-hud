@@ -1,0 +1,166 @@
+{
+  "saved_pixel_and_request_comparison_pass": true,
+  "variant_result_sha256": "19d2871fe1dd3e7d7e2bc7a671da03257529c9550c38768151fb1b5b64f1a2a1",
+  "stock_result_sha256": "868a88dab578ad17e80a92b1479d010b9b0caea58fc3f9f1c2d2c42563b75e56",
+  "unchanged_source_client_profile_codecs_and_references": true,
+  "whole_factory_baselines_identical_between_runs": true,
+  "first_phase_request_bodies_identical_to_stock_control": true,
+  "all_non_resource_RoadInfo_fields_identical_to_stock_controls": true,
+  "no_graph_withdrawal_between_variant_phases": true,
+  "phases": [
+    {
+      "phase": 0,
+      "source_key": "wide-016",
+      "source_raw_sha256": "c92480874b84a4f8bd185c16c4c6a19d8df4f3de5674bd5bfe019480681f3854",
+      "classification": "hud_only",
+      "stable_observations": 14,
+      "observed_seconds": 2.433670594999967,
+      "variant_displays": {
+        "hud": {
+          "complete_source_rectangles": [
+            [
+              207,
+              55,
+              437,
+              91
+            ]
+          ],
+          "full_baseline_difference_pixels": 2420,
+          "outside_source_difference_pixels": 0,
+          "capture_sha256": "f5d3b2457c4cd92c019b47e884ae73a9b76cb03deadf78124f660bc37c23be66"
+        },
+        "cluster": {
+          "complete_source_rectangles": [],
+          "full_baseline_difference_pixels": 0,
+          "outside_source_difference_pixels": 0,
+          "capture_sha256": "f62cab6e7ff318ecd0ce28d4d0ebe212b50bdaf9812ae5ea56febfc1f2642260"
+        }
+      },
+      "stock_control_displays": {
+        "hud": {
+          "complete_source_rectangles": [
+            [
+              207,
+              55,
+              437,
+              91
+            ]
+          ],
+          "full_baseline_difference_pixels": 2420,
+          "outside_source_difference_pixels": 0,
+          "capture_sha256": "f5d3b2457c4cd92c019b47e884ae73a9b76cb03deadf78124f660bc37c23be66"
+        },
+        "cluster": {
+          "complete_source_rectangles": [
+            [
+              937,
+              87,
+              1167,
+              123
+            ]
+          ],
+          "full_baseline_difference_pixels": 2420,
+          "outside_source_difference_pixels": 0,
+          "capture_sha256": "ab2c1752e1abbb4fde15f71b4913f19e08d3a0ca33435436ee7a6f0baea1ee62"
+        }
+      }
+    },
+    {
+      "phase": 1,
+      "source_key": "wide-018",
+      "source_raw_sha256": "559d836e93129cce67fd62fa880d79562d82d9d336bd0a96be80467f2db502fc",
+      "classification": "hud_only",
+      "stable_observations": 14,
+      "observed_seconds": 2.4800892509999812,
+      "variant_displays": {
+        "hud": {
+          "complete_source_rectangles": [
+            [
+              207,
+              55,
+              437,
+              91
+            ]
+          ],
+          "full_baseline_difference_pixels": 2321,
+          "outside_source_difference_pixels": 0,
+          "capture_sha256": "9cb10565da42c256bbe3f7e58b40328f98db770637fc6dfc1da95a912e7dd3bc"
+        },
+        "cluster": {
+          "complete_source_rectangles": [],
+          "full_baseline_difference_pixels": 0,
+          "outside_source_difference_pixels": 0,
+          "capture_sha256": "f62cab6e7ff318ecd0ce28d4d0ebe212b50bdaf9812ae5ea56febfc1f2642260"
+        }
+      },
+      "stock_control_displays": {
+        "hud": {
+          "complete_source_rectangles": [
+            [
+              207,
+              55,
+              437,
+              91
+            ]
+          ],
+          "full_baseline_difference_pixels": 2321,
+          "outside_source_difference_pixels": 0,
+          "capture_sha256": "9cb10565da42c256bbe3f7e58b40328f98db770637fc6dfc1da95a912e7dd3bc"
+        },
+        "cluster": {
+          "complete_source_rectangles": [
+            [
+              937,
+              87,
+              1167,
+              123
+            ]
+          ],
+          "full_baseline_difference_pixels": 2321,
+          "outside_source_difference_pixels": 0,
+          "capture_sha256": "35f26254f9a7f3d8169eb7f39ed896c6ca79e451c1d1057e15514ffb030ce712"
+        }
+      }
+    }
+  ],
+  "phase_request_methods": [
+    {
+      "phase": 0,
+      "methods": [
+        2,
+        3,
+        2,
+        9,
+        10,
+        10,
+        11,
+        14,
+        10,
+        12,
+        4,
+        9,
+        9
+      ],
+      "selection_body_sha256": "80769e25bcabaa832f621a0ed6ffe8a452356c220e86c0b352bae7f4902af3f5"
+    },
+    {
+      "phase": 1,
+      "methods": [
+        2,
+        3,
+        2,
+        14,
+        8,
+        2
+      ],
+      "selection_body_sha256": "36c61419c13596294fce571f5d17a5f40029c8e309921b15fa2209b0c9724c2d"
+    }
+  ],
+  "full_display_cleanup_difference_pixels": {
+    "hud": 0,
+    "cluster": 0
+  },
+  "owned_resources_absent_after_cleanup": true,
+  "original_results_preserved": true,
+  "scope": "Saved pixels and normal B006 requests establish two exact 230x36 source images on the HUD with the complete cluster unchanged. The same images previously appeared on both displays under stock prepared inputs. Attribution to isolated synthetic factory coding depends on the separately recorded native proof, bounded prepared-image change, input hashes and enclosing run health. This is not an application display selector, tach-specific factory setting, vehicle result, or deployable product feature."
+}

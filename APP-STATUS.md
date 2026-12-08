@@ -42,6 +42,10 @@ Earlier [host/source-age](docs/HUD-RPM-SOURCE-AGE-2026-12-08.md) and [timing fix
 
 The next candidate adds per-position metric selection in the existing Media/Radio menu, 13 colors, selected-only service01 reads through the existing diagnostic owner, and correlated per-metric timing logs. The installed/released 2.0.1 remains unchanged. Previously read oil/coolant temperature, system voltage, speed and atmospheric pressure are available in the candidate; intake temperature, throttle, pedal D/E and calculated load remain diagnostic candidates. [Implementation, qualification and remaining gates](docs/PUBLIC-2.1-METRICS-2026-12-08.md). Internal build flags are V24; do not confuse this with historical internal V2.1. Native menu selection/reopen and seven host worker cases passed. Code is pushed and the private archive passed complete downloaded readback; this is not yet an installation kit.
 
+## Display selection experiments (offline)
+
+Three fresh paired receiver runs demonstrate both-display rendering, cluster-only rendering through a reversible 230→231→230 pixel-width sequence, and HUD-only rendering under a separately identified one-byte factory-coding variant. The original graphics application remains unchanged. The runs recorded 308 successful transactions across 17 captured phases, including the initial strict-layout failures; all three restored both complete baselines. The HUD-only configuration is broader cluster-navigation coding; a supported runtime application selector remains unestablished. No production preference or installed artifact changed. [Results, qualification and reproducible tests](docs/DISPLAY-SEPARATION-2026-12-08.md).
+
 ## Research boundaries
 
 V3 activation work is paused at the owner's request. Externally supplied 408×132 dashboards work continuously in an **explicitly modified emulator application**, with bounded cleanup/warning-return evidence. No stock external full-area Supra route, supported physical activation procedure or car-deployable V3 package has been demonstrated.

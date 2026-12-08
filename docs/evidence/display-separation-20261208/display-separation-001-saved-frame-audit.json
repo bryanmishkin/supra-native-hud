@@ -1,0 +1,285 @@
+{
+  "saved_file_audit_pass": true,
+  "source_identity_count": 16,
+  "phase_count": 12,
+  "phases": [
+    {
+      "case": "both-wide-positive-control",
+      "phase": 0,
+      "goal": "both",
+      "recorded_goal_met": true,
+      "displays": {
+        "hud": {
+          "verified_complete_source_matches": {
+            "wide-000": 1
+          },
+          "pixels_different_from_factory": 2321,
+          "pixels_different_outside_source_rectangles": 0
+        },
+        "cluster": {
+          "verified_complete_source_matches": {
+            "wide-000": 1
+          },
+          "pixels_different_from_factory": 2321,
+          "pixels_different_outside_source_rectangles": 0
+        }
+      }
+    },
+    {
+      "case": "both-wide-positive-control",
+      "phase": 1,
+      "goal": "both",
+      "recorded_goal_met": true,
+      "displays": {
+        "hud": {
+          "verified_complete_source_matches": {
+            "wide-001": 1
+          },
+          "pixels_different_from_factory": 2288,
+          "pixels_different_outside_source_rectangles": 0
+        },
+        "cluster": {
+          "verified_complete_source_matches": {
+            "wide-001": 1
+          },
+          "pixels_different_from_factory": 2288,
+          "pixels_different_outside_source_rectangles": 0
+        }
+      }
+    },
+    {
+      "case": "both-narrow-positive-control",
+      "phase": 0,
+      "goal": "both",
+      "recorded_goal_met": true,
+      "displays": {
+        "hud": {
+          "verified_complete_source_matches": {
+            "narrow-002": 1
+          },
+          "pixels_different_from_factory": 2075,
+          "pixels_different_outside_source_rectangles": 0
+        },
+        "cluster": {
+          "verified_complete_source_matches": {
+            "narrow-002": 1
+          },
+          "pixels_different_from_factory": 17168,
+          "pixels_different_outside_source_rectangles": 15093
+        }
+      }
+    },
+    {
+      "case": "both-narrow-positive-control",
+      "phase": 1,
+      "goal": "both",
+      "recorded_goal_met": true,
+      "displays": {
+        "hud": {
+          "verified_complete_source_matches": {
+            "narrow-003": 1
+          },
+          "pixels_different_from_factory": 2027,
+          "pixels_different_outside_source_rectangles": 0
+        },
+        "cluster": {
+          "verified_complete_source_matches": {
+            "narrow-003": 1
+          },
+          "pixels_different_from_factory": 17120,
+          "pixels_different_outside_source_rectangles": 15093
+        }
+      }
+    },
+    {
+      "case": "two-narrow-one-entry",
+      "phase": 0,
+      "goal": "cluster_only",
+      "recorded_goal_met": false,
+      "displays": {
+        "hud": {
+          "verified_complete_source_matches": {
+            "narrow-004": 0,
+            "narrow-005": 0
+          },
+          "pixels_different_from_factory": 0,
+          "pixels_different_outside_source_rectangles": 0
+        },
+        "cluster": {
+          "verified_complete_source_matches": {
+            "narrow-004": 1,
+            "narrow-005": 1
+          },
+          "pixels_different_from_factory": 14426,
+          "pixels_different_outside_source_rectangles": 10466
+        }
+      }
+    },
+    {
+      "case": "two-narrow-one-entry",
+      "phase": 1,
+      "goal": "cluster_only",
+      "recorded_goal_met": false,
+      "displays": {
+        "hud": {
+          "verified_complete_source_matches": {
+            "narrow-006": 0,
+            "narrow-007": 0
+          },
+          "pixels_different_from_factory": 0,
+          "pixels_different_outside_source_rectangles": 0
+        },
+        "cluster": {
+          "verified_complete_source_matches": {
+            "narrow-006": 1,
+            "narrow-007": 1
+          },
+          "pixels_different_from_factory": 14524,
+          "pixels_different_outside_source_rectangles": 10466
+        }
+      }
+    },
+    {
+      "case": "two-narrow-two-entries",
+      "phase": 0,
+      "goal": "observe",
+      "recorded_goal_met": null,
+      "displays": {
+        "hud": {
+          "verified_complete_source_matches": {
+            "narrow-008": 1,
+            "narrow-009": 0
+          },
+          "pixels_different_from_factory": 3597,
+          "pixels_different_outside_source_rectangles": 1590
+        },
+        "cluster": {
+          "verified_complete_source_matches": {
+            "narrow-008": 1,
+            "narrow-009": 1
+          },
+          "pixels_different_from_factory": 14505,
+          "pixels_different_outside_source_rectangles": 10469
+        }
+      }
+    },
+    {
+      "case": "two-narrow-two-entries",
+      "phase": 1,
+      "goal": "observe",
+      "recorded_goal_met": null,
+      "displays": {
+        "hud": {
+          "verified_complete_source_matches": {
+            "narrow-010": 1,
+            "narrow-011": 0
+          },
+          "pixels_different_from_factory": 3587,
+          "pixels_different_outside_source_rectangles": 1550
+        },
+        "cluster": {
+          "verified_complete_source_matches": {
+            "narrow-010": 1,
+            "narrow-011": 1
+          },
+          "pixels_different_from_factory": 14495,
+          "pixels_different_outside_source_rectangles": 10469
+        }
+      }
+    },
+    {
+      "case": "single231-hud-capacity-boundary",
+      "phase": 0,
+      "goal": "cluster_only",
+      "recorded_goal_met": false,
+      "displays": {
+        "hud": {
+          "verified_complete_source_matches": {
+            "geometry231-014": 0
+          },
+          "pixels_different_from_factory": 0,
+          "pixels_different_outside_source_rectangles": 0
+        },
+        "cluster": {
+          "verified_complete_source_matches": {
+            "geometry231-014": 1
+          },
+          "pixels_different_from_factory": 14990,
+          "pixels_different_outside_source_rectangles": 12582
+        }
+      }
+    },
+    {
+      "case": "single231-hud-capacity-boundary",
+      "phase": 1,
+      "goal": "cluster_only",
+      "recorded_goal_met": false,
+      "displays": {
+        "hud": {
+          "verified_complete_source_matches": {
+            "geometry231-015": 0
+          },
+          "pixels_different_from_factory": 0,
+          "pixels_different_outside_source_rectangles": 0
+        },
+        "cluster": {
+          "verified_complete_source_matches": {
+            "geometry231-015": 1
+          },
+          "pixels_different_from_factory": 14948,
+          "pixels_different_outside_source_rectangles": 12582
+        }
+      }
+    },
+    {
+      "case": "both-wide-post-control",
+      "phase": 0,
+      "goal": "both",
+      "recorded_goal_met": true,
+      "displays": {
+        "hud": {
+          "verified_complete_source_matches": {
+            "wide-012": 1
+          },
+          "pixels_different_from_factory": 2279,
+          "pixels_different_outside_source_rectangles": 0
+        },
+        "cluster": {
+          "verified_complete_source_matches": {
+            "wide-012": 1
+          },
+          "pixels_different_from_factory": 14892,
+          "pixels_different_outside_source_rectangles": 12613
+        }
+      }
+    },
+    {
+      "case": "both-wide-post-control",
+      "phase": 1,
+      "goal": "both",
+      "recorded_goal_met": true,
+      "displays": {
+        "hud": {
+          "verified_complete_source_matches": {
+            "wide-013": 1
+          },
+          "pixels_different_from_factory": 2324,
+          "pixels_different_outside_source_rectangles": 0
+        },
+        "cluster": {
+          "verified_complete_source_matches": {
+            "wide-013": 1
+          },
+          "pixels_different_from_factory": 14937,
+          "pixels_different_outside_source_rectangles": 12613
+        }
+      }
+    }
+  ],
+  "final_cleanup_pixels": {
+    "hud": 0,
+    "cluster": 0
+  },
+  "execution_pass_recorded": true,
+  "scope": "Reopens captured files, verifies source/capture identities, every declared full-image rectangle, entire non-target baseline and all outside-source differences. It does not reconstruct unrecorded times or claim completeness of template searches."
+}

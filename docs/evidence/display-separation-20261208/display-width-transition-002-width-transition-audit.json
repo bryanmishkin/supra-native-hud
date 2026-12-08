@@ -1,0 +1,175 @@
+{
+  "sequence_placement_pass": true,
+  "sequence": "230A both ->231B complete cluster with entire HUD baseline ->230C both",
+  "source_result_sha256": "868a88dab578ad17e80a92b1479d010b9b0caea58fc3f9f1c2d2c42563b75e56",
+  "phases": [
+    {
+      "phase": 0,
+      "key": "wide-016",
+      "width": 230,
+      "source_sha256": "c92480874b84a4f8bd185c16c4c6a19d8df4f3de5674bd5bfe019480681f3854",
+      "original_strict_classification": "both",
+      "original_strict_goal_met": null,
+      "displays": {
+        "hud": {
+          "complete_source_rectangles": [
+            [
+              207,
+              55,
+              437,
+              91
+            ]
+          ],
+          "full_baseline_difference_pixels": 2420,
+          "outside_source_difference_pixels": 0,
+          "capture": "continuous-width-230-231-230-phase-00-hud.png"
+        },
+        "cluster": {
+          "complete_source_rectangles": [
+            [
+              937,
+              87,
+              1167,
+              123
+            ]
+          ],
+          "full_baseline_difference_pixels": 2420,
+          "outside_source_difference_pixels": 0,
+          "capture": "continuous-width-230-231-230-phase-00-cluster.png"
+        }
+      }
+    },
+    {
+      "phase": 1,
+      "key": "geometry231-014",
+      "width": 231,
+      "source_sha256": "e0dc96f6c746efea0fdb81700a56836716d82bba67c272e72c119cc0d6106def",
+      "original_strict_classification": "cluster_only",
+      "original_strict_goal_met": null,
+      "displays": {
+        "hud": {
+          "complete_source_rectangles": [],
+          "full_baseline_difference_pixels": 0,
+          "outside_source_difference_pixels": 0,
+          "capture": "continuous-width-230-231-230-phase-01-hud.png"
+        },
+        "cluster": {
+          "complete_source_rectangles": [
+            [
+              937,
+              87,
+              1168,
+              123
+            ]
+          ],
+          "full_baseline_difference_pixels": 2408,
+          "outside_source_difference_pixels": 0,
+          "capture": "continuous-width-230-231-230-phase-01-cluster.png"
+        }
+      }
+    },
+    {
+      "phase": 2,
+      "key": "wide-018",
+      "width": 230,
+      "source_sha256": "559d836e93129cce67fd62fa880d79562d82d9d336bd0a96be80467f2db502fc",
+      "original_strict_classification": "both",
+      "original_strict_goal_met": null,
+      "displays": {
+        "hud": {
+          "complete_source_rectangles": [
+            [
+              207,
+              55,
+              437,
+              91
+            ]
+          ],
+          "full_baseline_difference_pixels": 2321,
+          "outside_source_difference_pixels": 0,
+          "capture": "continuous-width-230-231-230-phase-02-hud.png"
+        },
+        "cluster": {
+          "complete_source_rectangles": [
+            [
+              937,
+              87,
+              1167,
+              123
+            ]
+          ],
+          "full_baseline_difference_pixels": 2321,
+          "outside_source_difference_pixels": 0,
+          "capture": "continuous-width-230-231-230-phase-02-cluster.png"
+        }
+      }
+    }
+  ],
+  "phase_request_methods": [
+    {
+      "phase": 0,
+      "methods": [
+        2,
+        3,
+        2,
+        9,
+        10,
+        10,
+        11,
+        14,
+        10,
+        12,
+        4,
+        9,
+        9
+      ],
+      "selection_body_sha256": "80769e25bcabaa832f621a0ed6ffe8a452356c220e86c0b352bae7f4902af3f5"
+    },
+    {
+      "phase": 1,
+      "methods": [
+        2,
+        3,
+        2,
+        14,
+        8,
+        2
+      ],
+      "selection_body_sha256": "36c61419c13596294fce571f5d17a5f40029c8e309921b15fa2209b0c9724c2d"
+    },
+    {
+      "phase": 2,
+      "methods": [
+        2,
+        3,
+        2,
+        14,
+        8,
+        2
+      ],
+      "selection_body_sha256": "80769e25bcabaa832f621a0ed6ffe8a452356c220e86c0b352bae7f4902af3f5"
+    }
+  ],
+  "no_graph_withdrawal_between_phases": true,
+  "all_non_resource_RoadInfo_fields_identical": true,
+  "cluster_background_comparison": [
+    {
+      "phase": 0,
+      "pixels_different_from_final230_control_outside_union_of_sources": 0
+    },
+    {
+      "phase": 1,
+      "pixels_different_from_final230_control_outside_union_of_sources": 0
+    },
+    {
+      "phase": 2,
+      "pixels_different_from_final230_control_outside_union_of_sources": 0
+    }
+  ],
+  "full_display_cleanup_difference_pixels": {
+    "hud": 0,
+    "cluster": 0
+  },
+  "original_strict_results_preserved": true,
+  "scope": "Unmodified normal B006 graph; synthetic current-renderer sources. Demonstrates reversible cluster-only source placement at231px in this receiver setup. Cluster framing is explicitly retained and quantified. Not an explicit display selector, HUD-only mode, native menu setting, vehicle result, or physical timing claim."
+}

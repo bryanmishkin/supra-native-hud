@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "scope": "Unmodified receiver application and normal external B006 RoadInfo commands. Synthetic source-rendered tach frames. Grouping is a structural experiment, not an established destination selector.",
+  "cases": [
+    {
+      "name": "both-wide-positive-control",
+      "goal": "both",
+      "required_control": true,
+      "grouping": "single",
+      "phases": [["wide-000"], ["wide-001"]],
+      "basis": "Current production 230x36 one-image RoadInfo path."
+    },
+    {
+      "name": "both-narrow-positive-control",
+      "goal": "both",
+      "required_control": true,
+      "grouping": "single",
+      "phases": [["narrow-002"], ["narrow-003"]],
+      "basis": "Existing 150x36 one-image RoadInfo control."
+    },
+    {
+      "name": "two-narrow-one-entry",
+      "goal": "cluster_only",
+      "required_control": false,
+      "grouping": "one_entry",
+      "phases": [["narrow-004", "narrow-005"], ["narrow-006", "narrow-007"]],
+      "basis": "WINDSHIELD-POSITIVE-CONTRAST-2026-11-20: two150x36 resources in one RoadInfo entry appeared in cluster and not HUD. Repeat with current source-rendered fixtures; no inference of an explicit selector."
+    },
+    {
+      "name": "two-narrow-two-entries",
+      "goal": "observe",
+      "required_control": false,
+      "grouping": "two_entries",
+      "phases": [["narrow-008", "narrow-009"], ["narrow-010", "narrow-011"]],
+      "basis": "Same prior controlled grouping contrast: two entries appeared on both displays with the second HUD image clipped. Record complete matches and full-display differences without counting clipped content as a full-frame pass."
+    },
+    {
+      "name": "single231-hud-capacity-boundary",
+      "goal": "cluster_only",
+      "required_control": false,
+      "grouping": "single",
+      "phases": [["geometry231-014"], ["geometry231-015"]],
+      "basis": "Native008 HUD row capacity230x36 rejects aggregatewidth>230; prior live initializer trace gives cluster455x46. Append one opaque black column to real230px tach frames. Geometry discrimination experiment only, not a destination selector."
+    },
+    {
+      "name": "both-wide-post-control",
+      "goal": "both",
+      "required_control": true,
+      "grouping": "single",
+      "phases": [["wide-012"], ["wide-013"]],
+      "basis": "Repeat known current rendering after structural experiments, with distinct source values."
+    }
+  ]
+}

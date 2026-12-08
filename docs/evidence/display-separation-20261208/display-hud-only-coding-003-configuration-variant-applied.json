@@ -1,0 +1,31 @@
+{
+  "name": "synthetic_cluster_navigation_coding_disabled",
+  "input_file": "k_image.bin",
+  "baseline_sha256": "4b56d003c0249ddaf1366c95f227001fe5948885ba7127651d409bb68f1c0018",
+  "variant_sha256": "4e418f8d414837c0d4bc200860bf0f9fc03843d2f98d9253f051bc8a8db2a078",
+  "offset": 1235232,
+  "offset_hex": "0x12d920",
+  "old_value": 25,
+  "new_value": 24,
+  "native_proof_sha256": "7679c578c2f990fc7f7a9caa81e675c602adedea3e15178c7b7b5ff4215880d6",
+  "native_verifier_sha256": "03446825729f4c34166290e419a6aebda15df91e67633c08bce8bb9087ed0e0d",
+  "original_function_processor_sha256": "1a317ded67b49d6247e1e6c4802e9c8e7150b0983856a260603490e8699f3aa8",
+  "authorization_scope": "Isolated offline emulator synthetic factory configuration, applied only to a fresh runtime copy; no vehicle access or production feature change.",
+  "source_basis": "Original coding descriptor table0x12d8dc points to block0x12d908; area0 offset0 plus byte0x18 yields fileoffset0x12d920. Native original builder at0x10eb742 gates cluster navigation profilebit1 on low3 bits in normalmode2. Exact prepared-buffer native proof12cases passes.",
+  "limits": "Broader cluster navigation configuration can also clear profilebit2. Not a tach-specific destination flag or demonstrated ordinary user setting. Full boot and both factory displays must still be verified.",
+  "hud_lab_accommodation_preserved": {
+    "offset": "0x12d939",
+    "value": "0x46"
+  },
+  "changed_offsets": [
+    1235232
+  ],
+  "changed_byte_count": 1,
+  "original_bytes": 1572864,
+  "variant_bytes": 1572864,
+  "original_graphics_application_sha256": "4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e",
+  "all_other_prepared_inputs_identical": true,
+  "applied_only_to_fresh_runtime_copy": true,
+  "private_original_sha256": "fd982d3d84ab281ae6d6ea868c6a827fcfaaed15114b3da5827e5558e319b40d",
+  "sanitization": "Machine-specific native proof path omitted; proof identity retained."
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "scope": "Isolated synthetic factory-coding variant of the paired 008 emulator, supplied and identified by the enclosing orchestration receipt. Normal external B006 Guidance ingress with unchanged standard 230 px source frames. This is a factory-configuration experiment, not an application-controlled destination selector. A HUD-only result requires both complete exact source images on the HUD, full cluster equality to the same-host factory baseline, zero HUD changes outside the source rectangles, and complete withdrawal restoration of both displays. Baseline inputs and production width guards remain unchanged.",
+  "cases": [
+    {
+      "name": "factory-coding-variant-hud-only",
+      "goal": "hud_only",
+      "required_control": false,
+      "grouping": "single",
+      "phases": [["wide-016"], ["wide-018"]],
+      "basis": "Use the two distinct unmodified 230x36 current SUPRA_V22 C++ source-rendered tach frames that passed both-display endpoint controls in the separate continuous-width stock-configuration run. Keep one continuous selected graph between phases. The enclosing runner must verify the source-backed factory-coding variant and its bounded change before boot. Preserve original classification and failure outcomes; do not infer a deployable display-selection control from a synthetic coding result."
+    }
+  ]
+}

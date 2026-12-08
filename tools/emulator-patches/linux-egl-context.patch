@@ -1,0 +1,77 @@
+--- a/hmiemu/run/vivgl.py
++++ b/hmiemu/run/vivgl.py
+@@ -23,10 +23,14 @@
+ 
+ 
+ def context():
+-    gl = C.CDLL('/System/Library/Frameworks/OpenGL.framework/OpenGL')
+-    a = (C.c_int * 6)(73, 99, 0x4100, 8, 24, 0); pix = C.c_void_p(); n = C.c_int(); ctx = C.c_void_p()
+-    if gl.CGLChoosePixelFormat(a, C.byref(pix), C.byref(n)) or gl.CGLCreateContext(pix, None, C.byref(ctx)) or gl.CGLSetCurrentContext(ctx):
+-        raise SystemExit('no OpenGL 4.1 context')
++    if sys.platform.startswith('linux') and os.environ.get('HMIEMU_HOST_EGL') == '1':
++        from egl_context import make_context
++        gl = make_context()
++    else:
++        gl = C.CDLL('/System/Library/Frameworks/OpenGL.framework/OpenGL')
++        a = (C.c_int * 6)(73, 99, 0x4100, 8, 24, 0); pix = C.c_void_p(); n = C.c_int(); ctx = C.c_void_p()
++        if gl.CGLChoosePixelFormat(a, C.byref(pix), C.byref(n)) or gl.CGLCreateContext(pix, None, C.byref(ctx)) or gl.CGLSetCurrentContext(ctx):
++            raise SystemExit('no OpenGL 4.1 context')
+     gl.glGetString.restype = C.c_char_p
+     gl.glClearColor.argtypes = [FL] * 4; gl.glBlendColor.argtypes = [FL] * 4; gl.glUniform1f.argtypes = [C.c_int, FL]
+     gl.glClearDepth.argtypes = [C.c_double]; gl.glUniform4f.argtypes = [C.c_int] + [FL] * 4
+--- /dev/null
++++ b/hmiemu/run/egl_context.py
+@@ -0,0 +1,53 @@
++"""Opt-in Linux host context for the existing OpenGL renderer.
++
++Only context creation differs from the CGL path. No shader translation,
++rendering operation, guest memory, firmware, or ingress protocol is changed.
++The small pbuffer avoids a window system and AF_UNIX display transports.
++"""
++import ctypes as C
++
++_CONTEXTS = []
++
++
++def make_context():
++    egl = C.CDLL('libEGL.so.1')
++    gl = C.CDLL('libOpenGL.so.0')
++    pointer, integer, unsigned = C.c_void_p, C.c_int, C.c_uint
++
++    def function(name, result, args):
++        fn = getattr(egl, name)
++        fn.restype, fn.argtypes = result, args
++        return fn
++
++    get_display = function('eglGetPlatformDisplay', pointer, [unsigned, pointer, C.POINTER(integer)])
++    initialize = function('eglInitialize', unsigned, [pointer, C.POINTER(integer), C.POINTER(integer)])
++    choose = function('eglChooseConfig', unsigned, [pointer, C.POINTER(integer), C.POINTER(pointer), integer, C.POINTER(integer)])
++    bind = function('eglBindAPI', unsigned, [unsigned])
++    create = function('eglCreateContext', pointer, [pointer, pointer, pointer, C.POINTER(integer)])
++    pbuffer = function('eglCreatePbufferSurface', pointer, [pointer, pointer, C.POINTER(integer)])
++    current = function('eglMakeCurrent', unsigned, [pointer, pointer, pointer, pointer])
++    get_error = function('eglGetError', unsigned, [])
++
++    def require(value, operation):
++        if not value:
++            raise RuntimeError('%s failed: EGL error 0x%04x' % (operation, get_error()))
++        return value
++
++    # EGL_PLATFORM_SURFACELESS_MESA; no X11 or Wayland socket is opened.
++    display = require(get_display(0x31DD, None, None), 'eglGetPlatformDisplay')
++    major, minor = integer(), integer()
++    require(initialize(display, C.byref(major), C.byref(minor)), 'eglInitialize')
++    attrs = (integer * 13)(0x3024, 8, 0x3023, 8, 0x3022, 8, 0x3021, 8,
++                          0x3033, 1, 0x3040, 8, 0x3038)
++    config, count = pointer(), integer()
++    require(choose(display, attrs, C.byref(config), 1, C.byref(count)), 'eglChooseConfig')
++    require(count.value == 1, 'one OpenGL pbuffer configuration')
++    require(bind(0x30A2), 'eglBindAPI(OpenGL)')
++    attrs = (integer * 7)(0x3098, 4, 0x30FB, 1, 0x30FD, 1, 0x3038)
++    context = require(create(display, config, None, attrs), 'eglCreateContext(4.1 core)')
++    attrs = (integer * 5)(0x3057, 1, 0x3056, 1, 0x3038)
++    surface = require(pbuffer(display, config, attrs), 'eglCreatePbufferSurface')
++    require(current(display, surface, surface, context), 'eglMakeCurrent')
++    # Keep the libraries and native handles alive for the renderer lifetime.
++    _CONTEXTS.append((egl, gl, display, surface, context))
++    return gl

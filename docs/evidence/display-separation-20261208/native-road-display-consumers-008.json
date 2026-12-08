@@ -1,0 +1,385 @@
+{
+  "passed": true,
+  "image_sha256": "4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e",
+  "image_size": 12870136,
+  "class_tables": {
+    "cluster": {
+      "vtable": "0x5c77fc",
+      "rtti_name": "Hmi::Widgets::NaviComingRoad",
+      "shared_slots": {
+        "initialize": {
+          "offset": "0x64",
+          "function": "0x267ab7"
+        },
+        "update": {
+          "offset": "0x6c",
+          "function": "0x267baf"
+        },
+        "data_callback": {
+          "offset": "0x74",
+          "function": "0x267b71"
+        },
+        "clear": {
+          "offset": "0x7c",
+          "function": "0x267bed"
+        },
+        "draw_road_icons": {
+          "offset": "0x8c",
+          "function": "0x267e37"
+        },
+        "fit_road_rows": {
+          "offset": "0x94",
+          "function": "0x267f9b"
+        },
+        "measure_rows": {
+          "offset": "0x9c",
+          "function": "0x2681ff"
+        },
+        "measure_row": {
+          "offset": "0xa4",
+          "function": "0x268223"
+        },
+        "set_text": {
+          "offset": "0xac",
+          "function": "0x26829f"
+        },
+        "set_road_data": {
+          "offset": "0xb4",
+          "function": "0x2682a5"
+        }
+      }
+    },
+    "base": {
+      "vtable": "0x5c928c",
+      "rtti_name": "Hmi::Widgets::NaviComingRoadBase",
+      "shared_slots": {
+        "initialize": {
+          "offset": "0x64",
+          "function": "0x267ab7"
+        },
+        "update": {
+          "offset": "0x6c",
+          "function": "0x267baf"
+        },
+        "data_callback": {
+          "offset": "0x74",
+          "function": "0x267b71"
+        },
+        "clear": {
+          "offset": "0x7c",
+          "function": "0x267bed"
+        },
+        "draw_road_icons": {
+          "offset": "0x8c",
+          "function": "0x267e37"
+        },
+        "fit_road_rows": {
+          "offset": "0x94",
+          "function": "0x267f9b"
+        },
+        "measure_rows": {
+          "offset": "0x9c",
+          "function": "0x2681ff"
+        },
+        "measure_row": {
+          "offset": "0xa4",
+          "function": "0x268223"
+        },
+        "set_text": {
+          "offset": "0xac",
+          "function": "0x26829f"
+        },
+        "set_road_data": {
+          "offset": "0xb4",
+          "function": "0x2682a5"
+        }
+      }
+    },
+    "hud": {
+      "vtable": "0x5cce34",
+      "rtti_name": "Hmi::Widgets::NaviComingRoadHud",
+      "shared_slots": {
+        "initialize": {
+          "offset": "0x64",
+          "function": "0x267ab7"
+        },
+        "update": {
+          "offset": "0x6c",
+          "function": "0x267baf"
+        },
+        "data_callback": {
+          "offset": "0x74",
+          "function": "0x267b71"
+        },
+        "clear": {
+          "offset": "0x7c",
+          "function": "0x267bed"
+        },
+        "draw_road_icons": {
+          "offset": "0x8c",
+          "function": "0x267e37"
+        },
+        "fit_road_rows": {
+          "offset": "0x94",
+          "function": "0x267f9b"
+        },
+        "measure_rows": {
+          "offset": "0x9c",
+          "function": "0x2681ff"
+        },
+        "measure_row": {
+          "offset": "0xa4",
+          "function": "0x268223"
+        },
+        "set_text": {
+          "offset": "0xac",
+          "function": "0x26829f"
+        },
+        "set_road_data": {
+          "offset": "0xb4",
+          "function": "0x2682a5"
+        }
+      }
+    }
+  },
+  "callback_cases": [
+    {
+      "display": "cluster",
+      "signal": "0x1bf",
+      "nonnull_data": false,
+      "received_original_pointer": true,
+      "text_pointer_delta": null,
+      "dirty_flags": "0x8"
+    },
+    {
+      "display": "cluster",
+      "signal": "0x1bf",
+      "nonnull_data": true,
+      "received_original_pointer": true,
+      "text_pointer_delta": 270940,
+      "dirty_flags": "0x48"
+    },
+    {
+      "display": "cluster",
+      "signal": "0x1ce",
+      "input_value": 0,
+      "road_parent_visible": false
+    },
+    {
+      "display": "cluster",
+      "signal": "0x1ce",
+      "input_value": 1,
+      "road_parent_visible": true
+    },
+    {
+      "display": "cluster",
+      "signal": "0x1ce",
+      "input_value": 2,
+      "road_parent_visible": false
+    },
+    {
+      "display": "cluster",
+      "signal": "0x1ce",
+      "input_value": 255,
+      "road_parent_visible": false
+    },
+    {
+      "display": "cluster",
+      "signal": "0x1c2",
+      "input_value": 0,
+      "road_parent_visible": false
+    },
+    {
+      "display": "cluster",
+      "signal": "0x1c2",
+      "input_value": 1,
+      "road_parent_visible": true
+    },
+    {
+      "display": "cluster",
+      "signal": "0x1c2",
+      "input_value": 2,
+      "road_parent_visible": false
+    },
+    {
+      "display": "cluster",
+      "signal": "0x1c2",
+      "input_value": 255,
+      "road_parent_visible": false
+    },
+    {
+      "display": "hud",
+      "signal": "0x1bf",
+      "nonnull_data": false,
+      "received_original_pointer": true,
+      "text_pointer_delta": null,
+      "dirty_flags": "0x8"
+    },
+    {
+      "display": "hud",
+      "signal": "0x1bf",
+      "nonnull_data": true,
+      "received_original_pointer": true,
+      "text_pointer_delta": 270940,
+      "dirty_flags": "0x48"
+    },
+    {
+      "display": "hud",
+      "signal": "0x1ce",
+      "input_value": 0,
+      "road_parent_visible": false
+    },
+    {
+      "display": "hud",
+      "signal": "0x1ce",
+      "input_value": 1,
+      "road_parent_visible": true
+    },
+    {
+      "display": "hud",
+      "signal": "0x1ce",
+      "input_value": 2,
+      "road_parent_visible": false
+    },
+    {
+      "display": "hud",
+      "signal": "0x1ce",
+      "input_value": 255,
+      "road_parent_visible": false
+    },
+    {
+      "display": "hud",
+      "signal": "0x1c2",
+      "input_value": 0,
+      "road_parent_visible": false
+    },
+    {
+      "display": "hud",
+      "signal": "0x1c2",
+      "input_value": 1,
+      "road_parent_visible": true
+    },
+    {
+      "display": "hud",
+      "signal": "0x1c2",
+      "input_value": 2,
+      "road_parent_visible": false
+    },
+    {
+      "display": "hud",
+      "signal": "0x1c2",
+      "input_value": 255,
+      "road_parent_visible": false
+    }
+  ],
+  "layout_cases": [
+    {
+      "display": "cluster",
+      "mode": 12,
+      "synthetic_selected_width": 123,
+      "node_source_offsets": [
+        "0x2c",
+        "0x30",
+        "0x28"
+      ],
+      "array_source_offsets": [
+        "0x6c",
+        "0x44",
+        "0x94"
+      ],
+      "shared_draw_entry": "0x267c56",
+      "layout_flag_0x158": 1
+    },
+    {
+      "display": "cluster",
+      "mode": 13,
+      "synthetic_selected_width": 234,
+      "node_source_offsets": [
+        "0x38",
+        "0x3c",
+        "0x34"
+      ],
+      "array_source_offsets": [
+        "0xe8",
+        "0xc0",
+        "0x110"
+      ],
+      "shared_draw_entry": "0x267c56",
+      "layout_flag_0x158": 1
+    },
+    {
+      "display": "cluster",
+      "mode": 14,
+      "synthetic_selected_width": 234,
+      "node_source_offsets": [
+        "0x38",
+        "0x3c",
+        "0x34"
+      ],
+      "array_source_offsets": [
+        "0xe8",
+        "0xc0",
+        "0x110"
+      ],
+      "shared_draw_entry": "0x267c56",
+      "layout_flag_0x158": 1
+    },
+    {
+      "display": "hud",
+      "mode": 12,
+      "synthetic_selected_width": 123,
+      "node_source_offsets": [
+        "0x2c",
+        "0x30",
+        "0x28"
+      ],
+      "array_source_offsets": [
+        "0x6c",
+        "0x44",
+        "0x94"
+      ],
+      "shared_draw_entry": "0x267c56",
+      "layout_flag_0x158": 1
+    },
+    {
+      "display": "hud",
+      "mode": 13,
+      "synthetic_selected_width": 234,
+      "node_source_offsets": [
+        "0x38",
+        "0x3c",
+        "0x34"
+      ],
+      "array_source_offsets": [
+        "0xe8",
+        "0xc0",
+        "0x110"
+      ],
+      "shared_draw_entry": "0x267c56",
+      "layout_flag_0x158": 1
+    },
+    {
+      "display": "hud",
+      "mode": 14,
+      "synthetic_selected_width": 234,
+      "node_source_offsets": [
+        "0x38",
+        "0x3c",
+        "0x34"
+      ],
+      "array_source_offsets": [
+        "0xe8",
+        "0xc0",
+        "0x110"
+      ],
+      "shared_draw_entry": "0x267c56",
+      "layout_flag_0x158": 1
+    }
+  ],
+  "instruction_hooks": 0,
+  "code_patches": 0,
+  "external_ingress": false,
+  "rendered_pixels": false,
+  "car_ready": false,
+  "scope": "Exact native callbacks and layout setup on synthetic objects. Both normal RoadInfo display classes share data/visibility callbacks and receive the same published road-data pointer. Their native layout overrides select equivalent per-mode fields and enter the same draw routine. This does not exclude different ancestor visibility, scene dimensions, or factory display controls. No HUD-only or cluster-only external routing result is proved here."
+}

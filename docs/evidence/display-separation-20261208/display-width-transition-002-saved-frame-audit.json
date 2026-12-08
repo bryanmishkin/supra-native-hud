@@ -1,0 +1,79 @@
+{
+  "saved_file_audit_pass": true,
+  "source_identity_count": 3,
+  "phase_count": 3,
+  "phases": [
+    {
+      "case": "continuous-width-230-231-230",
+      "phase": 0,
+      "goal": "observe",
+      "recorded_goal_met": null,
+      "displays": {
+        "hud": {
+          "verified_complete_source_matches": {
+            "wide-016": 1
+          },
+          "pixels_different_from_factory": 2420,
+          "pixels_different_outside_source_rectangles": 0
+        },
+        "cluster": {
+          "verified_complete_source_matches": {
+            "wide-016": 1
+          },
+          "pixels_different_from_factory": 2420,
+          "pixels_different_outside_source_rectangles": 0
+        }
+      }
+    },
+    {
+      "case": "continuous-width-230-231-230",
+      "phase": 1,
+      "goal": "observe",
+      "recorded_goal_met": null,
+      "displays": {
+        "hud": {
+          "verified_complete_source_matches": {
+            "geometry231-014": 0
+          },
+          "pixels_different_from_factory": 0,
+          "pixels_different_outside_source_rectangles": 0
+        },
+        "cluster": {
+          "verified_complete_source_matches": {
+            "geometry231-014": 1
+          },
+          "pixels_different_from_factory": 2408,
+          "pixels_different_outside_source_rectangles": 0
+        }
+      }
+    },
+    {
+      "case": "continuous-width-230-231-230",
+      "phase": 2,
+      "goal": "observe",
+      "recorded_goal_met": null,
+      "displays": {
+        "hud": {
+          "verified_complete_source_matches": {
+            "wide-018": 1
+          },
+          "pixels_different_from_factory": 2321,
+          "pixels_different_outside_source_rectangles": 0
+        },
+        "cluster": {
+          "verified_complete_source_matches": {
+            "wide-018": 1
+          },
+          "pixels_different_from_factory": 2321,
+          "pixels_different_outside_source_rectangles": 0
+        }
+      }
+    }
+  ],
+  "final_cleanup_pixels": {
+    "hud": 0,
+    "cluster": 0
+  },
+  "execution_pass_recorded": true,
+  "scope": "Reopens captured files, verifies source/capture identities, every declared full-image rectangle, entire non-target baseline and all outside-source differences. It does not reconstruct unrecorded times or claim completeness of template searches."
+}

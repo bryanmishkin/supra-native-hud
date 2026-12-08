@@ -1,0 +1,334 @@
+{
+  "source_result": "client/result.json",
+  "original_strict_results_preserved": true,
+  "observations": [
+    {
+      "case": "both-wide-positive-control",
+      "phase": 0,
+      "placement_observation": "both_complete_source_placement",
+      "original_strict_goal_met": true,
+      "whole_hud_pixels_different_from_factory": 2321,
+      "cluster_source_rectangles": {
+        "wide-000": [
+          [
+            937,
+            87,
+            1167,
+            123
+          ]
+        ]
+      },
+      "cluster_pixels_changed_outside_source_images": 0,
+      "cluster_outside_source_bbox": null,
+      "cluster_difference_from_postcontrol_outside_union_of_source_rectangles": 12613
+    },
+    {
+      "case": "both-wide-positive-control",
+      "phase": 1,
+      "placement_observation": "both_complete_source_placement",
+      "original_strict_goal_met": true,
+      "whole_hud_pixels_different_from_factory": 2288,
+      "cluster_source_rectangles": {
+        "wide-001": [
+          [
+            937,
+            87,
+            1167,
+            123
+          ]
+        ]
+      },
+      "cluster_pixels_changed_outside_source_images": 0,
+      "cluster_outside_source_bbox": null,
+      "cluster_difference_from_postcontrol_outside_union_of_source_rectangles": 12613
+    },
+    {
+      "case": "both-narrow-positive-control",
+      "phase": 0,
+      "placement_observation": "both_complete_source_placement",
+      "original_strict_goal_met": true,
+      "whole_hud_pixels_different_from_factory": 2075,
+      "cluster_source_rectangles": {
+        "narrow-002": [
+          [
+            977,
+            272,
+            1127,
+            308
+          ]
+        ]
+      },
+      "cluster_pixels_changed_outside_source_images": 15093,
+      "cluster_outside_source_bbox": [
+        817,
+        256,
+        1260,
+        303
+      ],
+      "cluster_difference_from_postcontrol_outside_union_of_source_rectangles": 0
+    },
+    {
+      "case": "both-narrow-positive-control",
+      "phase": 1,
+      "placement_observation": "both_complete_source_placement",
+      "original_strict_goal_met": true,
+      "whole_hud_pixels_different_from_factory": 2027,
+      "cluster_source_rectangles": {
+        "narrow-003": [
+          [
+            977,
+            272,
+            1127,
+            308
+          ]
+        ]
+      },
+      "cluster_pixels_changed_outside_source_images": 15093,
+      "cluster_outside_source_bbox": [
+        817,
+        256,
+        1260,
+        303
+      ],
+      "cluster_difference_from_postcontrol_outside_union_of_source_rectangles": 0
+    },
+    {
+      "case": "two-narrow-one-entry",
+      "phase": 0,
+      "placement_observation": "cluster_only_source_placement",
+      "original_strict_goal_met": false,
+      "whole_hud_pixels_different_from_factory": 0,
+      "cluster_source_rectangles": {
+        "narrow-004": [
+          [
+            899,
+            272,
+            1049,
+            308
+          ]
+        ],
+        "narrow-005": [
+          [
+            1055,
+            272,
+            1205,
+            308
+          ]
+        ]
+      },
+      "cluster_pixels_changed_outside_source_images": 10466,
+      "cluster_outside_source_bbox": [
+        817,
+        256,
+        1260,
+        303
+      ],
+      "cluster_difference_from_postcontrol_outside_union_of_source_rectangles": 0
+    },
+    {
+      "case": "two-narrow-one-entry",
+      "phase": 1,
+      "placement_observation": "cluster_only_source_placement",
+      "original_strict_goal_met": false,
+      "whole_hud_pixels_different_from_factory": 0,
+      "cluster_source_rectangles": {
+        "narrow-006": [
+          [
+            899,
+            272,
+            1049,
+            308
+          ]
+        ],
+        "narrow-007": [
+          [
+            1055,
+            272,
+            1205,
+            308
+          ]
+        ]
+      },
+      "cluster_pixels_changed_outside_source_images": 10466,
+      "cluster_outside_source_bbox": [
+        817,
+        256,
+        1260,
+        303
+      ],
+      "cluster_difference_from_postcontrol_outside_union_of_source_rectangles": 0
+    },
+    {
+      "case": "two-narrow-two-entries",
+      "phase": 0,
+      "placement_observation": "partial_or_other",
+      "original_strict_goal_met": null,
+      "whole_hud_pixels_different_from_factory": 3597,
+      "cluster_source_rectangles": {
+        "narrow-008": [
+          [
+            896,
+            272,
+            1046,
+            308
+          ]
+        ],
+        "narrow-009": [
+          [
+            1058,
+            272,
+            1208,
+            308
+          ]
+        ]
+      },
+      "cluster_pixels_changed_outside_source_images": 10469,
+      "cluster_outside_source_bbox": [
+        817,
+        256,
+        1260,
+        303
+      ],
+      "cluster_difference_from_postcontrol_outside_union_of_source_rectangles": 0
+    },
+    {
+      "case": "two-narrow-two-entries",
+      "phase": 1,
+      "placement_observation": "partial_or_other",
+      "original_strict_goal_met": null,
+      "whole_hud_pixels_different_from_factory": 3587,
+      "cluster_source_rectangles": {
+        "narrow-010": [
+          [
+            896,
+            272,
+            1046,
+            308
+          ]
+        ],
+        "narrow-011": [
+          [
+            1058,
+            272,
+            1208,
+            308
+          ]
+        ]
+      },
+      "cluster_pixels_changed_outside_source_images": 10469,
+      "cluster_outside_source_bbox": [
+        817,
+        256,
+        1260,
+        303
+      ],
+      "cluster_difference_from_postcontrol_outside_union_of_source_rectangles": 0
+    },
+    {
+      "case": "single231-hud-capacity-boundary",
+      "phase": 0,
+      "placement_observation": "cluster_only_source_placement",
+      "original_strict_goal_met": false,
+      "whole_hud_pixels_different_from_factory": 0,
+      "cluster_source_rectangles": {
+        "geometry231-014": [
+          [
+            937,
+            272,
+            1168,
+            308
+          ]
+        ]
+      },
+      "cluster_pixels_changed_outside_source_images": 12582,
+      "cluster_outside_source_bbox": [
+        817,
+        256,
+        1260,
+        303
+      ],
+      "cluster_difference_from_postcontrol_outside_union_of_source_rectangles": 0
+    },
+    {
+      "case": "single231-hud-capacity-boundary",
+      "phase": 1,
+      "placement_observation": "cluster_only_source_placement",
+      "original_strict_goal_met": false,
+      "whole_hud_pixels_different_from_factory": 0,
+      "cluster_source_rectangles": {
+        "geometry231-015": [
+          [
+            937,
+            272,
+            1168,
+            308
+          ]
+        ]
+      },
+      "cluster_pixels_changed_outside_source_images": 12582,
+      "cluster_outside_source_bbox": [
+        817,
+        256,
+        1260,
+        303
+      ],
+      "cluster_difference_from_postcontrol_outside_union_of_source_rectangles": 0
+    },
+    {
+      "case": "both-wide-post-control",
+      "phase": 0,
+      "placement_observation": "both_complete_source_placement",
+      "original_strict_goal_met": true,
+      "whole_hud_pixels_different_from_factory": 2279,
+      "cluster_source_rectangles": {
+        "wide-012": [
+          [
+            937,
+            272,
+            1167,
+            308
+          ]
+        ]
+      },
+      "cluster_pixels_changed_outside_source_images": 12613,
+      "cluster_outside_source_bbox": [
+        817,
+        256,
+        1260,
+        303
+      ],
+      "cluster_difference_from_postcontrol_outside_union_of_source_rectangles": 0
+    },
+    {
+      "case": "both-wide-post-control",
+      "phase": 1,
+      "placement_observation": "both_complete_source_placement",
+      "original_strict_goal_met": true,
+      "whole_hud_pixels_different_from_factory": 2324,
+      "cluster_source_rectangles": {
+        "wide-013": [
+          [
+            937,
+            272,
+            1167,
+            308
+          ]
+        ]
+      },
+      "cluster_pixels_changed_outside_source_images": 12613,
+      "cluster_outside_source_bbox": [
+        817,
+        256,
+        1260,
+        303
+      ],
+      "cluster_difference_from_postcontrol_outside_union_of_source_rectangles": 0
+    }
+  ],
+  "reference_for_cluster_background_comparison": {
+    "case": "both-wide-post-control",
+    "phase": 1,
+    "capture": "both-wide-post-control-phase-01-cluster.png"
+  },
+  "scope": "Placement-only analysis in addition to the stricter original criteria. Full correlated sources on cluster plus an entirely unchanged HUD establish source separation in the exercised cases. Native cluster framing changes remain visible and quantified; no unchanged-target-display or HUD-only claim."
+}

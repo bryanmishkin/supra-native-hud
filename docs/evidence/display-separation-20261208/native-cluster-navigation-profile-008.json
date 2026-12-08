@@ -1,0 +1,356 @@
+{
+  "passed": true,
+  "image_sha256": "4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e",
+  "cases": [
+    {
+      "coding_state": "sparse",
+      "input_signal5": "0x0",
+      "held_signal4": "0x10575",
+      "native_publications": [
+        [
+          "0x1d4",
+          0
+        ],
+        [
+          "0x1e4",
+          0
+        ],
+        [
+          "0x1da",
+          0
+        ],
+        [
+          "0x1c4",
+          0
+        ],
+        [
+          "0x1c6",
+          0
+        ],
+        [
+          "0x1c7",
+          0
+        ],
+        [
+          "0x1db",
+          0
+        ]
+      ],
+      "cluster_navigation_signal_0x1da": 0,
+      "signal4_preserved": true,
+      "signal5_preserved": true,
+      "normal_guard_suppresses_second_callback": true
+    },
+    {
+      "coding_state": "sparse",
+      "input_signal5": "0x2",
+      "held_signal4": "0x10575",
+      "native_publications": [
+        [
+          "0x1d4",
+          0
+        ],
+        [
+          "0x1e4",
+          0
+        ],
+        [
+          "0x1da",
+          1
+        ],
+        [
+          "0x1c4",
+          0
+        ],
+        [
+          "0x1c6",
+          0
+        ],
+        [
+          "0x1c7",
+          0
+        ],
+        [
+          "0x1db",
+          0
+        ]
+      ],
+      "cluster_navigation_signal_0x1da": 1,
+      "signal4_preserved": true,
+      "signal5_preserved": true,
+      "normal_guard_suppresses_second_callback": true
+    },
+    {
+      "coding_state": "sparse",
+      "input_signal5": "0xfffd",
+      "held_signal4": "0x10575",
+      "native_publications": [
+        [
+          "0x1d4",
+          0
+        ],
+        [
+          "0x1e4",
+          0
+        ],
+        [
+          "0x1da",
+          0
+        ],
+        [
+          "0x1c4",
+          0
+        ],
+        [
+          "0x1c6",
+          0
+        ],
+        [
+          "0x1c7",
+          0
+        ],
+        [
+          "0x1db",
+          0
+        ]
+      ],
+      "cluster_navigation_signal_0x1da": 0,
+      "signal4_preserved": true,
+      "signal5_preserved": true,
+      "normal_guard_suppresses_second_callback": true
+    },
+    {
+      "coding_state": "sparse",
+      "input_signal5": "0xffff",
+      "held_signal4": "0x10575",
+      "native_publications": [
+        [
+          "0x1d4",
+          0
+        ],
+        [
+          "0x1e4",
+          0
+        ],
+        [
+          "0x1da",
+          1
+        ],
+        [
+          "0x1c4",
+          0
+        ],
+        [
+          "0x1c6",
+          0
+        ],
+        [
+          "0x1c7",
+          0
+        ],
+        [
+          "0x1db",
+          0
+        ]
+      ],
+      "cluster_navigation_signal_0x1da": 1,
+      "signal4_preserved": true,
+      "signal5_preserved": true,
+      "normal_guard_suppresses_second_callback": true
+    },
+    {
+      "coding_state": "navigation_available",
+      "input_signal5": "0x0",
+      "held_signal4": "0x10575",
+      "native_publications": [
+        [
+          "0x1d4",
+          1
+        ],
+        [
+          "0x1e4",
+          1
+        ],
+        [
+          "0x1da",
+          0
+        ],
+        [
+          "0x1c4",
+          1
+        ],
+        [
+          "0x1c6",
+          1
+        ],
+        [
+          "0x1c7",
+          0
+        ],
+        [
+          "0x1db",
+          1
+        ]
+      ],
+      "cluster_navigation_signal_0x1da": 0,
+      "signal4_preserved": true,
+      "signal5_preserved": true,
+      "normal_guard_suppresses_second_callback": true
+    },
+    {
+      "coding_state": "navigation_available",
+      "input_signal5": "0x2",
+      "held_signal4": "0x10575",
+      "native_publications": [
+        [
+          "0x1d4",
+          1
+        ],
+        [
+          "0x1e4",
+          1
+        ],
+        [
+          "0x1da",
+          1
+        ],
+        [
+          "0x1c4",
+          1
+        ],
+        [
+          "0x1c6",
+          1
+        ],
+        [
+          "0x1c7",
+          0
+        ],
+        [
+          "0x1db",
+          1
+        ]
+      ],
+      "cluster_navigation_signal_0x1da": 1,
+      "signal4_preserved": true,
+      "signal5_preserved": true,
+      "normal_guard_suppresses_second_callback": true
+    },
+    {
+      "coding_state": "navigation_available",
+      "input_signal5": "0xfffd",
+      "held_signal4": "0x10575",
+      "native_publications": [
+        [
+          "0x1d4",
+          1
+        ],
+        [
+          "0x1e4",
+          1
+        ],
+        [
+          "0x1da",
+          0
+        ],
+        [
+          "0x1c4",
+          1
+        ],
+        [
+          "0x1c6",
+          1
+        ],
+        [
+          "0x1c7",
+          0
+        ],
+        [
+          "0x1db",
+          1
+        ]
+      ],
+      "cluster_navigation_signal_0x1da": 0,
+      "signal4_preserved": true,
+      "signal5_preserved": true,
+      "normal_guard_suppresses_second_callback": true
+    },
+    {
+      "coding_state": "navigation_available",
+      "input_signal5": "0xffff",
+      "held_signal4": "0x10575",
+      "native_publications": [
+        [
+          "0x1d4",
+          1
+        ],
+        [
+          "0x1e4",
+          1
+        ],
+        [
+          "0x1da",
+          1
+        ],
+        [
+          "0x1c4",
+          1
+        ],
+        [
+          "0x1c6",
+          1
+        ],
+        [
+          "0x1c7",
+          0
+        ],
+        [
+          "0x1db",
+          1
+        ]
+      ],
+      "cluster_navigation_signal_0x1da": 1,
+      "signal4_preserved": true,
+      "signal5_preserved": true,
+      "normal_guard_suppresses_second_callback": true
+    }
+  ],
+  "native_callback": "0x2ccb24",
+  "native_guard_reset": "0x2ccc2a",
+  "profile_source": {
+    "table": "0x51c05c",
+    "pointer_offset": "0x14",
+    "bit": 1
+  },
+  "native_lookup_cases": [
+    {
+      "source_id": "0x5c",
+      "local_signal": "0x4"
+    },
+    {
+      "source_id": "0x5d",
+      "local_signal": "0x5"
+    }
+  ],
+  "graphics_transport_static_trace": {
+    "wire_decoder": "0x13fca6",
+    "interface": "0x14",
+    "item": 1,
+    "length_bytes": 2,
+    "input_callback": "0x144390",
+    "source_id": "0x5d",
+    "lookup": "0x3fdc66",
+    "local_signal": 5,
+    "limit": "Lookup executed natively; complete transport not executed by this verifier."
+  },
+  "boundaries": {
+    "0x191178": "Observe one-byte publications; do not dispatch subscribers.",
+    "0x191184": "Return synthetic scalar0 for signal0xed only."
+  },
+  "executable_code_patches": 0,
+  "input_file_preserved": true,
+  "external_transport_proved": false,
+  "rendered_pixels": false,
+  "car_ready": false,
+  "scope": "Native HmiAggrNaviEnable_Process publishes signal0x1da from signal5 bit1. The held HUD profile signal4 remains unchanged. All buffers are synthetic; no normal input transport, downstream chart, rendered selection, or vehicle setting is established by this isolated callback execution."
+}
