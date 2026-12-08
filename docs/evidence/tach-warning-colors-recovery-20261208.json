@@ -1,0 +1,15 @@
+{
+  "private_owner_only": true,
+  "bytes": 4502840,
+  "sha256": "7be86ed7f5465bbe7336228afc2db11bb948ccca0feb78054dc3be62a405c047",
+  "full_download_readback": true,
+  "manifest_members_verified": 1208,
+  "method": "Validated HTTP206 ranges, ordered reconstruction, full archive SHA256 and every manifest member",
+  "engineering_commit": "dcecc3343b7ae6598130c890a52d037a28b17e34",
+  "pushed_branch": "v2-ux",
+  "remote_commit_verified": true,
+  "archive_name": "Supra-Tach-Warning-Colors-2026-12-08.zip",
+  "incremental_bundle_prerequisite": "9104cb77db5985dd5c5400205dff208b6a780483",
+  "includes_failed_native_control": true,
+  "original_native_base": "Prior retained v21 native HMI private recovery; not duplicated"
+}
