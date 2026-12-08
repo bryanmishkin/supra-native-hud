@@ -83,3 +83,9 @@ Offline functional qualification is finished. The fast candidate is available **
 4. Engine-to-visible qualification additionally requires an **independently qualified RPM/source-time reference or proven native source timing contract**. Callback timestamps and cluster numerals do not provide that automatically. If unavailable, report receipt-to-visible timing and leave acquisition age unknown.
 
 No new car experiment was executed or authorized here. That source-age prerequisite remains unresolved. Faster redraw cannot recover state that has not arrived. No guessed acquisition clock, predictive threshold or stale-value freshness extension was added.
+
+## Recovery checkpoint
+
+Engineering commit `c1645c062831d3fc837785ad0f1302f137117dca` is pushed on `v2-ux`. Private archive `Supra-RPM-Source-Age-20261208-Private.zip` contains the incremental bundle, original receipt log, ordered fixture records, failed rehearsals, native screenshots, input identities and reused experimental host/target artifacts. It is 4,716,415 bytes, SHA-256 `59b38d08dba004d9aed2dcfeee9176820be4c0d9f73b39175f6a2706c8614ccd`. Drive reports owner-only permissions and matching checksums; full downloaded readback and all 301 manifest entries passed. Verification is retained in `outputs/rpm-source-age-recovery-20261208/drive-readback.json`.
+
+Disposable emulator clones are excluded from the archive; their unchanged firmware identities and original dependency paths are retained. This checkpoint text follows the archived engineering commit. All 68 checked production candidate inputs match the previous build; `main`, V4 and the release tag remain unchanged. Untracked menu research remains untouched.
