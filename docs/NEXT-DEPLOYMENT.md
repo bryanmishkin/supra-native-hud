@@ -1,4 +1,6 @@
-# Next deployment — V2.3
+# V2.3 deployment selection and current trial
+
+**Current outcome, 8 December:** [V2.3 was installed and restarted as a one-boot trial](V2-3-CAR-TRIAL-2026-12-08.md), but permanent acceptance was not saved because the machine did not record a radio handoff. The owner ended car testing; access is disconnected. Exact V2.2 rollback is retained. The trial is not expected to start on the next head-unit boot. Do not reconnect or rearm without a new authorized session. The selection record below describes the preparation before this session.
 
 Selected by the owner on8 December2026 for the next car session later today. The approved layouts are stacked on the latest stabilization and quality implementation; no newer remote engineering commits or unpublished tracked changes were found. The unrelated untracked menu research remains preserved.
 
@@ -11,6 +13,6 @@ Included in this one upgrade:
 - Approved Wave, Converge and Orbit layouts; immediate native menu switching; six base tach colors.
 - Existing verified manual gear integration, dashboard enable, shift enable, steady/flash mode and RPM slider.
 
-The current installed application and rollback baseline remain V2.2. Keep the existing settings and exact menu rollback. Pull surviving logs **before** restart or replacement, then follow the [V2.3 install/recovery instructions](V2-3-INSTALL-KIT-README.md). Fresh identity, health, storage and display checks remain part of that authorized session. Physical readability and restart acceptance are not established by selecting this package.
+At package selection, the installed application and rollback baseline were V2.2. Keep the existing settings and exact menu rollback. Pull surviving logs **before** restart or replacement, then follow the [V2.3 install/recovery instructions](V2-3-INSTALL-KIT-README.md). Fresh identity, health, storage and display checks remain part of that authorized session. Physical readability and restart acceptance are not established by selecting this package.
 
-No car connection, deployment, arming, startup change, firmware operation or V4 change occurred. V3 research and the rejected MOST startup draft are outside this deployment. [Completed implementation/validation](V2-3-LAYOUTS-2026-12-08.md) and [verified private recovery](V2-3-BACKUP-2026-12-08.md) remain the evidence sources.
+No car connection, deployment, arming, startup change, firmware operation or V4 change occurred during that selection-only work. The later car transaction is documented above. V3 research and the rejected MOST startup draft are outside this deployment. [Completed implementation/validation](V2-3-LAYOUTS-2026-12-08.md) and [verified private recovery](V2-3-BACKUP-2026-12-08.md) remain the evidence sources.

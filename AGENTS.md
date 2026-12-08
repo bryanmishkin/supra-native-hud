@@ -1,5 +1,7 @@
 # Agent entry point
 
+**8 December car session ended:** [V2.3 is installed as an uncommitted one-boot trial](docs/V2-3-CAR-TRIAL-2026-12-08.md). Owner confirmed restart/update and visual factory return; exact binaries/menu, target logger and saved settings passed. Final machine state records navigation handoff but no radio active acknowledgement, so permanent activation was not written. The owner ended tests; SSH is disconnected. V2.3 is not expected to return after the next head-unit boot. Exact V2.2 rollback remains retained. Do not reconnect or change activation without a new authorized session; preserve V4 and private evidence.
+
 **Next deployment selected,8 December:** use [the combined V2.3 package](docs/NEXT-DEPLOYMENT.md) with the approved Wave/Converge/Orbit menus on top of all V2.2.1 stabilization and V2.2.2 quality changes. Exact package identities and installed-V2.2 rollback are pinned in [NEXT-DEPLOYMENT.json](docs/NEXT-DEPLOYMENT.json). Pull logs first at the next authorized car session; installed V2.2 is unchanged. Do not deploy the earlier standalone candidates.
 
 
