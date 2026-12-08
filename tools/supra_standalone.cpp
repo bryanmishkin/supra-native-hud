@@ -381,7 +381,12 @@ fflush(ric.log);
 #if defined(SUPRA_V22) && defined(SUPRA_FACTORY_RPM)
     if(wide&&(latestFactoryRpm().at>stamp||(nextFlashWake&&now()>=nextFlashWake)))break;
 #endif
-    usleep(5000);}
+#if defined(SUPRA_FACTORY_RPM_FAST) && defined(SUPRA_FACTORY_RPM)
+    if(wide){if(waitFactoryRpm(stamp,5))break;}else usleep(5000);
+#else
+    usleep(5000);
+#endif
+   }
   }
   if(disabled())reason="disabled";else if(stopped)reason="signal";else if(ric.monitor.yield)reason="factory_navigation_request";
  }catch(const std::exception& e){reason=e.what();}

@@ -1,0 +1,751 @@
+{
+  "scope": "Offline host production worker with modeled DSI and loopback RIC; no native receiver or physical scanout timing.",
+  "base_commit": "836c0a41bceab53ba9e55597db32dd5962dc2358",
+  "unchanged_release": "v2.0.0",
+  "car_receipt_analysis": {
+    "file": "outputs/v23-persistence-car-20261208T170452Z/verify-running/00079.stdout",
+    "sha256": "489dd2e7a21219a9e10677d9b9a822dc8e44c03182da398c45cbc3b5cbfbdcdf",
+    "complete_json_records": 844,
+    "noncomplete_json_lines": [
+      845
+    ],
+    "sample_receive_gap_ms": {
+      "n": 45,
+      "min": 5,
+      "median": 53,
+      "p95": 94,
+      "max": 102
+    },
+    "sample_receive_to_selection_ack_ms": {
+      "n": 40,
+      "min": 11,
+      "median": 17.5,
+      "p95": 30,
+      "max": 35
+    },
+    "limits": [
+      "Receipt timestamps are not ECU acquisition timestamps.",
+      "Selection acknowledgement is not physical pixel visibility.",
+      "The overlapping earlier copy is not added to these counts."
+    ]
+  },
+  "baseline_30_seconds": {
+    "mode": "responsive",
+    "poll_ms": 100,
+    "duration": 30,
+    "frames": 289,
+    "worker_cpu_seconds": 0.609655,
+    "rpm_requests": 285,
+    "sport_requests": 285,
+    "rpm_replies": 285,
+    "distinct_source_epochs": 285,
+    "max_queued": 4,
+    "rpm_reply_rtt_ms": {
+      "n": 285,
+      "min": 3,
+      "median": 4,
+      "p95": 5,
+      "max": 5
+    },
+    "receive_to_selection_request_ms": {
+      "n": 288,
+      "min": 0.9409999847412109,
+      "median": 5.036999940872192,
+      "p95": 8.220999956130981,
+      "max": 107.10400009155273
+    },
+    "source_age_at_selection_ms": {
+      "n": 288,
+      "min": 4.940999984741211,
+      "median": 8.771499991416931,
+      "p95": 11.950999975204468,
+      "max": 111.10400009155273
+    },
+    "threshold_crossing_to_selection_ms": {
+      "n": 44,
+      "min": 8.897000074386597,
+      "median": 63.963500022888184,
+      "p95": 109.53200006484985,
+      "max": 112.60899996757507
+    },
+    "complete_rpm_pixel_matches": 288,
+    "cleanup": true,
+    "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
+  },
+  "fast_segmented": {
+    "10": {
+      "segments": 3,
+      "seconds": 24,
+      "frames": 1661,
+      "requests": 1664,
+      "cpu_seconds": 1.2290329999999998,
+      "threshold_crossing_to_selection_ms": {
+        "n": 36,
+        "min": 4.878000020980835,
+        "median": 10.717999935150146,
+        "p95": 17.180000066757202,
+        "max": 19.585999965667725
+      },
+      "receive_to_selection_request_ms": {
+        "n": 1658,
+        "min": 0.8210000991821289,
+        "median": 2.005500078201294,
+        "p95": 2.753999948501587,
+        "max": 10.282000064849854
+      },
+      "source_age_at_selection_ms": {
+        "n": 1658,
+        "min": 3.875999927520752,
+        "median": 5.835999965667725,
+        "p95": 6.960000038146973,
+        "max": 14.282000064849854
+      },
+      "missed_complete_on_windows": 0
+    },
+    "5": {
+      "segments": 3,
+      "seconds": 24,
+      "frames": 1869,
+      "requests": 2539,
+      "cpu_seconds": 1.2821449999999999,
+      "threshold_crossing_to_selection_ms": {
+        "n": 36,
+        "min": 4.752000093460083,
+        "median": 10.059999942779541,
+        "p95": 14.003999948501587,
+        "max": 16.628000020980835
+      },
+      "receive_to_selection_request_ms": {
+        "n": 1866,
+        "min": 0.8429999351501465,
+        "median": 1.8610000610351562,
+        "p95": 2.6689999103546143,
+        "max": 3.2690000534057617
+      },
+      "source_age_at_selection_ms": {
+        "n": 1866,
+        "min": 3.9079999923706055,
+        "median": 5.811500072479248,
+        "p95": 6.79200005531311,
+        "max": 7.638999938964844
+      },
+      "missed_complete_on_windows": 0
+    }
+  },
+  "final_matrix": [
+    {
+      "mode": "responsive",
+      "poll_ms": 20,
+      "duration": 4,
+      "frames": 166,
+      "rpm_requests": 167,
+      "sport_requests": 41,
+      "rpm_replies": 167,
+      "distinct_source_epochs": 167,
+      "max_queued": 4,
+      "rpm_reply_rtt_ms": {
+        "n": 167,
+        "min": 3,
+        "median": 4,
+        "p95": 5,
+        "max": 7
+      },
+      "receive_to_selection_request_ms": {
+        "n": 165,
+        "min": 1.1630001068115234,
+        "median": 2.11299991607666,
+        "p95": 3.009000062942505,
+        "max": 4.960000038146973
+      },
+      "source_age_at_selection_ms": {
+        "n": 165,
+        "min": 4.571000099182129,
+        "median": 5.770999908447266,
+        "p95": 6.704999923706055,
+        "max": 7.960000038146973
+      },
+      "threshold_crossing_to_selection_ms": {
+        "n": 6,
+        "min": 6.71399998664856,
+        "median": 12.50950002670288,
+        "p95": 13.252000093460083,
+        "max": 13.92199993133545
+      },
+      "complete_rpm_pixel_matches": 165,
+      "cleanup": true,
+      "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
+    },
+    {
+      "mode": "responsive",
+      "poll_ms": 10,
+      "duration": 4,
+      "frames": 285,
+      "rpm_requests": 286,
+      "sport_requests": 41,
+      "rpm_replies": 286,
+      "distinct_source_epochs": 286,
+      "max_queued": 4,
+      "rpm_reply_rtt_ms": {
+        "n": 286,
+        "min": 3,
+        "median": 4.0,
+        "p95": 5,
+        "max": 8
+      },
+      "receive_to_selection_request_ms": {
+        "n": 284,
+        "min": 0.9519999027252197,
+        "median": 2.041499972343445,
+        "p95": 2.884999990463257,
+        "max": 6.786999940872192
+      },
+      "source_age_at_selection_ms": {
+        "n": 284,
+        "min": 4.0959999561309814,
+        "median": 5.613499999046326,
+        "p95": 6.450999975204468,
+        "max": 9.786999940872192
+      },
+      "threshold_crossing_to_selection_ms": {
+        "n": 6,
+        "min": 6.187999963760376,
+        "median": 10.27999997138977,
+        "p95": 13.117000102996826,
+        "max": 17.486000061035156
+      },
+      "complete_rpm_pixel_matches": 284,
+      "cleanup": true,
+      "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
+    },
+    {
+      "mode": "responsive",
+      "poll_ms": 5,
+      "duration": 4,
+      "frames": 316,
+      "rpm_requests": 440,
+      "sport_requests": 41,
+      "rpm_replies": 439,
+      "distinct_source_epochs": 439,
+      "max_queued": 4,
+      "rpm_reply_rtt_ms": {
+        "n": 439,
+        "min": 3,
+        "median": 4,
+        "p95": 5,
+        "max": 10
+      },
+      "receive_to_selection_request_ms": {
+        "n": 315,
+        "min": 0.7850000858306885,
+        "median": 1.9600000381469727,
+        "p95": 2.9040000438690186,
+        "max": 3.6989998817443848
+      },
+      "source_age_at_selection_ms": {
+        "n": 315,
+        "min": 4.0959999561309814,
+        "median": 5.611999988555908,
+        "p95": 6.483000040054321,
+        "max": 7.16100001335144
+      },
+      "threshold_crossing_to_selection_ms": {
+        "n": 6,
+        "min": 5.750999927520752,
+        "median": 9.826499938964844,
+        "p95": 14.154000043869019,
+        "max": 15.075999975204468
+      },
+      "complete_rpm_pixel_matches": 315,
+      "cleanup": true,
+      "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
+    },
+    {
+      "mode": "cached-100ms",
+      "poll_ms": 20,
+      "duration": 4,
+      "frames": 45,
+      "rpm_requests": 167,
+      "sport_requests": 41,
+      "rpm_replies": 166,
+      "distinct_source_epochs": 40,
+      "max_queued": 4,
+      "rpm_reply_rtt_ms": {
+        "n": 166,
+        "min": 3,
+        "median": 4.0,
+        "p95": 5,
+        "max": 10
+      },
+      "receive_to_selection_request_ms": {
+        "n": 44,
+        "min": 0.8329999446868896,
+        "median": 2.1384999752044678,
+        "p95": 2.742000102996826,
+        "max": 3.3010001182556152
+      },
+      "source_age_at_selection_ms": {
+        "n": 44,
+        "min": 5.0940001010894775,
+        "median": 17.178500056266785,
+        "p95": 35.132999897003174,
+        "max": 60.16799998283386
+      },
+      "threshold_crossing_to_selection_ms": {
+        "n": 6,
+        "min": 28.48300004005432,
+        "median": 83.1930000782013,
+        "p95": 100.64400005340576,
+        "max": 116.44400000572205
+      },
+      "complete_rpm_pixel_matches": 44,
+      "cleanup": true,
+      "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
+    },
+    {
+      "mode": "cached-100ms",
+      "poll_ms": 10,
+      "duration": 4,
+      "frames": 47,
+      "rpm_requests": 284,
+      "sport_requests": 41,
+      "rpm_replies": 283,
+      "distinct_source_epochs": 40,
+      "max_queued": 4,
+      "rpm_reply_rtt_ms": {
+        "n": 283,
+        "min": 3,
+        "median": 4,
+        "p95": 5,
+        "max": 10
+      },
+      "receive_to_selection_request_ms": {
+        "n": 46,
+        "min": 0.8889999389648438,
+        "median": 2.155500054359436,
+        "p95": 2.9730000495910645,
+        "max": 3.369999885559082
+      },
+      "source_age_at_selection_ms": {
+        "n": 46,
+        "min": 6.388000011444092,
+        "median": 13.378000020980835,
+        "p95": 51.132999897003174,
+        "max": 68.02900004386902
+      },
+      "threshold_crossing_to_selection_ms": {
+        "n": 6,
+        "min": 25.405999898910522,
+        "median": 78.07050001621246,
+        "p95": 105.19600009918213,
+        "max": 109.72900009155273
+      },
+      "complete_rpm_pixel_matches": 46,
+      "cleanup": true,
+      "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
+    },
+    {
+      "mode": "cached-100ms",
+      "poll_ms": 5,
+      "duration": 4,
+      "frames": 47,
+      "rpm_requests": 437,
+      "sport_requests": 41,
+      "rpm_replies": 436,
+      "distinct_source_epochs": 40,
+      "max_queued": 4,
+      "rpm_reply_rtt_ms": {
+        "n": 436,
+        "min": 3,
+        "median": 4.0,
+        "p95": 5,
+        "max": 10
+      },
+      "receive_to_selection_request_ms": {
+        "n": 46,
+        "min": 1.0940001010894775,
+        "median": 2.012500047683716,
+        "p95": 2.7100000381469727,
+        "max": 3.365000009536743
+      },
+      "source_age_at_selection_ms": {
+        "n": 46,
+        "min": 4.897000074386597,
+        "median": 13.175999999046326,
+        "p95": 31.486999988555908,
+        "max": 56.01200008392334
+      },
+      "threshold_crossing_to_selection_ms": {
+        "n": 6,
+        "min": 28.96499991416931,
+        "median": 77.02900004386902,
+        "p95": 101.98699998855591,
+        "max": 107.66300010681152
+      },
+      "complete_rpm_pixel_matches": 46,
+      "cleanup": true,
+      "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
+    },
+    {
+      "mode": "slow-service",
+      "poll_ms": 20,
+      "duration": 4,
+      "frames": 48,
+      "rpm_requests": 49,
+      "sport_requests": 41,
+      "rpm_replies": 48,
+      "distinct_source_epochs": 48,
+      "max_queued": 4,
+      "rpm_reply_rtt_ms": {
+        "n": 48,
+        "min": 37,
+        "median": 57.0,
+        "p95": 132,
+        "max": 147
+      },
+      "receive_to_selection_request_ms": {
+        "n": 47,
+        "min": 1.2430000305175781,
+        "median": 2.1500000953674316,
+        "p95": 2.7119998931884766,
+        "max": 3.5429999828338623
+      },
+      "source_age_at_selection_ms": {
+        "n": 47,
+        "min": 36.63700008392334,
+        "median": 40.829999923706055,
+        "p95": 42.25,
+        "max": 43.157999992370605
+      },
+      "threshold_crossing_to_selection_ms": {
+        "n": 6,
+        "min": 49.901999950408936,
+        "median": 97.70649993419647,
+        "p95": 125.35899996757507,
+        "max": 148.92300009727478
+      },
+      "complete_rpm_pixel_matches": 47,
+      "cleanup": true,
+      "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
+    },
+    {
+      "mode": "slow-service",
+      "poll_ms": 10,
+      "duration": 4,
+      "frames": 55,
+      "rpm_requests": 54,
+      "sport_requests": 41,
+      "rpm_replies": 53,
+      "distinct_source_epochs": 53,
+      "max_queued": 4,
+      "rpm_reply_rtt_ms": {
+        "n": 53,
+        "min": 36,
+        "median": 66,
+        "p95": 138,
+        "max": 147
+      },
+      "receive_to_selection_request_ms": {
+        "n": 54,
+        "min": 1.130000114440918,
+        "median": 2.0565000772476196,
+        "p95": 3.4739999771118164,
+        "max": 105.82500004768372
+      },
+      "source_age_at_selection_ms": {
+        "n": 54,
+        "min": 36.825000047683716,
+        "median": 40.97699999809265,
+        "p95": 42.61400008201599,
+        "max": 144.82500004768372
+      },
+      "threshold_crossing_to_selection_ms": {
+        "n": 6,
+        "min": 49.825000047683716,
+        "median": 89.05049991607666,
+        "p95": 156.67199993133545,
+        "max": 167.25999999046326
+      },
+      "complete_rpm_pixel_matches": 54,
+      "cleanup": true,
+      "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
+    },
+    {
+      "mode": "slow-service",
+      "poll_ms": 5,
+      "duration": 4,
+      "frames": 55,
+      "rpm_requests": 55,
+      "sport_requests": 41,
+      "rpm_replies": 54,
+      "distinct_source_epochs": 54,
+      "max_queued": 4,
+      "rpm_reply_rtt_ms": {
+        "n": 54,
+        "min": 38,
+        "median": 70.5,
+        "p95": 142,
+        "max": 150
+      },
+      "receive_to_selection_request_ms": {
+        "n": 54,
+        "min": 1.0940001010894775,
+        "median": 1.8870000839233398,
+        "p95": 3.065999984741211,
+        "max": 106.39100003242493
+      },
+      "source_age_at_selection_ms": {
+        "n": 54,
+        "min": 36.75399994850159,
+        "median": 40.99600005149841,
+        "p95": 42.53600001335144,
+        "max": 146.39100003242493
+      },
+      "threshold_crossing_to_selection_ms": {
+        "n": 6,
+        "min": 43.11800003051758,
+        "median": 88.40049993991852,
+        "p95": 154.0659999847412,
+        "max": 167.35400009155273
+      },
+      "complete_rpm_pixel_matches": 54,
+      "cleanup": true,
+      "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
+    }
+  ],
+  "stale_controls": [
+    {
+      "mode": "source-loss",
+      "poll_ms": 20,
+      "duration": 3,
+      "frames": 38,
+      "rpm_requests": 39,
+      "sport_requests": 12,
+      "rpm_replies": 38,
+      "distinct_source_epochs": 38,
+      "max_queued": 4,
+      "rpm_reply_rtt_ms": {
+        "n": 38,
+        "min": 3,
+        "median": 4.0,
+        "p95": 5,
+        "max": 5
+      },
+      "receive_to_selection_request_ms": {
+        "n": 37,
+        "min": 0.9479999542236328,
+        "median": 1.816999912261963,
+        "p95": 2.759000062942505,
+        "max": 2.9769999980926514
+      },
+      "source_age_at_selection_ms": {
+        "n": 37,
+        "min": 4.039000034332275,
+        "median": 5.230000019073486,
+        "p95": 6.099999904632568,
+        "max": 6.759000062942505
+      },
+      "threshold_crossing_to_selection_ms": {
+        "n": 1,
+        "min": 4.690000057220459,
+        "median": 4.690000057220459,
+        "p95": 4.690000057220459,
+        "max": 4.690000057220459
+      },
+      "complete_rpm_pixel_matches": 37,
+      "cleanup": true,
+      "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
+    },
+    {
+      "mode": "source-loss",
+      "poll_ms": 10,
+      "duration": 3,
+      "frames": 63,
+      "rpm_requests": 64,
+      "sport_requests": 13,
+      "rpm_replies": 63,
+      "distinct_source_epochs": 63,
+      "max_queued": 4,
+      "rpm_reply_rtt_ms": {
+        "n": 63,
+        "min": 3,
+        "median": 4,
+        "p95": 4,
+        "max": 28
+      },
+      "receive_to_selection_request_ms": {
+        "n": 62,
+        "min": 0.7249999046325684,
+        "median": 1.5475000143051147,
+        "p95": 2.503000020980835,
+        "max": 6.009999990463257
+      },
+      "source_age_at_selection_ms": {
+        "n": 62,
+        "min": 4.0309998989105225,
+        "median": 5.271999955177307,
+        "p95": 5.989000082015991,
+        "max": 33.00999999046326
+      },
+      "threshold_crossing_to_selection_ms": {
+        "n": 1,
+        "min": 7.134999990463257,
+        "median": 7.134999990463257,
+        "p95": 7.134999990463257,
+        "max": 7.134999990463257
+      },
+      "complete_rpm_pixel_matches": 62,
+      "cleanup": true,
+      "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
+    },
+    {
+      "mode": "source-loss",
+      "poll_ms": 5,
+      "duration": 3,
+      "frames": 69,
+      "rpm_requests": 99,
+      "sport_requests": 12,
+      "rpm_replies": 98,
+      "distinct_source_epochs": 98,
+      "max_queued": 4,
+      "rpm_reply_rtt_ms": {
+        "n": 98,
+        "min": 3,
+        "median": 4.0,
+        "p95": 5,
+        "max": 10
+      },
+      "receive_to_selection_request_ms": {
+        "n": 68,
+        "min": 0.7609999179840088,
+        "median": 1.872499942779541,
+        "p95": 2.7009999752044678,
+        "max": 4.7179999351501465
+      },
+      "source_age_at_selection_ms": {
+        "n": 68,
+        "min": 4.648000001907349,
+        "median": 5.557500004768372,
+        "p95": 6.395999908447266,
+        "max": 8.717999935150146
+      },
+      "threshold_crossing_to_selection_ms": {
+        "n": 1,
+        "min": 6.232000112533569,
+        "median": 6.232000112533569,
+        "p95": 6.232000112533569,
+        "max": 6.232000112533569
+      },
+      "complete_rpm_pixel_matches": 68,
+      "cleanup": true,
+      "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
+    }
+  ],
+  "handoff_controls": [
+    {
+      "mode": "factory-yield",
+      "cleanup_ms": 3.551916917786002,
+      "result": {
+        "reason": "factory_navigation_request",
+        "frames": 4,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      }
+    },
+    {
+      "mode": "signal-stop",
+      "cleanup_ms": 7.816540775820613,
+      "result": {
+        "reason": "signal",
+        "frames": 5,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      }
+    }
+  ],
+  "build": {
+    "compiler": "QNX 6.5 qcc -V4.4.2,gcc_ntoarmv7le_gpp -O2 -std=gnu++98",
+    "image": "sha256:52937f3b16f779f85eb89365663979906cb0c8cbe2958c391c35455feb2ab5fb",
+    "candidates": {
+      "supra-rpm-timing-10-qnx": {
+        "elf": {
+          "sha256": "7d808539db22a3dd763ad7cf88b0f2ccc37f81772ccb4ae42ace5a942e6c9eaf",
+          "bits": 32,
+          "machine": "EM_ARM",
+          "little_endian": true,
+          "type": "ET_EXEC",
+          "needed": [
+            "libsocket.so.3",
+            "libstdc++.so.6",
+            "libm.so.2",
+            "libc.so.3"
+          ],
+          "interpreter": "/usr/lib/ldqnx.so.2",
+          "elf_flags": "0x5000002",
+          "osabi": "ELFOSABI_SYSV",
+          "abi_version": 0
+        },
+        "static_checks_passed": true,
+        "unresolved_strong_count": 0
+      },
+      "supra-rpm-timing-20-qnx": {
+        "elf": {
+          "sha256": "d9e5e049351c72d6e18b48e17492c07f20f5cb46881d0611baec382a9414ce29",
+          "bits": 32,
+          "machine": "EM_ARM",
+          "little_endian": true,
+          "type": "ET_EXEC",
+          "needed": [
+            "libsocket.so.3",
+            "libstdc++.so.6",
+            "libm.so.2",
+            "libc.so.3"
+          ],
+          "interpreter": "/usr/lib/ldqnx.so.2",
+          "elf_flags": "0x5000002",
+          "osabi": "ELFOSABI_SYSV",
+          "abi_version": 0
+        },
+        "static_checks_passed": true,
+        "unresolved_strong_count": 0
+      },
+      "supra-rpm-timing-5-qnx": {
+        "elf": {
+          "sha256": "26a3bb3262dbd7afea76ccb89f6e2c884a632e529906cd229c652c973bd703c6",
+          "bits": 32,
+          "machine": "EM_ARM",
+          "little_endian": true,
+          "type": "ET_EXEC",
+          "needed": [
+            "libsocket.so.3",
+            "libstdc++.so.6",
+            "libm.so.2",
+            "libc.so.3"
+          ],
+          "interpreter": "/usr/lib/ldqnx.so.2",
+          "elf_flags": "0x5000002",
+          "osabi": "ELFOSABI_SYSV",
+          "abi_version": 0
+        },
+        "static_checks_passed": true,
+        "unresolved_strong_count": 0
+      }
+    }
+  },
+  "failed_attempts": [
+    "Naive fixed polling accumulates requests with modeled slow service.",
+    "100ms pending timeout also accumulates requests; replaced by awaiting source progress.",
+    "30s and 20s fast measurement lost beginning of bounded journal; correlation refused; resolved with separate 8s segments."
+  ],
+  "limits": [
+    "Incoming RPM includes no source acquisition timestamp.",
+    "A Status is not correlated to a specific GET and may be unsolicited.",
+    "Static QNX imports are not target execution.",
+    "No installed software, firmware or physical vehicle state changed."
+  ]
+}

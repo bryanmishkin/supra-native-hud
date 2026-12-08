@@ -67,5 +67,5 @@ int main(){
  deliver(fresh,0x228,&gear,1,0x5001);assert(fresh.gear.valid);
  deliver(fresh,0x228,&gear,1,0x5000,15);assert(!fresh.gear.valid);
  deliver(fresh,0x228,&gear,1);supra::Feed::detached(0,&fresh);assert(!fresh.gear.valid);
-
+ return 0;
 }

@@ -17,6 +17,10 @@ inline bool decodeFactoryRpm(const nbt::most::View& m,unsigned self,uint64_t at,
 }
 bool startFactoryRpm();
 Sample latestFactoryRpm();
+#ifdef SUPRA_FACTORY_RPM_FAST
+// Bounded wait on source notification; caller keeps factory/STOP supervision.
+bool waitFactoryRpm(uint64_t previous,unsigned timeoutMs);
+#endif
 // Explicit candidate opt-in; default RPM acquisition is unchanged.
 bool startFactorySport();
 FactorySportReadings latestFactorySport();

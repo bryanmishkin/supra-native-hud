@@ -28,6 +28,10 @@ The [permanent-installation record](https://github.com/bryanmishkin/supra-native
 
 These are distinct scopes. No five-minute vehicle endurance test was performed for the final correction. Extended road reliability and elimination of every boost dropout remain unproven. If another incident occurs, preserve surviving logs before restart; bounded retention does not guarantee complete records for every trip.
 
+## Offline RPM timing candidate
+
+The [8 December timing experiment](docs/HUD-RPM-TIMING-2026-12-08.md) adds opt-in response-paced RPM polling and callback-driven worker wakes. Responsive modeled-source/loopback threshold timing improved from median 63.96 ms to 10.06 ms; this is not engine-to-windshield latency. Cached-source controls demonstrate why faster requests alone do not establish an accurate shift cue. QNX candidate workers compile and pass static ABI/import checks, but have not executed on the target or been installed. Default cadence, installed/public 2.0, menus and startup remain unchanged. Source acquisition age and physical visibility remain the qualification gap.
+
 ## Research boundaries
 
 V3 activation work is paused at the owner's request. Externally supplied 408×132 dashboards work continuously in an **explicitly modified emulator application**, with bounded cleanup/warning-return evidence. No stock external full-area Supra route, supported physical activation procedure or car-deployable V3 package has been demonstrated.

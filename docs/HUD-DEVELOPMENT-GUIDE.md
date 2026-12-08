@@ -41,7 +41,7 @@ These bounded negatives do not prove mathematical impossibility. Firmware modifi
 
 ## Telemetry and display contract
 
-Reuse the [architecture](APP-ARCHITECTURE.md), existing factory feeds and single asynchronous diagnostic owner. EngineSpeed2/sport polls target 100 ms; units/scales target 1000 ms. A notification can wake drawing earlier. Separate acquisition, source age, serialization, receiver rendering and physical scanout when reporting latency.
+Reuse the [architecture](APP-ARCHITECTURE.md), existing factory feeds and single asynchronous diagnostic owner. Released EngineSpeed2/sport polls target 100 ms; units/scales target 1000 ms. A notification can wake drawing earlier. The [experimental faster RPM path](HUD-RPM-TIMING-2026-12-08.md) adds response pacing and callback wakes behind explicit compile flags; it is not installed or part of public 2.0. EngineSpeed2 timestamps are local receipt times, not ECU acquisition times. Separate acquisition, source age, serialization, receiver rendering and physical scanout when reporting latency, particularly shift-light accuracy.
 
 The verified DME 5940 payload mapping is `0c → N`, `c0 → R`, `81/82/84/88/90/a0 → 1/2/3/4/5/6`. This mapping belongs to the pinned reference identity. Transitional/invalid/stale replies must remain unavailable; do not reinterpret the old automatic-style Vehicle228 signal as a forward gear. The cluster's stationary gear display was confirmed by original readings and the owner.
 
