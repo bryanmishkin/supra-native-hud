@@ -1,11 +1,35 @@
 # Agent entry point
 
-This repository contains a working vehicle-specific persistent HUD tachometer and substantial earlier research. Start with [APP-STATUS.md](APP-STATUS.md), [docs/AGENT-HANDOFF.md](docs/AGENT-HANDOFF.md), [docs/APP-ARCHITECTURE.md](docs/APP-ARCHITECTURE.md), and [PERSISTENT-INSTALL.md](PERSISTENT-INSTALL.md).
+Read [current status](APP-STATUS.md), the [HUD development guide](docs/HUD-DEVELOPMENT-GUIDE.md), and the relevant dated evidence before changing anything. This file contains current rules; the old chronological entry-point history is linked in [documentation history](docs/DOCUMENTATION-HISTORY.md).
 
-- Current installed baseline: `v1-baseline-2026-11-18`; read docs/V1-BASELINE.md and docs/V1-BASELINE.json first. Final worker uses factory EngineSpeed2 and only tach slots 8/9; supervisor retains bounded retries and permanent logging.
-- Exact final build passed restart and one owner-confirmed no-visible-loss drive. Six clean factory handoffs occurred; no new permanent fault records. Repeated final-build cold starts/endurance remain unverified.
-- Read COMPATIBILITY.md before proposing another vehicle installation. Hard-coded network, model, resource and ABI values are not universal configuration defaults. Do not bypass failed identity, hash, ACK or admission checks.
-- For an accepted persistent install, leave it running when requested. Do not automatically roll back at the end of a successful session.
-- Keep factory captures, private profiles, generated kits/binaries, SDK/license material and credentials out of Git. Preserve exact original startup files and installer state privately for rollback.
-- Update current docs when behavior or acceptance changes. Mark historical evidence as historical rather than rewriting old failures into successes. Record machine evidence and human display observations separately.
-- Documentation-only changes need link/command/source consistency checks; do not connect to the vehicle or rerun live tests for prose edits.
+## Current identity and branches
+
+- Public **2.0.0 is internal V2.3**, released at tag `v2.0.0` (`deb80ea14cb2e783361517609a96affc64ac91e1`). Preserve exact binaries, internal paths/plugin names and immutable release assets.
+- The reference car is permanently enabled and restart-verified. Its session is closed. No reinstall, persistence repair or five-minute test is pending.
+- `v2-ux` holds active HUD engineering. Default `main` has current landing documentation but is not the 2.0 source baseline; use the release tag for reproducible builds. V4 has its own `v4-live-navigation` branch and owner.
+- Inspect current HEAD, status and worktrees before editing. Preserve newer work, `tools/v22_settings_ux/`, menu-placement research, V4, private rollback and original inputs. Never merge unrelated research to update the landing page.
+
+## Scope and authority
+
+Work offline unless the current user request authorizes vehicle access. No inferred permission to connect, deploy, change startup/coding/firmware, restart services, force reconnects or clear fault state. Prior session permission does not create an ongoing unattended vehicle session. User instructions determine scope and override historical task suggestions.
+
+Keep factory firmware, profiles, configuration originals, libraries, SDK/license material, raw captures, vehicle identifiers and credentials outside public Git and release assets. Commit sanitized code/reports and exact evidence identities. Retain failed attempts. Use the existing private recovery workflow with manifest verification and downloaded readback; do not publish private links as publicly downloadable evidence.
+
+## Preserve the installed system
+
+Use exact baseline/candidate/menu/runtime checks and the established transaction controllers. [Normal upgrades](docs/UPGRADE-2.0.md) preserve permanent `enabled` throughout the swap and use an owned `disabled` marker for incomplete work. Normal completion is `activate`, not a one-boot `arm` followed by a forgotten commit. Trials require explicit selection.
+
+Do not bypass unknown hashes, pending faults or uncertain cleanup. Restore the exact menu before the HUD pair on combined rollback. Do not delete unrelated files, kill supervised factory processes, reset Docker, prune SDK storage or disrupt V4 jobs as an implicit repair. Copy surviving logs before a restart or new diagnostic work when collection is authorized.
+
+## Engineering and evidence
+
+- Reuse the existing factory lease/transport, asynchronous diagnostic owner, preferences and recovery. Do not create a competing production diagnostic connection for gear.
+- Run paired receiver experiments serially. Use disposable emulator application copies for modifications and preserve input hashes. Record every changed region; label stock and modified execution separately.
+- Inspect actual current tool source and `--help` before documenting commands. Build only relevant artifacts in the retained licensed SDK; never treat compilation/import checks as target execution.
+- Prefer focused tests for changed behavior: complete-frame comparisons, stale input, factory handoff, ownership/cleanup, failure recovery and restart persistence as applicable. Do not repeat old experiments without new evidence.
+- An ACK is not a rendered frame; decoded pixels are not consumer binding; an internal function pointer is not a registered external interface. Distinguish native execution from modeled callbacks and emulator results from car observations.
+- Keep claims bounded. V3's working externally fed 408×132 adapter changes the emulated receiver application. It is not a stock API, supported RAM loader or deployable package. Reviewed failed routes do not prove universal impossibility.
+
+## Completion
+
+Update the current status when facts change, add a dated report for new evidence, and use the [development guide](docs/HUD-DEVELOPMENT-GUIDE.md) and V3 path register to avoid redundant investigation. Keep user documentation and public/internal version mapping aligned. Commit only intended files, verify the remote commit and preserve private recovery. Do not mark an installation permanent or a display restored without its corresponding evidence.

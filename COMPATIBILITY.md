@@ -1,6 +1,6 @@
 # Compatibility and installing on another vehicle
 
-**Reference target:** 2026 Toyota GR Supra 3.0 Premium six-speed manual, NBTevo_T24081I, QNX 6.5 ARM. [Current V1](docs/V1-BASELINE.md) passed restart and one owner-confirmed no-visible-loss drive. Earlier cable-free cold-start results are historical; repeated cold-wake/endurance on the exact final build remain unverified.
+**Reference target:** 2026 Toyota GR Supra 3.0 Premium six-speed manual, NBTevo_T24081I, QNX 6.5 ARM. [Public 2.0 / internal V2.3](docs/RELEASE-2.0.md) is installed with permanent startup and one normal restart verified. Extended road endurance remains unverified; older V1 drive results are historical and do not transfer to this build.
 
 The repository is sufficient to understand and build the source with an appropriate SDK. It is **not a self-contained generic installation kit**: factory captures, runtime libraries and the measured drawing profile are private inputs. The current installer pins exact images; it does not discover or adapt another firmware.
 
@@ -13,7 +13,7 @@ The repository is sufficient to understand and build the source with an appropri
 | RPM input | Factory EngineSpeed2, DSI/MOST Vehicle 05/00 function 0x0cd0, provider 0x5000, big-endian quarter RPM | `src/factory_rpm.*` |
 | Cluster and internal interface | `160.48.199.96:30502`, `vlan73` | Resident, worker, hook and stream classifier |
 | Guidance/list contracts | services `0xb006`/`0xb00e`, instances `200`/`100`, reviewed visibility models | Lease, wire encoder and profile |
-| Resource pool and geometry | IDs `0x01000000`–`0x01000009`; app uses last two; 150 × 36 | Worker and wire encoder |
+| Resource pool and geometry | IDs `0x01000000`–`0x01000009`; app uses last two; 230 × 36 in public 2.0 (historical V1: 150 × 36) | Worker and wire encoder |
 | Color/symbol behavior | Verified channel swap and empty-high/direction-zero graph | Native encoder and private profile |
 | Factory startup | Exact nav/HMI configuration paths and XML process contracts | `prepare_persistent.TARGETS` and transactions |
 | Factory ABI | Nav `TWeakPtr`, HMI `std::weak_ptr`; required SomeIP accessors | Hook and live HMI export preflight |
@@ -37,3 +37,7 @@ If a contract differs, port and review the relevant code offline before live ins
 The tested kit is private and includes proprietary factory bytes. Do not publish it as a universal release. QNX ARM SDK access is supplied separately; the build does not provide licensing or activation. Original project source currently has no public license grant; the scoped `vendor/nbt` extract has its own noncommercial terms. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Documentation for reuse does not settle redistribution rights.
 
 The earlier DSI adapter investigation is preserved in [historical compatibility notes](docs/history/COMPATIBILITY-RESEARCH.md). Its absent registry service does not block the now-working Ethernet guidance renderer.
+
+## Upstream support is feature-specific
+
+NBT-AAD explicitly supports J29 and lists the same `NBTevo_T24081I` navigation label; CarPlay Advanced implements J29 Ethernet guidance. Later physical G30 reports supersede its broad “not car-verified” wording for those reported configurations. These facts do not establish identical binaries, MOST drawing-service availability, full408×132 custom rendering or a receiver executable loader. Public J29 packaging has unresolved build provenance; wired CarPlay on the same platform is unverified on this exact Supra, not disproved. See the [pinned feature-level assessment](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V3-MOST-NATIVE-2026-12-03.md#compatibility-by-feature).

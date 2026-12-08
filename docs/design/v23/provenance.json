@@ -1,0 +1,47 @@
+{
+  "source": "Actual stock paired008 screenshots, simulated telemetry. Crops enlarged nearest-neighbor; sequence is three captured states, not real-time playback.",
+  "frames": [
+    {
+      "name": "v23-wave-default",
+      "source": "outputs/v23-native-menu-20261208/combined/v23-wave-default-hud.png",
+      "sha256": "8cc18b965af96f2aca0a029f5ef98f67d70fd48c911d0db334269d82ad441ad7",
+      "crop": [
+        207,
+        55,
+        437,
+        91
+      ],
+      "scale": 3
+    },
+    {
+      "name": "v23-converge",
+      "source": "outputs/v23-native-menu-20261208/combined/v23-converge-hud.png",
+      "sha256": "b7ef8bef72d61d55e0a67157c0eacb52bbea1883a712e94e8a0e18cbd809c094",
+      "crop": [
+        207,
+        55,
+        437,
+        91
+      ],
+      "scale": 3
+    },
+    {
+      "name": "v23-orbit",
+      "source": "outputs/v23-native-menu-20261208/combined/v23-orbit-hud.png",
+      "sha256": "c37920026f370e5382f2875324b43a36d08c9379eb381f8195a9be97197a5ec4",
+      "crop": [
+        207,
+        55,
+        437,
+        91
+      ],
+      "scale": 3
+    }
+  ],
+  "rpm_slider": {
+    "file": "native-rpm-slider.png",
+    "source": "outputs/v22-native-slider-20261207/cache/runs/slider-native-f/04-saved-two-turns.png",
+    "sha256": "8103b40a3c2b07e2e279c95234d68603651f276d3e8232ae94c3d97d6a8ae36e",
+    "scope": "Unaltered native HMI capture, successful V2.2 slider implementation retained in public 2.0; not a new vehicle photograph."
+  }
+}
