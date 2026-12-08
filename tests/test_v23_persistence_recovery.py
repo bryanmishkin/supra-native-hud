@@ -8,6 +8,8 @@ from unittest.mock import patch
 from types import SimpleNamespace
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from v23_persistence_recovery import Recovery, HELPER, HELPER_SHA, ROOT, STATE, TOKENS
+from v2_upgrade import Upgrade
+import json
 
 
 class Backend:
@@ -100,6 +102,42 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError): self.r.enable(True)
         self.assertEqual(self.b.files[ROOT + '/enabled'], b'SUPRA-')
         self.assertEqual(self.b.calls.count(HELPER + ' commit'), 1)
+
+    def test_running_verification_requires_current_health_and_progress(self):
+        self.b.files[ROOT + '/enabled'] = TOKENS['enabled']
+        self.b.read = self.b.regular
+        health = dict(worker_running=True, quarantined=False, available=True,
+                      worker_starts=1, uptime_ms=2000)
+        def sample(stamp):
+            self.b.files[STATE + '/acceptance.json'] = json.dumps(health).encode()
+            self.b.files[STATE + '/active.jsonl'] = (json.dumps({'sample_ms': stamp})+'\n').encode()
+            self.b.files[STATE + '/heartbeat'] = str(stamp).encode()
+        # Invoke real production health/progress methods on the modeled files.
+        u = Upgrade.__new__(Upgrade); u.b = self.b; u.m = {'candidate_version': '2.3'}
+        u.verify = self.r.u.verify; u.staged = self.r.u.staged; self.r.u = u
+        sample(1000)
+        self.b.wait = lambda: sample(2100)
+        result = self.r.verify_running()
+        self.assertTrue(result['runtime_verified'])
+        self.assertFalse(result['target_writes'])
+        self.assertFalse(result['restart_verified'])
+        self.assertFalse(result['road_endurance_verified'])
+        self.assertFalse(result['machine_radio_pass_claimed'])
+        for field, value in (('worker_running', False), ('quarantined', True), ('available', False)):
+            original = health[field]; health[field] = value; sample(1000)
+            with self.subTest(field=field), self.assertRaises(ValueError): self.r.verify_running()
+            health[field] = original
+        sample(1000); self.b.wait = lambda: None
+        with self.assertRaises(ValueError): self.r.verify_running()  # no progression
+        self.b.wait = lambda: sample(2100)
+        self.b.files[STATE + '/heartbeat'] = b'3000'
+        with self.assertRaises(ValueError): self.r.verify_running()  # stale RPM
+        sample(1000)
+        def changed_worker():
+            health['worker_starts'] += 1; sample(2100)
+        self.b.wait = changed_worker
+        with self.assertRaises(ValueError): self.r.verify_running()
+        self.assertNotIn(HELPER + ' commit', self.b.calls)
 
     def test_existing_native_commit_helper_with_only_root_relocated(self):
         # Host execution of actual helper source; not QNX execution or a new

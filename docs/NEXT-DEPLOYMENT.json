@@ -76,5 +76,13 @@
   "car_session_ended": true,
   "next_boot_autostart_expected": false,
   "offline_persistence_recovery": "docs/V2-3-PERSISTENCE-RECOVERY-2026-12-08.md",
-  "persistence_recovery_applied": false
+  "persistence_recovery_applied": false,
+  "offline_completion_report": "docs/V2-3-OFFLINE-COMPLETION-2026-12-08.md",
+  "recovery_session_order": [
+    "inspect exact dormant V2.3/menu/rollback and missing-enable state",
+    "save/read back native permanent enable based on recorded owner acceptance",
+    "owner ordinary iDrive restart",
+    "read-only verify-running and separate owner visible-update confirmation"
+  ],
+  "repeat_extended_trial_required": false
 }

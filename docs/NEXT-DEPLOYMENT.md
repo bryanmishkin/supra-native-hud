@@ -1,5 +1,7 @@
 # V2.3 deployment selection and current trial
 
+**Current offline correction:** [fresh-boot/fault-recovery testing and a portable persistence-only kit are complete](V2-3-OFFLINE-COMPLETION-2026-12-08.md). The owner is away from the car. V2.3's exact programs and menus need no replacement; next authorized work is to inspect the missing-enable state, save/read back permanent enable, then verify one owner-performed normal restart with the short current-health check. No repeated five-minute acceptance or menu reinstall. Permanent enable is still unapplied; do not infer success from this package.
+
 **Current outcome, 8 December:** [V2.3 was installed and restarted as a one-boot trial](V2-3-CAR-TRIAL-2026-12-08.md), but permanent acceptance was not saved because the machine did not record a radio handoff. The owner ended car testing; access is disconnected. Exact V2.2 rollback is retained. The trial is not expected to start on the next head-unit boot. Do not reconnect or rearm without a new authorized session. The selection record below describes the preparation before this session.
 
 Selected by the owner on8 December2026 for the next car session later today. The approved layouts are stacked on the latest stabilization and quality implementation; no newer remote engineering commits or unpublished tracked changes were found. The unrelated untracked menu research remains preserved.

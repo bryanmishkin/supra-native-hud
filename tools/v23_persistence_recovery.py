@@ -73,10 +73,23 @@ class Recovery:
                     owner_acceptance=ACCEPTANCE, next_normal_boot_required=True,
                     restart_performed=False, runtime_verified=False)
 
+    def verify_running(self):
+        """Read-only completion check after the owner's ordinary restart.
+
+        Reuse the production health/progression checks, not the trial's
+        five-minute/radio-counter acceptance gate. Never infer a restart or
+        visible output from a saved marker or an earlier observation.
+        """
+        need(self.inspect()['already_enabled'], 'Persistent enable is not saved')
+        health = self.u.preflight('v2')
+        return dict(health, persistent_enable_verified=True, runtime_verified=True,
+                    target_writes=False, restart_verified=False, visual_verified=False,
+                    road_endurance_verified=False, machine_radio_pass_claimed=False)
+
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('phase', choices=('inspect', 'enable'))
+    p.add_argument('phase', choices=('inspect', 'enable', 'verify-running'))
     p.add_argument('--hud-kit', type=Path, required=True)
     p.add_argument('--menu-package', type=Path, required=True)
     p.add_argument('--execute', action='store_true')
@@ -88,7 +101,7 @@ def main():
     need(sha((a.menu_package / 'menu-install.json').read_bytes()) == MENU_SHA, 'Wrong menu package')
     if not a.execute:
         print(json.dumps({'offline': True, 'phase': a.phase, 'target_changed': False,
-                          'activation_command': HELPER + ' commit',
+                          'activation_command': HELPER + ' commit' if a.phase == 'enable' else None,
                           'acceptance_basis': ACCEPTANCE, 'no_automatic_connection': True,
                           'new_authorized_parked_session_required': True}))
         return
@@ -99,7 +112,12 @@ def main():
     (a.output / 'acceptance-basis.json').write_text(json.dumps({
         'owner_accepted_recorded_trial': a.owner_accepted_recorded_trial,
         'basis': ACCEPTANCE, 'machine_radio_pass_claimed': False}, indent=2) + '\n')
-    result = recovery.enable(a.owner_accepted_recorded_trial) if a.phase == 'enable' else recovery.inspect()
+    if a.phase == 'enable':
+        result = recovery.enable(a.owner_accepted_recorded_trial)
+    elif a.phase == 'verify-running':
+        result = recovery.verify_running()
+    else:
+        result = recovery.inspect()
     (a.output / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps(result))
 
