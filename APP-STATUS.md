@@ -30,6 +30,8 @@ These are distinct scopes. No five-minute vehicle endurance test was performed f
 
 ## Research boundaries
 
+Configurable-metric work now has an offline test foundation on **feature/metric-emulator-tests-2026-12-08**: 39 candidate frames matched the running prepared receiver's complete HUD pixels, both displays restored exactly, and 162 released-path frames remained byte-identical. Original ARM tests also established five additional factory-property parser contracts. The native metric-selection menu, production acquisition wiring, and live qualification of new sources remain outstanding; the complete worker handoff test is blocked here by the executor's AF_UNIX restriction. See the [metric test report](docs/METRIC-EMULATOR-TESTS-2026-12-08.md). This does not change the installed or released build.
+
 V3 activation work is paused at the owner's request. Externally supplied 408×132 dashboards work continuously in an **explicitly modified emulator application**, with bounded cleanup/warning-return evidence. No stock external full-area Supra route, supported physical activation procedure or car-deployable V3 package has been demonstrated.
 
 MOST startup capture remains unqualified: the early-start draft was rejected after native starter failure-path analysis. The captured midstream traffic is not a startup registry. No actual drawing-provider registration is established. Do not deploy that draft or resume startup work implicitly.

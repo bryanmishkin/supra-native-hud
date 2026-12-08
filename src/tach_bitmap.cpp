@@ -204,6 +204,18 @@ const char* glyph(char c) {
     case 'H':return "101101111101101";
     case 'T':return "111010010010010";
     case 'Q':return "111101101111001";
+    case 'B':return "110101110101110";
+    case 'C':return "111100100100111";
+    case 'J':return "001001001101111";
+    case 'K':return "101101110101101";
+    case 'O':return "111101101101111";
+    case 'U':return "101101101101111";
+    case 'V':return "101101101101010";
+    case 'W':return "101101111111101";
+    case 'X':return "101101010101101";
+    case 'Z':return "111001010100111";
+    case '%':return "101001010100101";
+    case '/':return "001001010100100";
     case 'F':return "111100110100100";
     case 'L':return "100100100100111";
     case 'A':return "010101111101101";

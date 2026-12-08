@@ -1,6 +1,7 @@
 #ifndef SUPRA_TACH_BITMAP_HPP
 #define SUPRA_TACH_BITMAP_HPP
 #include "hud_core.hpp"
+#include "metric_display.hpp"
 #include <vector>
 namespace supra {
 // Exact live-negotiated bitmap geometry. Opaque BGRA, ready for RLE32.
@@ -16,7 +17,9 @@ struct V2WideOptions {
     ShiftMode shiftMode; bool shiftEnabled, menu, simulated, performanceValidated, gearValidated;
     unsigned dashboardStyle,tachColor,shiftRpm;
     uint64_t nowMs, shiftOnsetMs; bool shiftPhaseValid; Sample horsepower, torqueLbFt, gear;
-    V2WideOptions():shiftMode(Steady),shiftEnabled(true),menu(false),simulated(false),performanceValidated(false),gearValidated(false),dashboardStyle(0),tachColor(0),shiftRpm(6500),nowMs(0),shiftOnsetMs(0),shiftPhaseValid(false){}
+    // Offline candidate input. Existing callers keep the exact released path.
+    bool metricSlotsEnabled; MetricDisplayValue metricSlots[5];
+    V2WideOptions():shiftMode(Steady),shiftEnabled(true),menu(false),simulated(false),performanceValidated(false),gearValidated(false),dashboardStyle(0),tachColor(0),shiftRpm(6500),nowMs(0),shiftOnsetMs(0),shiftPhaseValid(false),metricSlotsEnabled(false){}
 };
 // Owned by a sender session, not by the stateless pixel renderer. Threshold
 // onset, changing mode, clock reversal and a stale gap all restart ON.

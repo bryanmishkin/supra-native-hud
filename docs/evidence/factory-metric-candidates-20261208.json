@@ -1,0 +1,581 @@
+{
+  "hmi_sha256": "fe770d1957fdfcd250d1f8cf7fba0e9a7c25e8c053e59f04f3274055fedda935",
+  "hmibase_sha256": "14d7681c9aa012d91c6ae5192c1dbbdb0b2c1f293f38382383d9ebe485503bfa",
+  "tool_sha256": "94425dd9760e6ab638c90d78ecd7ba193ab4f5a28042d405c173098d4713dcc1",
+  "unicorn_version": "2.1.4",
+  "capstone_version": "5.0.7",
+  "scope": "Original ARM status-parser execution plus static constructor/registration proof. No factory feed, DME, full HMI, receiver or vehicle execution.",
+  "modeled_helpers": [
+    "In-memory IHmiStream read callback",
+    "Property parse-validity recording",
+    "Observer-notification recording",
+    "Native error recording"
+  ],
+  "native_helpers": [
+    "HMI scalar validation",
+    "libhmibase UInt16 read/conversion"
+  ],
+  "properties": [
+    {
+      "property": "OilTemperature",
+      "symbol": "_ZTVN11CPxyVehicle15COilTemperatureE",
+      "registration": {
+        "vtable": "0x39d98f8",
+        "decoder": "0x2461b18",
+        "object_offset": "0x50bc",
+        "got_relocation": "0x39eb280",
+        "function_id": "0xce8",
+        "constructor_analysis": "Static native instructions and ELF relocation; constructor not executed",
+        "vtable_store_instructions": [
+          [
+            "0x247bd30",
+            "ldr",
+            "r2, [pc, #0x208]"
+          ],
+          [
+            "0x247bd34",
+            "movw",
+            "r1, #0x5128"
+          ],
+          [
+            "0x247bd38",
+            "mov",
+            "r3, #0"
+          ],
+          [
+            "0x247bd3c",
+            "movw",
+            "ip, #0x5131"
+          ],
+          [
+            "0x247bd40",
+            "str",
+            "r3, [r4, r1]"
+          ],
+          [
+            "0x247bd44",
+            "sub",
+            "r1, r1, #0x6c"
+          ],
+          [
+            "0x247bd48",
+            "ldr",
+            "r2, [r5, r2]"
+          ],
+          [
+            "0x247bd4c",
+            "add",
+            "r6, r4, #0x5100"
+          ],
+          [
+            "0x247bd50",
+            "add",
+            "r6, r6, #0x38"
+          ],
+          [
+            "0x247bd54",
+            "add",
+            "r2, r2, #8"
+          ],
+          [
+            "0x247bd58",
+            "str",
+            "r2, [r4, r1]"
+          ]
+        ],
+        "registration_instructions": [
+          [
+            "0x2478a24",
+            "add",
+            "r0, r4, #0x5000"
+          ],
+          [
+            "0x2478a28",
+            "mov",
+            "r1, r4"
+          ],
+          [
+            "0x2478a2c",
+            "add",
+            "r0, r0, #0xbc"
+          ],
+          [
+            "0x2478a30",
+            "movw",
+            "r2, #0xce8"
+          ],
+          [
+            "0x2478a34",
+            "bl",
+            "#0x21918f4"
+          ]
+        ]
+      },
+      "decoder": {
+        "native_cases_passed": 259,
+        "raw_fields": 1,
+        "field_bits": 8,
+        "consumed_payload_bytes": 1,
+        "wire_byte_order": "single bytes",
+        "raw_values_tested_per_field": 256,
+        "all_ones_status": "Accepted by the native status parser; physical sentinel semantics remain unverified",
+        "truncated_payload_status": "Rejected; native parse-validity false; no observer notifications",
+        "trailing_bytes": "Field parser leaves trailing bytes unread; whole-message framing not qualified here",
+        "units": "Unverified",
+        "physical_field_meanings": "Unverified beyond original property class name",
+        "live_publication": "Unverified",
+        "vehicle_support": "Unverified"
+      }
+    },
+    {
+      "property": "EngineTemperature",
+      "symbol": "_ZTVN11CPxyVehicle18CEngineTemperatureE",
+      "registration": {
+        "vtable": "0x39da1f8",
+        "decoder": "0x2462a54",
+        "object_offset": "0x4084",
+        "got_relocation": "0x39ebb64",
+        "function_id": "0xcb8",
+        "constructor_analysis": "Static native instructions and ELF relocation; constructor not executed",
+        "vtable_store_instructions": [
+          [
+            "0x247b28c",
+            "movw",
+            "r1, #0x40f0"
+          ],
+          [
+            "0x247b290",
+            "ldr",
+            "r2, [pc, #0xc28]"
+          ],
+          [
+            "0x247b294",
+            "mov",
+            "r3, #0"
+          ],
+          [
+            "0x247b298",
+            "add",
+            "r6, r4, #0x4100"
+          ],
+          [
+            "0x247b29c",
+            "str",
+            "r3, [r4, r1]"
+          ],
+          [
+            "0x247b2a0",
+            "add",
+            "r1, r1, #4"
+          ],
+          [
+            "0x247b2a4",
+            "ldr",
+            "r2, [r5, r2]"
+          ],
+          [
+            "0x247b2a8",
+            "mov",
+            "r0, r6"
+          ],
+          [
+            "0x247b2ac",
+            "str",
+            "r3, [r4, r1]"
+          ],
+          [
+            "0x247b2b0",
+            "sub",
+            "r1, r1, #0x70"
+          ],
+          [
+            "0x247b2b4",
+            "add",
+            "r2, r2, #8"
+          ],
+          [
+            "0x247b2b8",
+            "str",
+            "r2, [r4, r1]"
+          ]
+        ],
+        "registration_instructions": [
+          [
+            "0x24787ac",
+            "add",
+            "r0, r4, #0x4000"
+          ],
+          [
+            "0x24787b0",
+            "mov",
+            "r1, r4"
+          ],
+          [
+            "0x24787b4",
+            "add",
+            "r0, r0, #0x84"
+          ],
+          [
+            "0x24787b8",
+            "movw",
+            "r2, #0xcb8"
+          ],
+          [
+            "0x24787bc",
+            "bl",
+            "#0x21918f4"
+          ]
+        ]
+      },
+      "decoder": {
+        "native_cases_passed": 516,
+        "raw_fields": 2,
+        "field_bits": 8,
+        "consumed_payload_bytes": 2,
+        "wire_byte_order": "single bytes",
+        "raw_values_tested_per_field": 256,
+        "all_ones_status": "Accepted by the native status parser; physical sentinel semantics remain unverified",
+        "truncated_payload_status": "Rejected; native parse-validity false; no observer notifications",
+        "trailing_bytes": "Field parser leaves trailing bytes unread; whole-message framing not qualified here",
+        "units": "Unverified",
+        "physical_field_meanings": "Unverified beyond original property class name",
+        "live_publication": "Unverified",
+        "vehicle_support": "Unverified"
+      }
+    },
+    {
+      "property": "TyrePressure",
+      "symbol": "_ZTVN11CPxyVehicle13CTyrePressureE",
+      "registration": {
+        "vtable": "0x39db488",
+        "decoder": "0x2464864",
+        "object_offset": "0x1ec8",
+        "got_relocation": "0x39ebc3c",
+        "function_id": "0xc02",
+        "constructor_analysis": "Static native instructions and ELF relocation; constructor not executed",
+        "vtable_store_instructions": [
+          [
+            "0x2479bec",
+            "ldr",
+            "r2, [pc, #0x1b8]"
+          ],
+          [
+            "0x2479bf0",
+            "movw",
+            "r1, #0x1f34"
+          ],
+          [
+            "0x2479bf4",
+            "mov",
+            "r3, #0"
+          ],
+          [
+            "0x2479bf8",
+            "movw",
+            "ip, #0x1f3d"
+          ],
+          [
+            "0x2479bfc",
+            "str",
+            "r3, [r4, r1]"
+          ],
+          [
+            "0x2479c00",
+            "sub",
+            "r1, r1, #0x6c"
+          ],
+          [
+            "0x2479c04",
+            "ldr",
+            "r2, [r5, r2]"
+          ],
+          [
+            "0x2479c08",
+            "add",
+            "r6, r4, #0x1f40"
+          ],
+          [
+            "0x2479c0c",
+            "add",
+            "r6, r6, #8"
+          ],
+          [
+            "0x2479c10",
+            "add",
+            "r2, r2, #8"
+          ],
+          [
+            "0x2479c14",
+            "str",
+            "r2, [r4, r1]"
+          ]
+        ],
+        "registration_instructions": [
+          [
+            "0x24782ac",
+            "add",
+            "r0, r4, #0x1ec0"
+          ],
+          [
+            "0x24782b0",
+            "mov",
+            "r1, r4"
+          ],
+          [
+            "0x24782b4",
+            "add",
+            "r0, r0, #8"
+          ],
+          [
+            "0x24782b8",
+            "movw",
+            "r2, #0xc02"
+          ],
+          [
+            "0x24782bc",
+            "bl",
+            "#0x21918f4"
+          ]
+        ]
+      },
+      "decoder": {
+        "native_cases_passed": 102,
+        "raw_fields": 4,
+        "field_bits": 16,
+        "consumed_payload_bytes": 8,
+        "wire_byte_order": "big-endian",
+        "raw_values_tested_per_field": 23,
+        "all_ones_status": "Accepted by the native status parser; physical sentinel semantics remain unverified",
+        "truncated_payload_status": "Rejected; native parse-validity false; no observer notifications",
+        "trailing_bytes": "Field parser leaves trailing bytes unread; whole-message framing not qualified here",
+        "units": "Unverified",
+        "physical_field_meanings": "Unverified beyond original property class name",
+        "live_publication": "Unverified",
+        "vehicle_support": "Unverified"
+      }
+    },
+    {
+      "property": "TyreTemperature",
+      "symbol": "_ZTVN11CPxyVehicle16CTyreTemperatureE",
+      "registration": {
+        "vtable": "0x39db368",
+        "decoder": "0x2464600",
+        "object_offset": "0x20ac",
+        "got_relocation": "0x39ed220",
+        "function_id": "0xc09",
+        "constructor_analysis": "Static native instructions and ELF relocation; constructor not executed",
+        "vtable_store_instructions": [
+          [
+            "0x2479ec8",
+            "ldr",
+            "r2, [pc, #-0x114]"
+          ],
+          [
+            "0x2479ecc",
+            "movw",
+            "r1, #0x2118"
+          ],
+          [
+            "0x2479ed0",
+            "mov",
+            "r3, #0"
+          ],
+          [
+            "0x2479ed4",
+            "movw",
+            "ip, #0x2121"
+          ],
+          [
+            "0x2479ed8",
+            "str",
+            "r3, [r4, r1]"
+          ],
+          [
+            "0x2479edc",
+            "sub",
+            "r1, r1, #0x6c"
+          ],
+          [
+            "0x2479ee0",
+            "ldr",
+            "r2, [r5, r2]"
+          ],
+          [
+            "0x2479ee4",
+            "add",
+            "r6, r4, #0x2100"
+          ],
+          [
+            "0x2479ee8",
+            "add",
+            "r6, r6, #0x2c"
+          ],
+          [
+            "0x2479eec",
+            "add",
+            "r2, r2, #8"
+          ],
+          [
+            "0x2479ef0",
+            "str",
+            "r2, [r4, r1]"
+          ]
+        ],
+        "registration_instructions": [
+          [
+            "0x24782fc",
+            "add",
+            "r0, r4, #0x2080"
+          ],
+          [
+            "0x2478300",
+            "mov",
+            "r1, r4"
+          ],
+          [
+            "0x2478304",
+            "add",
+            "r0, r0, #0x2c"
+          ],
+          [
+            "0x2478308",
+            "movw",
+            "r2, #0xc09"
+          ],
+          [
+            "0x247830c",
+            "bl",
+            "#0x21918f4"
+          ]
+        ]
+      },
+      "decoder": {
+        "native_cases_passed": 102,
+        "raw_fields": 4,
+        "field_bits": 16,
+        "consumed_payload_bytes": 8,
+        "wire_byte_order": "big-endian",
+        "raw_values_tested_per_field": 23,
+        "all_ones_status": "Accepted by the native status parser; physical sentinel semantics remain unverified",
+        "truncated_payload_status": "Rejected; native parse-validity false; no observer notifications",
+        "trailing_bytes": "Field parser leaves trailing bytes unread; whole-message framing not qualified here",
+        "units": "Unverified",
+        "physical_field_meanings": "Unverified beyond original property class name",
+        "live_publication": "Unverified",
+        "vehicle_support": "Unverified"
+      }
+    },
+    {
+      "property": "Battery2",
+      "symbol": "_ZTVN11CPxyVehicle9CBattery2E",
+      "registration": {
+        "vtable": "0x39d9d30",
+        "decoder": "0x24621f8",
+        "object_offset": "0x48fc",
+        "got_relocation": "0x39ecfcc",
+        "function_id": "0xcd9",
+        "constructor_analysis": "Static native instructions and ELF relocation; constructor not executed",
+        "vtable_store_instructions": [
+          [
+            "0x247b82c",
+            "ldr",
+            "r2, [pc, #0x6d0]"
+          ],
+          [
+            "0x247b830",
+            "movw",
+            "r1, #0x4968"
+          ],
+          [
+            "0x247b834",
+            "mov",
+            "r3, #0"
+          ],
+          [
+            "0x247b838",
+            "movw",
+            "ip, #0x4971"
+          ],
+          [
+            "0x247b83c",
+            "str",
+            "r3, [r4, r1]"
+          ],
+          [
+            "0x247b840",
+            "sub",
+            "r1, r1, #0x6c"
+          ],
+          [
+            "0x247b844",
+            "ldr",
+            "r2, [r5, r2]"
+          ],
+          [
+            "0x247b848",
+            "add",
+            "r6, r4, #0x4900"
+          ],
+          [
+            "0x247b84c",
+            "add",
+            "r6, r6, #0x78"
+          ],
+          [
+            "0x247b850",
+            "add",
+            "r2, r2, #8"
+          ],
+          [
+            "0x247b854",
+            "str",
+            "r2, [r4, r1]"
+          ]
+        ],
+        "registration_instructions": [
+          [
+            "0x24788f8",
+            "add",
+            "r0, r4, #0x4800"
+          ],
+          [
+            "0x24788fc",
+            "mov",
+            "r1, r4"
+          ],
+          [
+            "0x2478900",
+            "add",
+            "r0, r0, #0xfc"
+          ],
+          [
+            "0x2478904",
+            "movw",
+            "r2, #0xcd9"
+          ],
+          [
+            "0x2478908",
+            "bl",
+            "#0x21918f4"
+          ]
+        ]
+      },
+      "decoder": {
+        "native_cases_passed": 259,
+        "raw_fields": 1,
+        "field_bits": 8,
+        "consumed_payload_bytes": 1,
+        "wire_byte_order": "single bytes",
+        "raw_values_tested_per_field": 256,
+        "all_ones_status": "Accepted by the native status parser; physical sentinel semantics remain unverified",
+        "truncated_payload_status": "Rejected; native parse-validity false; no observer notifications",
+        "trailing_bytes": "Field parser leaves trailing bytes unread; whole-message framing not qualified here",
+        "units": "Unverified",
+        "physical_field_meanings": "Unverified beyond original property class name",
+        "live_publication": "Unverified",
+        "vehicle_support": "Unverified"
+      }
+    }
+  ],
+  "native_cases_passed": 1238
+}

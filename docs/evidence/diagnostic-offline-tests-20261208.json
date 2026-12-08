@@ -1,0 +1,584 @@
+{
+  "baseline_commit": "927fa95712bfc676b5a99dfa9be84e7d6fe655ba",
+  "as_of": "2026-12-08",
+  "vehicle_operations": 0,
+  "host_cpp": {
+    "passed_suites": [
+      "boost-input-run",
+      "boost-diagnostics-run",
+      "manual-gear-run",
+      "sport-values-run",
+      "sport-readings-run",
+      "sport-feed-v22-run",
+      "async-lifetime-run"
+    ],
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "adaptations": [
+      "LeakSanitizer disabled because it cannot run under ptrace; ASan and UBSan remain enabled",
+      "GCC misleading-indentation warnings remain visible but are not fatal",
+      "Force-include cerrno for test translation units that relied on transitive declarations"
+    ],
+    "leak_freedom_established": false
+  },
+  "python_manual_gear_diagnostics": {
+    "passed_methods": 8,
+    "failed_methods": 0
+  },
+  "native_hmi": {
+    "hmi_sha256": "fe770d1957fdfcd250d1f8cf7fba0e9a7c25e8c053e59f04f3274055fedda935",
+    "hmibase_sha256": "14d7681c9aa012d91c6ae5192c1dbbdb0b2c1f293f38382383d9ebe485503bfa",
+    "scope": "Original ARM firmware instructions run under Unicorn. Existing explicitly disclosed stream/property-validity/notification/helper fixtures. Not a whole HMI boot, DSI delivery, receiver display, DME execution or vehicle test.",
+    "results": {
+      "sport-values": {
+        "reference_sha256": "fe770d1957fdfcd250d1f8cf7fba0e9a7c25e8c053e59f04f3274055fedda935",
+        "native_percentage_cases_passed": 1024,
+        "native_unit_label_cases_passed": 512,
+        "unit_label_resource_ids": {
+          "power": {
+            "0": "0x20002e18",
+            "1": "0x20002e10"
+          },
+          "torque": {
+            "0": "0x200060c0",
+            "1": "0x200060b0",
+            "2": "0x200060b8"
+          }
+        },
+        "percentage_valid_range": [
+          0,
+          100
+        ],
+        "unavailable": 255,
+        "native_scale_cases": [
+          {
+            "code": 0,
+            "power_scale": 80,
+            "torque_scale": 80,
+            "unchanged_sentinel": 57005
+          },
+          {
+            "code": 1,
+            "power_scale": 160,
+            "torque_scale": 160,
+            "unchanged_sentinel": 57005
+          },
+          {
+            "code": 2,
+            "power_scale": 240,
+            "torque_scale": 240,
+            "unchanged_sentinel": 57005
+          },
+          {
+            "code": 3,
+            "power_scale": 320,
+            "torque_scale": 320,
+            "unchanged_sentinel": 57005
+          },
+          {
+            "code": 4,
+            "power_scale": 400,
+            "torque_scale": 400,
+            "unchanged_sentinel": 57005
+          },
+          {
+            "code": 5,
+            "power_scale": 480,
+            "torque_scale": 480,
+            "unchanged_sentinel": 57005
+          },
+          {
+            "code": 6,
+            "power_scale": 560,
+            "torque_scale": 560,
+            "unchanged_sentinel": 57005
+          },
+          {
+            "code": 7,
+            "power_scale": 640,
+            "torque_scale": 640,
+            "unchanged_sentinel": 57005
+          },
+          {
+            "code": 8,
+            "power_scale": 720,
+            "torque_scale": 720,
+            "unchanged_sentinel": 57005
+          },
+          {
+            "code": 9,
+            "power_scale": 800,
+            "torque_scale": 800,
+            "unchanged_sentinel": 57005
+          },
+          {
+            "code": 10,
+            "power_scale": 880,
+            "torque_scale": 880,
+            "unchanged_sentinel": 57005
+          },
+          {
+            "code": 11,
+            "power_scale": 960,
+            "torque_scale": 960,
+            "unchanged_sentinel": 57005
+          },
+          {
+            "code": 12,
+            "power_scale": 120,
+            "torque_scale": 120,
+            "unchanged_sentinel": 57005
+          },
+          {
+            "code": 13,
+            "power_scale": 200,
+            "torque_scale": 200,
+            "unchanged_sentinel": 57005
+          },
+          {
+            "code": 14,
+            "power_scale": 57005,
+            "torque_scale": 40,
+            "unchanged_sentinel": 57005
+          },
+          {
+            "code": 15,
+            "power_scale": 57005,
+            "torque_scale": 57005,
+            "unchanged_sentinel": 57005
+          }
+        ],
+        "property_bindings": {
+          "0xc7a": "scale metadata at Vehicle+0x3718",
+          "0xc7b": "percentage pair at Vehicle+0x37a4"
+        },
+        "fixtures": [
+          "Vehicle object storage",
+          "property-validity result",
+          "scale getter results",
+          "unavailable-property helper returns without I/O"
+        ],
+        "limits": "Isolated native HMI code execution. Physical units, wire payload decoding, live availability and relation to ActualValueTorque2 remain unverified."
+      },
+      "sport-wire": {
+        "hmi_sha256": "fe770d1957fdfcd250d1f8cf7fba0e9a7c25e8c053e59f04f3274055fedda935",
+        "hmibase_sha256": "14d7681c9aa012d91c6ae5192c1dbbdb0b2c1f293f38382383d9ebe485503bfa",
+        "native_cases_passed": 3611,
+        "c1f_cases": 3084,
+        "c1f_field_maxima": [
+          255,
+          31,
+          3,
+          3,
+          7,
+          7,
+          3,
+          7,
+          3,
+          15,
+          15,
+          15
+        ],
+        "c1f_power_unit_byte": 9,
+        "c1f_torque_unit_byte": 10,
+        "c7b": [
+          "torque_percent_u8",
+          "power_percent_u8"
+        ],
+        "c7a": [
+          "scale_code_a_u8_0_to_15",
+          "scale_code_b_u8_0_to_15",
+          "metadata_a_u8",
+          "metadata_b_u8",
+          "metadata_c_u16_big_endian",
+          "metadata_d_u16_big_endian"
+        ],
+        "fixtures": [
+          "in-memory IHmiStream read callback",
+          "validity setter and observer notifications",
+          "error recording"
+        ],
+        "limits": "Native property parsing and native UInt16 conversion executed; outer DSI transport, physical units, metadata semantics and live availability are not established."
+      },
+      "factory-gear": {
+        "hmi_sha256": "fe770d1957fdfcd250d1f8cf7fba0e9a7c25e8c053e59f04f3274055fedda935",
+        "native_gear_cases_passed": 257,
+        "wire_bytes": 1,
+        "native_enum_range": [
+          0,
+          15
+        ],
+        "function": "Vehicle05/00:228",
+        "object_offset": "0xacc",
+        "decoder": "0x2465f7c",
+        "registration": [
+          [
+            "add",
+            "r0, r4, #0xac0"
+          ],
+          [
+            "mov",
+            "r1, r4"
+          ],
+          [
+            "add",
+            "r0, r0, #0xc"
+          ],
+          [
+            "mov",
+            "r2, #0x228"
+          ],
+          [
+            "bl",
+            "#0x21918f4"
+          ]
+        ],
+        "display_mapping_provenance": "Native speed-lock distinguishes1=N,3=P; reference vehicle.hpp defines2=R,4=D,5+ numbered forward gear. Forward-number mapping is a candidate pending actual Supra capture.",
+        "limits": "Isolated native decoding with fixture stream/notification helpers. No live gear availability or per-gear car validation claimed."
+      }
+    }
+  },
+  "full_worker": {
+    "status": "BLOCKED",
+    "build_succeeded": true,
+    "worker_sha256": "5b684b78111d07f588e3b3df6ccebbc1422fbc09b79e03041e6d13e9589901f2",
+    "reason": "Executor rejects AF_UNIX socket creation with EPERM. Production Monitor::listenControl cannot initialize. No guard was changed or bypassed.",
+    "attempted_suites": [
+      "12-case diagnostic stability (stopped at first case before telemetry)",
+      "stale RPM source (stopped before telemetry)",
+      "whole-gateway outage (stopped before telemetry)"
+    ],
+    "emulated_receiver_run": false
+  },
+  "reader_component": {
+    "scope": "Actual production DiagnosticSession/BoostReader/ManualGearReader and HudCore executed in isolation against existing diagnostic faultpeer. No displayresource acquisition, factorymonitor, handoffcontrol, receiver, QNX or DME execution. Loopbackonly.",
+    "fixture_corrections": [
+      "Record only actual Present actions; no-update frames must not be interpreted as unavailable",
+      "Explicit100ms core configuration matching current worker",
+      "Set TCP_NODELAY on localhost peer to isolate fragmentation from Linux Nagle/delayed-ACK timing; originaltimingfailure retained"
+    ],
+    "binary_sha256": "6eb20f6e90350ecfb63d8efe072b45bef6509e5595b7e77a7f0136a4ee6cee16",
+    "results": [
+      {
+        "case": "normal",
+        "started_utc": "2026-12-08T18:28:05.838545+00:00",
+        "duration_seconds": 6.029,
+        "exit_code": 0,
+        "requests": 180,
+        "connections": 1,
+        "pressure_failures": 0,
+        "recovery_events": 0,
+        "iterations": 47,
+        "numeric_outputs": 47,
+        "final_boost_valid": true,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "case": "fragmented",
+        "started_utc": "2026-12-08T18:28:11.971162+00:00",
+        "duration_seconds": 6.045,
+        "exit_code": 0,
+        "requests": 180,
+        "connections": 1,
+        "pressure_failures": 0,
+        "recovery_events": 0,
+        "iterations": 44,
+        "numeric_outputs": 44,
+        "final_boost_valid": true,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "case": "alive",
+        "started_utc": "2026-12-08T18:28:18.116718+00:00",
+        "duration_seconds": 6.011,
+        "exit_code": 0,
+        "requests": 180,
+        "connections": 1,
+        "pressure_failures": 0,
+        "recovery_events": 0,
+        "iterations": 43,
+        "numeric_outputs": 43,
+        "final_boost_valid": true,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "case": "gateway-error",
+        "started_utc": "2026-12-08T18:28:24.227996+00:00",
+        "duration_seconds": 6.028,
+        "exit_code": 0,
+        "requests": 179,
+        "connections": 2,
+        "pressure_failures": 1,
+        "recovery_events": 1,
+        "iterations": 47,
+        "numeric_outputs": 47,
+        "final_boost_valid": true,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "case": "unknown-zero",
+        "started_utc": "2026-12-08T18:28:30.356651+00:00",
+        "duration_seconds": 6.031,
+        "exit_code": 0,
+        "requests": 179,
+        "connections": 2,
+        "pressure_failures": 1,
+        "recovery_events": 1,
+        "iterations": 45,
+        "numeric_outputs": 45,
+        "final_boost_valid": true,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "case": "oversized",
+        "started_utc": "2026-12-08T18:28:36.487357+00:00",
+        "duration_seconds": 6.052,
+        "exit_code": 0,
+        "requests": 179,
+        "connections": 2,
+        "pressure_failures": 1,
+        "recovery_events": 1,
+        "iterations": 49,
+        "numeric_outputs": 49,
+        "final_boost_valid": true,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "case": "duplicate-reply",
+        "started_utc": "2026-12-08T18:28:42.643170+00:00",
+        "duration_seconds": 6.026,
+        "exit_code": 0,
+        "requests": 180,
+        "connections": 2,
+        "pressure_failures": 0,
+        "recovery_events": 0,
+        "iterations": 43,
+        "numeric_outputs": 43,
+        "final_boost_valid": true,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "case": "wrong-did",
+        "started_utc": "2026-12-08T18:28:48.769724+00:00",
+        "duration_seconds": 6.031,
+        "exit_code": 0,
+        "requests": 179,
+        "connections": 2,
+        "pressure_failures": 1,
+        "recovery_events": 1,
+        "iterations": 44,
+        "numeric_outputs": 43,
+        "final_boost_valid": true,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "case": "late-reply",
+        "started_utc": "2026-12-08T18:28:54.926940+00:00",
+        "duration_seconds": 6.081,
+        "exit_code": 0,
+        "requests": 179,
+        "connections": 2,
+        "pressure_failures": 1,
+        "recovery_events": 1,
+        "iterations": 42,
+        "numeric_outputs": 42,
+        "final_boost_valid": true,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "case": "recorded-sequence",
+        "started_utc": "2026-12-08T18:29:01.108267+00:00",
+        "duration_seconds": 6.047,
+        "exit_code": 0,
+        "requests": 162,
+        "connections": 6,
+        "pressure_failures": 4,
+        "recovery_events": 1,
+        "iterations": 46,
+        "numeric_outputs": 38,
+        "final_boost_valid": true,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "case": "sustained",
+        "started_utc": "2026-12-08T18:29:07.254909+00:00",
+        "duration_seconds": 6.08,
+        "exit_code": 0,
+        "requests": 127,
+        "connections": 8,
+        "pressure_failures": 7,
+        "recovery_events": 1,
+        "iterations": 44,
+        "numeric_outputs": 23,
+        "final_boost_valid": true,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "case": "close-after-reply",
+        "started_utc": "2026-12-08T18:29:13.434454+00:00",
+        "duration_seconds": 6.03,
+        "exit_code": 0,
+        "requests": 180,
+        "connections": 177,
+        "pressure_failures": 3,
+        "recovery_events": 2,
+        "iterations": 43,
+        "numeric_outputs": 43,
+        "final_boost_valid": true,
+        "errors": [],
+        "passed": true
+      }
+    ],
+    "source_sha256": {
+      "reader_component_v2.cpp": "cf4a71914e1e8598efa8d483e8ab588fa9268ba2be074c7d0811a88ed0f78d89",
+      "run_reader_component_v2.py": "2a84b563f541ebafdc21f418540be2455ed946da1410a5c222589e811024096b"
+    },
+    "original_attempt_retained": true,
+    "original_attempt_findings": [
+      "One fragmented response exceeded the unchanged100ms pair budget under Linux delayed ACK/Nagle behavior and recovered; revised peer uses TCP_NODELAY to isolate byte-fragment parsing.",
+      "Initial test incorrectly treated HudCore no-update actions as unavailable. Revised test records only Present actions."
+    ],
+    "baseline_production_source_sha256": {
+      "src/async_boost.inc": "fa4178948fd9140d2316537c6e263ddf5d4d17c4b40e9166cb3bc65d99bdc889",
+      "src/background_traffic.hpp": "4257623e0757145761e57194f1e3e834bb29057a8a68a014ab3eaa5d7d9250ea",
+      "src/boost_diagnostics.hpp": "231f42eb29b7a9d00d00b17fd81108ddf7d7c0cbb677e5bf782d215021374b8a",
+      "src/boost_input.hpp": "c7450d4a4c6331d22ab5dae545a94f1183ad6ab7ad55d5843af039fad46dec47",
+      "src/bounded_ram_journal.hpp": "c09879fd53046d966a859ad03c89dd1885df8818d945fe558c003a7bf0bf213b",
+      "src/dashboard_preference.hpp": "f2c54ee464f4fa90fc5342ec456bd2880c99e43e1345d717c384d9a81a7b9122",
+      "src/dashboard_style_preference.hpp": "fd4bf3beb33f40e3d20a6b1069e7714796d90bb8cb71d1ca8469883ca197b37b",
+      "src/diagnostic_session.inc": "b12a81162d96b527457b8f5109cbc01ef498e09bd1c0830f473138a607479956",
+      "src/factory_background.hpp": "a5c6f091c34d7a45542f59900a77e908b05698ec94e2ad2ca74ac7b9931574d2",
+      "src/factory_gear.hpp": "82c35e70cea7f2233fb393a49e9b9131e7e7629a0d5c0d815307d7a199a44f7e",
+      "src/factory_lease.cpp": "03491aad74df327a025d7f6fc884733af1cd54fc9fa49526ce937aadd550b014",
+      "src/factory_lease.hpp": "b23198c44a095a9de8cb8bed34d3369e38217ff4d8986a5ecd6a31a51944f8ea",
+      "src/factory_rpm.cpp": "756a9632eb77ba2abb587435d85813b74e5f5628410c793bf62a2003650055a7",
+      "src/factory_rpm.hpp": "cd8e2f391880107ba849289711df0f5bd687c30ca6477c2e9fcaf0c11c1ac887",
+      "src/factory_sport_readings.hpp": "fcddae9bc9812bdca2c6ecccd4f7735cf0c1e0a51187dfed6d790d302231440e",
+      "src/factory_sport_values.hpp": "b95c0a124183977564d1508b203e7f587e27e95270e2eb941344cc5550131ceb",
+      "src/factory_stream.cpp": "a192006cb7ec51b0e142ed23acc7c8a1e078031ab1b266c1132055bb51e02135",
+      "src/factory_stream.hpp": "7f21f881b93a24db74bea5b369d369184ede07d6245b9a73ee0c6d2c54a43565",
+      "src/factory_torque_raw.hpp": "dfee3a860085c760f837c96b18efe676af241ebf910344b52909ac86108d9570",
+      "src/fault_record.hpp": "f943bcb059b65340d27320189418199e764676d09717e2f79e82037474069855",
+      "src/gear_program_observation.hpp": "8bde6eb37b921dce6e0c7802a08fc8a55d6f4185e6e0534717d425e72dccf053",
+      "src/hud_app.cpp": "26ba908db1ec3ebf0e396ea0a519112d0921ff3b08c2c0b3f5a6d685890308f5",
+      "src/hud_app.hpp": "af9152f6e39642036ea0a47122b8364b609ce2ea6ac5360d6198611dd547b22c",
+      "src/hud_core.cpp": "981091b56c5367260a6ba7faca5d27c8c453809400e305a780b0a7f012ff23d1",
+      "src/hud_core.hpp": "324845a1bbf8746955ffe1564a9851a7fe7562fea094e565e0f3253595f27c0f",
+      "src/manual_gear_candidate.hpp": "10cd68d1ad6a1b28d5712417d89378c223e730baa6321895d8e5bdb9f5d240a6",
+      "src/native_backend.cpp": "da1c3530ea2dbe5daaa95f4305ceca1c6a540df462c81a0494b2a6ceac45d5e3",
+      "src/native_backend.hpp": "1aae411ec8f1c6b920690f54963054d7a3914b34a899dbea4d4686a697e2581f",
+      "src/native_session.cpp": "e30840f84d9b14bfdd418f844c9ade7fc6960463276692e73769fb4e803fb3ab",
+      "src/native_session.hpp": "265ef465e75601c9abc3a74cb6d55e89b549bc67c4ab3a580e055d17c2828f5d",
+      "src/navigation_guard.cpp": "93c61a44dd3911e0d2a1807effecfa05adf0fd86e5c587f6699cda2ca9b8fb64",
+      "src/navigation_guard.hpp": "c0abbce1b1a8ccf49f2008d59da6739aa4da194e83c7fedadbe42aef5a725334",
+      "src/pressure_reader.inc": "7086f7dbf752031762f29b7ee618c43998c24699f7869484940a748bbbbe5301",
+      "src/registry_observer.cpp": "9d9ac5905fa690a4cbb128cedf6c91510cf8bc52c482f2a69076cbc8abe2efca",
+      "src/registry_observer.hpp": "ece168eaf7e570542cf36b7317ccceb1dae7a0a0229799151526bd37a6a8ed50",
+      "src/rpm_input.cpp": "07f537eccf0ad959533d83f55a167a079fa13afd8c464c14c7ee316e27587246",
+      "src/rpm_input.hpp": "37b1a35559b8e44d0e53ca95477de469b20b178f9c0891dea41520625acdd73c",
+      "src/shift_rpm_preference.hpp": "b5ea1c21a3e8c5d0d4903a899a394977da1bab86577c487cb126cfb903a6d057",
+      "src/someip_model.cpp": "7d65e4f6251cf3c9a2e1d5b965a3ea89291bd2dfc28de506a503f39308da058a",
+      "src/someip_model.hpp": "d8e145e2d4f054ea681f0c08c2afe1140ae492717aff24d913359e8b86f27737",
+      "src/standalone_wire.cpp": "c2fc9b1f95190f5bc5e91a769db4214f2d51ae14ebb13a868e0eb1ecb9e3cdae",
+      "src/standalone_wire.hpp": "9309d5a69db5561f56f2a6b37866318eb562b36b705099987147d56bc19b68de",
+      "src/tach_bitmap.cpp": "2abb386bba6be92d9a0fd02409b8a1dd6d0205399115f4d557dacb921468e199",
+      "src/tach_bitmap.hpp": "1ff17d2385aa2850fc427a006f02ce3fd0b275fab274338c74eaa609ec27bcc4",
+      "src/trip_journal.hpp": "d5aa76ad8a4e164b955a56aed629c837cc76135373acbd09792271c31589315a",
+      "src/v22_frame_preferences.hpp": "018ae801a4e557103ebea39ba20e7b88f9fa00ceb01a97ddd0e3d63498bfac14",
+      "src/v22_shift_trigger.hpp": "91e9ded3f19615490e700cd91dfcd7d2b883aef8739645bcdcfe72b258c7d6c9",
+      "src/v23_bitmap.inc": "507793f906f2764fb36b0eb5ab40b153864cf8077892231c0508c5d1467c3a99",
+      "src/v2_controller_menu.hpp": "ea3f41a84d06ee2724f170de14699622869b46d748bb78b07e6bcd5b06f1bd68",
+      "src/v2_input_observer.hpp": "72ec7cf15c0d77f46a4abedd45611460f90c10205d082cebdcf0db36e431742e",
+      "src/v2_shift_menu.hpp": "d0a1a785218bba3906bb235627bab31638d40f9bb1d4ede5bfbb5c2a6c935057",
+      "src/v2_shift_preference.hpp": "3a35b6e2206a41b8188eda0e4b5adbd3021e057c2d51d0e6a809907831f11013",
+      "src/worker_exit_record.hpp": "837b3aec63be5cfc2793f6cb216091a923768d5f0471fb9ad1473bda720832ff",
+      "src/worker_outcome.hpp": "0438e7a0a04316bee66a85f03c170e7f1a39f727e1bfc40922c8adafab90378e",
+      "tests/factory_rpm_stub.cpp": "101b3427f58a860c56fc72fbad67ca00a09d6049895d94a38e0cffc4e1b154a3",
+      "tests/standalone_integration.py": "f11f15c093a45411500a1e6ebf1961f6917df6ff477aa84f1368fa0edb944f72",
+      "tests/v221_diagnostic_stability.py": "6c50d90ff0811e9ba660ba21e3ca5cfe6f1daa68e1031a66bbf737983262b21b",
+      "tests/v22_integration.py": "484804e7a48aafcdf48fed2fb592667913a69c81e13ffe589b8c2a7306a902ce",
+      "tools/supra_standalone.cpp": "10ee5684be6f98d4335dae3b684fa761f5e046c52b1947156e44ba8cfbfdb244",
+      "vendor/nbt/src/cluster/hudterm.hpp": "0de7f1beb2778d4a7f70290fccdc1adc2c65857b9d0441981d7c79c15efb5593",
+      "vendor/nbt/src/dsi_client.cpp": "ed38d3bccb44fb684e9935be6d7fd788816808ae503f515f118ede41fcd8d895",
+      "vendor/nbt/src/dsi_client.hpp": "4afa05c5e0342e038ecc3e358ee9f7944377c0bdde123bc4046e1823b210c22e",
+      "vendor/nbt/src/dsi_payload.hpp": "a532acda2f5dbbf3881faebddb2fc49aafc570b5c1159d32162cbbc13a6dd370",
+      "vendor/nbt/src/most/client.cpp": "ea2e6c893be370fa7a2327fe54d275751f41ba845c968dc0486186b679b4fc96",
+      "vendor/nbt/src/most/client.hpp": "5a511ec490e6663c755f4196e9ab6e394b0c1c1dfb8ab58f9833266c3554f180",
+      "vendor/nbt/src/most/ids.hpp": "7baee11b129adf0c8de56053d043659d0e71b98fcdb6912712dde19023bddb84",
+      "vendor/nbt/src/most/msg.hpp": "96feff573ae378b10f2079a970310d3b47643d899ff81187e3d671f5130a7156",
+      "vendor/nbt/src/most/reassembler.hpp": "5bea1b26ca34978c89089dc8560fdaee4ff13a8ad278edd6e7cc6a8a4dc1379c",
+      "vendor/nbt/src/most/registry.hpp": "83e961aef808fc41f5f35405470215a035f8acd27b46c1cd53a941919ae5acd1",
+      "vendor/nbt/src/most/router.hpp": "6817ec86b58713536fcb889708cf4cab001b52270e3525cdceb4bc7b231ce021",
+      "vendor/nbt/src/most/trace.hpp": "871c1bfca53124c80b9836c72154949e6ffb1f8abd409e532ff0ce89a76581fb"
+    },
+    "public_reproduction": {
+      "fixture": "tests/metric_reader_component.cpp",
+      "runner": "tools/metric_inventory/run_reader_fault_tests.py",
+      "fixture_sha256": "cf4a71914e1e8598efa8d483e8ab588fa9268ba2be074c7d0811a88ed0f78d89",
+      "runner_sha256": "38d767e7d58936a2d502b8c18fd0c3edf96fa1644b225598a027e0b27a700146",
+      "fixture_byte_identical_to_12_case_run": true,
+      "command": [
+        "python3",
+        "tools/metric_inventory/run_reader_fault_tests.py",
+        "--output",
+        "<NEW_RESULTS_DIR>",
+        "--source-root",
+        "<BASELINE_CHECKOUT_927fa957>",
+        "--pcap-prefix",
+        "<LIBPCAP_INSTALL_PREFIX>"
+      ],
+      "dependencies": "C++ compiler (default g++) and libpcap development headers/library. Omit --pcap-prefix if installed in compiler default paths. No private firmware or receiver profile required.",
+      "loopback_endpoint": "127.0.0.1:16801",
+      "case_seconds": 6,
+      "child_timeout_seconds": 12,
+      "build_timeout_seconds": 90,
+      "portability_changes": "Path discovery, command-line arguments, output preservation, and source hashing only. Original C++ harness is byte-identical. Fault-peer behavior, assertions, deadlines and production compile guards are unchanged.",
+      "public_cli_smoke": {
+        "command": [
+          "python3",
+          "tools/metric_inventory/run_reader_fault_tests.py",
+          "--source-root",
+          "<BASELINE_CHECKOUT_927fa957>",
+          "--output",
+          "<NEW_RESULTS_DIR>",
+          "--pcap-prefix",
+          "<LIBPCAP_INSTALL_PREFIX>",
+          "--cases",
+          "normal"
+        ],
+        "build_exit_code": 0,
+        "binary_sha256": "aa4113c6f3d4fd9f24b25708b169d17474102259a6a19fca50c5b8ce822ce84e",
+        "source_unchanged": true,
+        "passed": true,
+        "result": {
+          "case": "normal",
+          "started_utc": "2026-12-08T18:36:52.123464+00:00",
+          "exit_code": 0,
+          "requests": 180,
+          "connections": 1,
+          "pressure_failures": 0,
+          "recovery_events": 0,
+          "iterations": 41,
+          "numeric_outputs": 41,
+          "final_boost_valid": true,
+          "errors": [],
+          "passed": true,
+          "duration_seconds": 6.118
+        }
+      },
+      "earlier_12_case_results_reused": true,
+      "claim_boundary": "The earlier twelve-case run applies to the pinned baseline and original runner hash, not a rerun of all twelve through this new CLI. One normal case verifies the portable CLI against that same baseline."
+    }
+  }
+}

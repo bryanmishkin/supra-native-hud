@@ -16,6 +16,51 @@ struct V23Values {
  }
  void draw(std::vector<unsigned char>& p,unsigned i,int x,int y,int sx,int sy)const {textV2(p,text[i],x,y,sx,sy,valid[i]?255:90,false);}
 };
+// The optional metric path uses bounded strings and disjoint text rectangles.
+// A minimum-size value that cannot fit becomes explicitly unavailable. The
+// renderer never clips a convincing number or silently drops an unknown glyph.
+struct V23MetricBox {int x,y,w,h,sx,sy,lx,ly,lw;};
+const V23MetricBox v23MetricBoxes[3][5]={
+ {{1,13,44,15,2,3,1,30,44},{47,13,44,15,2,3,47,30,44},
+  {93,13,44,15,2,3,93,30,44},{139,13,44,15,2,3,139,30,44},
+  {185,13,44,15,3,3,185,30,44}},
+ {{2,10,56,10,3,2,62,12,32},{136,10,56,10,3,2,196,12,32},
+  {2,25,56,10,3,2,62,27,32},{136,25,56,10,3,2,196,27,32},
+  {104,9,22,20,5,4,96,31,38}},
+ {{38,3,90,20,4,4,38,29,90},{134,1,60,15,3,3,197,6,31},
+  {134,20,45,10,2,2,134,31,45},{183,20,45,10,2,2,183,31,45},
+  {7,12,22,10,3,2,9,29,19}}
+};
+unsigned v23MetricLength(const char* s,unsigned capacity,bool& ok) {
+ bool visible=false;ok=false;
+ for(unsigned i=0;i<capacity;++i) {
+  const char c=s[i];
+  if(!c){ok=visible;return i;}
+  if(c==' ')continue;
+  if(!((c>='0'&&c<='9')||(c>='A'&&c<='Z')||c=='+'||c=='-'||c=='.'||c==','||c=='%'||c=='/'))return 0;
+  visible=true;
+ }
+ return 0;
+}
+void v23DrawMetric(std::vector<unsigned char>& p,const MetricDisplayValue& value,const V23MetricBox& b) {
+ if(!value.enabled)return;
+ bool labelOk=false,textOk=false;
+ unsigned labelLength=v23MetricLength(value.label,sizeof(value.label),labelOk);
+ unsigned length=v23MetricLength(value.text,sizeof(value.text),textOk);
+ const char* label=value.label;const char* text=value.text;
+ bool valid=value.valid&&textOk;
+ if(!labelOk||int(labelLength*4-1)>b.lw){label="ERR";valid=false;}
+ if(!valid){text="--";length=2;}
+ int sx=b.sx,sy=b.sy;
+ if(int((length*4-1)*sx)>b.w)sx=b.w/int(length*4-1);
+ if(5*sy>b.h)sy=b.h/5;
+ if(sx<1||sy<1){text="--";length=2;valid=false;sx=b.w/7;if(sx>b.sx)sx=b.sx;sy=b.h/5;if(sy>b.sy)sy=b.sy;}
+ textV2(p,text,b.x+b.w/2,b.y+(b.h-5*sy)/2,sx,sy,valid?255:90,false);
+ textV2(p,label,b.lx+b.lw/2,b.ly,1,1,150,false);
+}
+void v23DrawMetrics(std::vector<unsigned char>& p,const V2WideOptions& o,unsigned style) {
+ for(unsigned i=0;i<5;++i)v23DrawMetric(p,o.metricSlots[i],v23MetricBoxes[style-1][i]);
+}
 const unsigned char v23Colors[6][3]={{90,210,255},{235,240,255},{80,145,255},{70,245,150},{255,170,55},{205,120,255}};
 void v23Bar(std::vector<unsigned char>& p,double x,double y,double w,double h,unsigned color,bool lit,bool shift){
  const unsigned char* c=v23Colors[color<6?color:0];
@@ -60,28 +105,35 @@ std::vector<unsigned char> renderV23(const Frame& f,const V2WideOptions& o){
   for(unsigned i=0;i<12;++i){bool lit=i*2<count;double top=1+(11-i)*.35;
    v23Bar(p,2+i*7.8,top,6,7-top,o.tachColor,lit,false);
    v23Bar(p,222-i*7.8,top,6,7-top,o.tachColor,lit,false);}
-  v.draw(p,0,41,11,3,2);textV2(p,"RPM",83,14,1,1,150,false);
-  v.draw(p,1,181,11,2,2);textV2(p,"PSI",219,14,1,1,150,false);
-  v.draw(p,2,41,26,2,2);textV2(p,"HP",83,29,1,1,150,false);
-  v.draw(p,3,181,26,2,2);textV2(p,"TQ",219,29,1,1,150,false);
-  v.draw(p,4,115,9,5,4);textV2(p,"GEAR",115,31,1,1,150,false);
+  if(o.metricSlotsEnabled)v23DrawMetrics(p,o,2);
+  else {
+   v.draw(p,0,41,11,3,2);textV2(p,"RPM",83,14,1,1,150,false);
+   v.draw(p,1,181,11,2,2);textV2(p,"PSI",219,14,1,1,150,false);
+   v.draw(p,2,41,26,2,2);textV2(p,"HP",83,29,1,1,150,false);
+   v.draw(p,3,181,26,2,2);textV2(p,"TQ",219,29,1,1,150,false);
+   v.draw(p,4,115,9,5,4);textV2(p,"GEAR",115,31,1,1,150,false);
+  }
   if(o.shiftEnabled){for(unsigned side=0;side<2;++side){int x=side?130:97;
    roundedV2(p,x,8,3,22,.8,on?255:30,on?90:12,0);
    roundedV2(p,side?126:97,8,7,2,.6,on?255:30,on?90:12,0);
    roundedV2(p,side?126:97,28,7,2,.6,on?255:30,on?90:12,0);}}
  }else if(o.dashboardStyle==3){
   static const V23Arc arc;arc.draw(p,count,o.tachColor,on);
-  v.draw(p,4,18,9,3,3);textV2(p,"GEAR",18,29,1,1,130,false);
-  v.draw(p,0,85,4,4,4);textV2(p,"RPM",85,29,1,1,150,false);
-  v.draw(p,1,169,1,3,3);textV2(p,"PSI",220,7,1,1,150,false);
-  v.draw(p,2,151,21,2,2);textV2(p,"HP",151,32,1,1,150,false);
-  v.draw(p,3,205,21,2,2);textV2(p,"TQ",205,32,1,1,150,false);
+  if(o.metricSlotsEnabled)v23DrawMetrics(p,o,3);
+  else {
+   v.draw(p,4,18,9,3,3);textV2(p,"GEAR",18,29,1,1,130,false);
+   v.draw(p,0,85,4,4,4);textV2(p,"RPM",85,29,1,1,150,false);
+   v.draw(p,1,169,1,3,3);textV2(p,"PSI",220,7,1,1,150,false);
+   v.draw(p,2,151,21,2,2);textV2(p,"HP",151,32,1,1,150,false);
+   v.draw(p,3,205,21,2,2);textV2(p,"TQ",205,32,1,1,150,false);
+  }
  }else{
   for(unsigned i=0;i<24;++i){double t=i/23.0,top=7*(1-t*t*(3-2*t));
    v23Bar(p,2+8.6*i,top,7,10-top,o.tachColor,i<count,false);}
   if(o.shiftEnabled)roundedV2(p,215,1,14,7,1.5,on?255:30,on?90:12,0);
   const char* labels[]={"RPM","PSI","HP","TQ","GEAR"};const int centers[]={23,69,115,161,207};
-  for(unsigned i=0;i<5;++i){v.draw(p,i,centers[i],13,i==4?3:2,3);textV2(p,labels[i],centers[i],30,1,1,150,false);if(i)colorRect(p,46*i,14,1,13,30,30,30);}
+  if(o.metricSlotsEnabled)v23DrawMetrics(p,o,1);
+  for(unsigned i=0;i<5;++i){if(!o.metricSlotsEnabled){v.draw(p,i,centers[i],13,i==4?3:2,3);textV2(p,labels[i],centers[i],30,1,1,150,false);}if(i)colorRect(p,46*i,14,1,13,30,30,30);}
  }
  return p;
 }

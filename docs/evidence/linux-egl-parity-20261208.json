@@ -1,0 +1,78 @@
+{
+  "pass": true,
+  "cases": [
+    {
+      "case": "clear-False-00000000",
+      "exact": true,
+      "pixels": 1024,
+      "expected_sha256": "5f3b43cdc3467510581cb0ffe916203b5dd2704ca44f49fb75fc4b0fb2d94730",
+      "actual_sha256": "5f3b43cdc3467510581cb0ffe916203b5dd2704ca44f49fb75fc4b0fb2d94730"
+    },
+    {
+      "case": "clear-False-ffffffff",
+      "exact": true,
+      "pixels": 1024,
+      "expected_sha256": "f47a8ec3e9aff2318d896942282ad4fe37d6391c82914f54a5da8a37de1300c6",
+      "actual_sha256": "f47a8ec3e9aff2318d896942282ad4fe37d6391c82914f54a5da8a37de1300c6"
+    },
+    {
+      "case": "clear-False-ff1234e7",
+      "exact": true,
+      "pixels": 1024,
+      "expected_sha256": "e9dd18c69a82cfd6c6685a8c6c6c8940fb78fb664464e66a74567866c2c76e81",
+      "actual_sha256": "e9dd18c69a82cfd6c6685a8c6c6c8940fb78fb664464e66a74567866c2c76e81"
+    },
+    {
+      "case": "clear-False-8fb76219",
+      "exact": true,
+      "pixels": 1024,
+      "expected_sha256": "398f2825b1297da9a31049af38e14d4735d6b20c0ca48609c5b8c0a122926323",
+      "actual_sha256": "398f2825b1297da9a31049af38e14d4735d6b20c0ca48609c5b8c0a122926323"
+    },
+    {
+      "case": "clear-True-00000000",
+      "exact": true,
+      "pixels": 1024,
+      "expected_sha256": "d4299d7795f06545e9864eb6ccc6ad672c15652c79be825de3a5a1f2b9e4efcb",
+      "actual_sha256": "d4299d7795f06545e9864eb6ccc6ad672c15652c79be825de3a5a1f2b9e4efcb"
+    },
+    {
+      "case": "clear-True-ffffffff",
+      "exact": true,
+      "pixels": 1024,
+      "expected_sha256": "f47a8ec3e9aff2318d896942282ad4fe37d6391c82914f54a5da8a37de1300c6",
+      "actual_sha256": "f47a8ec3e9aff2318d896942282ad4fe37d6391c82914f54a5da8a37de1300c6"
+    },
+    {
+      "case": "clear-True-ff1234e7",
+      "exact": true,
+      "pixels": 1024,
+      "expected_sha256": "b1e32b11960931eef898e5f579d40fa99771576749ef82651d277165c1fda2fc",
+      "actual_sha256": "b1e32b11960931eef898e5f579d40fa99771576749ef82651d277165c1fda2fc"
+    },
+    {
+      "case": "clear-True-8fb76219",
+      "exact": true,
+      "pixels": 1024,
+      "expected_sha256": "840aafc072184dc285dd4d5a00215f741e0aab7631b1ab2d5f654a7a5ba9a556",
+      "actual_sha256": "840aafc072184dc285dd4d5a00215f741e0aab7631b1ab2d5f654a7a5ba9a556"
+    },
+    {
+      "case": "rgba-copy-internal-False",
+      "exact": true,
+      "pixels": 1024,
+      "expected_sha256": "12a061794ea713aa2c633cf95df1bcb276d0cd2dd174423a2c90d9ebc0a92ba2",
+      "actual_sha256": "12a061794ea713aa2c633cf95df1bcb276d0cd2dd174423a2c90d9ebc0a92ba2"
+    },
+    {
+      "case": "rgba-copy-internal-True",
+      "exact": true,
+      "pixels": 1024,
+      "expected_sha256": "12a061794ea713aa2c633cf95df1bcb276d0cd2dd174423a2c90d9ebc0a92ba2",
+      "actual_sha256": "12a061794ea713aa2c633cf95df1bcb276d0cd2dd174423a2c90d9ebc0a92ba2"
+    }
+  ],
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "version": "4.5 (Core Profile) Mesa 25.0.7-2+deb13u1",
+  "scope": "Generated surfaces compare actual host EGL/OpenGL to the existing software renderer: destination clears, two-pipe rectangles, opaque and translucent channel values, stale colour-mask reset, internal texture and display copies. This does not prove all shader operations or receiver behavior."
+}

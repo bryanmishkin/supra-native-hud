@@ -1,0 +1,90 @@
+{
+  "scope": "Forensic pixel comparisons of preserved stock-control captures. No new receiver run, no altered firmware, no screenshot modification. Pixel matches establish actual bitmap output but do not pass the timed update or cleanup control.",
+  "stock_control_status": "NOT PASSED: delayed rendering and unresolved cleanup in this software-renderer run",
+  "source_count": 85,
+  "transactions": 362,
+  "source_sha256": {
+    "perf-002.bgra": "b944a5f4a1705f1366cad83f07c8bc0ce62203bbb5543b090c1e6b1078dda636",
+    "perf-009.bgra": "8058885395468481f3c005b1d7463da73e66b1bb82439d648e9595d5dc551d35"
+  },
+  "captures": [
+    {
+      "capture": "final-cleared-cluster.png",
+      "capture_sha256": "5632221974eb89034bbce522cd9c11df483d96765617cb6f35f70b73bf28068a",
+      "display": "cluster",
+      "rectangle_xyxy": [
+        937,
+        87,
+        1167,
+        123
+      ],
+      "matching_sources": [
+        "perf-009.bgra"
+      ],
+      "crop_rgb_sha256": "ac15bccea927e636d58a365c41090ea0fe5a03e63714a074dd1f38a59947c22c"
+    },
+    {
+      "capture": "final-cleared-hud.png",
+      "capture_sha256": "29ffd676dea8dd8807c13e1c6023ebc37b609249b32ac323f4a84b0dd2c67134",
+      "display": "hud",
+      "rectangle_xyxy": [
+        207,
+        55,
+        437,
+        91
+      ],
+      "matching_sources": [
+        "perf-009.bgra"
+      ],
+      "crop_rgb_sha256": "ac15bccea927e636d58a365c41090ea0fe5a03e63714a074dd1f38a59947c22c"
+    },
+    {
+      "capture": "normal/graphical-cleared-cluster.png",
+      "capture_sha256": "4cac759bcd9f2710dceb859abb732cacd3ff02adedf710df8a0d527a24ce8101",
+      "display": "cluster",
+      "rectangle_xyxy": [
+        937,
+        87,
+        1167,
+        123
+      ],
+      "matching_sources": [
+        "perf-002.bgra"
+      ],
+      "crop_rgb_sha256": "18a8ef58adf24cd08bf34bc331a179c5659f66c40b7b2a06d94f5cda3dc89597"
+    },
+    {
+      "capture": "normal/graphical-cleared-hud.png",
+      "capture_sha256": "3eb34478576b76b836120e4a7e5be5f8085301a0db9190a794b3cd1b20eb7f3a",
+      "display": "hud",
+      "rectangle_xyxy": [
+        207,
+        55,
+        437,
+        91
+      ],
+      "matching_sources": [
+        "perf-002.bgra"
+      ],
+      "crop_rgb_sha256": "18a8ef58adf24cd08bf34bc331a179c5659f66c40b7b2a06d94f5cda3dc89597"
+    }
+  ],
+  "rendered_frames_reported": {
+    "cluster": 38,
+    "hud": 139
+  },
+  "backend_log": [
+    "no OpenGL context (/System/Library/Frameworks/OpenGL.framework/OpenGL: cannot open shared object file: No such file or directory): software renderer"
+  ],
+  "finding": "The captures labeled graphical-cleared on both displays exactly equal stock upload index 2 within their 230x36 bitmap rectangles. The host renderer was still displaying an early submitted frame after the client had issued cleanup. Existing one-second snapshot waits did not synchronize with trace consumption.",
+  "inference": "Trace backlog and delayed exact bitmap output support a host renderer throughput problem; this does not establish real-time receiver throughput or successful cleanup.",
+  "trace_replay_limit": "Consumed chunks were unlinked by liverender before processing and were not retained. Remaining tail chunks alone cannot reconstruct prior GPU state for a faithful offline drain.",
+  "source_files_sha256": {
+    "combined-boot-events.jsonl": "8fbc3415e54b2cd1c6c81e0cf002c30868c0685af3c7d73c904bb333c7df87ab",
+    "normal/graphical-report.json": "4e3a6842a8ed7f579a762770c8ba5e691ea8d0f8eecdf8dca31e567a352a5646",
+    "analysis.json": "0e7cb92370f7a8af482b710cd005ded200e1469c9e2fe36498fd0667c42f4cf9"
+  },
+  "captures_without_matching_upload": 26,
+  "retained_private_audit_command": "python audit_receiver_render_lag.py --run <preserved-stock-control-run> --output <new-json-file>",
+  "audit_reproduction_scope": "The audit script is retained in the private execution evidence; this is the original retained command, not a public repository entry point."
+}

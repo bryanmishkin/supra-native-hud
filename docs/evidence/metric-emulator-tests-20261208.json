@@ -1,0 +1,1053 @@
+{
+  "as_of": "2026-12-08",
+  "base_commit": "927fa95712bfc676b5a99dfa9be84e7d6fe655ba",
+  "branch": "feature/metric-emulator-tests-2026-12-08",
+  "vehicle_operations": 0,
+  "deployment_performed": false,
+  "production_metric_picker_wired": false,
+  "production_poll_scheduler_wired": false,
+  "scope": "Offline opt-in candidate foundation. Synthetic display tests do not establish live vehicle availability.",
+  "receiver_candidate": {
+    "pass": true,
+    "frame_count": 39,
+    "successful_transactions": 179,
+    "rectangle": [
+      207,
+      55,
+      437,
+      91
+    ],
+    "baseline_dimensions": {
+      "hud": [
+        480,
+        240
+      ],
+      "cluster": [
+        1280,
+        480
+      ]
+    },
+    "cases": [
+      {
+        "index": "0",
+        "style": "1",
+        "scenario": "rotation",
+        "slot0": "engine_rpm",
+        "slot1": "boost_pressure",
+        "slot2": "factory_power",
+        "slot3": "factory_torque",
+        "slot4": "manual_gear",
+        "matched": true,
+        "source_sha256": "21ab46c9f77a574604889f119b01a29e379ea7e1abe0e2e350ec3a2ba0907fe2",
+        "expected_rgb_sha256": "d590d11a2d2abdd4469624037bb588a7a41cc12805f47bfe5010c55bbc432f83"
+      },
+      {
+        "index": "1",
+        "style": "1",
+        "scenario": "rotation",
+        "slot0": "boost_pressure",
+        "slot1": "factory_power",
+        "slot2": "factory_torque",
+        "slot3": "manual_gear",
+        "slot4": "coolant_temperature",
+        "matched": true,
+        "source_sha256": "41834b38d41da2ec420ae8933d0454b7c2349e6f76926302606d6b01598a9efa",
+        "expected_rgb_sha256": "0e433351ff359cda1cb36ab9d9aa280fa34b1799e3802ffe96842ae96f68e703"
+      },
+      {
+        "index": "2",
+        "style": "1",
+        "scenario": "rotation",
+        "slot0": "factory_power",
+        "slot1": "factory_torque",
+        "slot2": "manual_gear",
+        "slot3": "coolant_temperature",
+        "slot4": "road_speed",
+        "matched": true,
+        "source_sha256": "9c6c57361858ff67e445fe61c673d074e511a0ac1824c40f486f523699e471ec",
+        "expected_rgb_sha256": "2b50360749c5ec18896ebcf91eab7545f63e5b721cdd91bcdb46c3fc0a06d7a8"
+      },
+      {
+        "index": "3",
+        "style": "1",
+        "scenario": "rotation",
+        "slot0": "factory_torque",
+        "slot1": "manual_gear",
+        "slot2": "coolant_temperature",
+        "slot3": "road_speed",
+        "slot4": "oil_temperature",
+        "matched": true,
+        "source_sha256": "e36f272df5a0f4808e643bb24579c58ad6cffb244aa66d7406fa1ff6847b9ccb",
+        "expected_rgb_sha256": "71854bf5221f7b5179d65f91d807f8fcbd2777fdcf1dfa1f6b0339a0f09cde65"
+      },
+      {
+        "index": "4",
+        "style": "1",
+        "scenario": "rotation",
+        "slot0": "manual_gear",
+        "slot1": "coolant_temperature",
+        "slot2": "road_speed",
+        "slot3": "oil_temperature",
+        "slot4": "control_voltage",
+        "matched": true,
+        "source_sha256": "fe3a8b65c64be6dd9e77caa41d25bc9f5f660d7758c077e101a49043647e91c3",
+        "expected_rgb_sha256": "e1a1eebfcd6d1df15e9f9635bf33d65c7786f307f4c333198c708144ea85e650"
+      },
+      {
+        "index": "5",
+        "style": "1",
+        "scenario": "rotation",
+        "slot0": "coolant_temperature",
+        "slot1": "road_speed",
+        "slot2": "oil_temperature",
+        "slot3": "control_voltage",
+        "slot4": "barometric_pressure",
+        "matched": true,
+        "source_sha256": "3311803b6e6663ceab8a20096e59a1fa5348b7c91820dd125c71b4659a3048da",
+        "expected_rgb_sha256": "c3ce90cb69d2529228c7d4ece7925a0d9b6fb47d1c0bbf891649f5427834f5fd"
+      },
+      {
+        "index": "6",
+        "style": "1",
+        "scenario": "rotation",
+        "slot0": "road_speed",
+        "slot1": "oil_temperature",
+        "slot2": "control_voltage",
+        "slot3": "barometric_pressure",
+        "slot4": "engine_rpm",
+        "matched": true,
+        "source_sha256": "9d4fad8df7623f86ff10ee701be570b0f07b9d7887a1bdf73b22b82f31156790",
+        "expected_rgb_sha256": "0b537124116330d3d468806a5cb8321252fd7eb2a9f7e333db77065e8edd79ab"
+      },
+      {
+        "index": "7",
+        "style": "1",
+        "scenario": "rotation",
+        "slot0": "oil_temperature",
+        "slot1": "control_voltage",
+        "slot2": "barometric_pressure",
+        "slot3": "engine_rpm",
+        "slot4": "boost_pressure",
+        "matched": true,
+        "source_sha256": "7c34d50c8b79c279932eb9844b04ca4ef41eb1093a73ec0819a35cea95eacc0b",
+        "expected_rgb_sha256": "ec9beb8a087aecd9d772ac97cfe15e10cc88ea8ee61c751fbe092ba45f1699e4"
+      },
+      {
+        "index": "8",
+        "style": "1",
+        "scenario": "rotation",
+        "slot0": "control_voltage",
+        "slot1": "barometric_pressure",
+        "slot2": "engine_rpm",
+        "slot3": "boost_pressure",
+        "slot4": "factory_power",
+        "matched": true,
+        "source_sha256": "68875e678ae7d56afe2cdf3f6b99dbe99ff89db1a49066c5aa56f996243853b9",
+        "expected_rgb_sha256": "26590d93895ac651a36727a384a36c535b0a310687beb73e738b9767f67fd39c"
+      },
+      {
+        "index": "9",
+        "style": "1",
+        "scenario": "rotation",
+        "slot0": "barometric_pressure",
+        "slot1": "engine_rpm",
+        "slot2": "boost_pressure",
+        "slot3": "factory_power",
+        "slot4": "factory_torque",
+        "matched": true,
+        "source_sha256": "33b7eadfab6fa87c65fe33f351f75926d4d0b21bc74386de2e91f8dfd4ce639f",
+        "expected_rgb_sha256": "83e64e77a5543ed84a4b7c05d0bd1184c7ca1bf1b4d10985b49b772d652f3ec9"
+      },
+      {
+        "index": "10",
+        "style": "1",
+        "scenario": "units",
+        "slot0": "boost_pressure",
+        "slot1": "oil_temperature",
+        "slot2": "coolant_temperature",
+        "slot3": "control_voltage",
+        "slot4": "manual_gear",
+        "matched": true,
+        "source_sha256": "d77be3095457ead973e2f58f71e6126d92b0425eea7aa643f023879abedc241f",
+        "expected_rgb_sha256": "399caff21a3e881d3a63a9f58922a99f813eea1f91136f70bb64733633a7d129"
+      },
+      {
+        "index": "11",
+        "style": "1",
+        "scenario": "stale-oil",
+        "slot0": "boost_pressure",
+        "slot1": "oil_temperature",
+        "slot2": "coolant_temperature",
+        "slot3": "control_voltage",
+        "slot4": "manual_gear",
+        "matched": true,
+        "source_sha256": "2adfdd653b8fc3371f4f92e8b0726e007df1a651603043154b60b7024e670602",
+        "expected_rgb_sha256": "802ad521f2ce807694dce1918b24f483961db7cfc4096ef70422f46f7fd0b4b2"
+      },
+      {
+        "index": "12",
+        "style": "1",
+        "scenario": "off-voltage",
+        "slot0": "boost_pressure",
+        "slot1": "oil_temperature",
+        "slot2": "coolant_temperature",
+        "slot3": "off",
+        "slot4": "manual_gear",
+        "matched": true,
+        "source_sha256": "c5d976a8a62703b839299a7e68bf02fa93f7bc270bb5296738e13b209652c532",
+        "expected_rgb_sha256": "167bd0bb043132378cbe4996ca56dd11026c364a1ea18b40083e5a9ff675902d"
+      },
+      {
+        "index": "13",
+        "style": "2",
+        "scenario": "rotation",
+        "slot0": "engine_rpm",
+        "slot1": "boost_pressure",
+        "slot2": "factory_power",
+        "slot3": "factory_torque",
+        "slot4": "manual_gear",
+        "matched": true,
+        "source_sha256": "fc188eb52f89178ce056922ad34f2a0e7163be070cd6dcc7efd35a4866cd1cf3",
+        "expected_rgb_sha256": "05bb4fcd96e93e9d7b38665b15e37d1208cfbe12a164945bd1855a4a930ea528"
+      },
+      {
+        "index": "14",
+        "style": "2",
+        "scenario": "rotation",
+        "slot0": "boost_pressure",
+        "slot1": "factory_power",
+        "slot2": "factory_torque",
+        "slot3": "manual_gear",
+        "slot4": "coolant_temperature",
+        "matched": true,
+        "source_sha256": "048f4229e1e37343c1575fb41284ffbdc863f624d4d5c1bec6f7405fb8119687",
+        "expected_rgb_sha256": "b4fc1db8b7ae498d1d93bcf62aa601522c7cffa78ddcf88ec29bce6787c5b71a"
+      },
+      {
+        "index": "15",
+        "style": "2",
+        "scenario": "rotation",
+        "slot0": "factory_power",
+        "slot1": "factory_torque",
+        "slot2": "manual_gear",
+        "slot3": "coolant_temperature",
+        "slot4": "road_speed",
+        "matched": true,
+        "source_sha256": "c601c5ca22daa87dc99c9b5c2a7f4c3686644fd852b7cfd9692cabd6cbabe8e7",
+        "expected_rgb_sha256": "0c302d58abc822f4969aa1c0f21b3e6aa7ff81c0d453c28513e270d145f3fc34"
+      },
+      {
+        "index": "16",
+        "style": "2",
+        "scenario": "rotation",
+        "slot0": "factory_torque",
+        "slot1": "manual_gear",
+        "slot2": "coolant_temperature",
+        "slot3": "road_speed",
+        "slot4": "oil_temperature",
+        "matched": true,
+        "source_sha256": "809c9b9d1ca8e0ebd0333a84888f8280111f29ea7febb453f51ac97b4c721994",
+        "expected_rgb_sha256": "6f6afb8a961ed42b7868b4a31aeaa15e6806c98559d2c6b88fcb9881d8792d7b"
+      },
+      {
+        "index": "17",
+        "style": "2",
+        "scenario": "rotation",
+        "slot0": "manual_gear",
+        "slot1": "coolant_temperature",
+        "slot2": "road_speed",
+        "slot3": "oil_temperature",
+        "slot4": "control_voltage",
+        "matched": true,
+        "source_sha256": "d59fab5a93667942952f5a7d62fe195dd052f589902c65f620df6d51562a5078",
+        "expected_rgb_sha256": "c8ac36121aebefa065304bc86d5c2645526f14acf0669a59136ed8f4d5369137"
+      },
+      {
+        "index": "18",
+        "style": "2",
+        "scenario": "rotation",
+        "slot0": "coolant_temperature",
+        "slot1": "road_speed",
+        "slot2": "oil_temperature",
+        "slot3": "control_voltage",
+        "slot4": "barometric_pressure",
+        "matched": true,
+        "source_sha256": "cc8890c905e92c8c914fa202860fdcd8d3815bb763d61dbec0403467901889fd",
+        "expected_rgb_sha256": "59b7dc85bf60af780811bb6d28344cda9f9a788131d412f2bf01407bd26e7a37"
+      },
+      {
+        "index": "19",
+        "style": "2",
+        "scenario": "rotation",
+        "slot0": "road_speed",
+        "slot1": "oil_temperature",
+        "slot2": "control_voltage",
+        "slot3": "barometric_pressure",
+        "slot4": "engine_rpm",
+        "matched": true,
+        "source_sha256": "fcefbe0d68390bb0dc17100495059d8676f34bcb592436d5274e297eac2378a8",
+        "expected_rgb_sha256": "d60a047228a5fba9776bf472ce00ef60086230c4b07a4f3cbd4b04ecffced2c5"
+      },
+      {
+        "index": "20",
+        "style": "2",
+        "scenario": "rotation",
+        "slot0": "oil_temperature",
+        "slot1": "control_voltage",
+        "slot2": "barometric_pressure",
+        "slot3": "engine_rpm",
+        "slot4": "boost_pressure",
+        "matched": true,
+        "source_sha256": "551818f2ed547ef65ec057e257e48cd1198868bc31fd52faa5a15cec62402eff",
+        "expected_rgb_sha256": "831a0ee9d73ed84ce6bd96fe6f61f2ddb92c980588f270e43218fbd843e523a4"
+      },
+      {
+        "index": "21",
+        "style": "2",
+        "scenario": "rotation",
+        "slot0": "control_voltage",
+        "slot1": "barometric_pressure",
+        "slot2": "engine_rpm",
+        "slot3": "boost_pressure",
+        "slot4": "factory_power",
+        "matched": true,
+        "source_sha256": "a4e97d17a742e8c30e7a1f102026f7d244c5cf2a71b22b3c2cb3cda1cfc72e34",
+        "expected_rgb_sha256": "a7fb8cf4650c3820c9eed72ac720d673d55903dd602c4e7e7085f0caeb5163af"
+      },
+      {
+        "index": "22",
+        "style": "2",
+        "scenario": "rotation",
+        "slot0": "barometric_pressure",
+        "slot1": "engine_rpm",
+        "slot2": "boost_pressure",
+        "slot3": "factory_power",
+        "slot4": "factory_torque",
+        "matched": true,
+        "source_sha256": "6a2e8b1ff2f3209ce77561e2de41fdb9bf021c9ace188f2deb7c4afe35802f6d",
+        "expected_rgb_sha256": "63bd494ac34832279ecff12333c0778d418ee77c62d6c73fadf04bcd3f1581db"
+      },
+      {
+        "index": "23",
+        "style": "2",
+        "scenario": "units",
+        "slot0": "boost_pressure",
+        "slot1": "oil_temperature",
+        "slot2": "coolant_temperature",
+        "slot3": "control_voltage",
+        "slot4": "manual_gear",
+        "matched": true,
+        "source_sha256": "538f9157f2ec357adf2786c34a14383c14d076bcf5a4f2bbef01e804dfb86c9d",
+        "expected_rgb_sha256": "180b23c403a4e41b3f19fbeccfd80ec3607dfec0a8788b7f7cf3c0a7ac5b9648"
+      },
+      {
+        "index": "24",
+        "style": "2",
+        "scenario": "stale-oil",
+        "slot0": "boost_pressure",
+        "slot1": "oil_temperature",
+        "slot2": "coolant_temperature",
+        "slot3": "control_voltage",
+        "slot4": "manual_gear",
+        "matched": true,
+        "source_sha256": "46ddf37a5a8f974099c26e8991e729f37602d3f3c6e16b2bf69c6525366c872f",
+        "expected_rgb_sha256": "3e033e35a86e2224029596c1f68897e4c140514e18b28d372ec41195ba4317a6"
+      },
+      {
+        "index": "25",
+        "style": "2",
+        "scenario": "off-voltage",
+        "slot0": "boost_pressure",
+        "slot1": "oil_temperature",
+        "slot2": "coolant_temperature",
+        "slot3": "off",
+        "slot4": "manual_gear",
+        "matched": true,
+        "source_sha256": "e90f6b8852d5032ad4ebe4f8c0d28b7b06e57c4c4c5fb2d22a3ac03241b84f9f",
+        "expected_rgb_sha256": "a487d1812d4124288e39483330ba50617b4b4d644deeb5050b9d8b0b7cb43fdc"
+      },
+      {
+        "index": "26",
+        "style": "3",
+        "scenario": "rotation",
+        "slot0": "engine_rpm",
+        "slot1": "boost_pressure",
+        "slot2": "factory_power",
+        "slot3": "factory_torque",
+        "slot4": "manual_gear",
+        "matched": true,
+        "source_sha256": "4579686e7381fb0e640158056e75d34aafa05e31e63e792e048e5e8ac9b77dd7",
+        "expected_rgb_sha256": "63f7bc0f200f1e549a4bbac72630fe97b7b9a6e673773dca6497b4b3cc84313a"
+      },
+      {
+        "index": "27",
+        "style": "3",
+        "scenario": "rotation",
+        "slot0": "boost_pressure",
+        "slot1": "factory_power",
+        "slot2": "factory_torque",
+        "slot3": "manual_gear",
+        "slot4": "coolant_temperature",
+        "matched": true,
+        "source_sha256": "ea8b3bd588c01729a542984326c4af8f3c9d82d5926d3fc7194c24a6c2dfd563",
+        "expected_rgb_sha256": "647ffe55f8ecee7baf0409738bcc72d2ead6092ded53e62316324181f2e995e0"
+      },
+      {
+        "index": "28",
+        "style": "3",
+        "scenario": "rotation",
+        "slot0": "factory_power",
+        "slot1": "factory_torque",
+        "slot2": "manual_gear",
+        "slot3": "coolant_temperature",
+        "slot4": "road_speed",
+        "matched": true,
+        "source_sha256": "f0cd73615d1eaa55e6c3200d0b4b3c38408708bc80c293b1a5ee46c7a3656a24",
+        "expected_rgb_sha256": "6271b4436c4460791e67cf71551f8826eab67c6af383f8bad350e7e6270a53ec"
+      },
+      {
+        "index": "29",
+        "style": "3",
+        "scenario": "rotation",
+        "slot0": "factory_torque",
+        "slot1": "manual_gear",
+        "slot2": "coolant_temperature",
+        "slot3": "road_speed",
+        "slot4": "oil_temperature",
+        "matched": true,
+        "source_sha256": "0619bdd4429ae07594f5bacc57c3cf15a09a2108cd8ab2e6d08ee2d49a770898",
+        "expected_rgb_sha256": "d7642a035ca7ae75e426eff4ba590f2795e541f0756922ee1ba01254204233f1"
+      },
+      {
+        "index": "30",
+        "style": "3",
+        "scenario": "rotation",
+        "slot0": "manual_gear",
+        "slot1": "coolant_temperature",
+        "slot2": "road_speed",
+        "slot3": "oil_temperature",
+        "slot4": "control_voltage",
+        "matched": true,
+        "source_sha256": "dd3eb55bd0e09ddc59354d45bbb66eb19d49ef5c31ca4da2aba9c3b3302145a0",
+        "expected_rgb_sha256": "6cd3115b168585db0e81096205c03477940012317d0b38179786374abaad64ee"
+      },
+      {
+        "index": "31",
+        "style": "3",
+        "scenario": "rotation",
+        "slot0": "coolant_temperature",
+        "slot1": "road_speed",
+        "slot2": "oil_temperature",
+        "slot3": "control_voltage",
+        "slot4": "barometric_pressure",
+        "matched": true,
+        "source_sha256": "1a144cdb974c9440004b24a15196c8adb0686e05c7d41c672810ede1e862d458",
+        "expected_rgb_sha256": "d477c1769b29a47c0a96661e92ca0bdb242f9bae288a86f2a37c76653b900af8"
+      },
+      {
+        "index": "32",
+        "style": "3",
+        "scenario": "rotation",
+        "slot0": "road_speed",
+        "slot1": "oil_temperature",
+        "slot2": "control_voltage",
+        "slot3": "barometric_pressure",
+        "slot4": "engine_rpm",
+        "matched": true,
+        "source_sha256": "f2de94f3344b917286771bd9d9d80bc1987d1162da8549e396cb75de6776a9bc",
+        "expected_rgb_sha256": "5432c0d6a1ede6a3462db0bb93f43891ed0e7e71d2b88914ad2ba2ef1dfa1b8d"
+      },
+      {
+        "index": "33",
+        "style": "3",
+        "scenario": "rotation",
+        "slot0": "oil_temperature",
+        "slot1": "control_voltage",
+        "slot2": "barometric_pressure",
+        "slot3": "engine_rpm",
+        "slot4": "boost_pressure",
+        "matched": true,
+        "source_sha256": "9882f0312c173cfa923912e24861dbd575edc4ae2099d292726c4fcdbe62a60d",
+        "expected_rgb_sha256": "2728b1dc44b9d3ea39ce13894e0d0d1f6ffbc165b530dcc7ae3a33eb162e805e"
+      },
+      {
+        "index": "34",
+        "style": "3",
+        "scenario": "rotation",
+        "slot0": "control_voltage",
+        "slot1": "barometric_pressure",
+        "slot2": "engine_rpm",
+        "slot3": "boost_pressure",
+        "slot4": "factory_power",
+        "matched": true,
+        "source_sha256": "0e46b49386181d563e49ef4e37d561221d73e59a9f79b267252a2d241a859d63",
+        "expected_rgb_sha256": "4fdc544a0a54a3de0219b3756d29d3542e9ccde66c9bcf1ce7a590e5c094b520"
+      },
+      {
+        "index": "35",
+        "style": "3",
+        "scenario": "rotation",
+        "slot0": "barometric_pressure",
+        "slot1": "engine_rpm",
+        "slot2": "boost_pressure",
+        "slot3": "factory_power",
+        "slot4": "factory_torque",
+        "matched": true,
+        "source_sha256": "d0eef00a6254c595d65e97fdc8289972c2d581b6c79452cba20abf8751621fcc",
+        "expected_rgb_sha256": "88fb991d40c39f966d090d949d159e51d901b399b836660f29ab97fb4de7dc6b"
+      },
+      {
+        "index": "36",
+        "style": "3",
+        "scenario": "units",
+        "slot0": "boost_pressure",
+        "slot1": "oil_temperature",
+        "slot2": "coolant_temperature",
+        "slot3": "control_voltage",
+        "slot4": "manual_gear",
+        "matched": true,
+        "source_sha256": "8088bc30880b9555775caf993d771a3f12cfef3fc654d4ef92b4d9273d99f696",
+        "expected_rgb_sha256": "5f338c8d27454988176024c8b6dd3442095736257f69102ee77e0bf6dac72fd0"
+      },
+      {
+        "index": "37",
+        "style": "3",
+        "scenario": "stale-oil",
+        "slot0": "boost_pressure",
+        "slot1": "oil_temperature",
+        "slot2": "coolant_temperature",
+        "slot3": "control_voltage",
+        "slot4": "manual_gear",
+        "matched": true,
+        "source_sha256": "42096518a8f5ff8f4d07089704fbb92c9a03a26c6e7215bb4f2898fbda0d8378",
+        "expected_rgb_sha256": "d8177561db6412343637b2ba6e69c8a849975da3d128ca60bd110c1fff2a92cb"
+      },
+      {
+        "index": "38",
+        "style": "3",
+        "scenario": "off-voltage",
+        "slot0": "boost_pressure",
+        "slot1": "oil_temperature",
+        "slot2": "coolant_temperature",
+        "slot3": "off",
+        "slot4": "manual_gear",
+        "matched": true,
+        "source_sha256": "3d73d139b690ee9fe04522d8f4dee2ee355c4ac2d65d1f8ffee66e87c9746616",
+        "expected_rgb_sha256": "751c1c7b4272810c95fc89892dbadab80d386ed646859630f046c3645541a4b2"
+      }
+    ],
+    "independent_saved_image_audit": {
+      "pass": true,
+      "source_identity_count": 82,
+      "all_source_identities_match": true,
+      "frames": [
+        {
+          "index": 0,
+          "mismatched_pixels": 0,
+          "expected_sha256": "d590d11a2d2abdd4469624037bb588a7a41cc12805f47bfe5010c55bbc432f83",
+          "actual_sha256": "d590d11a2d2abdd4469624037bb588a7a41cc12805f47bfe5010c55bbc432f83"
+        },
+        {
+          "index": 1,
+          "mismatched_pixels": 0,
+          "expected_sha256": "0e433351ff359cda1cb36ab9d9aa280fa34b1799e3802ffe96842ae96f68e703",
+          "actual_sha256": "0e433351ff359cda1cb36ab9d9aa280fa34b1799e3802ffe96842ae96f68e703"
+        },
+        {
+          "index": 2,
+          "mismatched_pixels": 0,
+          "expected_sha256": "2b50360749c5ec18896ebcf91eab7545f63e5b721cdd91bcdb46c3fc0a06d7a8",
+          "actual_sha256": "2b50360749c5ec18896ebcf91eab7545f63e5b721cdd91bcdb46c3fc0a06d7a8"
+        },
+        {
+          "index": 3,
+          "mismatched_pixels": 0,
+          "expected_sha256": "71854bf5221f7b5179d65f91d807f8fcbd2777fdcf1dfa1f6b0339a0f09cde65",
+          "actual_sha256": "71854bf5221f7b5179d65f91d807f8fcbd2777fdcf1dfa1f6b0339a0f09cde65"
+        },
+        {
+          "index": 4,
+          "mismatched_pixels": 0,
+          "expected_sha256": "e1a1eebfcd6d1df15e9f9635bf33d65c7786f307f4c333198c708144ea85e650",
+          "actual_sha256": "e1a1eebfcd6d1df15e9f9635bf33d65c7786f307f4c333198c708144ea85e650"
+        },
+        {
+          "index": 5,
+          "mismatched_pixels": 0,
+          "expected_sha256": "c3ce90cb69d2529228c7d4ece7925a0d9b6fb47d1c0bbf891649f5427834f5fd",
+          "actual_sha256": "c3ce90cb69d2529228c7d4ece7925a0d9b6fb47d1c0bbf891649f5427834f5fd"
+        },
+        {
+          "index": 6,
+          "mismatched_pixels": 0,
+          "expected_sha256": "0b537124116330d3d468806a5cb8321252fd7eb2a9f7e333db77065e8edd79ab",
+          "actual_sha256": "0b537124116330d3d468806a5cb8321252fd7eb2a9f7e333db77065e8edd79ab"
+        },
+        {
+          "index": 7,
+          "mismatched_pixels": 0,
+          "expected_sha256": "ec9beb8a087aecd9d772ac97cfe15e10cc88ea8ee61c751fbe092ba45f1699e4",
+          "actual_sha256": "ec9beb8a087aecd9d772ac97cfe15e10cc88ea8ee61c751fbe092ba45f1699e4"
+        },
+        {
+          "index": 8,
+          "mismatched_pixels": 0,
+          "expected_sha256": "26590d93895ac651a36727a384a36c535b0a310687beb73e738b9767f67fd39c",
+          "actual_sha256": "26590d93895ac651a36727a384a36c535b0a310687beb73e738b9767f67fd39c"
+        },
+        {
+          "index": 9,
+          "mismatched_pixels": 0,
+          "expected_sha256": "83e64e77a5543ed84a4b7c05d0bd1184c7ca1bf1b4d10985b49b772d652f3ec9",
+          "actual_sha256": "83e64e77a5543ed84a4b7c05d0bd1184c7ca1bf1b4d10985b49b772d652f3ec9"
+        },
+        {
+          "index": 10,
+          "mismatched_pixels": 0,
+          "expected_sha256": "399caff21a3e881d3a63a9f58922a99f813eea1f91136f70bb64733633a7d129",
+          "actual_sha256": "399caff21a3e881d3a63a9f58922a99f813eea1f91136f70bb64733633a7d129"
+        },
+        {
+          "index": 11,
+          "mismatched_pixels": 0,
+          "expected_sha256": "802ad521f2ce807694dce1918b24f483961db7cfc4096ef70422f46f7fd0b4b2",
+          "actual_sha256": "802ad521f2ce807694dce1918b24f483961db7cfc4096ef70422f46f7fd0b4b2"
+        },
+        {
+          "index": 12,
+          "mismatched_pixels": 0,
+          "expected_sha256": "167bd0bb043132378cbe4996ca56dd11026c364a1ea18b40083e5a9ff675902d",
+          "actual_sha256": "167bd0bb043132378cbe4996ca56dd11026c364a1ea18b40083e5a9ff675902d"
+        },
+        {
+          "index": 13,
+          "mismatched_pixels": 0,
+          "expected_sha256": "05bb4fcd96e93e9d7b38665b15e37d1208cfbe12a164945bd1855a4a930ea528",
+          "actual_sha256": "05bb4fcd96e93e9d7b38665b15e37d1208cfbe12a164945bd1855a4a930ea528"
+        },
+        {
+          "index": 14,
+          "mismatched_pixels": 0,
+          "expected_sha256": "b4fc1db8b7ae498d1d93bcf62aa601522c7cffa78ddcf88ec29bce6787c5b71a",
+          "actual_sha256": "b4fc1db8b7ae498d1d93bcf62aa601522c7cffa78ddcf88ec29bce6787c5b71a"
+        },
+        {
+          "index": 15,
+          "mismatched_pixels": 0,
+          "expected_sha256": "0c302d58abc822f4969aa1c0f21b3e6aa7ff81c0d453c28513e270d145f3fc34",
+          "actual_sha256": "0c302d58abc822f4969aa1c0f21b3e6aa7ff81c0d453c28513e270d145f3fc34"
+        },
+        {
+          "index": 16,
+          "mismatched_pixels": 0,
+          "expected_sha256": "6f6afb8a961ed42b7868b4a31aeaa15e6806c98559d2c6b88fcb9881d8792d7b",
+          "actual_sha256": "6f6afb8a961ed42b7868b4a31aeaa15e6806c98559d2c6b88fcb9881d8792d7b"
+        },
+        {
+          "index": 17,
+          "mismatched_pixels": 0,
+          "expected_sha256": "c8ac36121aebefa065304bc86d5c2645526f14acf0669a59136ed8f4d5369137",
+          "actual_sha256": "c8ac36121aebefa065304bc86d5c2645526f14acf0669a59136ed8f4d5369137"
+        },
+        {
+          "index": 18,
+          "mismatched_pixels": 0,
+          "expected_sha256": "59b7dc85bf60af780811bb6d28344cda9f9a788131d412f2bf01407bd26e7a37",
+          "actual_sha256": "59b7dc85bf60af780811bb6d28344cda9f9a788131d412f2bf01407bd26e7a37"
+        },
+        {
+          "index": 19,
+          "mismatched_pixels": 0,
+          "expected_sha256": "d60a047228a5fba9776bf472ce00ef60086230c4b07a4f3cbd4b04ecffced2c5",
+          "actual_sha256": "d60a047228a5fba9776bf472ce00ef60086230c4b07a4f3cbd4b04ecffced2c5"
+        },
+        {
+          "index": 20,
+          "mismatched_pixels": 0,
+          "expected_sha256": "831a0ee9d73ed84ce6bd96fe6f61f2ddb92c980588f270e43218fbd843e523a4",
+          "actual_sha256": "831a0ee9d73ed84ce6bd96fe6f61f2ddb92c980588f270e43218fbd843e523a4"
+        },
+        {
+          "index": 21,
+          "mismatched_pixels": 0,
+          "expected_sha256": "a7fb8cf4650c3820c9eed72ac720d673d55903dd602c4e7e7085f0caeb5163af",
+          "actual_sha256": "a7fb8cf4650c3820c9eed72ac720d673d55903dd602c4e7e7085f0caeb5163af"
+        },
+        {
+          "index": 22,
+          "mismatched_pixels": 0,
+          "expected_sha256": "63bd494ac34832279ecff12333c0778d418ee77c62d6c73fadf04bcd3f1581db",
+          "actual_sha256": "63bd494ac34832279ecff12333c0778d418ee77c62d6c73fadf04bcd3f1581db"
+        },
+        {
+          "index": 23,
+          "mismatched_pixels": 0,
+          "expected_sha256": "180b23c403a4e41b3f19fbeccfd80ec3607dfec0a8788b7f7cf3c0a7ac5b9648",
+          "actual_sha256": "180b23c403a4e41b3f19fbeccfd80ec3607dfec0a8788b7f7cf3c0a7ac5b9648"
+        },
+        {
+          "index": 24,
+          "mismatched_pixels": 0,
+          "expected_sha256": "3e033e35a86e2224029596c1f68897e4c140514e18b28d372ec41195ba4317a6",
+          "actual_sha256": "3e033e35a86e2224029596c1f68897e4c140514e18b28d372ec41195ba4317a6"
+        },
+        {
+          "index": 25,
+          "mismatched_pixels": 0,
+          "expected_sha256": "a487d1812d4124288e39483330ba50617b4b4d644deeb5050b9d8b0b7cb43fdc",
+          "actual_sha256": "a487d1812d4124288e39483330ba50617b4b4d644deeb5050b9d8b0b7cb43fdc"
+        },
+        {
+          "index": 26,
+          "mismatched_pixels": 0,
+          "expected_sha256": "63f7bc0f200f1e549a4bbac72630fe97b7b9a6e673773dca6497b4b3cc84313a",
+          "actual_sha256": "63f7bc0f200f1e549a4bbac72630fe97b7b9a6e673773dca6497b4b3cc84313a"
+        },
+        {
+          "index": 27,
+          "mismatched_pixels": 0,
+          "expected_sha256": "647ffe55f8ecee7baf0409738bcc72d2ead6092ded53e62316324181f2e995e0",
+          "actual_sha256": "647ffe55f8ecee7baf0409738bcc72d2ead6092ded53e62316324181f2e995e0"
+        },
+        {
+          "index": 28,
+          "mismatched_pixels": 0,
+          "expected_sha256": "6271b4436c4460791e67cf71551f8826eab67c6af383f8bad350e7e6270a53ec",
+          "actual_sha256": "6271b4436c4460791e67cf71551f8826eab67c6af383f8bad350e7e6270a53ec"
+        },
+        {
+          "index": 29,
+          "mismatched_pixels": 0,
+          "expected_sha256": "d7642a035ca7ae75e426eff4ba590f2795e541f0756922ee1ba01254204233f1",
+          "actual_sha256": "d7642a035ca7ae75e426eff4ba590f2795e541f0756922ee1ba01254204233f1"
+        },
+        {
+          "index": 30,
+          "mismatched_pixels": 0,
+          "expected_sha256": "6cd3115b168585db0e81096205c03477940012317d0b38179786374abaad64ee",
+          "actual_sha256": "6cd3115b168585db0e81096205c03477940012317d0b38179786374abaad64ee"
+        },
+        {
+          "index": 31,
+          "mismatched_pixels": 0,
+          "expected_sha256": "d477c1769b29a47c0a96661e92ca0bdb242f9bae288a86f2a37c76653b900af8",
+          "actual_sha256": "d477c1769b29a47c0a96661e92ca0bdb242f9bae288a86f2a37c76653b900af8"
+        },
+        {
+          "index": 32,
+          "mismatched_pixels": 0,
+          "expected_sha256": "5432c0d6a1ede6a3462db0bb93f43891ed0e7e71d2b88914ad2ba2ef1dfa1b8d",
+          "actual_sha256": "5432c0d6a1ede6a3462db0bb93f43891ed0e7e71d2b88914ad2ba2ef1dfa1b8d"
+        },
+        {
+          "index": 33,
+          "mismatched_pixels": 0,
+          "expected_sha256": "2728b1dc44b9d3ea39ce13894e0d0d1f6ffbc165b530dcc7ae3a33eb162e805e",
+          "actual_sha256": "2728b1dc44b9d3ea39ce13894e0d0d1f6ffbc165b530dcc7ae3a33eb162e805e"
+        },
+        {
+          "index": 34,
+          "mismatched_pixels": 0,
+          "expected_sha256": "4fdc544a0a54a3de0219b3756d29d3542e9ccde66c9bcf1ce7a590e5c094b520",
+          "actual_sha256": "4fdc544a0a54a3de0219b3756d29d3542e9ccde66c9bcf1ce7a590e5c094b520"
+        },
+        {
+          "index": 35,
+          "mismatched_pixels": 0,
+          "expected_sha256": "88fb991d40c39f966d090d949d159e51d901b399b836660f29ab97fb4de7dc6b",
+          "actual_sha256": "88fb991d40c39f966d090d949d159e51d901b399b836660f29ab97fb4de7dc6b"
+        },
+        {
+          "index": 36,
+          "mismatched_pixels": 0,
+          "expected_sha256": "5f338c8d27454988176024c8b6dd3442095736257f69102ee77e0bf6dac72fd0",
+          "actual_sha256": "5f338c8d27454988176024c8b6dd3442095736257f69102ee77e0bf6dac72fd0"
+        },
+        {
+          "index": 37,
+          "mismatched_pixels": 0,
+          "expected_sha256": "d8177561db6412343637b2ba6e69c8a849975da3d128ca60bd110c1fff2a92cb",
+          "actual_sha256": "d8177561db6412343637b2ba6e69c8a849975da3d128ca60bd110c1fff2a92cb"
+        },
+        {
+          "index": 38,
+          "mismatched_pixels": 0,
+          "expected_sha256": "751c1c7b4272810c95fc89892dbadab80d386ed646859630f046c3645541a4b2",
+          "actual_sha256": "751c1c7b4272810c95fc89892dbadab80d386ed646859630f046c3645541a4b2"
+        }
+      ]
+    },
+    "cleanup_mismatched_pixels": {
+      "hud": 0,
+      "cluster": 0
+    },
+    "runtime_images_unchanged": true,
+    "original_baseline_unchanged": true,
+    "pending_gpu_chunks_at_end": 0,
+    "host_wait_seconds": {
+      "minimum": 0.30572138800016546,
+      "median": 0.30630119700026626,
+      "maximum": 0.4086997170002178
+    },
+    "timing_scope": "Host emulator/render/poll observations, not physical HUD latency.",
+    "readiness": "Six exact complete-display observations followed by a 15-second stable same-host baseline interval.",
+    "renderer": "Existing HMIEmu OpenGL operations with explicit Linux EGL host context and Mesa llvmpipe.",
+    "run_report_metadata_correction": "The executed harness had a stale renderer description. Its rendering behavior was controlled by HMIEMU_HOST_EGL=1; emulator-logs/render_notes.txt records llvmpipe and boot-events.jsonl contains no software fallback event.",
+    "scope": "Synthetic candidate formatter/rendered frames through existing external Guidance ingress to unchanged receiver application. No DME, native menu, fullworker handoff, live availability, or physical latency claim."
+  },
+  "receiver_positive_control": {
+    "pass": true,
+    "submitted_frames": 85,
+    "successful_transactions": 362,
+    "saved_update_screenshots": [
+      {
+        "index": 0,
+        "hud_exact": true,
+        "cluster_exact": true
+      },
+      {
+        "index": 1,
+        "hud_exact": true,
+        "cluster_exact": true
+      },
+      {
+        "index": 30,
+        "hud_exact": true,
+        "cluster_exact": true
+      },
+      {
+        "index": 59,
+        "hud_exact": true,
+        "cluster_exact": true
+      },
+      {
+        "index": 60,
+        "hud_exact": true,
+        "cluster_exact": true
+      },
+      {
+        "index": 69,
+        "hud_exact": true,
+        "cluster_exact": true
+      },
+      {
+        "index": 70,
+        "hud_exact": true,
+        "cluster_exact": true
+      },
+      {
+        "index": 71,
+        "hud_exact": true,
+        "cluster_exact": true
+      },
+      {
+        "index": 72,
+        "hud_exact": true,
+        "cluster_exact": true
+      },
+      {
+        "index": 75,
+        "hud_exact": true,
+        "cluster_exact": true
+      },
+      {
+        "index": 84,
+        "hud_exact": true,
+        "cluster_exact": true
+      }
+    ],
+    "cleanup_mismatched_pixels": {
+      "hud": 0,
+      "cluster": 0
+    },
+    "runtime_inputs": {
+      "k_image.bin": true,
+      "full.bin": true,
+      "nor.bin": true,
+      "nand.img": true,
+      "qstub.bin": true,
+      "atags.bin": true,
+      "dfe_17f3000.bin": true,
+      "hud_a2000.bin": true
+    },
+    "pending_gpu_chunks_at_end": 0,
+    "scope": "85 frame submissions and 362 replies; pixel equivalence checked for the 11 snapshots saved by the original runner on both displays. Full-display cleanup is in analysis.json. No claim all85 live frames were separately captured."
+  },
+  "original_software_control": {
+    "status": "FAIL",
+    "submitted_frames": 85,
+    "successful_transactions": 362,
+    "pending_gpu_chunks_at_end": 36,
+    "finding": "Host rendering lag; cleanup screenshots still showed earlier source frames.",
+    "evidence": "receiver-stock-render-lag-20261208.json"
+  },
+  "host_candidate": {
+    "pass": true,
+    "checks": {
+      "legacy_complete_frames": 162,
+      "metric_value_slot_style_cases": 300,
+      "unit_label_placements": 135,
+      "invalid_overflow_cases": 104,
+      "five_slot_compositions": 6,
+      "tach_shift_unchanged": true,
+      "hidden_frame_unchanged": true
+    },
+    "legacy_sha256": "13708c10131702968679b6e27737f3e05b79ee54b266d1d01dda898586ebced3",
+    "executions": [
+      {
+        "label": "original-frames-build",
+        "exit": 0
+      },
+      {
+        "label": "original-frame-capture",
+        "exit": 0
+      },
+      {
+        "label": "catalog-build",
+        "exit": 0
+      },
+      {
+        "label": "catalog",
+        "exit": 0
+      },
+      {
+        "label": "renderer-build",
+        "exit": 0
+      },
+      {
+        "label": "renderer",
+        "exit": 0
+      },
+      {
+        "label": "existing-layout-build",
+        "exit": 0
+      },
+      {
+        "label": "existing-layout",
+        "exit": 0
+      },
+      {
+        "label": "existing-callbacks-build",
+        "exit": 0
+      },
+      {
+        "label": "existing-callbacks",
+        "exit": 0
+      }
+    ],
+    "catalog_preference_checks": [
+      "strict metric/unit eligibility",
+      "sample freshness and future timestamps",
+      "NaN/infinity/range rejection",
+      "six captured Mode01 decodes and invalidation",
+      "bounded output widths",
+      "deduplicated dependencies with RPM retained",
+      "five ordered versioned preferences",
+      "200 writes with 2000 reads",
+      "failed save preserves previous selection"
+    ],
+    "scope": "Host C++98 behavior and synthetic pixels. No native menu, firmware, scheduler, target ABI or vehicle-availability claim.",
+    "leak_check_disabled": true,
+    "leak_freedom_established": false
+  },
+  "native_arm": {
+    "existing_control_case_executions": 5420,
+    "new_property_case_executions": 1238,
+    "total_case_executions": 6658,
+    "new_property_ids_are": "Factory Vehicle function IDs, not UDS DIDs.",
+    "evidence": [
+      "diagnostic-offline-tests-20261208.json",
+      "factory-metric-candidates-20261208.json"
+    ],
+    "scope": "Original routine execution with disclosed stream/observer fixtures; separate static constructor-registration checks. Not full HMI, DSI provider, DME or live availability."
+  },
+  "diagnostic_readers": {
+    "host_cpp_suites_passed": 7,
+    "python_methods_passed": 8,
+    "acquisition_only_fault_scenarios_passed": 12,
+    "portable_wrapper_reproduction": "normal case passed; packaging is not counted as a second 12-case run.",
+    "evidence": "diagnostic-offline-tests-20261208.json"
+  },
+  "full_worker": {
+    "status": "BLOCKED",
+    "reason": "AF_UNIX socket creation denied with EPERM before telemetry. No guard bypass.",
+    "handoff_pass_claimed": false
+  },
+  "native_metric_menu": {
+    "status": "NOT_IMPLEMENTED",
+    "existing_callback_checks": "Passed with host framework stubs; not full native menu execution."
+  },
+  "host_renderer_adapter": {
+    "hmiemu_commit": "4323d0bd9c0cc57b5239618a5ed2f24f325939c6",
+    "qemu_version": "11.1.3",
+    "qemu_sha256": "d6722bb9f10a627c7f1dee001578931d5ffec5b633e9cb87a8ecfbd2e1ae4cff",
+    "patches": [
+      "tools/emulator-patches/vivante-destination-clear.patch",
+      "tools/emulator-patches/linux-egl-context.patch"
+    ],
+    "generated_surface_parity_passed": 10,
+    "existing_tests_passed": 12,
+    "macos_only_tests_skipped": 2,
+    "portable_parity_wrapper_reexecuted": false,
+    "evidence": "linux-egl-parity-20261208.json"
+  },
+  "source_sha256": {
+    "src/hud_core.cpp": "981091b56c5367260a6ba7faca5d27c8c453809400e305a780b0a7f012ff23d1",
+    "src/metric_catalog.hpp": "9dd23e62dbf7602e217b1475ed1d4fde54eb8d3079bb6c821de5c0705f8e911a",
+    "src/metric_display.hpp": "16e5eda5f9b62a42e15e4bc43eb3978f637ff7afb3cb58262d4a9e76553284d5",
+    "src/metric_selection_preference.hpp": "c83e8edf83d615f84403c993544421e3762bbf9dfc897eb2b74d8098d88a6c4e",
+    "src/tach_bitmap.cpp": "5af83a9d66a4e0eeed943a40151854128b7f1659a04c8fe040be0856ab4bdea6",
+    "src/tach_bitmap.hpp": "20b9f2e3f925ccfbbefdd2162451116f505619a8bffbae58bbe7e87c9dd6654f",
+    "src/v23_bitmap.inc": "0744e6000db4ceed6aeca252a3aa0a23f9960cebd9617d5f854f353e8cd3aa10",
+    "tests/test_metric_catalog.cpp": "a1f807d1109b300a977ee3961fac12379d483f06533b51a29469c86aa089f538",
+    "tests/test_metric_slot_rendering.cpp": "e9574e85665d9f9eee747e5d6556449c90e8e75cffb97143188d33717e749e33",
+    "tests/test_v23_layouts.cpp": "c9ec46bc85feb3d0559783761f9086176c448cf5bec5e5e31c6951d9b34bffcd",
+    "tests/test_v23_native_settings.cpp": "615e7ba0d5268de25781563da2de86132b87f410fceea6ff64505f40d0889dd8",
+    "tools/emulator-patches/linux-egl-context.patch": "10f34e8bf26917d17b4bcc098a0c11baaae965f2a3490004599557cc7b30b128",
+    "tools/emulator-patches/test_linux_egl_parity.py": "1968ce12b67ec6525a81b5b4f763204d614bd9295dd11cf76d8c4234f2e3e9ee",
+    "tools/metric_inventory/render_legacy_frames.cpp": "d639b0280b6a244b7f2002298da0e48132e2bd970fb3fa034010e6a4434e1816",
+    "tools/metric_inventory/render_metric_replay.cpp": "b71f2522e918e620b99e56879ac26981c7679afed8c81e4fe1e65a1c6e6267b9",
+    "tools/metric_inventory/replay_metric_frames.py": "db9f303d059d1e10ae08d14ffe9470b695fe4ff3088e626a8a25e8a48c48c368",
+    "tools/metric_inventory/run_host_tests.py": "17027b6412eed69577620b6ca5e40174601f1fc5aced6ea346b8ca3266c88ea3",
+    "tools/metric_inventory/run_reader_fault_tests.py": "38d767e7d58936a2d502b8c18fd0c3edf96fa1644b225598a027e0b27a700146",
+    "tools/metric_inventory/validate_inventory.py": "70b5be88129b12c8183b0a95cc31595673c4acbb575e62def84f8b17a732ae5a",
+    "tools/metric_inventory/verify_factory_metric_candidates.py": "94425dd9760e6ab638c90d78ecd7ba193ab4f5a28042d405c173098d4713dcc1"
+  },
+  "preview": {
+    "file": "docs/design/metric-tests/receiver-metrics.png",
+    "sha256": "ab99ecd4384301f2d327f25a7ec3867d9cb29567f9fec1265264378ccb67637d",
+    "panels": [
+      {
+        "index": 0,
+        "captured_crop_sha256": "fae0696dcaa4f2e7b47c70ee8f521d1e37f911ee074b722a7c89704e5dad35f2",
+        "scale": "nearest-neighbor 3x"
+      },
+      {
+        "index": 5,
+        "captured_crop_sha256": "42a4f7bdbbf5f59ea56fb8f64b23e2385d44ea1c6c0461b8ef8ef1d0f6e0e8bf",
+        "scale": "nearest-neighbor 3x"
+      },
+      {
+        "index": 13,
+        "captured_crop_sha256": "f5369124bc7e8e99d9b2342fbec9918523c97d5db77c721e09913252a168e48c",
+        "scale": "nearest-neighbor 3x"
+      },
+      {
+        "index": 18,
+        "captured_crop_sha256": "2badb1118de1bfc3f6a300c09ded411bb8b507785ece352b611fbd59a4a954bd",
+        "scale": "nearest-neighbor 3x"
+      },
+      {
+        "index": 26,
+        "captured_crop_sha256": "18261c552262e5ca04a90020817be5157f335187aa57cfcfa7113c3c0c72a16a",
+        "scale": "nearest-neighbor 3x"
+      },
+      {
+        "index": 31,
+        "captured_crop_sha256": "31868997c8a1710b2d467b919f5f5d742f0eb7fc13eb9c9e26a0e1cdbd0b847d",
+        "scale": "nearest-neighbor 3x"
+      }
+    ],
+    "scope": "Actual receiver bitmap crops; fixture readings; nearest-neighbor enlargement."
+  }
+}
