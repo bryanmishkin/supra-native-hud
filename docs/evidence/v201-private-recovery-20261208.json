@@ -1,0 +1,8 @@
+{
+  "private_owner_only": true,
+  "bytes": 67396534,
+  "sha256": "be95e8b7d9716017c2ce617bcb38d42a4b28e904837c7696311ce6b436970dbd",
+  "full_download_readback": true,
+  "manifest_members_verified": 1638,
+  "method": "Validated HTTP206 ranges, ordered reconstruction, full archive SHA256 and every manifest member"
+}
