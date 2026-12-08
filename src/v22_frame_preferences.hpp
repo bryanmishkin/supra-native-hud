@@ -1,0 +1,24 @@
+#ifndef SUPRA_V22_FRAME_PREFERENCES_HPP
+#define SUPRA_V22_FRAME_PREFERENCES_HPP
+#include "shift_rpm_preference.hpp"
+#include <stdint.h>
+#include <cstdlib>
+namespace supra {
+// Extra source/flash wakes must not multiply preference filesystem reads.
+// Re-read bytes, including in-place changes, at least once per100ms of drawing.
+class V22FramePreferences {
+ ShiftRpmPreference threshold_; uint64_t readAt_; bool initialized_;
+public:
+ unsigned rpm; bool enabled,flash;
+ V22FramePreferences():readAt_(0),initialized_(false),rpm(6500),enabled(true),flash(false){}
+ void refresh(uint64_t t) {
+  if(initialized_&&t>=readAt_&&t-readAt_<100)return;
+  readAt_=t;initialized_=true;rpm=threshold_.refresh(getenv("SUPRA_V22_SHIFT_RPM_FILE"));
+  const char* enable=getenv("SUPRA_V22_SHIFT_ENABLED_FILE");
+  enabled=!enable||dashboardPreference(enable)==1;
+  const char* mode=getenv("SUPRA_V2_SHIFT_MODE");flash=mode&&!strcmp(mode,"flash");
+  bool selected=false;if(readShiftPreference(getenv("SUPRA_V2_SHIFT_MODE_FILE"),selected))flash=selected;
+ }
+};
+}
+#endif

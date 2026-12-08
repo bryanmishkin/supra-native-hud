@@ -29,7 +29,7 @@ def run(exe,profile,out):
     if row.get('method')==3:assert current is not None;uploads.append(current)
    assert len(uploads)==len(server.images),(len(uploads),len(server.images))
    assert {r['threshold_rpm'] for r in frames}=={7000,6500,6400,6600}
-   assert all(r['active']==(r['observed_rpm']>=r['threshold_rpm']) for r in frames)
+   assert all(r['active']==(r['enabled'] and r['observed_rpm']>=r['threshold_rpm']) for r in frames)
    by={};previous=False;phase_onsets=[]
    for i,(r,b) in enumerate(zip(uploads,server.images)):
     # Native channel-swap encoding yields R,G,B in the decoder output.

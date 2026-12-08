@@ -1,5 +1,6 @@
 #include "tach_bitmap.hpp"
 #include <cstdio>
+#include <cstring>
 namespace supra {
 namespace {
 const unsigned W=150,H=36;
@@ -275,6 +276,29 @@ void roundedV2(std::vector<unsigned char>& p,double x,double y,double w,double h
     }
 }
 }
+#ifdef SUPRA_V22
+// One renderer thread owns initialization. Fixed tiles retain the exact coverage
+// samples and opaque background of roundedV2, without resampling each frame.
+struct TachTiles {
+    unsigned char pixels[24][2][10][7][4];
+    TachTiles() {
+        for(unsigned i=0;i<24;++i)for(unsigned lit=0;lit<2;++lit){
+            std::vector<unsigned char> p(W*H*4,0);
+            for(unsigned a=3;a<p.size();a+=4)p[a]=255;
+            unsigned char r=90,g=210,b=255;
+            if(i>=18){r=255;g=i>=22?40:(i>=20?100:170);b=0;}
+            if(!lit){r/=7;g/=7;b/=7;}
+            const double t=i/23.0,top=7.0*(1.0-t*t*(3.0-2.0*t));
+            roundedV2(p,2+7.75*i,top,6,10.0-top,0.85,r,g,b);
+            for(unsigned y=0;y<10;++y)std::memcpy(pixels[i][lit][y],&p[4*(y*W+int(2+7.75*i))],28);
+        }
+    }
+    void draw(std::vector<unsigned char>& p,const Frame& f)const {
+        for(unsigned i=0;i<24;++i)for(unsigned y=0;y<10;++y)
+            std::memcpy(&p[4*(y*W+int(2+7.75*i))],pixels[i][f.tach[i].lit?1:0][y],28);
+    }
+};
+#endif
 std::vector<unsigned char> render(const Frame& f,const V2WideOptions& o) {
     std::vector<unsigned char> p(W*H*4,0);
     for(unsigned i=3;i<p.size();i+=4)p[i]=255;
@@ -286,6 +310,9 @@ std::vector<unsigned char> render(const Frame& f,const V2WideOptions& o) {
         textV2(p,"FLASH",173,21,2,2,255,false);
         return p;
     }
+#ifdef SUPRA_V22
+    static const TachTiles tiles;tiles.draw(p,f);
+#else
     for(unsigned i=0;i<24;++i) {
         unsigned char r=90,g=210,b=255;
         if(i>=18){r=255;g=i>=22?40:(i>=20?100:170);b=0;}
@@ -301,6 +328,7 @@ std::vector<unsigned char> render(const Frame& f,const V2WideOptions& o) {
         roundedV2(p,2+8*i,top,6,10.0-top,0.85,r,g,b);
 #endif
     }
+#endif
     bool shift=f.shiftLights>=5;
     bool on=shift&&(o.shiftMode==V2WideOptions::Steady||!o.shiftPhaseValid||o.nowMs<o.shiftOnsetMs||((o.nowMs-o.shiftOnsetMs)/125)%2==0);
     if(o.shiftEnabled)roundedV2(p,215,1,14,7,1.5,on?255:30,on?45:12,on?0:8);

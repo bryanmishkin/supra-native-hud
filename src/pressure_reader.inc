@@ -19,7 +19,11 @@ static Sample pressureRead(const char* local,const char* gateway,unsigned did,ui
    trace.stage="read_body";Bytes b=receive(fd,n,deadline,&monitor);trace.source=b[0];trace.destination=b[1];trace.payload(&b[0]+2,n-2);
    if(kind==0x12){trace.stage="send_alive";Bytes ack;put32(ack,2);ack.push_back(0);ack.push_back(0x13);ack.push_back(0);ack.push_back(0xf4);sendBytes(fd,ack,deadline,&monitor);}
    if(kind!=1||b[0]!=0x12||b[1]!=0xf4)continue;
-   if(log){fprintf(log,"{\"pressure_did\":\"%04x\",\"reply_hex\":\"%s\",\"truncated\":%s,\"requested_ms\":%llu,\"received_ms\":%llu}\n",did,trace.hex.c_str(),n>66?"true":"false",(unsigned long long)trace.requested,(unsigned long long)now());fflush(log);}
+   if(log){fprintf(log,"{\"pressure_did\":\"%04x\",\"reply_hex\":\"%s\",\"truncated\":%s,\"requested_ms\":%llu,\"received_ms\":%llu}\n",did,trace.hex.c_str(),n>66?"true":"false",(unsigned long long)trace.requested,(unsigned long long)now());
+#ifndef SUPRA_V22
+fflush(log);
+#endif
+}
    if(n==5&&b[2]==0x7f&&b[3]==0x22&&b[4]==0x78){++trace.pending;continue;}
    trace.stage="validate";Sample sample;uint64_t received=now();
    #ifdef SUPRA_V22
@@ -82,7 +86,11 @@ struct BoostReader {
   if(failed)result=BoostCandidate();else lastGood=result;
 #endif
   if(log){if(result.valid())fprintf(log,"{\"boost_candidate\":true,\"absolute_kpa\":%.6f,\"ambient_kpa\":%.6f,\"absolute_ms\":%llu,\"ambient_ms\":%llu,\"cycle\":%llu}\n",result.absolute.value,result.ambient.value,(unsigned long long)result.absolute.at,(unsigned long long)result.ambient.at,(unsigned long long)cycle);
-   else fprintf(log,"{\"boost_candidate\":false,\"consecutive_failures\":%u,\"monotonic_ms\":%llu,\"cycle\":%llu}\n",failures,(unsigned long long)t,(unsigned long long)cycle);fflush(log);}
+   else fprintf(log,"{\"boost_candidate\":false,\"consecutive_failures\":%u,\"monotonic_ms\":%llu,\"cycle\":%llu}\n",failures,(unsigned long long)t,(unsigned long long)cycle);
+#ifndef SUPRA_V22
+fflush(log);
+#endif
+}
   return result;
  }
  void finish(FILE* log){errors.flush(now(),log,true);

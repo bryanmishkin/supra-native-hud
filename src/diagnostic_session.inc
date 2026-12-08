@@ -36,11 +36,11 @@ static const char* diagnosticGatewayError(unsigned kind){
  }
 }
 // Keep a bounded recovery attempt after short interruptions; prolonged failure
-// still falls back to the previous one-second ceiling, never a busy retry loop.
+// is limited to at most two retries per second per reader, never a busy loop.
 
 #ifdef SUPRA_V22
 static unsigned diagnosticRetryDelay(unsigned failures){
- return failures<3?0:failures==3?250:failures==4?500:1000;
+ return failures<3?0:failures==3?250:500;
 }
 
 #endif

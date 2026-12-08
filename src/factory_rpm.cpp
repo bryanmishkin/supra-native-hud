@@ -36,8 +36,12 @@ struct Feed {
    const bool valuesDue=sportReady&&t>=f.lastSport&&t-f.lastSport>=100;
    if(configDue)f.lastUnits=t;if(valuesDue)f.lastSport=t;
    clientId=f.id;own=f.self;pthread_mutex_unlock(&f.lock);
-   const unsigned functions[4]={0xc1f,0xc7a,0xc7b,0x228};
-   for(unsigned i=0;i<4;++i)if(i<2?configDue:valuesDue){
+   #ifdef SUPRA_V22
+   const unsigned functions[]={0xc1f,0xc7a,0xc7b}; // Gear comes from verified DME5940.
+#else
+   const unsigned functions[]={0xc1f,0xc7a,0xc7b,0x228};
+#endif
+   for(unsigned i=0;i<sizeof(functions)/sizeof(functions[0]);++i)if(i<2?configDue:valuesDue){
     Msg m;m.txType=0;m.varTag=1;m.varVal=0;m.dst=0x5000;m.src=own;m.fblock=5;m.inst=0;m.fkt=functions[i];m.opType=kOpGet;m.hdrTag=0;
     std::vector<uint8_t> q;putLe32(q,clientId);std::vector<uint8_t>b=buildMessage(m);q.insert(q.end(),b.begin(),b.end());
     pthread_mutex_lock(&f.sendLock);bool ok=f.client.sendRequest(kReqProcessMessage,q);pthread_mutex_unlock(&f.sendLock);

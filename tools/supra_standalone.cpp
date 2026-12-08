@@ -16,6 +16,9 @@
 #include "v2_shift_preference.hpp"
 #ifdef SUPRA_V22
 #include "shift_rpm_preference.hpp"
+#include "v22_shift_trigger.hpp"
+#include "v22_frame_preferences.hpp"
+#include "bounded_ram_journal.hpp"
 #endif
 #include <sys/socket.h>
 #include <sys/select.h>
@@ -112,6 +115,12 @@ static void ready(int fd,bool write,uint64_t deadline,Monitor* m){
  for(;;){if(m)m->guard();uint64_t t=now();if(t>=deadline)fail("I/O deadline");unsigned ms=(unsigned)(deadline-t);if(ms>10)ms=10;timeval tv;tv.tv_sec=0;tv.tv_usec=ms*1000;fd_set set;FD_ZERO(&set);FD_SET(fd,&set);int r=select(fd+1,write?0:&set,write?&set:0,0,&tv);if(r>0)return;if(r<0&&errno!=EINTR)fail("select");}
 }
 static void connectTo(Fd& s,const char* address,unsigned port,const char* local,uint64_t deadline){
+#ifdef SUPRA_TEST
+ // Separate loopback ports allow endurance testing alongside isolated emulator
+ // tests. This switch is absent from target builds and refuses other addresses.
+ const char* isolated=getenv("SUPRA_TEST_ISOLATED_PORTS");
+ if(isolated){if(strcmp(isolated,"1")||strcmp(address,"127.0.0.1")||(local&&strcmp(local,"127.0.0.1")))fail("test ports require loopback");port+=10000;}
+#endif
  s.fd=socket(AF_INET,SOCK_STREAM,0);if(s.fd<0||fcntl(s.fd,F_SETFL,O_NONBLOCK)<0)fail("socket");
  sockaddr_in a;memset(&a,0,sizeof(a));a.sin_family=AF_INET;if(local){if(inet_pton(AF_INET,local,&a.sin_addr)!=1||bind(s.fd,(sockaddr*)&a,sizeof(a)))fail("local bind");}
  a.sin_port=htons(port);if(inet_pton(AF_INET,address,&a.sin_addr)!=1)fail("IPv4 address");
@@ -121,6 +130,9 @@ static void sendBytes(int fd,const Bytes& b,uint64_t deadline,Monitor* m){unsign
 static Bytes receive(int fd,unsigned count,uint64_t deadline,Monitor* m){if(count>65552)fail("read bound");Bytes b(count);unsigned at=0;while(at<count){ready(fd,false,deadline,m);ssize_t n=recv(fd,&b[at],count-at,0);if(n>0)at+=n;else if(n==0||(errno!=EINTR&&errno!=EAGAIN&&errno!=EWOULDBLOCK)){if(n==0)errno=0;fail("receive");}}return b;}
 struct Ric {
  Fd connection;Monitor monitor;unsigned sequence;bool uncertain,cleaning;FILE* log;
+#ifdef SUPRA_V22
+ BoundedRamJournal journal;
+#endif
  Ric():sequence(0),uncertain(false),cleaning(false),log(0){
 #ifdef SUPRA_TEST
  const char* start=getenv("SUPRA_TEST_SEQUENCE_START");if(start)sequence=(unsigned)strtoul(start,0,10);
@@ -129,10 +141,25 @@ struct Ric {
  ~Ric(){if(log)fclose(log);}
  Bytes call(unsigned method,const Bytes& body,unsigned timeout){
   if(uncertain)fail("transport uncertain; no reconnect");monitor.guard();if(sequence==65535)sequence=0;unsigned seq=++sequence;uint64_t deadline=now()+timeout;
-  try{Bytes tx=request(method,seq,body);if(log && ftell(log)>1048576){if(fflush(log)||ftruncate(fileno(log),0))fail("journal rotation");rewind(log);}if(log){fprintf(log,"{\"request\":%u,\"method\":%u,\"bytes\":%lu}\n",seq,method,(unsigned long)tx.size());fflush(log);}sendBytes(connection.fd,tx,deadline,&monitor);
+#ifdef SUPRA_V22
+  journal.service(log,now());
+#endif
+  try{Bytes tx=request(method,seq,body);
+#ifndef SUPRA_V22
+  if(log && ftell(log)>1048576){if(fflush(log)||ftruncate(fileno(log),0))fail("journal rotation");rewind(log);}
+#endif
+  if(log){fprintf(log,"{\"request\":%u,\"method\":%u,\"bytes\":%lu}\n",seq,method,(unsigned long)tx.size());
+#ifndef SUPRA_V22
+fflush(log);
+#endif
+}sendBytes(connection.fd,tx,deadline,&monitor);
    for(unsigned i=0;i<9;++i){Bytes h=receive(connection.fd,16,deadline,&monitor);unsigned n=read32(h,4);if(n<8||n>65544)fail("SOME/IP length");
     if(read32(h,0)==0xffff8000&&n==8&&read32(h,8)==0xdeadbeef&&h[12]==1&&h[13]==1&&(h[14]==2||h[14]==128)&&h[15]==0)continue;
-    Bytes tail=receive(connection.fd,n-8,deadline,&monitor);h.insert(h.end(),tail.begin(),tail.end());Bytes result=response(method,seq,h);if(log){fprintf(log,"{\"ack\":%u}\n",seq);fflush(log);}return result;
+    Bytes tail=receive(connection.fd,n-8,deadline,&monitor);h.insert(h.end(),tail.begin(),tail.end());Bytes result=response(method,seq,h);if(log){fprintf(log,"{\"ack\":%u}\n",seq);
+#ifndef SUPRA_V22
+fflush(log);
+#endif
+}return result;
    }fail("cookie bound");
   }catch(...){uncertain=true;throw;}return Bytes();
  }
@@ -153,10 +180,19 @@ static double rpmSample(const char* local,const char* gateway,uint64_t& stamp,Mo
 #ifdef SUPRA_FACTORY_RPM
   (void)local;(void)gateway;static bool started=false;static uint64_t previous=0;
   uint64_t deadline=now()+(started?300:2000);
+#ifdef SUPRA_V22
+  if(previous)deadline=previous+300;
+#endif
   if(!started){started=true;if(!startFactoryRpm())fail("rpm_transport:factory feed unavailable");}
   while(now()<deadline){monitor.guard();if(monitor.yield)fail("factory_navigation_request");if(stopped)fail("signal");
    Sample s=latestFactoryRpm();uint64_t t=now();
-   if(s.valid&&s.at>previous&&t>=s.at&&t-s.at<=200){previous=s.at;stamp=s.at;return s.value;}usleep(1000);
+   if(s.valid&&
+#ifdef SUPRA_V22
+      s.at>=previous&&
+#else
+      s.at>previous&&
+#endif
+      t>=s.at&&t-s.at<=200){previous=s.at;stamp=s.at;return s.value;}usleep(1000);
   }fail("rpm_transport:factory feed stale");return 0;
 #else
   return rpmSampleRaw(local,gateway,stamp,monitor);
@@ -170,18 +206,43 @@ static double rpmSample(const char* local,const char* gateway,uint64_t& stamp,Mo
 }
 #include "pressure_reader.inc"
 #include "async_boost.inc"
+#ifdef SUPRA_V22
+static uint64_t nextFlashWake=0;
+#endif
 static Bytes frame(double rpm,uint64_t stamp,bool v2=false,const BoostCandidate* boost=0,FILE* log=0,bool wide=false,bool sport=false){Config c;c.maxRpm=7000;c.shiftRpm=6500;
 #ifdef SUPRA_V22
-static ShiftRpmPreference shiftRpm;if(wide)c.shiftRpm=shiftRpm.refresh(getenv("SUPRA_V22_SHIFT_RPM_FILE"));
-const char* enablePath=getenv("SUPRA_V22_SHIFT_ENABLED_FILE");bool shiftEnabled=!wide||!enablePath||dashboardPreference(enablePath)==1;
+static V22FramePreferences preferences;if(wide){preferences.refresh(now());c.shiftRpm=preferences.rpm;}
+bool shiftEnabled=!wide||preferences.enabled;
 #endif
-c.thresholdsValidated=true;c.boostValidated=boost!=0;Input in;in.connected=in.ownershipConfirmed=in.overlayStateKnown=true;in.rpm.valid=true;in.rpm.value=rpm;in.rpm.at=stamp;if(boost)boost->apply(in);HudCore core(c);Update u=core.update(in,now());if(u.action!=Present)fail("invalid/stale RPM");if(v2&&log){
+c.thresholdsValidated=true;c.boostValidated=boost!=0;Input in;in.connected=in.ownershipConfirmed=in.overlayStateKnown=true;in.rpm.valid=true;in.rpm.value=rpm;in.rpm.at=stamp;if(boost)boost->apply(in);HudCore core(c);Update u=core.update(in,now());if(u.action!=Present)fail("invalid/stale RPM");
+#ifdef SUPRA_V22
+static V22ShiftTrigger trigger;if(wide)trigger.apply(u.frame,c.shiftRpm,shiftEnabled,now());
+#endif
+if(v2&&log){
 #ifdef SUPRA_V22
 fprintf(log,"{\"shift_setting\":true,\"observed_rpm\":%.0f,\"threshold_rpm\":%.0f,\"active\":%s,\"enabled\":%s,\"monotonic_ms\":%llu}\n",rpm,c.shiftRpm,u.frame.shiftLights>=5?"true":"false",shiftEnabled?"true":"false",(unsigned long long)now());
 #endif
-fprintf(log,"{\"v2_frame\":true,\"boost_visible\":%s,\"boost_psi\":",u.frame.boostVisible?"true":"false");if(u.frame.boostVisible)fprintf(log,"%.6f",u.frame.boostPsi);else fputs("null",log);fprintf(log,",\"monotonic_ms\":%llu,\"absolute_valid\":%s,\"ambient_valid\":%s,\"absolute_ms\":%llu,\"ambient_ms\":%llu}\n",(unsigned long long)now(),boost&&boost->absolute.valid?"true":"false",boost&&boost->ambient.valid?"true":"false",(unsigned long long)(boost?boost->absolute.at:0),(unsigned long long)(boost?boost->ambient.at:0));fflush(log);}V2WideOptions options;options.nowMs=now();const char* mode=getenv("SUPRA_V2_SHIFT_MODE");if(mode&&!strcmp(mode,"flash"))options.shiftMode=V2WideOptions::Flash;if(wide){bool selected=false;if(readShiftPreference(getenv("SUPRA_V2_SHIFT_MODE_FILE"),selected))options.shiftMode=selected?V2WideOptions::Flash:V2WideOptions::Steady;}
+fprintf(log,"{\"v2_frame\":true,\"boost_visible\":%s,\"boost_psi\":",u.frame.boostVisible?"true":"false");if(u.frame.boostVisible)fprintf(log,"%.6f",u.frame.boostPsi);else fputs("null",log);fprintf(log,",\"monotonic_ms\":%llu,\"absolute_valid\":%s,\"ambient_valid\":%s,\"absolute_ms\":%llu,\"ambient_ms\":%llu}\n",(unsigned long long)now(),boost&&boost->absolute.valid?"true":"false",boost&&boost->ambient.valid?"true":"false",(unsigned long long)(boost?boost->absolute.at:0),(unsigned long long)(boost?boost->ambient.at:0));
+#ifndef SUPRA_V22
+fflush(log);
+#endif
+}V2WideOptions options;options.nowMs=now();const char* mode=getenv("SUPRA_V2_SHIFT_MODE");if(mode&&!strcmp(mode,"flash"))options.shiftMode=V2WideOptions::Flash;if(wide){
+#ifdef SUPRA_V22
+options.shiftMode=preferences.flash?V2WideOptions::Flash:V2WideOptions::Steady;
+#else
+bool selected=false;if(readShiftPreference(getenv("SUPRA_V2_SHIFT_MODE_FILE"),selected))options.shiftMode=selected?V2WideOptions::Flash:V2WideOptions::Steady;
+#endif
+}
 #ifdef SUPRA_FACTORY_RPM
-if(sport){const Sample rawGear=latestFactoryGear();options.gearValidated=false;options.gear=factoryGearDisplay(rawGear);if(log)fprintf(log,"{\"factory_gear\":true,\"raw\":%.0f,\"raw_valid\":%s,\"mapping_validated\":false,\"mapped\":%s,\"gear_sample_ms\":%llu}\n",rawGear.value,rawGear.valid?"true":"false",options.gear.valid?"true":"false",(unsigned long long)rawGear.at);const FactorySportReadings r=latestFactorySport();options.performanceValidated=true;options.horsepower.valid=r.powerValid&&r.powerUnit==2;options.horsepower.value=r.power;options.horsepower.at=r.at;options.torqueLbFt.valid=r.torqueValid&&r.torqueUnit==2;options.torqueLbFt.value=r.torque;options.torqueLbFt.at=r.at;if(log){fprintf(log,"{\"factory_sport\":true,\"power_valid\":%s,\"torque_valid\":%s,\"power\":%.3f,\"torque\":%.3f}\n",options.horsepower.valid?"true":"false",options.torqueLbFt.valid?"true":"false",r.power,r.torque);fflush(log);}}
+if(sport){
+#ifndef SUPRA_V22
+const Sample rawGear=latestFactoryGear();options.gearValidated=false;options.gear=factoryGearDisplay(rawGear);if(log)fprintf(log,"{\"factory_gear\":true,\"raw\":%.0f,\"raw_valid\":%s,\"mapping_validated\":false,\"mapped\":%s,\"gear_sample_ms\":%llu}\n",rawGear.value,rawGear.valid?"true":"false",options.gear.valid?"true":"false",(unsigned long long)rawGear.at);
+#endif
+const FactorySportReadings r=latestFactorySport();options.performanceValidated=true;options.horsepower.valid=r.powerValid&&r.powerUnit==2;options.horsepower.value=r.power;options.horsepower.at=r.at;options.torqueLbFt.valid=r.torqueValid&&r.torqueUnit==2;options.torqueLbFt.value=r.torque;options.torqueLbFt.at=r.at;if(log){fprintf(log,"{\"factory_sport\":true,\"power_valid\":%s,\"torque_valid\":%s,\"power\":%.3f,\"torque\":%.3f}\n",options.horsepower.valid?"true":"false",options.torqueLbFt.valid?"true":"false",r.power,r.torque);
+#ifndef SUPRA_V22
+fflush(log);
+#endif
+}}
 #else
 (void)sport;
 #endif
@@ -192,6 +253,14 @@ if(wide&&boost){options.gearValidated=true;options.gear=verifiedManualGearDispla
 options.shiftEnabled=shiftEnabled;
 #endif
 static V2ShiftPhase shiftPhase;if(wide)shiftPhase.apply(u.frame,options);
+#ifdef SUPRA_V22
+nextFlashWake=wide&&options.shiftPhaseValid&&options.shiftMode==V2WideOptions::Flash?options.shiftOnsetMs+125*((options.nowMs-options.shiftOnsetMs)/125+1):0;
+if(wide){
+ static Bytes previousPixels,previousEncoded;Bytes pixels=tachBitmapV2Wide(u.frame,options);
+ if(pixels!=previousPixels){previousEncoded=encodeRle(pixels,true);previousPixels.swap(pixels);}
+ return previousEncoded;
+}
+#endif
 return encodeRle(wide?tachBitmapV2Wide(u.frame,options):(v2?tachBitmapV2(u.frame):tachBitmapSport(u.frame)),true);}
 static bool disabled(){const char* p=getenv("SUPRA_HUD_DISABLE_FILE");return p&&*p&&access(p,F_OK)==0;}
 static void heartbeatCheck(){
@@ -290,13 +359,31 @@ static int workerMain(int argc,char** argv){
    // V1 and narrow V2 retain their original upload behavior.
    const bool upload=!wide||image!=lastImage||cycleStart-lastUpload>=500;
    if(upload){if(ric.check(next,DRAW_ACK_MS))fail("next bitmap in use");checkpoint(ric);owned[next-0x01000008]=true;ric.empty(3,bitmapBody(next,image,wide?230:150),DRAW_ACK_MS);if(!ric.check(next,DRAW_ACK_MS))fail("upload absent");fresh(stamp);checkpoint(ric);
-   Bytes road=profile.setup[4].body;set32(road,32,next);ric.empty(14,road,DRAW_ACK_MS);fresh(stamp);ric.empty(8,removeBody(visible),DRAW_ACK_MS);if(ric.check(visible,DRAW_ACK_MS))fail("old image retained");owned[visible-0x01000008]=false;visible=next;++frames;lastImage=image;lastUpload=now();}
+   Bytes road=profile.setup[4].body;set32(road,32,next);ric.empty(14,road,DRAW_ACK_MS);
+#ifdef SUPRA_V22
+   if(ric.log)fprintf(ric.log,"{\"frame_selected\":true,\"sample_ms\":%llu,\"ack_ms\":%llu,\"source_to_ack_ms\":%llu}\n",(unsigned long long)stamp,(unsigned long long)now(),(unsigned long long)(now()-stamp));
+#endif
+   fresh(stamp);ric.empty(8,removeBody(visible),DRAW_ACK_MS);if(ric.check(visible,DRAW_ACK_MS))fail("old image retained");owned[visible-0x01000008]=false;visible=next;++frames;lastImage=image;lastUpload=now();}
    if(wide&&ric.log)fprintf(ric.log,"{\"v2_upload\":%s}\n",upload?"true":"false");
-   if(ric.log){fprintf(ric.log,"{\"rpm\":%.2f,\"sample_ms\":%llu,\"frame\":%u}\n",rpm,(unsigned long long)stamp,frames);fflush(ric.log);}
-   while(!stopped&&!disabled()&&!ric.monitor.yield&&now()<deadline&&now()<(wide?cycleStart:(boostMode?cycleStart:stamp))+(wide?100:250)){ric.monitor.guard();usleep(5000);}
+   if(ric.log){fprintf(ric.log,"{\"rpm\":%.2f,\"sample_ms\":%llu,\"frame\":%u}\n",rpm,(unsigned long long)stamp,frames);
+#ifndef SUPRA_V22
+fflush(ric.log);
+#endif
+}
+#ifdef SUPRA_V22
+   ric.journal.service(ric.log,now());
+#endif
+   while(!stopped&&!disabled()&&!ric.monitor.yield&&now()<deadline&&now()<(wide?cycleStart:(boostMode?cycleStart:stamp))+(wide?100:250)){ric.monitor.guard();
+#if defined(SUPRA_V22) && defined(SUPRA_FACTORY_RPM)
+    if(wide&&(latestFactoryRpm().at>stamp||(nextFlashWake&&now()>=nextFlashWake)))break;
+#endif
+    usleep(5000);}
   }
   if(disabled())reason="disabled";else if(stopped)reason="signal";else if(ric.monitor.yield)reason="factory_navigation_request";
  }catch(const std::exception& e){reason=e.what();}
+#ifdef SUPRA_V22
+ ric.journal.service(ric.log,now(),true);
+#endif
  asyncBoost.shutdown();
  // Passive detection is revocation, not permission to cancel shared factory models.
  // Never send state5/state0 after foreign activity, capture loss or uncertain I/O.
