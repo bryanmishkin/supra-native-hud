@@ -1,0 +1,50 @@
+{
+  "checks": [
+    {
+      "check": "exact installed package and member readback",
+      "passed": true
+    },
+    {
+      "check": "13 runtime/menu payload comparison against released2.0",
+      "changed": [
+        "runtime/supra-standalone-parked-qnx"
+      ],
+      "passed": true
+    },
+    {
+      "check": "public payload allowlist excludes private configs/captures/profiles and SDK utility",
+      "passed": true
+    },
+    {
+      "check": "refuse existing output",
+      "refusal": "Refuse to overwrite release output",
+      "passed": true
+    },
+    {
+      "check": "reject escaping provenance",
+      "refusal": "Production source differs: ../private.txt",
+      "passed": true
+    },
+    {
+      "check": "reject mismatched source",
+      "refusal": "Production source differs: tools/supra_standalone.cpp",
+      "passed": true
+    },
+    {
+      "check": "reject changed binary",
+      "refusal": "Package changed: supra-standalone-parked-qnx",
+      "passed": true
+    },
+    {
+      "check": "reject symlink artifact",
+      "refusal": "Expected a regular file: candidate worker symlink",
+      "passed": true
+    },
+    {
+      "check": "standalone extracted tools imports/help and offline activate plan",
+      "passed": true,
+      "plan": "Offline plan: V2.3 health; stage exact V2.3.1 pair; freeze cleanly; switch disabled; retain permanent startup; verify complete binaries/menu; activate; owner normal restart; short verify-candidate health and separate visible confirmation. Rollback restores exact V2.3. No connection or restart performed."
+    }
+  ],
+  "vehicle_io": false
+}
