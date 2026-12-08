@@ -56,3 +56,9 @@ The shortest next authorized parked session is:
 No repeated five-minute trial or menu reinstall is part of this correction. If fresh state differs, preserve that specific result. Road testing remains necessary to assess intermittent real-world boost/gear behavior. Permanent activation is **prepared, not applied**, and the car is not claimed ready merely because this offline work passed.
 
 Private evidence and the portable kit are in `outputs/v23-offline-completion-20261208/`. The frozen V2.3 release, V2.2 rollback and previous verified car archives remain unchanged.
+
+## Verified recovery
+
+Engineering commit `c3ecbe9d0e56ac6d5fd155e25b1adcea2a2002be` is pushed and matched against remote `v2-ux`. The [private recovery archive](https://drive.google.com/file/d/1LdhsMlLTLpFQb4CVLs3K3aA4k4578ut5/view?usp=drivesdk) is1,199,001 bytes, SHA-256 `9f668e8526cde9fbe37da52c5a13aeaf7c50530d69436e92ca6ea0258db7347d`. It preserves659 logical files/236 unique payloads: portable kit, current and failed test evidence, original input logs, selected host worker/frozen runtime source, changed engineering files and a verified incremental Git bundle from1a63c4b. Owner-only permissions, size/MD5 and a complete downloaded readback passed, including ZIP CRC and every payload hash. This later receipt is outside the immutable archive.
+
+The portable kit's43 payloads all passed checksum verification. Each of its three phases ran as an offline plan from an unrelated working directory; missing connection, unexpected manifest and attempted output overwrite were refused. Eleven focused persistence tests and three existing package/transaction controls passed. Original target artifacts remain unchanged and permanent activation remains unapplied.
