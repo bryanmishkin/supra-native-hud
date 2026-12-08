@@ -40,7 +40,7 @@ Earlier [host/source-age](docs/HUD-RPM-SOURCE-AGE-2026-12-08.md) and [timing fix
 
 ## Public 2.1 development (offline)
 
-The next candidate adds per-position metric selection in the existing Media/Radio menu,13 colors, selected-only service01 reads through the existing diagnostic owner, and correlated per-metric timing logs. The installed/released2.0.1 remains unchanged. Previously read oil/coolant temperature, system voltage, speed and atmospheric pressure are available in the candidate; intake temperature, throttle, pedal D/E and calculated load remain diagnostic candidates. [Implementation, qualification and remaining gates](docs/PUBLIC-2.1-METRICS-2026-12-08.md). Internal build flags are V24; do not confuse this with historical internal V2.1.
+The next candidate adds per-position metric selection in the existing Media/Radio menu, 13 colors, selected-only service01 reads through the existing diagnostic owner, and correlated per-metric timing logs. The installed/released 2.0.1 remains unchanged. Previously read oil/coolant temperature, system voltage, speed and atmospheric pressure are available in the candidate; intake temperature, throttle, pedal D/E and calculated load remain diagnostic candidates. [Implementation, qualification and remaining gates](docs/PUBLIC-2.1-METRICS-2026-12-08.md). Internal build flags are V24; do not confuse this with historical internal V2.1. Native menu selection/reopen and seven host worker cases passed. Code is pushed and the private archive passed complete downloaded readback; this is not yet an installation kit.
 
 ## Research boundaries
 

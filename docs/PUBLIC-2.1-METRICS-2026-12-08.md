@@ -75,3 +75,8 @@ Renderer output below uses explicitly simulated/retained example values; it is n
 ![Three layouts with known readings](images/public21/simulated-known-readings.png)
 
 The [sanitized evidence summary](evidence/public21-metrics-20261208.json) pins artifacts and scope. Seven four-second host worker cases completed with exact resource cleanup; maximum consumed RPM receipt gaps were17–23ms in those finite simulated cases. This does not qualify physical latency. Failure of one speed input left the other four optional readings available. The new diagnostic candidates remain absent from the normal menu.
+## Verified private recovery
+
+Engineering commit `2b5f57aa1297c15a158793bcd414f8c29148f538` is pushed on `v2-ux`. Its source snapshot, incremental bundle, original telemetry reply, tests (including failed attempts), target artifacts and native menu evidence are retained in a private owner-only Drive archive. A complete downloaded readback matched the archive SHA-256 and all 785 manifest members. See the [sanitized recovery record](evidence/public21-recovery-20261208.json).
+
+The archive excludes disposable copies of the original emulator filesystem and its 2 GiB shared-memory workspace; their input/package/run identities remain in the evidence, and the original inputs remain in the existing private recovery collection. Installed 2.0.1, its release tag and the separate V4 branch are unchanged. Preexisting unpublished menu research remains untouched.
