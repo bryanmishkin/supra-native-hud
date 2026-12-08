@@ -34,3 +34,9 @@ Every exact-owned staged file and journal was retrieved, hashed and verified bef
 The owner performed one normal iDrive restart. Released 2.0 returned visibly, both displays were normal, and read-only checks confirmed the expected hashes, advancing RPM/heartbeat and persistent enable. Experimental storage was absent and all session SSH connections/owned forwards were closed. No reinstall, startup-token rewrite, five-minute wait or firmware modification occurred.
 
 These short windows do not establish long-term request-load safety, ECU source freshness, every-warning arbitration, physical first-flash timing or engine-to-visible 25 ms p95 / 50 ms maximum. Sample timestamps are head-unit receipts; the journal contains consumed samples, not every DSI callback. A transport acknowledgment is not a visible pixel. [Sanitized measured evidence](evidence/rpm-timing-car-20261208.json) preserves the per-case counts, hashes, discrepancy and limitations.
+
+## Verified recovery checkpoint
+
+Engineering commit `99e6e9964d30462846c5a5cc98f19d923f8f71ad` is pushed on `v2-ux`. Private archive `Supra-RPM-Car-and-V2-0-1-Candidate-20261208-Private.zip` contains the original session outputs and failed analyzer control, exact test inputs, candidate source/build/audits/tests, portable upgrade/rollback kit and incremental Git bundle. Size: 65,471,425 bytes; SHA-256: `2fe16c22180de476bf848ab1acb188c8553e2d0931ed5097009ccf7378fc2f6d`.
+
+Drive metadata confirms owner-only access and matching size/checksums. Complete downloaded readback, ordered validated HTTP ranges, the full ZIP checksum and all 1,640 manifest-listed member hashes passed. The local proof is `outputs/rpm-car-v231-recovery-20261208/drive-readback.json`. This recovery note follows the archived engineering commit. `main`, V4 and the public2.0 tag remain unchanged; untracked menu research is preserved.
