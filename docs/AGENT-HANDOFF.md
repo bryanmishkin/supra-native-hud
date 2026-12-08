@@ -1,3 +1,7 @@
+**Next deployment selected,8 December:** use [the combined V2.3 package](NEXT-DEPLOYMENT.md) with the approved Wave/Converge/Orbit menus on top of all V2.2.1 stabilization and V2.2.2 quality changes. Exact package identities and installed-V2.2 rollback are pinned in [NEXT-DEPLOYMENT.json](NEXT-DEPLOYMENT.json). Pull logs first at the next authorized car session; installed V2.2 is unchanged. Do not deploy the earlier standalone candidates.
+
+Historical handoff notes follow; the selected deployment above takes precedence.
+
 Current V2 install preparation: [3 December verified candidate](V2-INSTALL-READY-2026-12-03.md). Unverified gear mapping is disabled; raw readings remain logged. Fresh read-only V1 health is required before staging. Updated QNX worker, 24 upgrade tests, six factory returns, 12 combined cases and paired008 rendering/cleanup pass offline. Exact repaired-V1 rollback and a portable kit are prepared; no car changes or persistent-install acceptance claimed. Native settings page excluded. V3 early capture remains paused.
 
 > Offline hardening completed: commit rechecks worker/fault state and advancing fresh RPM; activation backups are validated and synced before live-token removal. Nineteen upgrade tests, sanitizer-tested pressure-log/thread lifetimes, 40 handoff cycles and a three-minute loss/recovery soak pass. Runtime binaries, installed V1 and firmware unchanged. [Evidence and limits](V2-HARDENING-2026-12-02.md).

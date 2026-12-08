@@ -1,0 +1,16 @@
+# Next deployment — V2.3
+
+Selected by the owner on8 December2026 for the next car session later today. The approved layouts are stacked on the latest stabilization and quality implementation; no newer remote engineering commits or unpublished tracked changes were found. The unrelated untracked menu research remains preserved.
+
+**Use the final combined V2.3 release, not a historical V2.2.1/V2.2.2 package or `release-initial`.** Its workspace path is `outputs/v23-layouts-20261208/release`. The [machine-readable selection](NEXT-DEPLOYMENT.json) pins the two production binaries, five-file production menu, package manifests, exact installed-V2.2 rollback and private recovery archive. All87 package checksum entries and78 production build-source hashes were rechecked against the current source. No executable changed, so the completed native menu/receiver acceptance remains applicable; no redundant rebuild or new vehicle test was performed.
+
+Included in this one upgrade:
+
+- Diagnostic connection reuse, boost retry/recovery and useful multi-trip/exit logging.
+- The five quality changes: obsolete gear polling removed, release-only shift hysteresis/flash timing, rendering/settings caches, RAM-log failure isolation and bounded retry delays.
+- Approved Wave, Converge and Orbit layouts; immediate native menu switching; six base tach colors.
+- Existing verified manual gear integration, dashboard enable, shift enable, steady/flash mode and RPM slider.
+
+The current installed application and rollback baseline remain V2.2. Keep the existing settings and exact menu rollback. Pull surviving logs **before** restart or replacement, then follow the [V2.3 install/recovery instructions](V2-3-INSTALL-KIT-README.md). Fresh identity, health, storage and display checks remain part of that authorized session. Physical readability and restart acceptance are not established by selecting this package.
+
+No car connection, deployment, arming, startup change, firmware operation or V4 change occurred. V3 research and the rejected MOST startup draft are outside this deployment. [Completed implementation/validation](V2-3-LAYOUTS-2026-12-08.md) and [verified private recovery](V2-3-BACKUP-2026-12-08.md) remain the evidence sources.

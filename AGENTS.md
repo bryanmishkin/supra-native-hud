@@ -1,5 +1,8 @@
 # Agent entry point
 
+**Next deployment selected,8 December:** use [the combined V2.3 package](docs/NEXT-DEPLOYMENT.md) with the approved Wave/Converge/Orbit menus on top of all V2.2.1 stabilization and V2.2.2 quality changes. Exact package identities and installed-V2.2 rollback are pinned in [NEXT-DEPLOYMENT.json](docs/NEXT-DEPLOYMENT.json). Pull logs first at the next authorized car session; installed V2.2 is unchanged. Do not deploy the earlier standalone candidates.
+
+
 
 **8 December offline V2.3 layout candidate:** [Wave, Converge, Orbit and native selection](docs/V2-3-LAYOUTS-2026-12-08.md) add three layouts and six tach colors on top of the V2.2.2 quality fixes. Native menu/paired008 testing passes24 stages,1,896 complete-frame matches, six-file persistence across separate application restarts and exact whole-display cleanup. A separate exact production-menu run passes native Media entry, selection and Back/reopen. Source follows the saved design descriptions; the original mockup ZIP was not locally available. [Next-session kit and exact installed-V2.2 rollback](docs/V2-3-INSTALL-KIT-README.md). Preserve installed V2.2, frozen prior candidates, V4 and original firmware; physical knob/readability/reboot checks remain a future authorized session. V3 activation research remains paused. [GitHub and private Drive recovery verified](docs/V2-3-BACKUP-2026-12-08.md).
 
