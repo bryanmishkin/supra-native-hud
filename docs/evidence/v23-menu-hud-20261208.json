@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "geometry": [
+    230,
+    36
+  ],
+  "destination": [
+    207,
+    55
+  ],
+  "layouts": 3,
+  "colors": 6,
+  "complete_frame_matches": 1896,
+  "complete_display_cleanup_changed_pixels": {
+    "v23-off-before-restart-hud": 0,
+    "v23-off-before-restart-cluster": 0,
+    "v23-restored-off-hud": 0,
+    "v23-restored-off-cluster": 0,
+    "v23-final-withdrawal-hud": 0,
+    "v23-final-withdrawal-cluster": 0
+  },
+  "native_hmi_process_restart": true,
+  "hud_supervisor_restart": true,
+  "physical_head_unit_reboot": false,
+  "source": "Native saved six-file observations mirrored between two isolated emulator filesystems; native controller actions, real host renderer, stock paired008; simulated telemetry.",
+  "mockup_provenance": "Implemented from saved design descriptions; original remote mockup ZIP was not accessible for pixel-exact reproduction.",
+  "completed_run": {
+    "passed": true,
+    "stages": 24,
+    "transactions": 4120,
+    "uploads": 681,
+    "observer_rounds": 110,
+    "observer_rejected": 4,
+    "receiver_inputs_unchanged": true,
+    "scope": "Native instrumented menu callbacks; observed saved bytes mirrored to real host supervisor/worker; simulated 6500 RPM/gear6/14.503774 PSI; factory lease fixture; unchanged paired008 renderer. Two application environments, no physical head-unit reboot."
+  },
+  "cleanup": {
+    "errors": [],
+    "remaining_resources": [],
+    "resident_exit": 0,
+    "receiver_exit": 0
+  }
+}

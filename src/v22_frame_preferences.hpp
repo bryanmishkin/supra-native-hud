@@ -2,6 +2,9 @@
 #define SUPRA_V22_FRAME_PREFERENCES_HPP
 #include "shift_rpm_preference.hpp"
 #include <stdint.h>
+#ifdef SUPRA_V23
+#include "dashboard_style_preference.hpp"
+#endif
 #include <cstdlib>
 namespace supra {
 // Extra source/flash wakes must not multiply preference filesystem reads.
@@ -10,10 +13,22 @@ class V22FramePreferences {
  ShiftRpmPreference threshold_; uint64_t readAt_; bool initialized_;
 public:
  unsigned rpm; bool enabled,flash;
- V22FramePreferences():readAt_(0),initialized_(false),rpm(6500),enabled(true),flash(false){}
+#ifdef SUPRA_V23
+ unsigned style,color;
+#endif
+ V22FramePreferences():readAt_(0),initialized_(false),rpm(6500),enabled(true),flash(false)
+#ifdef SUPRA_V23
+ ,style(Wave),color(Cyan)
+#endif
+ {}
  void refresh(uint64_t t) {
   if(initialized_&&t>=readAt_&&t-readAt_<100)return;
-  readAt_=t;initialized_=true;rpm=threshold_.refresh(getenv("SUPRA_V22_SHIFT_RPM_FILE"));
+  readAt_=t;initialized_=true;
+#ifdef SUPRA_V23
+  readDashboardChoice(getenv("SUPRA_V23_STYLE_FILE"),Wave,Orbit,style);
+  readDashboardChoice(getenv("SUPRA_V23_COLOR_FILE"),Cyan,Violet,color);
+#endif
+  rpm=threshold_.refresh(getenv("SUPRA_V22_SHIFT_RPM_FILE"));
   const char* enable=getenv("SUPRA_V22_SHIFT_ENABLED_FILE");
   enabled=!enable||dashboardPreference(enable)==1;
   const char* mode=getenv("SUPRA_V2_SHIFT_MODE");flash=mode&&!strcmp(mode,"flash");

@@ -12,6 +12,7 @@ int main(int argc,char** argv){
  V2WideOptions o;o.nowMs=n*10;o.shiftMode=n%3?V2WideOptions::Flash:V2WideOptions::Steady;o.shiftEnabled=n%11;o.shiftOnsetMs=o.nowMs>500?o.nowMs-500:0;o.shiftPhaseValid=true;
  o.performanceValidated=o.gearValidated=true;o.gear.valid=o.horsepower.valid=o.torqueLbFt.valid=true;
  o.gear.value=int(n%8)-1;o.horsepower.value=n%600;o.torqueLbFt.value=n%700;o.gear.at=o.horsepower.at=o.torqueLbFt.at=o.nowMs;o.menu=n%101==0;o.simulated=n%109==0;
+ o.dashboardStyle=argc>2?atoi(argv[2]):0;o.tachColor=n%6;
  const double begin=ns();std::vector<unsigned char> p=tachBitmapV2Wide(f,o);rendering+=ns()-begin;
  for(unsigned i=0;i<p.size();++i){hash^=p[i];hash*=1099511628211ULL;}
  }

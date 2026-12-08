@@ -56,3 +56,9 @@ package through the normal Media/Radio entry in a fresh disposable HMI copy.
 It uses controller input and read-only scene/screenshot observation, with no
 added XML focus events or direct settings action calls. Existing emulator
 graphics/input/platform accommodations remain disclosed.
+
+## V2.3 layouts and colors
+
+Use `run.py --v23 --worker <V23 host worker> --supervisor <V23 host resident>` with the isolated V2.3 native HMI root. The combined observer source is `tools/v23_menu_rehearsal.cpp`, compiled with `SUPRA_V22_SETTINGS` and `SUPRA_V23_SETTINGS`. It is never an installable menu. Add only its initial focus event53 in the disposable rehearsal XML; preserve the separate exact production package.
+
+`analyze_v23.py <evidence>` correlates complete six-file native observations with full230×36 uploads and displayed pixels, all layouts/colors, shift behavior, process restarts and full-display cleanup. `production_menu.py <isolated-production-root> --v23` checks normal Media entry, layout/color selection and Back/reopen using the exact uninstrumented package. Do not run paired receivers concurrently. Private manifests pin original inputs and all emulator accommodations; see the V2.3 report.

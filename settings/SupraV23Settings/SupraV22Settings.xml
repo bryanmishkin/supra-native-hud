@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pluginApps>
+  <pluginApp applicationType="Custom" applicationWeight="200" entryButtonFocusID="32754" insertAfterFocusID="2270" insertStateID="20" text="Performance HUD">
+    <entryButton action="5" id="1" model="3">
+      <properties />
+    </entryButton>
+    <actions>
+      <hmiAction id="5" target="10" />
+      <raAction id="24" />
+      <raAction id="25" />
+      <hmiAction id="26" target="11" />
+      <raAction id="30" />
+      <raAction id="31" />
+      <raAction id="29" />
+      <hmiAction id="100" target="12" />
+      <hmiAction id="101" target="13" />
+      <raAction id="110" />
+      <raAction id="111" />
+      <raAction id="112" />
+      <raAction id="120" />
+      <raAction id="121" />
+      <raAction id="122" />
+      <raAction id="123" />
+      <raAction id="124" />
+      <raAction id="125" />
+    </actions>
+    <models>
+      <textIdModel id="3" textId="1">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="34" />
+      <raBoolModel id="36" />
+      <textIdModel id="37" textId="3">
+        <synonyms />
+      </textIdModel>
+      <textIdModel id="35" textId="2">
+        <synonyms />
+      </textIdModel>
+      <raDataModel id="38" modelType="Richtext" />
+      <textIdModel id="39" textId="4">
+        <synonyms />
+      </textIdModel>
+      <textIdModel id="40" textId="5">
+        <synonyms />
+      </textIdModel>
+      <raGaugeModel id="44" min="0" max="60" increment="1" value="55" />
+      <raBoolModel id="42" />
+      <textIdModel id="43" textId="7">
+        <synonyms />
+      </textIdModel>
+      <raDataModel id="150" modelType="Richtext" />
+      <raDataModel id="151" modelType="Richtext" />
+      <textIdModel id="212" textId="8">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="160" />
+      <textIdModel id="260" textId="10">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="161" />
+      <textIdModel id="261" textId="11">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="162" />
+      <textIdModel id="262" textId="12">
+        <synonyms />
+      </textIdModel>
+      <textIdModel id="213" textId="9">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="170" />
+      <textIdModel id="270" textId="13">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="171" />
+      <textIdModel id="271" textId="14">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="172" />
+      <textIdModel id="272" textId="15">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="173" />
+      <textIdModel id="273" textId="16">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="174" />
+      <textIdModel id="274" textId="17">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="175" />
+      <textIdModel id="275" textId="18">
+        <synonyms />
+      </textIdModel>
+    </models>
+    <events />
+    <hmiStates>
+      <hmiState id="10" text="Performance HUD" textModel="3">
+        <components>
+          <checkbox action="25" id="65" model="36" text="Performance dashboard" textModel="37" />
+          <checkbox action="29" id="70" model="42" text="Enable shift light" textModel="43" />
+          <checkbox action="24" id="64" model="34" text="Flash shift light" textModel="35" />
+          <button action="26" id="66" model="39" text="Shift light RPM" />
+          <button action="100" id="80" model="150" text="Dashboard style" />
+          <button action="101" id="81" model="151" text="Tach color" />
+        </components>
+      </hmiState>
+      <hmiState id="11" text="Shift light RPM" textModel="39">
+        <components>
+          <label id="67" model="38" text="Shift light RPM">
+            <properties />
+          </label>
+          <gauge id="71" model="44" action="31" changeAction="30" />
+          <label id="68" model="40" text="Turn to set RPM. Saves automatically.">
+            <properties />
+          </label>
+        </components>
+      </hmiState>
+      <hmiState id="12" text="Dashboard style" textModel="212">
+        <components>
+          <checkbox action="110" id="360" model="160" text="Wave" textModel="260" />
+          <checkbox action="111" id="361" model="161" text="Converge" textModel="261" />
+          <checkbox action="112" id="362" model="162" text="Orbit" textModel="262" />
+        </components>
+      </hmiState>
+      <hmiState id="13" text="Tach color" textModel="213">
+        <components>
+          <checkbox action="120" id="370" model="170" text="Cyan" textModel="270" />
+          <checkbox action="121" id="371" model="171" text="White" textModel="271" />
+          <checkbox action="122" id="372" model="172" text="Blue" textModel="272" />
+          <checkbox action="123" id="373" model="173" text="Green" textModel="273" />
+          <checkbox action="124" id="374" model="174" text="Amber" textModel="274" />
+          <checkbox action="125" id="375" model="175" text="Violet" textModel="275" />
+        </components>
+      </hmiState>
+    </hmiStates>
+  </pluginApp>
+</pluginApps>

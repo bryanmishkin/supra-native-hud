@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "production_package": {
+    "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+    "SupraV22Settings.xml": "9ea1eb7b428c4f334df4f2780b8f3461f09c278e08540e3dabffe641030da9e1",
+    "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+    "SupraV22Settings_ALL_Texts.zip": "b999d7fefb279d89e3893fb04f0931e6660043faf92c907757acec85bba4ed30",
+    "libSupraV22Settings.so": "3d9dcce5e60ddcfe0054d5261b3a0ac806d4d1ef782b3fda184d2707579855a3"
+  },
+  "native_factory_entry": true,
+  "rotary_save_and_reopen": true,
+  "layouts_and_color": true,
+  "added_rehearsal_events": false,
+  "direct_callbacks": false,
+  "physical_head_unit": false,
+  "scope": "Exact five-file production package inside the previously disclosed HMI graphics/input/platform emulator accommodations. No instrumented menu or added XML focus events.",
+  "screenshots": {
+    "final-08-violet.png": "73c5b825019106cf0baf6e2be70a718ae245b62593892bfb6dd1bae576c88a5c",
+    "final-09-return-media.png": "6ca758081df290af5b0f55e7dd7541f5b3b3bbd66b40cc1f9f763f5f9d5f97c2",
+    "final-02-factory-entry.png": "6ca758081df290af5b0f55e7dd7541f5b3b3bbd66b40cc1f9f763f5f9d5f97c2",
+    "final-10-reopened.png": "b85e3f1d2fb2a793402c41660fdb5b392031320cc211b7a3020a119509fd2f6c",
+    "final-06-orbit.png": "5ff66404010f6df1b3cbaeb0541d14082cf109d844ce4e1d0c9e3b89310d7842",
+    "final-07-colors-default.png": "e17675a1498d2566fd5209c7d84632a18aa055017c6896a462e6cac697c45433",
+    "final-05-converge.png": "4c550ff6f04e5998bf10772da25b8007589cdd92e41163a7952029fc46ba8da1",
+    "final-03-main.png": "2b5779786bc13840cc0cc48aa0efb6d72374aa9330f60cb5571cc3907b5ef836",
+    "final-04-layouts-default.png": "669d663c9585fce48935f125ccea4cbe0aa695178c43c867caf22ef58f8da352",
+    "final-01-media.png": "fe1d5f568d44b4b98dd1279db102b9327a88772155069b5bd2710943b1f99a4b"
+  }
+}

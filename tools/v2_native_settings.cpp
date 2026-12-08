@@ -7,6 +7,9 @@
 #ifdef SUPRA_V22_SETTINGS
 #include "dashboard_preference.hpp"
 #include "shift_rpm_preference.hpp"
+#ifdef SUPRA_V23_SETTINGS
+#include "dashboard_style_preference.hpp"
+#endif
 #endif
 #include <new>
 #include <stdint.h>
@@ -113,6 +116,49 @@ const char* dashboardPath(){
  return "/var/opt/supra-hud/v1/dashboard-mode";
 #endif
 }
+#ifdef SUPRA_V23_SETTINGS
+bool styleFocused=false,colorFocused=false;unsigned style=supra::Wave,color=supra::Cyan;
+const char* choicePath(bool isStyle){
+#ifdef SUPRA_TEST
+ return getenv(isStyle?"SUPRA_TEST_STYLE_PATH":"SUPRA_TEST_COLOR_PATH");
+#else
+ return isStyle?"/var/opt/supra-hud/v1/dashboard-style":"/var/opt/supra-hud/v1/tach-color";
+#endif
+}
+const char* styleNames[]={"Wave","Converge","Orbit"};
+const char* colorNames[]={"Cyan","White","Blue","Green","Amber","Violet"};
+void choiceModels(bmw::PluginApp* p){
+ supra::readDashboardChoice(choicePath(true),supra::Wave,supra::Orbit,style);
+ supra::readDashboardChoice(choicePath(false),supra::Cyan,supra::Violet,color);
+ char label[64];snprintf(label,sizeof(label),"Dashboard style: %s",styleNames[style-1]);p->updateModel(150,bmw::BasicString<char>(label));
+ snprintf(label,sizeof(label),"Tach color: %s",colorNames[color]);p->updateModel(151,bmw::BasicString<char>(label));
+ for(unsigned i=0;i<3;++i)p->updateModel(160+i,style==i+1);
+ for(unsigned i=0;i<6;++i)p->updateModel(170+i,color==i);
+}
+bool choiceFocus(void* p,const bmw::Parcel& args,bool isStyle){
+ if(!active||p!=current)return false;bool v=false;args.readBool(v);
+ if(isStyle)styleFocused=v;else colorFocused=v;
+ if(v)choiceModels((bmw::PluginApp*)p);return true;
+}
+bool styleFocus(void* p,const bmw::Parcel& a){return choiceFocus(p,a,true);}
+bool colorFocus(void* p,const bmw::Parcel& a){return choiceFocus(p,a,false);}
+template<unsigned Value,bool IsStyle>bool choose(void* p,const bmw::Parcel&){
+ if(!active||p!=current||!(IsStyle?styleFocused:colorFocused))return false;
+ bool ok=supra::writeDashboardChoice(choicePath(IsStyle),IsStyle?1:0,IsStyle?3:5,Value);
+ choiceModels((bmw::PluginApp*)p);
+ if(!ok)((bmw::PluginApp*)p)->updateModel(IsStyle?150:151,bmw::BasicString<char>("Not saved. Select again to retry."));
+ return ok;
+}
+void initChoices(bmw::PluginApp* app){
+ styleFocused=colorFocused=false;style=supra::Wave;color=supra::Cyan;
+ bmw::ActionDelegate sf={app,styleFocus},cf={app,colorFocus};app->addHandler(12,1,sf);app->addHandler(13,1,cf);
+ bmw::ActionDelegate selections[]={
+  {app,choose<1,true>},{app,choose<2,true>},{app,choose<3,true>},
+  {app,choose<0,false>},{app,choose<1,false>},{app,choose<2,false>},
+  {app,choose<3,false>},{app,choose<4,false>},{app,choose<5,false>}};
+ for(unsigned i=0;i<9;++i)app->addHandler(i<3?110+i:117+i,selections[i]);
+}
+#endif
 void dashboardModel(bmw::PluginApp* p){dashboard=supra::dashboardPreference(dashboardPath())==1;p->updateModel(36,dashboard);}
 bool toggleDashboard(void* p,const bmw::Parcel&){
  if(!active||!focused||p!=current)return false;
@@ -126,6 +172,9 @@ bool focus(void* p,const bmw::Parcel& args){
  if(focused){bool saved=false;if(supra::readShiftPreference(preferencePath(),saved))flash=saved;((bmw::PluginApp*)p)->updateModel(34,flash);
 #ifdef SUPRA_V22_SETTINGS
  dashboardModel((bmw::PluginApp*)p);enabledModel((bmw::PluginApp*)p);
+#ifdef SUPRA_V23_SETTINGS
+ choiceModels((bmw::PluginApp*)p);
+#endif
 #endif
  }return true;
 }
@@ -141,15 +190,24 @@ bool init(bmw::PluginApp* app){
  rpmFocused=false;threshold=supra::ShiftRpmDefault;
  bmw::ActionDelegate d={app,toggleDashboard},en={app,toggleEnabled},preview={app,previewRpm},save={app,saveRpm},rf={app,rpmFocus};app->addHandler(25,d);app->addHandler(29,en);app->addHandler(30,preview);app->addHandler(31,save);app->addHandler(11,1,rf);
 #endif
+ #ifdef SUPRA_V23_SETTINGS
+ initChoices(app);
+#endif
  bool ok=app->onInit();active=ok;if(ok){app->updateModel(34,flash);
 #ifdef SUPRA_V22_SETTINGS
  dashboardModel(app);enabledModel(app);rpmModel(app);
+#ifdef SUPRA_V23_SETTINGS
+ choiceModels(app);
+#endif
 #endif
  }return ok;
 }
 void finalize(bmw::PluginApp* app){focused=false;active=false;
 #ifdef SUPRA_V22_SETTINGS
 rpmFocused=false;
+#ifdef SUPRA_V23_SETTINGS
+styleFocused=colorFocused=false;
+#endif
 #endif
 app->onFinalize();}
 bmw::PluginApp* create(bmw::IDispatcher& d,const char* name,const bmw::Bundle& params,const bmw::Bundle& config){

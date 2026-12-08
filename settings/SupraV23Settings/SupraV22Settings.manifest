@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<plugin>
+  <name>SupraV22Settings</name><type>App</type><file>{pluginDir}/SupraV22Settings</file>
+  <config><autoStart>yes</autoStart>
+    <dependencies><pluginAppConnector><type>Etch</type><id>210</id><asyncCallbacks>yes</asyncCallbacks></pluginAppConnector></dependencies>
+    <parameters><DescFile>{pluginDir}/SupraV22Settings.xml</DescFile><TextDBFile>{pluginDir}/SupraV22Settings_ALL_Texts.zip</TextDBFile><ImageDBFile>{pluginDir}/SupraV22Settings_ALL_Images.zip</ImageDBFile></parameters>
+  </config>
+</plugin>

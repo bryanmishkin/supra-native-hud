@@ -229,6 +229,10 @@ fflush(log);
 }V2WideOptions options;options.nowMs=now();const char* mode=getenv("SUPRA_V2_SHIFT_MODE");if(mode&&!strcmp(mode,"flash"))options.shiftMode=V2WideOptions::Flash;if(wide){
 #ifdef SUPRA_V22
 options.shiftMode=preferences.flash?V2WideOptions::Flash:V2WideOptions::Steady;
+#ifdef SUPRA_V23
+options.dashboardStyle=preferences.style;options.tachColor=preferences.color;options.shiftRpm=preferences.rpm;
+if(log)fprintf(log,"{\"dashboard_style\":%u,\"tach_color\":%u,\"monotonic_ms\":%llu}\n",preferences.style,preferences.color,(unsigned long long)options.nowMs);
+#endif
 #else
 bool selected=false;if(readShiftPreference(getenv("SUPRA_V2_SHIFT_MODE_FILE"),selected))options.shiftMode=selected?V2WideOptions::Flash:V2WideOptions::Steady;
 #endif

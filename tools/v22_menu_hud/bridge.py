@@ -1,6 +1,6 @@
 """Offline read-only native file observation -> isolated host preference mirror.
 
-Only complete four-file rounds from the native rehearsal are admitted. No UI
+Only complete configured rounds (four baseline files, six for V2.3) are admitted. No UI
 intent, expected setting, callback invocation or HUD drawing is used here.
 The extra blank line proves the newline byte printed from each saved file.
 """
@@ -15,7 +15,9 @@ PREFIX = 'SUPRA_NATIVE_FILE /var/opt/supra-hud/v1/'
 
 
 class Observer:
-    def __init__(self, root, journal):
+    def __init__(self, root, journal, choices=None):
+        self.choices = choices or {}
+        self.names = NAMES + tuple(self.choices)
         self.root, self.journal = root, journal
         self.round = None
         self.pending = None
@@ -39,14 +41,14 @@ class Observer:
             self.round = {}
         elif line.startswith(PREFIX) and self.round is not None:
             match = re.fullmatch(re.escape(PREFIX) + r'([^ ]+) (.*)', line)
-            if not match or match[1] not in NAMES or match[1] in self.round:
+            if not match or match[1] not in self.names or match[1] in self.round:
                 self.round = None
                 self.rejected += 1
                 return
             name, value = match.groups()
-            valid = value == 'absent' or (value in ('on', 'off') if name in NAMES[:2]
+            valid = value == 'absent' or (value in self.choices[name] if name in self.choices else (value in ('on', 'off') if name in NAMES[:2]
                 else value in ('steady', 'flash') if name == 'shift-mode'
-                else bool(re.fullmatch(r'[1-7][0-9]00', value)) and 1000 <= int(value) <= 7000)
+                else bool(re.fullmatch(r'[1-7][0-9]00', value)) and 1000 <= int(value) <= 7000))
             if not valid:
                 self.round = None
                 self.rejected += 1
@@ -57,7 +59,7 @@ class Observer:
 
     def add(self, name, data, offset):
         self.round[name] = data
-        if set(self.round) != set(NAMES):
+        if set(self.round) != set(self.names):
             return
         values = self.round
         self.round = None

@@ -1,6 +1,7 @@
 #include "tach_bitmap.hpp"
 #include <cstdio>
 #include <cstring>
+#include <cmath>
 namespace supra {
 namespace {
 const unsigned W=150,H=36;
@@ -299,7 +300,9 @@ struct TachTiles {
     }
 };
 #endif
+#include "v23_bitmap.inc"
 std::vector<unsigned char> render(const Frame& f,const V2WideOptions& o) {
+    if(o.dashboardStyle>=1&&o.dashboardStyle<=3&&!o.menu)return renderV23(f,o);
     std::vector<unsigned char> p(W*H*4,0);
     for(unsigned i=3;i<p.size();i+=4)p[i]=255;
     if(!f.visible||!(f.rpm>=0&&f.rpm<=7700))return p;

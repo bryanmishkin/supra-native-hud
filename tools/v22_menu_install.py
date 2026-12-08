@@ -90,24 +90,24 @@ class MenuTarget(Target):
     def parent_evidence(self):
         return self.run('set -e; uname -a; pidin users; mount; df -k /opt/hmi/ID5/data/ro /var/opt/supra-hud/v1; df -g /fs/sda0; ls -ldn /opt/hmi/ID5/data/ro /var/opt/supra-hud/v1; if [ -e /opt/hmi/ID5/data/ro/Plugins ] || [ -L /opt/hmi/ID5/data/ro/Plugins ]; then [ -d /opt/hmi/ID5/data/ro/Plugins ] && [ ! -L /opt/hmi/ID5/data/ro/Plugins ]; ls -ldn /opt/hmi/ID5/data/ro/Plugins; else echo Plugins-absent; fi; cd /opt/hmi/ID5/data/ro; pwd -P')
 
-def main():
+def main(menu_class=Menu, package_loader=load_package):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('phase',choices=('preflight','stage','activate','verify','rollback'))
     p.add_argument('--package',type=Path,required=True); p.add_argument('--hud-kit',type=Path,required=True)
     p.add_argument('--execute',action='store_true'); p.add_argument('--output',type=Path)
     p.add_argument('--ssh-socket',type=Path); p.add_argument('--head',default='169.254.199.119')
     p.add_argument('--writable-plugin-storage-reviewed',action='store_true')
-    a=p.parse_args(); load_package(a.package)
+    a=p.parse_args(); package_manifest=package_loader(a.package)
     if not a.execute:
         print(json.dumps(dict(phase=a.phase,offline=True,destination=DEST,files=FILES,
-            remount=False,restart=False,startup_change=False,rollback='Exact-owned rename out of Plugins; retain files and preferences; separately restore repaired V2.1 pair.'))); return
+            remount=False,restart=False,startup_change=False,rollback=package_manifest.get('rollback','Exact-owned rename out of Plugins; retain files and preferences; separately restore repaired V2.1 pair.')))); return
     need(a.output and a.ssh_socket,'Existing verified connection and new evidence directory required')
     need(not a.output.exists(),'Evidence directory must be new')
     if a.phase in ('stage','activate','rollback'): need(a.writable_plugin_storage_reviewed,'Review fresh mount/space/parent evidence first; this tool never remounts')
     body=sync_support(a.hud_kit); need(body is not None,'Pinned sync helper required')
     sync=ROOT+'/.v2-upgrade-'+sha((a.hud_kit/'manifest.json').read_bytes())[:16]+'/sync-qnx'
     b=MenuTarget(Remote(a.ssh_socket,a.head),a.output,sync,sha(body),body)
-    u=Upgrade(b,a.hud_kit); m=Menu(b,a.package,u)
+    u=Upgrade(b,a.hud_kit); m=menu_class(b,a.package,u)
     if a.phase=='preflight':m.preflight()
     elif a.phase=='stage':m.stage_files()
     elif a.phase=='activate':m.activate()

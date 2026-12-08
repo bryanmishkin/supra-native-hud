@@ -14,8 +14,9 @@ std::vector<unsigned char> tachBitmapV2(const Frame& frame);
 struct V2WideOptions {
     enum ShiftMode { Steady, Flash };
     ShiftMode shiftMode; bool shiftEnabled, menu, simulated, performanceValidated, gearValidated;
+    unsigned dashboardStyle,tachColor,shiftRpm;
     uint64_t nowMs, shiftOnsetMs; bool shiftPhaseValid; Sample horsepower, torqueLbFt, gear;
-    V2WideOptions():shiftMode(Steady),shiftEnabled(true),menu(false),simulated(false),performanceValidated(false),gearValidated(false),nowMs(0),shiftOnsetMs(0),shiftPhaseValid(false){}
+    V2WideOptions():shiftMode(Steady),shiftEnabled(true),menu(false),simulated(false),performanceValidated(false),gearValidated(false),dashboardStyle(0),tachColor(0),shiftRpm(6500),nowMs(0),shiftOnsetMs(0),shiftPhaseValid(false){}
 };
 // Owned by a sender session, not by the stateless pixel renderer. Threshold
 // onset, changing mode, clock reversal and a stale gap all restart ON.

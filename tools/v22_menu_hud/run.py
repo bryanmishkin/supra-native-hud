@@ -13,7 +13,10 @@ p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--workspace', type=Path, required=True)
 p.add_argument('--evidence', type=Path, required=True)
 p.add_argument('--hmi-run', default='combined-a')
-a = p.parse_args(); root = a.workspace.resolve(); out = a.evidence.resolve()
+p.add_argument('--v23',action='store_true');p.add_argument('--worker',type=Path);p.add_argument('--supervisor',type=Path)
+a = p.parse_args()
+if a.v23 and (not a.worker or not a.supervisor):p.error("V2.3 requires explicit worker and supervisor binaries")
+root = a.workspace.resolve(); out = a.evidence.resolve()
 repo = Path(__file__).resolve().parents[2]; upgrade = root/'outputs/v22-upgrade-20261207'
 run = out/'cache/runs'/a.hmi_run; resultdir = out/'combined'; resultdir.mkdir(exist_ok=False)
 sys.path[:0] = [str(root/'work/hmiemu-reference'), str(repo/'tests'), str(repo/'tools')]
@@ -50,7 +53,7 @@ for name in ('run','out','state'):
     shutil.rmtree(runtime/name); (runtime/name).mkdir()
 names=('5ffc.bin','5ffb.bin','5ffe.bin','5ffd.bin','nor.bin','full.bin','k_image.bin')
 before={n:digest(runtime/n) for n in names}; dump(resultdir/'firmware-before.json',before)
-worker=upgrade/'host/worker-final'; supervisor=upgrade/'host/resident-final'
+worker=a.worker or upgrade/'host/worker-final'; supervisor=a.supervisor or upgrade/'host/resident-final'
 shutil.copyfile(worker,persistent/'supra-standalone-parked-qnx'); (persistent/'supra-standalone-parked-qnx').chmod(0o700)
 shutil.copyfile(root/'outputs/hud-receiver-inputs-2026-11-19/supra-profile.bin',persistent/'supra-profile.bin')
 dump(resultdir/'identities.json',dict(worker=digest(worker),supervisor=digest(supervisor),profile=digest(persistent/'supra-profile.bin')))
@@ -95,8 +98,9 @@ def stop_resident():
 def key(action, delay=2):
     subprocess.run([sys.executable,str(out/'input.py'),a.hmi_run,action],check=True)
     time.sleep(delay)
-def prefs(dashboard=None, enabled=None, flash=None, rpm=None):
+def prefs(dashboard=None, enabled=None, flash=None, rpm=None, style=None, color=None):
     expect=dict(zip(('dashboard-mode','shift-light-enabled','shift-mode','shift-rpm'),(dashboard,enabled,flash,rpm)))
+    if a.v23:expect.update({'dashboard-style':style,'tach-color':color})
     def test():
         v=bridge.latest
         return v and all(x is None or v[k]==(str(x)+'\n').encode() for k,x in expect.items())
@@ -124,7 +128,7 @@ try:
                 if now>=due: can.sendto(pack_can(ident,m.next()),('127.0.0.1',ports['can'][0]['port'])); messages[i]=(m,ident,period,now+period)
             stop.wait(.01)
     threaded(feed)
-    bridge=Observer(persistent,opened('preference-bridge.jsonl'))
+    bridge=Observer(persistent,opened('preference-bridge.jsonl'),{'dashboard-style':('1','2','3'),'tach-color':tuple('012345')} if a.v23 else None)
     def mirror():
         wait(lambda:(run/'serial.log').exists(),300)
         with (run/'serial.log').open('rb') as f:
@@ -204,30 +208,34 @@ try:
     threaded(capture)
     wait(lambda:bridge.latest,360)
     wait(lambda:'focused=1 rpmFocused=0' in (run/'serial.log').read_text(errors='replace'),180)
-    start_resident(1); wait(lambda:len(uploads)>=4,20); time.sleep(8); snapshot('01-default-steady')
-    key('cw'); key('select'); prefs(enabled='off'); snapshot('02-light-off')
-    key('select'); prefs(enabled='on'); snapshot('03-light-on')
-    key('cw'); key('select'); prefs(flash='flash'); snapshot('04-flashing',5)
-    key('select'); prefs(flash='steady'); snapshot('05-steady',3)
-    key('cw'); key('select',5); key('select'); key('cw'); prefs(rpm=6600); snapshot('06-threshold-above')
-    key('ccw'); prefs(rpm=6500); snapshot('07-threshold-active')
-    key('cw'); key('cw'); prefs(rpm=6700); key('select'); key('back'); key('ccw'); key('ccw'); key('ccw'); key('select'); prefs(dashboard='off')
-    wait(lambda:not resources,20); time.sleep(15); snapshot('08-dashboard-off')
-    key('select'); prefs(dashboard='on'); wait(lambda:resources,20); time.sleep(5); snapshot('09-dashboard-return')
-    key('select'); prefs(dashboard='off'); wait(lambda:not resources,20)
-    key('cw'); key('select'); prefs(enabled='off'); key('cw'); key('select'); prefs(flash='flash'); snapshot('10-saved-before-restart')
-    stop_resident(); start_resident(2); time.sleep(5); assert not resources
-    wait(lambda:'SUPRA_EMULATED_RESTART_OLD_PID_GONE' in (run/'serial.log').read_text(errors='replace'),180)
-    wait(lambda:(run/'serial.log').read_text(errors='replace').count('SUPRA_NATIVE_INPUT_FOCUS_READY')>=2,180)
-    wait(lambda:'focused=1 rpmFocused=0 dashboard=0 enabled=0 flash=1 rpm=6700' in (run/'serial.log').read_text(errors='replace').split('SUPRA_EMULATED_RESTART_OLD_PID_GONE')[-1],120)
-    time.sleep(8); assert not resources; snapshot('11-restored-off')
-    key('select'); prefs(dashboard='on'); wait(lambda:resources,20); time.sleep(5); snapshot('12-restored-light-off')
-    key('cw'); key('select'); prefs(enabled='on'); snapshot('13-restored-threshold-above')
-    key('cw'); key('cw'); key('select',5); snapshot('14-restored-rpm-page')
-    key('select'); key('ccw'); key('ccw'); prefs(rpm=6500); snapshot('15-restored-flashing',5)
-    key('select'); key('back'); key('ccw'); key('ccw'); key('ccw'); key('select'); prefs(dashboard='off'); wait(lambda:not resources,20); time.sleep(15); snapshot('16-final-withdrawal')
-    stop_resident()
-    for d in ('hud','cluster'): assert pixels(resultdir/f'baseline-{d}.png')==pixels(resultdir/f'16-final-withdrawal-{d}.png')
+    if a.v23:
+        from v23_steps import exercise
+        exercise(globals())
+    else:
+        start_resident(1); wait(lambda:len(uploads)>=4,20); time.sleep(8); snapshot('01-default-steady')
+        key('cw'); key('select'); prefs(enabled='off'); snapshot('02-light-off')
+        key('select'); prefs(enabled='on'); snapshot('03-light-on')
+        key('cw'); key('select'); prefs(flash='flash'); snapshot('04-flashing',5)
+        key('select'); prefs(flash='steady'); snapshot('05-steady',3)
+        key('cw'); key('select',5); key('select'); key('cw'); prefs(rpm=6600); snapshot('06-threshold-above')
+        key('ccw'); prefs(rpm=6500); snapshot('07-threshold-active')
+        key('cw'); key('cw'); prefs(rpm=6700); key('select'); key('back'); key('ccw'); key('ccw'); key('ccw'); key('select'); prefs(dashboard='off')
+        wait(lambda:not resources,20); time.sleep(15); snapshot('08-dashboard-off')
+        key('select'); prefs(dashboard='on'); wait(lambda:resources,20); time.sleep(5); snapshot('09-dashboard-return')
+        key('select'); prefs(dashboard='off'); wait(lambda:not resources,20)
+        key('cw'); key('select'); prefs(enabled='off'); key('cw'); key('select'); prefs(flash='flash'); snapshot('10-saved-before-restart')
+        stop_resident(); start_resident(2); time.sleep(5); assert not resources
+        wait(lambda:'SUPRA_EMULATED_RESTART_OLD_PID_GONE' in (run/'serial.log').read_text(errors='replace'),180)
+        wait(lambda:(run/'serial.log').read_text(errors='replace').count('SUPRA_NATIVE_INPUT_FOCUS_READY')>=2,180)
+        wait(lambda:'focused=1 rpmFocused=0 dashboard=0 enabled=0 flash=1 rpm=6700' in (run/'serial.log').read_text(errors='replace').split('SUPRA_EMULATED_RESTART_OLD_PID_GONE')[-1],120)
+        time.sleep(8); assert not resources; snapshot('11-restored-off')
+        key('select'); prefs(dashboard='on'); wait(lambda:resources,20); time.sleep(5); snapshot('12-restored-light-off')
+        key('cw'); key('select'); prefs(enabled='on'); snapshot('13-restored-threshold-above')
+        key('cw'); key('cw'); key('select',5); snapshot('14-restored-rpm-page')
+        key('select'); key('ccw'); key('ccw'); prefs(rpm=6500); snapshot('15-restored-flashing',5)
+        key('select'); key('back'); key('ccw'); key('ccw'); key('ccw'); key('select'); prefs(dashboard='off'); wait(lambda:not resources,20); time.sleep(15); snapshot('16-final-withdrawal')
+        stop_resident()
+    for d in ('hud','cluster'): assert pixels(resultdir/f'baseline-{d}.png')==pixels(resultdir/f"{'v23-final-withdrawal' if a.v23 else '16-final-withdrawal'}-{d}.png")
     assert not pressure.errors and not errors
     dump(resultdir/'completed.json',dict(passed=True,stages=len(stages),transactions=len(tx),uploads=len(uploads),observer_rounds=bridge.count,observer_rejected=bridge.rejected,receiver_inputs_unchanged=all(digest(runtime/n)==h for n,h in before.items()),scope='Native instrumented menu callbacks; observed saved bytes mirrored to real host supervisor/worker; simulated 6500 RPM/gear6/14.503774 PSI; factory lease fixture; unchanged paired008 renderer. Two application environments, no physical head-unit reboot.'))
 finally:
