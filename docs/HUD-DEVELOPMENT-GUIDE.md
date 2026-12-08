@@ -89,3 +89,7 @@ Test the changed behavior: complete rectangle pixel correspondence, source-gener
 For capture work, retain original packets, direction/time, sequence gaps, truncation/drop counters and a proven application boundary. Do not infer boundaries from PSH, packet edges or plausible headers. Current registry state cannot reconstruct transient startup history. Native publication plus a separately invoked model callback must remain two claims.
 
 For release work, use `tools/package_public_v2.py` and exact accepted artifacts. Keep public/internal version mapping explicit. Verify Git push and private recovery readback; never include firmware, profiles, SDK/licenses or raw vehicle records in public assets. [Documentation index](INDEX.md) links the maintained user guides; [history](DOCUMENTATION-HISTORY.md) preserves superseded entry points.
+
+## Public2.1 metric development
+
+The [offline selectable-metric candidate](PUBLIC-2.1-METRICS-2026-12-08.md) adds ten known readings across five fields,13 colors and diagnostics qualification controls. Internal flags are V24. The dedicated tach/shift RPM source is retained. Its per-frame timing snapshots distinguish receipt/request-start age from selection ACKs; physical end-to-end timing remains unmeasured. The new versioned preference file preserves older rollback settings. Native menu input/reopen and host worker tests passed within their disclosed scopes; new physical readings, combined paired-receiver qualification and deployment packaging remain separate gates.

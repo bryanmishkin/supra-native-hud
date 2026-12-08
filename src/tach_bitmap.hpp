@@ -2,6 +2,9 @@
 #define SUPRA_TACH_BITMAP_HPP
 #include "hud_core.hpp"
 #include <vector>
+#ifdef SUPRA_V24
+#include "display_metrics.hpp"
+#endif
 namespace supra {
 // Exact live-negotiated bitmap geometry. Opaque BGRA, ready for RLE32.
 std::vector<unsigned char> tachBitmap(const Frame& frame);
@@ -16,7 +19,14 @@ struct V2WideOptions {
     ShiftMode shiftMode; bool shiftEnabled, menu, simulated, performanceValidated, gearValidated;
     unsigned dashboardStyle,tachColor,shiftRpm;
     uint64_t nowMs, shiftOnsetMs; bool shiftPhaseValid; Sample horsepower, torqueLbFt, gear;
-    V2WideOptions():shiftMode(Steady),shiftEnabled(true),menu(false),simulated(false),performanceValidated(false),gearValidated(false),dashboardStyle(0),tachColor(0),shiftRpm(6500),nowMs(0),shiftOnsetMs(0),shiftPhaseValid(false){}
+#ifdef SUPRA_V24
+    unsigned metricSlots[5]; ExtraReadings extra;
+#endif
+    V2WideOptions():shiftMode(Steady),shiftEnabled(true),menu(false),simulated(false),performanceValidated(false),gearValidated(false),dashboardStyle(0),tachColor(0),shiftRpm(6500),nowMs(0),shiftOnsetMs(0),shiftPhaseValid(false){
+#ifdef SUPRA_V24
+     for(unsigned i=0;i<5;++i)metricSlots[i]=i;
+#endif
+    }
 };
 // Owned by a sender session, not by the stateless pixel renderer. Threshold
 // onset, changing mode, clock reversal and a stale gap all restart ON.

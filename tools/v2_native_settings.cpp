@@ -9,6 +9,9 @@
 #include "shift_rpm_preference.hpp"
 #ifdef SUPRA_V23_SETTINGS
 #include "dashboard_style_preference.hpp"
+#ifdef SUPRA_V24_SETTINGS
+#include "display_profile.hpp"
+#endif
 #endif
 #endif
 #include <new>
@@ -126,14 +129,36 @@ const char* choicePath(bool isStyle){
 #endif
 }
 const char* styleNames[]={"Wave","Converge","Orbit"};
+#ifdef SUPRA_V24_SETTINGS
+supra::DisplayProfile displayProfile;
+const char* profilePath(){
+#ifdef SUPRA_TEST
+ return getenv("SUPRA_TEST_DISPLAY_PATH");
+#else
+ return "/var/opt/supra-hud/v1/display-profile-v21";
+#endif
+}
+void readProfile(){struct stat s;if(profilePath()&&lstat(profilePath(),&s)&&errno==ENOENT)supra::readDashboardChoice(choicePath(false),0,5,displayProfile.color);supra::readDisplayProfile(profilePath(),displayProfile);color=displayProfile.color;}
+void fieldModels(bmw::PluginApp* p);
+#else
 const char* colorNames[]={"Cyan","White","Blue","Green","Amber","Violet"};
+#endif
 void choiceModels(bmw::PluginApp* p){
  supra::readDashboardChoice(choicePath(true),supra::Wave,supra::Orbit,style);
  supra::readDashboardChoice(choicePath(false),supra::Cyan,supra::Violet,color);
  char label[64];snprintf(label,sizeof(label),"Dashboard style: %s",styleNames[style-1]);p->updateModel(150,bmw::BasicString<char>(label));
- snprintf(label,sizeof(label),"Tach color: %s",colorNames[color]);p->updateModel(151,bmw::BasicString<char>(label));
+#ifdef SUPRA_V24_SETTINGS
+ readProfile();fieldModels(p);snprintf(label,sizeof(label),"Tach color: %s",supra::displayColorName(color));
+#else
+ snprintf(label,sizeof(label),"Tach color: %s",colorNames[color]);
+#endif
+ p->updateModel(151,bmw::BasicString<char>(label));
  for(unsigned i=0;i<3;++i)p->updateModel(160+i,style==i+1);
+#ifdef SUPRA_V24_SETTINGS
+ for(unsigned i=0;i<supra::DisplayColors;++i)p->updateModel(170+i,color==i);
+#else
  for(unsigned i=0;i<6;++i)p->updateModel(170+i,color==i);
+#endif
 }
 bool choiceFocus(void* p,const bmw::Parcel& args,bool isStyle){
  if(!active||p!=current)return false;bool v=false;args.readBool(v);
@@ -144,11 +169,20 @@ bool styleFocus(void* p,const bmw::Parcel& a){return choiceFocus(p,a,true);}
 bool colorFocus(void* p,const bmw::Parcel& a){return choiceFocus(p,a,false);}
 template<unsigned Value,bool IsStyle>bool choose(void* p,const bmw::Parcel&){
  if(!active||p!=current||!(IsStyle?styleFocused:colorFocused))return false;
+#ifdef SUPRA_V24_SETTINGS
+ bool ok;
+ if(IsStyle)ok=supra::writeDashboardChoice(choicePath(true),1,3,Value);
+ else{readProfile();supra::DisplayProfile next=displayProfile;next.color=Value;ok=supra::writeDisplayProfile(profilePath(),next);}
+#else
  bool ok=supra::writeDashboardChoice(choicePath(IsStyle),IsStyle?1:0,IsStyle?3:5,Value);
+#endif
  choiceModels((bmw::PluginApp*)p);
  if(!ok)((bmw::PluginApp*)p)->updateModel(IsStyle?150:151,bmw::BasicString<char>("Not saved. Select again to retry."));
  return ok;
 }
+#ifdef SUPRA_V24_SETTINGS
+#include "v24_settings_fields.inc"
+#endif
 void initChoices(bmw::PluginApp* app){
  styleFocused=colorFocused=false;style=supra::Wave;color=supra::Cyan;
  bmw::ActionDelegate sf={app,styleFocus},cf={app,colorFocus};app->addHandler(12,1,sf);app->addHandler(13,1,cf);
@@ -157,6 +191,11 @@ void initChoices(bmw::PluginApp* app){
   {app,choose<0,false>},{app,choose<1,false>},{app,choose<2,false>},
   {app,choose<3,false>},{app,choose<4,false>},{app,choose<5,false>}};
  for(unsigned i=0;i<9;++i)app->addHandler(i<3?110+i:117+i,selections[i]);
+#ifdef SUPRA_V24_SETTINGS
+ displayProfile=supra::DisplayProfile();initFields(app);
+ bmw::ActionDelegate extraColors[]={{app,choose<6,false>},{app,choose<7,false>},{app,choose<8,false>},{app,choose<9,false>},{app,choose<10,false>},{app,choose<11,false>},{app,choose<12,false>}};
+ for(unsigned i=0;i<7;++i)app->addHandler(126+i,extraColors[i]);
+#endif
 }
 #endif
 void dashboardModel(bmw::PluginApp* p){dashboard=supra::dashboardPreference(dashboardPath())==1;p->updateModel(36,dashboard);}

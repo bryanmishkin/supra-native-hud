@@ -6,6 +6,9 @@
 #include "dashboard_style_preference.hpp"
 #endif
 #include <cstdlib>
+#ifdef SUPRA_V24
+#include "display_profile.hpp"
+#endif
 namespace supra {
 // Extra source/flash wakes must not multiply preference filesystem reads.
 // Re-read bytes, including in-place changes, at least once per100ms of drawing.
@@ -16,9 +19,15 @@ public:
 #ifdef SUPRA_V23
  unsigned style,color;
 #endif
+#ifdef SUPRA_V24
+ DisplayProfile display;
+#endif
  V22FramePreferences():readAt_(0),initialized_(false),rpm(6500),enabled(true),flash(false)
 #ifdef SUPRA_V23
  ,style(Wave),color(Cyan)
+#endif
+#ifdef SUPRA_V24
+ ,initializedProfile_(false)
 #endif
  {}
  void refresh(uint64_t t) {
@@ -27,6 +36,12 @@ public:
 #ifdef SUPRA_V23
   readDashboardChoice(getenv("SUPRA_V23_STYLE_FILE"),Wave,Orbit,style);
   readDashboardChoice(getenv("SUPRA_V23_COLOR_FILE"),Cyan,Violet,color);
+#ifdef SUPRA_V24
+  DisplayProfile latest=display;latest.color=color;
+  if(readDisplayProfile(displayProfilePath(),latest))display=latest;
+  else if(!initializedProfile_){display.color=color;}
+  color=display.color;initializedProfile_=true;
+#endif
 #endif
   rpm=threshold_.refresh(getenv("SUPRA_V22_SHIFT_RPM_FILE"));
   const char* enable=getenv("SUPRA_V22_SHIFT_ENABLED_FILE");
@@ -34,6 +49,9 @@ public:
   const char* mode=getenv("SUPRA_V2_SHIFT_MODE");flash=mode&&!strcmp(mode,"flash");
   bool selected=false;if(readShiftPreference(getenv("SUPRA_V2_SHIFT_MODE_FILE"),selected))flash=selected;
  }
+#ifdef SUPRA_V24
+private: bool initializedProfile_;
+#endif
 };
 }
 #endif

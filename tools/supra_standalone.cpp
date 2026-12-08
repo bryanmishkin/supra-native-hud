@@ -205,9 +205,32 @@ static double rpmSample(const char* local,const char* gateway,uint64_t& stamp,Mo
  }
 }
 #include "pressure_reader.inc"
+#ifdef SUPRA_V24
+#include "standard_metric_reader.inc"
+#endif
 #include "async_boost.inc"
 #ifdef SUPRA_V22
 static uint64_t nextFlashWake=0;
+#ifdef SUPRA_V24
+static uint64_t metricFrameId=0;
+static bool metricTiming(){const char* v=getenv("SUPRA_V21_METRIC_TIMING");return v&&!strcmp(v,"1");}
+static void metricSnapshot(FILE* log,const Frame& f,const V2WideOptions& o,const BoostCandidate* b){
+ ++metricFrameId;if(!log||!metricTiming())return;
+ fprintf(log,"{\"metric_frame\":%llu,\"render_ms\":%llu,\"sources\":[",(unsigned long long)metricFrameId,(unsigned long long)o.nowMs);
+ for(unsigned i=0;i<5;++i){unsigned id=o.metricSlots[i];Sample sample;const char* origin="local_receipt";
+  if(id==MetricRpm){sample.value=f.rpm;sample.at=f.sampleAt;sample.valid=true;}
+  else if(id==MetricBoost){sample.value=f.boostPsi;sample.valid=f.boostVisible;if(b)sample.at=b->absolute.at<b->ambient.at?b->absolute.at:b->ambient.at;origin="oldest_pair_request";}
+  else if(id==MetricPower){sample=o.horsepower;sample.valid=sample.valid&&o.performanceValidated;}
+  else if(id==MetricTorque){sample=o.torqueLbFt;sample.valid=sample.valid&&o.performanceValidated;}
+  else if(id==MetricGear){sample=o.gear;sample.valid=sample.valid&&o.gearValidated;origin="request_start";}
+  else if(id<MetricCount){sample=o.extra.samples[id-MetricOil];origin="request_start";}
+  bool valid=sample.valid&&o.nowMs>=sample.at&&o.nowMs-sample.at<=metricDefinition(id).staleMs;
+  fprintf(log,"%s{\"slot\":%u,\"metric\":%u,\"source_ms\":%llu,\"value\":%.6f,\"valid\":%s,\"clock_origin\":\"%s\"}",i?",":"",i,id,(unsigned long long)sample.at,sample.value,valid?"true":"false",origin);
+ }
+ fprintf(log,"]}\n");
+}
+static void metricOutcome(FILE* log,const char* stage){if(log&&metricTiming())fprintf(log,"{\"metric_outcome\":%llu,\"stage\":\"%s\",\"at_ms\":%llu}\n",(unsigned long long)metricFrameId,stage,(unsigned long long)now());}
+#endif
 #endif
 static Bytes frame(double rpm,uint64_t stamp,bool v2=false,const BoostCandidate* boost=0,FILE* log=0,bool wide=false,bool sport=false){Config c;c.maxRpm=7000;c.shiftRpm=6500;
 #ifdef SUPRA_V22
@@ -231,6 +254,10 @@ fflush(log);
 options.shiftMode=preferences.flash?V2WideOptions::Flash:V2WideOptions::Steady;
 #ifdef SUPRA_V23
 options.dashboardStyle=preferences.style;options.tachColor=preferences.color;options.shiftRpm=preferences.rpm;
+#ifdef SUPRA_V24
+for(unsigned i=0;i<5;++i)options.metricSlots[i]=preferences.display.slots[i];
+if(boost)options.extra=boost->extra;
+#endif
 if(log)fprintf(log,"{\"dashboard_style\":%u,\"tach_color\":%u,\"monotonic_ms\":%llu}\n",preferences.style,preferences.color,(unsigned long long)options.nowMs);
 #endif
 #else
@@ -260,6 +287,9 @@ static V2ShiftPhase shiftPhase;if(wide)shiftPhase.apply(u.frame,options);
 #ifdef SUPRA_V22
 nextFlashWake=wide&&options.shiftPhaseValid&&options.shiftMode==V2WideOptions::Flash?options.shiftOnsetMs+125*((options.nowMs-options.shiftOnsetMs)/125+1):0;
 if(wide){
+ #ifdef SUPRA_V24
+ metricSnapshot(log,u.frame,options,boost);
+#endif
  static Bytes previousPixels,previousEncoded;Bytes pixels=tachBitmapV2Wide(u.frame,options);
  if(pixels!=previousPixels){previousEncoded=encodeRle(pixels,true);previousPixels.swap(pixels);}
  return previousEncoded;
@@ -354,6 +384,9 @@ static int workerMain(int argc,char** argv){
   BoostReader boostReader;BoostCandidate boost;if(combined)asyncBoost.start(argv[3],argv[4],argv[8]);if(boostMode)boost=boostReader.sample(argv[3],argv[4],ric.monitor,ric.log);
   uint64_t stamp;double rpm=rpmSample(argv[3],argv[4],stamp,ric.monitor);if(combined)boost=asyncBoost.snapshot();Bytes image=frame(rpm,stamp,v2,(boostMode||combined)?&boost:0,ric.log,wide,sport);checkpoint(ric);owned[1]=true;ric.empty(3,bitmapBody(visible,image,wide?230:150),DRAW_ACK_MS);if(!ric.check(visible,DRAW_ACK_MS))fail("upload absent");fresh(stamp);
   for(unsigned i=0;i<profile.setup.size();++i){fresh(stamp);checkpoint(ric);graph=true;ric.empty(profile.setup[i].method,profile.setup[i].body,DRAW_ACK_MS);}++frames;
+  #ifdef SUPRA_V24
+  metricOutcome(ric.log,"setup_ack");
+#endif
   Bytes lastImage=image;uint64_t lastUpload=now();
   uint64_t deadline=continuous?~uint64_t(0):now()+seconds*1000;
   while(!stopped&&!disabled()&&!ric.monitor.yield&&now()<deadline){
@@ -364,10 +397,16 @@ static int workerMain(int argc,char** argv){
    const bool upload=!wide||image!=lastImage||cycleStart-lastUpload>=500;
    if(upload){if(ric.check(next,DRAW_ACK_MS))fail("next bitmap in use");checkpoint(ric);owned[next-0x01000008]=true;ric.empty(3,bitmapBody(next,image,wide?230:150),DRAW_ACK_MS);if(!ric.check(next,DRAW_ACK_MS))fail("upload absent");fresh(stamp);checkpoint(ric);
    Bytes road=profile.setup[4].body;set32(road,32,next);ric.empty(14,road,DRAW_ACK_MS);
+#ifdef SUPRA_V24
+   metricOutcome(ric.log,"selection_ack");
+#endif
 #ifdef SUPRA_V22
    if(ric.log){const uint64_t ackAt=now();fprintf(ric.log,"{\"frame_selected\":true,\"sample_ms\":%llu,\"ack_ms\":%llu,\"source_to_ack_ms\":%llu}\n",(unsigned long long)stamp,(unsigned long long)ackAt,(unsigned long long)(ackAt-stamp));}
 #endif
    fresh(stamp);ric.empty(8,removeBody(visible),DRAW_ACK_MS);if(ric.check(visible,DRAW_ACK_MS))fail("old image retained");owned[visible-0x01000008]=false;visible=next;++frames;lastImage=image;lastUpload=now();}
+   #ifdef SUPRA_V24
+   if(!upload)metricOutcome(ric.log,"unchanged_not_uploaded");
+#endif
    if(wide&&ric.log)fprintf(ric.log,"{\"v2_upload\":%s}\n",upload?"true":"false");
    if(ric.log){fprintf(ric.log,"{\"rpm\":%.2f,\"sample_ms\":%llu,\"frame\":%u}\n",rpm,(unsigned long long)stamp,frames);
 #ifndef SUPRA_V22

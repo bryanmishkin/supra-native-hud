@@ -38,6 +38,10 @@ The [installed-worker check](docs/V2-0-1-INSTALLED-2026-12-08.md) measured a 15.
 
 Earlier [host/source-age](docs/HUD-RPM-SOURCE-AGE-2026-12-08.md) and [timing fixtures](docs/HUD-RPM-TIMING-2026-12-08.md) remain scoped to their original evidence. Cached-source and delayed-graphics controls still show why engine-to-visible 25/50 ms remains unqualified.
 
+## Public 2.1 development (offline)
+
+The next candidate adds per-position metric selection in the existing Media/Radio menu,13 colors, selected-only service01 reads through the existing diagnostic owner, and correlated per-metric timing logs. The installed/released2.0.1 remains unchanged. Previously read oil/coolant temperature, system voltage, speed and atmospheric pressure are available in the candidate; intake temperature, throttle, pedal D/E and calculated load remain diagnostic candidates. [Implementation, qualification and remaining gates](docs/PUBLIC-2.1-METRICS-2026-12-08.md). Internal build flags are V24; do not confuse this with historical internal V2.1.
+
 ## Research boundaries
 
 V3 activation work is paused at the owner's request. Externally supplied 408×132 dashboards work continuously in an **explicitly modified emulator application**, with bounded cleanup/warning-return evidence. No stock external full-area Supra route, supported physical activation procedure or car-deployable V3 package has been demonstrated.

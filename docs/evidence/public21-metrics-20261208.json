@@ -1,0 +1,247 @@
+{
+  "schema": "supra-public21-metrics-1",
+  "installed_changed": false,
+  "public_version": "2.1-development",
+  "internal_flags": "SUPRA_V24 / SUPRA_V24_SETTINGS",
+  "metrics": 10,
+  "slots": 5,
+  "colors": 13,
+  "renderer_cases": 150,
+  "host_menu_choices": 50,
+  "diagnostic_tests": 6,
+  "timing_tests": 4,
+  "menu_schema_tests": 1,
+  "worker_cases": [
+    {
+      "case": "defaults",
+      "cleanup": true,
+      "standard_pids": [],
+      "valid_metrics": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "max_consumed_rpm_gap_ms": 19,
+      "connections": 1
+    },
+    {
+      "case": "all-extra",
+      "cleanup": true,
+      "standard_pids": [
+        0,
+        5,
+        13,
+        32,
+        51,
+        64,
+        66,
+        92
+      ],
+      "valid_metrics": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "max_consumed_rpm_gap_ms": 19,
+      "connections": 1
+    },
+    {
+      "case": "one-extra",
+      "cleanup": true,
+      "standard_pids": [
+        0,
+        32,
+        64,
+        92
+      ],
+      "valid_metrics": [
+        5
+      ],
+      "max_consumed_rpm_gap_ms": 23,
+      "connections": 1
+    },
+    {
+      "case": "unsupported",
+      "cleanup": true,
+      "standard_pids": [
+        0
+      ],
+      "valid_metrics": [],
+      "max_consumed_rpm_gap_ms": 20,
+      "connections": 1
+    },
+    {
+      "case": "silent",
+      "cleanup": true,
+      "standard_pids": [
+        0,
+        5,
+        13,
+        32,
+        51,
+        64,
+        66,
+        92
+      ],
+      "valid_metrics": [],
+      "max_consumed_rpm_gap_ms": 20,
+      "connections": 18
+    },
+    {
+      "case": "wrong-reply",
+      "cleanup": true,
+      "standard_pids": [
+        0,
+        5,
+        13,
+        32,
+        51,
+        64,
+        66,
+        92
+      ],
+      "valid_metrics": [],
+      "max_consumed_rpm_gap_ms": 18,
+      "connections": 21
+    },
+    {
+      "case": "bad-speed",
+      "cleanup": true,
+      "standard_pids": [
+        0,
+        5,
+        13,
+        32,
+        51,
+        64,
+        66,
+        92
+      ],
+      "valid_metrics": [
+        5,
+        6,
+        7,
+        9
+      ],
+      "max_consumed_rpm_gap_ms": 17,
+      "connections": 5
+    }
+  ],
+  "measured_scope": "Host with simulated factory/diagnostic/transport boundaries. Not ECU-to-windshield timing.",
+  "native_menu": {
+    "passed": true,
+    "scope": "Uninstrumented QNX native HMI/plugin; all ten first-slot choices, scroll, Ice Blue, Back/reopen via native controller bridge. Host callbacks not invoked.",
+    "first_phase": "All ten selection assertions and Ice Blue assertion passed before final scene-scope assertion failed.",
+    "corrected_observation": "UIScene main page does not expose the separate data-field page. Re-entered Data fields through native input and verified saved Atmospheric pressure.",
+    "process_restart": false,
+    "physical_car": false,
+    "identity": {
+      "libSupraV22Settings.so": "d608a34f23ad73744fc39b21afde9bfc88017a15f88b1b92729f6611132c6acc",
+      "SupraV22Settings_ALL_Texts.zip": "b18cb4f8b23ec490a35fcc2da95737d8d66190aa11cadb884311001268a2e7da",
+      "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+      "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+      "SupraV22Settings.xml": "8fb92add6ac0eb6ec21098270344a53b10999f4e8449454a038b31be38fbd9b5"
+    },
+    "screenshots": {
+      "02-fields.png": "d5ce55b7fc67cf1dda0248e7fa1aa8b705735d5980df0b3f0c75972488eb7319",
+      "08-fields-reopened.png": "29e8736dec1cbca0040d6f79f47a8c63087f18cb7ee47e78a394cb4fad8ce3de",
+      "04-metric-5.png": "6421f43bd7c39a385b0657a554d3f199e6d1ded16bb2b433b994aae2164cb9e5",
+      "03-metric-list.png": "395ce3a9f9a914f681bfa0a2443cf33f7845db9ec3b50be28e0f2fa761ac942c",
+      "07-reopened.png": "c03673372aa873558dbe964a2f2f4670fed5d758adbe2e7a599ed9215b3b905f",
+      "01-main.png": "725b64dc89515e78a48a3e10654ddcabcb64ed991e056df55c754b18524ca04a",
+      "05-fields-saved.png": "29e8736dec1cbca0040d6f79f47a8c63087f18cb7ee47e78a394cb4fad8ce3de",
+      "04-metric-9.png": "07b6a055c35dd43ea6f129c025ac4c710ae3069664347d6387a6f6d06dbb8ed9",
+      "06-ice-blue.png": "b5c25e895ee3fd797ef2e30a3fd497553805d8213ca5ae2e3073611159609883"
+    },
+    "first_phase_source_sha256": "0cd3ff4b77e2808e27050c7a8068a3c4c172615d98a84eec3e3b7ab530c5a6b7"
+  },
+  "retained_replay": {
+    "input_sha256": "621b6d3a045104be629082bd932e898f4799732aac716e2c84d8cbf906358b2e",
+    "source": "retained_original_file",
+    "candidates": [
+      {
+        "pid": "04",
+        "advertised": true,
+        "value_observed": false
+      },
+      {
+        "pid": "0f",
+        "advertised": true,
+        "value_observed": false
+      },
+      {
+        "pid": "11",
+        "advertised": true,
+        "value_observed": false
+      },
+      {
+        "pid": "49",
+        "advertised": true,
+        "value_observed": false
+      },
+      {
+        "pid": "4a",
+        "advertised": true,
+        "value_observed": false
+      }
+    ],
+    "values": [
+      {
+        "pid": "05",
+        "status": "positive",
+        "name": "Coolant temperature",
+        "value": 96,
+        "unit": "C",
+        "qualification": "previously_read_parked"
+      },
+      {
+        "pid": "0d",
+        "status": "positive",
+        "name": "Road speed",
+        "value": 0,
+        "unit": "km/h",
+        "qualification": "previously_read_parked"
+      },
+      {
+        "pid": "5c",
+        "status": "positive",
+        "name": "Oil temperature",
+        "value": 103,
+        "unit": "C",
+        "qualification": "previously_read_parked"
+      },
+      {
+        "pid": "42",
+        "status": "positive",
+        "name": "System voltage",
+        "value": 14.84,
+        "unit": "V",
+        "qualification": "previously_read_parked"
+      },
+      {
+        "pid": "33",
+        "status": "positive",
+        "name": "Atmospheric pressure",
+        "value": 99,
+        "unit": "kPa",
+        "qualification": "previously_read_parked"
+      }
+    ],
+    "timing": "Retained file has one local timestamp per read, insufficient to measure request/reply latency"
+  },
+  "artifacts": {
+    "libSupraV22Settings.so": "d608a34f23ad73744fc39b21afde9bfc88017a15f88b1b92729f6611132c6acc",
+    "supra-public21-worker-qnx": "ea213670c87203cbaaf7357793125a8e02f096d07c867b5f20cd8bc395d10a88"
+  },
+  "target_build": "QNX6.5 GCC4.4.2 ARMv7 little endian; static ABI/import checks passed; worker target execution not performed",
+  "remaining": [
+    "QNX worker runtime",
+    "New combined native menu/paired receiver run",
+    "Fresh candidate diagnostic values",
+    "Exact permanent upgrade/rollback kit; no deployment ready claim"
+  ]
+}

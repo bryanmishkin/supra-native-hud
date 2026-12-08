@@ -201,6 +201,12 @@ const char* glyph(char c) {
     switch(c) {
     case 'N':return "101111111111101";
     case 'G':return "111100101101111";
+#ifdef SUPRA_V24
+    case 'C':return "111100100100111";
+    case 'O':return "111101101101111";
+    case 'V':return "101101101101010";
+    case 'K':return "101101110101101";
+#endif
     case 'H':return "101101111101101";
     case 'T':return "111010010010010";
     case 'Q':return "111101101111001";

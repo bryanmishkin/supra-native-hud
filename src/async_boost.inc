@@ -11,6 +11,9 @@ class AsyncBoost {
 #else
   BoostReader reader;
 #endif
+#ifdef SUPRA_V24
+  StandardMetricReader standard;V22FramePreferences preferences;
+#endif
   Monitor pressureOnly;bool reportedBackgroundFailure=false;
 #ifdef SUPRA_V22
   BoundedRamJournal journal;
@@ -31,9 +34,16 @@ class AsyncBoost {
 #endif
     value=reader.sample(a.local_.c_str(),a.gateway_.c_str(),pressureOnly,a.log_);
 #ifdef SUPRA_V22
+#ifdef SUPRA_V24
+    value.extra=standard.latest;
+#endif
     // Publish a complete pressure pair before a slow gear read can delay it.
     value.gear=gear.latest;pthread_mutex_lock(&a.lock_);a.latest_=value;pthread_mutex_unlock(&a.lock_);
     if(!a.stopping())value.gear=gear.sample(a.local_.c_str(),a.gateway_.c_str(),pressureOnly,a.log_);
+#ifdef SUPRA_V24
+    pthread_mutex_lock(&a.lock_);a.latest_=value;pthread_mutex_unlock(&a.lock_);
+    if(!a.stopping()){preferences.refresh(now());standard.service(preferences.display,a.local_.c_str(),a.gateway_.c_str(),started,pressureOnly,a.log_,connection);value.extra=standard.latest;}
+#endif
 #endif
 #ifdef SUPRA_V22
     journal.service(a.log_,now());

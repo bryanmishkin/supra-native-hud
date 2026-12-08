@@ -2,6 +2,9 @@
 #define SUPRA_BOOST_INPUT_HPP
 #include "hud_core.hpp"
 #include <stddef.h>
+#ifdef SUPRA_V24
+#include "display_metrics.hpp"
+#endif
 #ifdef SUPRA_V22
 #include "manual_gear_candidate.hpp"
 #endif
@@ -37,6 +40,9 @@ inline bool pressureCandidate(Sample& out,unsigned did,const unsigned char* p,
 }
 struct BoostCandidate {
     Sample absolute,ambient;
+#ifdef SUPRA_V24
+    ExtraReadings extra;
+#endif
 #ifdef SUPRA_V22
     ManualLever gear;
 #endif
