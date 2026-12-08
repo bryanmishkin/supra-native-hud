@@ -11,6 +11,8 @@ from verify_current_v1_test_baseline import contract
 from verify_installed_v2_baseline import contract as installed_v2_contract
 from verify_installed_v21_baseline import contract as installed_v21_contract
 from verify_installed_v22_baseline import contract as installed_v22_contract
+from verify_installed_v23_baseline import contract as installed_v23_contract
+V23_FORMATS=('supra-v23-upgrade-1','supra-v231-upgrade-1')
 ROOT='/var/opt/supra-hud/v1';STATE='/tmp/supra-hud-v1'
 NAMES=('supra-resident-qnx','supra-standalone-parked-qnx')
 MARK=b'V2 upgrade transaction; startup inhibited\n'
@@ -20,8 +22,11 @@ def need(ok,why):
  if not ok:raise ValueError(why)
 def load(kit):
  m=json.loads((kit/'manifest.json').read_text())
- need(m.get('format') in ('supra-v2-upgrade-1','supra-v21-upgrade-1','supra-v22-upgrade-1','supra-v221-upgrade-1','supra-v222-upgrade-1','supra-v23-upgrade-1'),'Unknown upgrade format')
- if m['format'] in ('supra-v221-upgrade-1','supra-v222-upgrade-1','supra-v23-upgrade-1'):
+ need(m.get('format') in ('supra-v2-upgrade-1','supra-v21-upgrade-1','supra-v22-upgrade-1','supra-v221-upgrade-1','supra-v222-upgrade-1','supra-v23-upgrade-1','supra-v231-upgrade-1'),'Unknown upgrade format')
+ if m['format']=='supra-v231-upgrade-1':
+  h,p=installed_v23_contract();need(m.get('baseline_version')=='2.3' and m.get('candidate_version')=='2.3.1','Wrong release labels')
+  need(m['v2'].get('supra-resident-qnx')==h['supra-resident-qnx'],'Timing update must preserve released supervisor')
+ elif m['format'] in ('supra-v221-upgrade-1','supra-v222-upgrade-1','supra-v23-upgrade-1'):
   h,p=installed_v22_contract();need(m.get('baseline_version')=='2.2' and m.get('candidate_version')==({'supra-v221-upgrade-1':'2.2.1','supra-v222-upgrade-1':'2.2.2','supra-v23-upgrade-1':'2.3'}[m['format']]),'Wrong release labels')
  elif m['format']=='supra-v22-upgrade-1':
   h,p=installed_v21_contract();need(m.get('baseline_version')=='2.1-repaired' and m.get('candidate_version')=='2.2','Wrong release labels')
@@ -111,7 +116,7 @@ class Upgrade:
   need(not self.b.exists(ROOT+'/armed'),'Pending trial must be reviewed')
   if self.b.exists(ROOT+'/consumed'):
    need(self.b.read(ROOT+'/consumed')==TOKENS['consumed'],'Unknown consumed token')
-  if self.m['format']=='supra-v23-upgrade-1':
+  if self.m['format'] in V23_FORMATS:
    need(companion is not None and companion.u is self,'Exact companion menu verification required')
    companion.verify();companion.original(companion.backup)
    need(b'rdonly' in self.b.run('df -g /fs/sda0'),'Menu filesystem is not read-only')
@@ -154,10 +159,10 @@ class Upgrade:
   for name in ('boost-errors.jsonl','boost-errors.jsonl.previous'):
    path=ROOT+'/'+name
    if self.b.exists(path):self.b.read(path)
-  if self.m['format'] in ('supra-v22-upgrade-1','supra-v221-upgrade-1','supra-v222-upgrade-1','supra-v23-upgrade-1'):
+  if self.m['format'] in ('supra-v22-upgrade-1','supra-v221-upgrade-1','supra-v222-upgrade-1','supra-v23-upgrade-1','supra-v231-upgrade-1'):
    for path in (ROOT+'/dashboard-mode',STATE+'/dashboard-mode',ROOT+'/shift-mode',ROOT+'/shift-rpm',ROOT+'/shift-light-enabled'):
     if self.b.exists(path):self.b.read(path)
-   if self.m['format']=='supra-v23-upgrade-1':
+   if self.m['format'] in V23_FORMATS:
     for path in (ROOT+'/dashboard-style',ROOT+'/tach-color'):
      if self.b.exists(path):self.b.read(path)
    names=['index']+[f'trip-{i}{suffix}' for i in range(16) for suffix in ('.start.json','.previous.jsonl','.jsonl')]
@@ -165,19 +170,19 @@ class Upgrade:
     path=ROOT+'/trips-v22/'+name
     if self.b.exists(path):self.b.read(path)
  def dashboard(self,mode):
-  self.verify('v2');need(self.m['format'] in ('supra-v22-upgrade-1','supra-v221-upgrade-1','supra-v222-upgrade-1','supra-v23-upgrade-1') and mode in ('on','off'),'Dashboard preference requires V2.2 and on/off')
+  self.verify('v2');need(self.m['format'] in ('supra-v22-upgrade-1','supra-v221-upgrade-1','supra-v222-upgrade-1','supra-v23-upgrade-1','supra-v231-upgrade-1') and mode in ('on','off'),'Dashboard preference requires V2.2 and on/off')
   path=ROOT+'/dashboard-mode';temp=path+'.v22-new'
   if self.b.exists(path):need(self.b.read(path) in (b'on\n',b'off\n'),'Unknown dashboard preference')
   need(not self.b.exists(temp),'Unresolved dashboard preference update')
   self.b.put(temp,(mode+'\n').encode(),0o600);self.b.sync();self.b.replace(temp,path);self.b.sync()
  def shift_enabled(self,mode):
-  self.verify('v2');need(self.m['format'] in ('supra-v22-upgrade-1','supra-v221-upgrade-1','supra-v222-upgrade-1','supra-v23-upgrade-1') and mode in ('on','off'),'Shift light preference requires V2.2 and on/off')
+  self.verify('v2');need(self.m['format'] in ('supra-v22-upgrade-1','supra-v221-upgrade-1','supra-v222-upgrade-1','supra-v23-upgrade-1','supra-v231-upgrade-1') and mode in ('on','off'),'Shift light preference requires V2.2 and on/off')
   path=ROOT+'/shift-light-enabled';temp=path+'.v22-new'
   if self.b.exists(path):need(self.b.read(path) in (b'on\n',b'off\n'),'Unknown shift light preference')
   need(not self.b.exists(temp),'Unresolved shift light update')
   self.b.put(temp,(mode+'\n').encode(),0o600);self.b.sync();self.b.replace(temp,path);self.b.sync()
  def threshold(self,rpm):
-  self.verify('v2');need(self.m['format'] in ('supra-v22-upgrade-1','supra-v221-upgrade-1','supra-v222-upgrade-1','supra-v23-upgrade-1') and isinstance(rpm,int) and 1000<=rpm<=7000 and rpm%100==0,'Shift RPM must be 1000..7000 in steps of 100 for V2.2')
+  self.verify('v2');need(self.m['format'] in ('supra-v22-upgrade-1','supra-v221-upgrade-1','supra-v222-upgrade-1','supra-v23-upgrade-1','supra-v231-upgrade-1') and isinstance(rpm,int) and 1000<=rpm<=7000 and rpm%100==0,'Shift RPM must be 1000..7000 in steps of 100 for V2.2')
   path=ROOT+'/shift-rpm';temp=path+'.v22-new'
   if self.b.exists(path):
    old=self.b.read(path);need(len(old)==5 and old[:4].isdigit() and old[4:]==b'\n' and 1000<=int(old)<=7000 and int(old)%100==0,'Unknown shift RPM preference')
@@ -277,7 +282,7 @@ def main():
  need(all((a.kit,a.output,a.ssh_socket)),'Kit, evidence and verified SSH socket required')
  manifest=load(a.kit)
  backend=Target
- if a.phase=='activate' and manifest['format']=='supra-v23-upgrade-1':
+ if a.phase=='activate' and manifest['format'] in V23_FORMATS:
   need(a.menu_package is not None,'V2.3 activation requires the exact menu package')
   from v22_menu_install import MenuTarget
   from v23_menu_upgrade import MenuUpgrade,load_package
@@ -295,7 +300,7 @@ def main():
  elif a.phase=='stage':u.stage_files()
  elif a.phase=='freeze':u.freeze()
  elif a.phase=='switch':u.switch('v2')
- elif a.phase=='activate':result=u.activate(MenuUpgrade(b,a.menu_package,u) if manifest['format']=='supra-v23-upgrade-1' else None)
+ elif a.phase=='activate':result=u.activate(MenuUpgrade(b,a.menu_package,u) if manifest['format'] in V23_FORMATS else None)
  elif a.phase=='arm':u.arm(a.temporary_trial)
  elif a.phase=='rollback':u.restore()
  elif a.phase=='collect':u.collect()

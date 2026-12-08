@@ -1,0 +1,215 @@
+{
+  "candidate": "public2.0.1 candidate/internal2.3.1",
+  "worker_sha256": "9e76ee379ebd3b189bf554b00fe2b0351cebf988d314a7614e100bdd3b815bf6",
+  "selected_rpm_minimum_ms": 10,
+  "single_clock_ack_logging": true,
+  "source_delta_from_vehicle_tested_timing_tree": [
+    "tools/supra_standalone.cpp",
+    "environment/build-v231-timing.sh"
+  ],
+  "target_build": "QNX6.5 qcc/GCC4.4.2 gcc_ntoarmv7le_gpp GNU++98 -O2 warnings-as-errors; isolated network-disabled SDK container",
+  "target_static_audit_passed": true,
+  "unresolved_strong_imports": 0,
+  "optional_unresolved_weak_imports": 12,
+  "host_cases": {
+    "steady": [
+      {
+        "mode": "responsive",
+        "poll_ms": 10,
+        "duration": 8,
+        "frames": 567,
+        "repetition": 1,
+        "shift_mode": "steady",
+        "processing_delay_per_rpc_ms": 0,
+        "source_cache_ms": 0,
+        "service_ms": 3,
+        "worker_cpu_seconds": 0.28066,
+        "rpm_requests": 567,
+        "sport_requests": 80,
+        "rpm_replies": 567,
+        "distinct_source_epochs": 567,
+        "max_queued": 4,
+        "rpm_reply_rtt_ms": {
+          "n": 567,
+          "min": 3,
+          "median": 4,
+          "p95": 5,
+          "max": 12
+        },
+        "receive_to_selection_request_ms": {
+          "n": 566,
+          "min": 0.7969999313354492,
+          "median": 1.4190000295639038,
+          "p95": 1.9300000667572021,
+          "max": 4.358999967575073
+        },
+        "source_age_at_selection_ms": {
+          "n": 566,
+          "min": 3.8919999599456787,
+          "median": 5.01199996471405,
+          "p95": 5.611000061035156,
+          "max": 8.358999967575073
+        },
+        "threshold_crossing_to_selection_ms": {
+          "n": 11,
+          "min": 4.86899995803833,
+          "median": 8.976999998092651,
+          "p95": 18.68499994277954,
+          "max": 18.68499994277954
+        },
+        "complete_on_windows": 11,
+        "missed_on_windows": 0,
+        "first_frame_off": 0,
+        "target_25ms_p95_50ms_max_pass": true,
+        "complete_rpm_pixel_matches": 566,
+        "cleanup": true,
+        "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
+      }
+    ],
+    "flash": [
+      {
+        "mode": "responsive",
+        "poll_ms": 10,
+        "duration": 8,
+        "frames": 579,
+        "repetition": 1,
+        "shift_mode": "flash",
+        "processing_delay_per_rpc_ms": 0,
+        "source_cache_ms": 0,
+        "service_ms": 3,
+        "worker_cpu_seconds": 0.315072,
+        "rpm_requests": 565,
+        "sport_requests": 80,
+        "rpm_replies": 564,
+        "distinct_source_epochs": 564,
+        "max_queued": 4,
+        "rpm_reply_rtt_ms": {
+          "n": 564,
+          "min": 3,
+          "median": 4.0,
+          "p95": 5,
+          "max": 10
+        },
+        "receive_to_selection_request_ms": {
+          "n": 578,
+          "min": 0.7190001010894775,
+          "median": 1.4869999885559082,
+          "p95": 2.6630001068115234,
+          "max": 18.64800000190735
+        },
+        "source_age_at_selection_ms": {
+          "n": 578,
+          "min": 3.99399995803833,
+          "median": 5.146999955177307,
+          "p95": 6.417999982833862,
+          "max": 22.64800000190735
+        },
+        "threshold_crossing_to_selection_ms": {
+          "n": 11,
+          "min": 5.854000091552734,
+          "median": 12.301000118255615,
+          "p95": 17.47000002861023,
+          "max": 17.47000002861023
+        },
+        "complete_on_windows": 11,
+        "missed_on_windows": 0,
+        "first_frame_off": 0,
+        "target_25ms_p95_50ms_max_pass": true,
+        "complete_rpm_pixel_matches": 578,
+        "cleanup": true,
+        "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
+      }
+    ],
+    "source-loss": [
+      {
+        "mode": "source-loss",
+        "poll_ms": 10,
+        "duration": 8,
+        "frames": 64,
+        "repetition": 1,
+        "shift_mode": "steady",
+        "processing_delay_per_rpc_ms": 0,
+        "source_cache_ms": 0,
+        "service_ms": 3,
+        "worker_cpu_seconds": 0.053814,
+        "rpm_requests": 65,
+        "sport_requests": 12,
+        "rpm_replies": 64,
+        "distinct_source_epochs": 64,
+        "max_queued": 4,
+        "rpm_reply_rtt_ms": {
+          "n": 64,
+          "min": 3,
+          "median": 4.0,
+          "p95": 5,
+          "max": 6
+        },
+        "receive_to_selection_request_ms": {
+          "n": 63,
+          "min": 0.9530000686645508,
+          "median": 1.7980000972747803,
+          "p95": 2.8570001125335693,
+          "max": 3.0969998836517334
+        },
+        "source_age_at_selection_ms": {
+          "n": 63,
+          "min": 4.381999969482422,
+          "median": 5.431999921798706,
+          "p95": 6.16700005531311,
+          "max": 6.664999961853027
+        },
+        "threshold_crossing_to_selection_ms": {
+          "n": 1,
+          "min": 4.796999931335449,
+          "median": 4.796999931335449,
+          "p95": 4.796999931335449,
+          "max": 4.796999931335449
+        },
+        "complete_on_windows": 1,
+        "missed_on_windows": 0,
+        "first_frame_off": 0,
+        "target_25ms_p95_50ms_max_pass": true,
+        "complete_rpm_pixel_matches": 63,
+        "cleanup": true,
+        "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
+      }
+    ]
+  },
+  "factory_handoff_and_stop": [
+    {
+      "mode": "factory-yield",
+      "cleanup_ms": 14.28216602653265,
+      "result": {
+        "reason": "factory_navigation_request",
+        "frames": 5,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      }
+    },
+    {
+      "mode": "signal-stop",
+      "cleanup_ms": 4.205874865874648,
+      "result": {
+        "reason": "signal",
+        "frames": 5,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      }
+    }
+  ],
+  "strict_journals": 5,
+  "strict_selected_observations": 1215,
+  "transaction_test_executions": 147,
+  "transaction_tests_passed": true,
+  "portable_kit_files_verified": 46,
+  "portable_default_plan_no_target_io": true,
+  "installed": false,
+  "vehicle_executed_new_binary": false,
+  "menus_supervisor_startup_preferences_changed": false
+}

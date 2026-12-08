@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-08",
+  "source_commit": "3af6567f88dddedb69d813d8ecccd114f5fba2f2",
+  "public_release": "2.0.0",
+  "internal_release": "2.3",
+  "scope": "Four serial eight-second parked vehicle runs, not an upgrade or long-term tail qualification",
+  "cases": [
+    {
+      "case": "baseline-steady",
+      "rpm_min": 663.0,
+      "rpm_max": 2427.0,
+      "observed_upcrossings_1500": 1,
+      "received_to_ack_conservative_ms": {
+        "count": 130,
+        "minimum": 10,
+        "median": 16.0,
+        "p95": 22,
+        "maximum": 39
+      },
+      "consumed_receipt_gaps_ms": {
+        "count": 147,
+        "minimum": 2,
+        "median": 54,
+        "p95": 101,
+        "maximum": 103
+      },
+      "visual_flash_observation": null,
+      "frames": 131,
+      "journal_sha256": "af47d72560cd8121c868fdc64e3f4f7df0454dc971474545965af387eddc2476",
+      "terminal": {
+        "reason": "duration_complete",
+        "frames": 131,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      }
+    },
+    {
+      "case": "fast10-steady",
+      "rpm_min": 650.0,
+      "rpm_max": 2507.0,
+      "observed_upcrossings_1500": 1,
+      "received_to_ack_conservative_ms": {
+        "count": 339,
+        "minimum": 8,
+        "median": 11,
+        "p95": 17,
+        "maximum": 27
+      },
+      "consumed_receipt_gaps_ms": {
+        "count": 655,
+        "minimum": 1,
+        "median": 12,
+        "p95": 15,
+        "maximum": 28
+      },
+      "visual_flash_observation": null,
+      "frames": 340,
+      "journal_sha256": "44b75b476268371e61392bc2af418ce280f915a98264175eb47317e2bf494198",
+      "terminal": {
+        "reason": "duration_complete",
+        "frames": 340,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      }
+    },
+    {
+      "case": "fast5-steady",
+      "rpm_min": 646.0,
+      "rpm_max": 667.0,
+      "observed_upcrossings_1500": 0,
+      "received_to_ack_conservative_ms": {
+        "count": 261,
+        "minimum": 9,
+        "median": 11,
+        "p95": 16,
+        "maximum": 26
+      },
+      "consumed_receipt_gaps_ms": {
+        "count": 855,
+        "minimum": 1,
+        "median": 9,
+        "p95": 16,
+        "maximum": 29
+      },
+      "visual_flash_observation": null,
+      "frames": 262,
+      "journal_sha256": "79affb7be5e24131750cb4f6221689544bf331547857af07d25f1e38be8954b1",
+      "terminal": {
+        "reason": "duration_complete",
+        "frames": 262,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      }
+    },
+    {
+      "case": "fast5-first-flash",
+      "rpm_min": 642.0,
+      "rpm_max": 2076.0,
+      "observed_upcrossings_1500": 2,
+      "received_to_ack_conservative_ms": {
+        "count": 415,
+        "minimum": 9,
+        "median": 11,
+        "p95": 18,
+        "maximum": 24
+      },
+      "consumed_receipt_gaps_ms": {
+        "count": 793,
+        "minimum": 1,
+        "median": 9,
+        "p95": 18,
+        "maximum": 24
+      },
+      "visual_flash_observation": "not_observed_by_owner",
+      "frames": 416,
+      "journal_sha256": "33152fe59129b37bbaf477283e984e9d7f90bcd0a90359b2432a398dde91fc53",
+      "terminal": {
+        "reason": "duration_complete",
+        "frames": 416,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      }
+    }
+  ],
+  "native_timestamp_mismatch": {
+    "case": "fast10-steady",
+    "line": 4590,
+    "sample_ms": 581846,
+    "ack_ms": 581856,
+    "source_to_ack_ms": 11,
+    "strict_analyzer_rejected": true,
+    "source": "tools/supra_standalone.cpp:368 invokes now() separately for ack_ms and duration; C++ argument evaluation order is unspecified",
+    "decision": "Retained both values, used conservative maximum of both intervals for this disclosed historical case; max remains27ms. No raw bytes or strict validation changed."
+  },
+  "total_selected_observations": 1145,
+  "observations_over_50ms": 0,
+  "engine_acquisition_age_known": false,
+  "physical_scanout_latency_known": false,
+  "first_flash_visually_verified": false,
+  "cleanup_verified_all_cases": true,
+  "temporary_files_removed": true,
+  "released_worker_restored_by_owner_normal_restart": true,
+  "post_restart_health_and_hashes_verified": true,
+  "installed_binaries_menus_startup_unchanged": true,
+  "permanent_enable_unchanged": true,
+  "saved_settings": "No experiment writes to saved preferences. Owner independently changed color3 to5 and explicitly requested retaining5; all other snapshotted settings matched.",
+  "connection_closed": true,
+  "logs_collected_before_pause": true,
+  "trip_files_retained": 19,
+  "startup_pcap_collected": true,
+  "raw_evidence_public": false
+}

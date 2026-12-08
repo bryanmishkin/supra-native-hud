@@ -1,6 +1,6 @@
 # Next car session: bounded RPM/shift timing comparison
 
-Prepared offline on 8 December 2026. **No vehicle action has been performed.** Use the currently installed public 2.0/internal V2.3 identity. The purpose is to measure the fast candidate on the head unit, not install an upgrade or certify unknown engine acquisition age.
+**Completed on 8 December 2026; do not rerun automatically.** See the [vehicle results and restoration](HUD-RPM-CAR-2026-12-08.md). The following preserves the original offline procedure. Use the currently installed public 2.0/internal V2.3 identity. The purpose is to measure the fast candidate on the head unit, not install an upgrade or certify unknown engine acquisition age.
 
 ## Before the session
 
