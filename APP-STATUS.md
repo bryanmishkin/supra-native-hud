@@ -1,5 +1,7 @@
 # Current installed application — repaired V2.1
 
+**7 December current installation:** [V2.2 with native menus is installed and restart-verified](docs/V2-2-INSTALLED-2026-12-07.md). Final settings are dashboard On, shift light On, Flash, 6700 RPM. Owner confirmed gear N/R/1–6, dashboard/menu controls and factory return; final machine identities, RPM/heartbeat, logging and read-only storage pass. Two resident sessions are retained. Five-minute duration was explicitly waived; no drive-endurance claim. Exact repaired-V2.1 pair plus menu recovery is retained. Car work is finished; do not reconnect without a new authorized session. Preserve V4.
+
 **7 December install preparation:** the [combined native-menu-to-HUD test](docs/V2-2-MENU-HUD-COMBINED-2026-12-07.md) now passes all four controls, separate HMI/supervisor process restarts,873 complete230×36 pixel matches and exact whole-display withdrawal. The exact uninstrumented five-file production menu also passes native Media entry, rotary save and Back/reopen. See the [install/recovery review](docs/V2-2-INSTALL-REVIEW-2026-12-07.md) for the paired V2.2 upgrade, exact repaired-V2.1 rollback and separate five-file menu transaction. Native input/graphics accommodations, simulated telemetry and the preference mirror remain explicit. Fresh plugin storage/runtime checks, physical knob operation and full head-unit reboot acceptance remain required. No car connection, installation, startup/firmware change or V4 change. Saved: [verified install package and private recovery](docs/V2-2-INSTALL-BACKUP-2026-12-07.md).
 
 

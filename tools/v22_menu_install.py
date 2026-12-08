@@ -56,6 +56,11 @@ class Menu:
         if self.b.exists(DEST):
             need(not self.b.exists(self.stage),'Ambiguous duplicate package'); self.exact(DEST); self.b.sync(); return
         self.exact(self.stage)
+        # Factory cars may not have the optional discovery directory yet.
+        # Create only that exact directory; never follow a substituted symlink.
+        parent=PARENT+'/Plugins'
+        if not self.b.exists(parent): self.b.mkdir(parent); self.b.sync()
+        self.b.inventory(parent)
         self.b.move_absent(self.stage,DEST); self.b.sync(); self.exact(DEST)
     def rollback(self):
         # The caller freezes/collects with the tested HUD transaction first.
@@ -83,7 +88,7 @@ class MenuTarget(Target):
         x,y=shlex.quote(a),shlex.quote(b)
         self.run('[ ! -e '+y+' ] && [ ! -L '+y+' ] && mv '+x+' '+y)
     def parent_evidence(self):
-        return self.run('set -e; uname -a; id; mount; df -k /opt/hmi/ID5/data/ro /var/opt/supra-hud/v1; ls -ld /opt/hmi/ID5/data/ro /opt/hmi/ID5/data/ro/Plugins /var/opt/supra-hud/v1; cd /opt/hmi/ID5/data/ro/Plugins; pwd -P')
+        return self.run('set -e; uname -a; pidin users; mount; df -k /opt/hmi/ID5/data/ro /var/opt/supra-hud/v1; df -g /fs/sda0; ls -ldn /opt/hmi/ID5/data/ro /var/opt/supra-hud/v1; if [ -e /opt/hmi/ID5/data/ro/Plugins ] || [ -L /opt/hmi/ID5/data/ro/Plugins ]; then [ -d /opt/hmi/ID5/data/ro/Plugins ] && [ ! -L /opt/hmi/ID5/data/ro/Plugins ]; ls -ldn /opt/hmi/ID5/data/ro/Plugins; else echo Plugins-absent; fi; cd /opt/hmi/ID5/data/ro; pwd -P')
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

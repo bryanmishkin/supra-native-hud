@@ -1,0 +1,104 @@
+{
+  "utc": "2026-12-08T00:59:03.923969+00:00",
+  "installed": "2.2",
+  "health": {
+    "version": "2.2",
+    "machine_health_verified": true,
+    "visual_verified": false,
+    "restart_verified": false,
+    "target_writes": false
+  },
+  "state": {
+    "uptime_ms": 181334,
+    "worker_starts": 2,
+    "worker_running": true,
+    "clean_stops": 1,
+    "navigation_idle_commits": 4,
+    "navigation_active_commits": 5,
+    "radio_idle_commits": 1,
+    "radio_active_commits": 0,
+    "available": true,
+    "quarantined": false
+  },
+  "preferences": {
+    "dashboard-mode": "on",
+    "shift-light-enabled": "on",
+    "shift-mode": "flash",
+    "shift-rpm": "6700"
+  },
+  "all15_installed_identities_match": true,
+  "exact_menu_five_files_match": true,
+  "read_only_restored": true,
+  "exact_v21_rollback_staged": true,
+  "owner_final_restart_and_return": true,
+  "car_work_finished": true,
+  "shortened_acceptance_explicitly_authorized": true,
+  "logging": {
+    "files": [
+      {
+        "path": "/tmp/supra-hud-v1/active.jsonl.pressure.jsonl",
+        "records": 394,
+        "malformed": [],
+        "partial_final_line": false
+      },
+      {
+        "path": "/tmp/supra-hud-v1/previous.jsonl.pressure.jsonl",
+        "records": 1305,
+        "malformed": [],
+        "partial_final_line": false
+      },
+      {
+        "path": "/var/opt/supra-hud/v1/trips-v22/trip-1.start.json",
+        "records": 1,
+        "malformed": [],
+        "partial_final_line": false
+      },
+      {
+        "path": "/var/opt/supra-hud/v1/trips-v22/trip-1.previous.jsonl",
+        "records": 0,
+        "malformed": [],
+        "partial_final_line": false
+      },
+      {
+        "path": "/var/opt/supra-hud/v1/trips-v22/trip-1.jsonl",
+        "records": 133,
+        "malformed": [],
+        "partial_final_line": false
+      },
+      {
+        "path": "/var/opt/supra-hud/v1/trips-v22/trip-2.start.json",
+        "records": 1,
+        "malformed": [],
+        "partial_final_line": false
+      },
+      {
+        "path": "/var/opt/supra-hud/v1/trips-v22/trip-2.previous.jsonl",
+        "records": 0,
+        "malformed": [],
+        "partial_final_line": false
+      },
+      {
+        "path": "/var/opt/supra-hud/v1/trips-v22/trip-2.jsonl",
+        "records": 19,
+        "malformed": [],
+        "partial_final_line": false
+      }
+    ],
+    "complete_json_valid": true,
+    "reported_logging_failures": 0,
+    "two_resident_sessions_retained": true
+  },
+  "human_observations": {
+    "initial_v21_normal": true,
+    "clean_withdrawal": true,
+    "trial_restart_normal": true,
+    "radio_and_navigation_return": true,
+    "dashboard_toggle": true,
+    "knob_and_slider_save": true,
+    "gear_N_R_1_to_6_matches_cluster": true,
+    "final_restart_settings_retained": true,
+    "final_return_normal": true
+  },
+  "standard_five_minute_pass": false,
+  "drive_endurance_pass": false
+}

@@ -1,5 +1,7 @@
 # V2.2 native head-unit settings — offline preparation
 
+Current reference-car state: [V2.2 installed with native menus](V2-2-INSTALLED-2026-12-07.md). Preparation-only statements below describe the pre-install evidence, not the current installation.
+
 **Current follow-up:** the owner selected the working Media/Radio entry. The [native rotary slider](V2-2-NATIVE-RPM-SLIDER-2026-12-07.md) supersedes repeated100-RPM buttons and passes save-on-turn/Back/application restart. See the [installation review](V2-2-INSTALL-REVIEW-2026-12-07.md) for the exact package and remaining physical checks. The target583 placement, earlier binary hash and fixture-only limits below describe historical work; they are not the current candidate.
 
 The separate plugin implements Performance dashboard On/Off, Enable shift light, Flash shift light, and an adjustable shift-light RPM. The normal V2.2 supervisor/worker consume these same saved preferences. Installed repaired V2.1 and the car have not changed.

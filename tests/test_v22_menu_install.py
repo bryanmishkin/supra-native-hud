@@ -71,6 +71,17 @@ class Tests(unittest.TestCase):
                         with self.assertRaises(ValueError):self.menu.stage_files()
                     # Remove only this synthetic test sandbox between fault cuts.
                     import shutil; shutil.rmtree(self.b.p(self.menu.stage))
+    def test_missing_plugins_parent_created_and_empty_parent_retained_on_rollback(self):
+        self.factory.unlink(); self.factory.parent.rmdir(); self.b.p(m.PARENT+'/Plugins').rmdir()
+        self.activate(); self.menu.exact(m.DEST); self.menu.rollback()
+        self.assertEqual(self.b.inventory(m.PARENT+'/Plugins'),[])
+    def test_interrupted_parent_creation_can_resume_without_partial_plugin(self):
+        self.factory.unlink(); self.factory.parent.rmdir(); self.b.p(m.PARENT+'/Plugins').rmdir()
+        self.menu.stage_files(); self.u.version='v2'; self.u.inhibited=True
+        self.b.cut=self.b.writes+2
+        with self.assertRaises(OSError):self.menu.activate()
+        self.assertEqual(self.b.inventory(m.PARENT+'/Plugins'),[])
+        self.b.cut=None; self.menu.activate(); self.menu.exact(m.DEST)
     def test_activation_cut_before_and_after_rename_is_recoverable(self):
         self.menu.stage_files(); self.u.version='v2'; self.u.inhibited=True
         self.b.cut=self.b.writes+1

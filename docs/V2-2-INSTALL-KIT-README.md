@@ -1,5 +1,7 @@
 # V2.2 reference-car upgrade — prepared offline
 
+Current reference-car state: [V2.2 installed with native menus](V2-2-INSTALLED-2026-12-07.md). Preparation-only statements below describe the pre-install evidence, not the current installation.
+
 This kit replaces only the supervisor and worker. Its `v1/` rollback slot contains the **exact repaired V2.1** verified on7December; `v2/` contains V2.2. All15 baseline identities remain pinned. No startup configuration, factory firmware, hooks or V4 files change. The kit has not been deployed.
 
 V2.2 adds DME12 read225940 to the existing pressure thread. Only owner-verified raw0C/C0/81/82/84/88/90/A0 displays N/R/1–6. Other states, failed replies and samples older than300ms display unavailable. Pressure and gear requests are serial; RPM and shift drawing remain independent.
