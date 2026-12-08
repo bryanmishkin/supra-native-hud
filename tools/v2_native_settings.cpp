@@ -140,6 +140,7 @@ const char* profilePath(){
 }
 void readProfile(){struct stat s;if(profilePath()&&lstat(profilePath(),&s)&&errno==ENOENT)supra::readDashboardChoice(choicePath(false),0,5,displayProfile.color);supra::readDisplayProfile(profilePath(),displayProfile);color=displayProfile.color;}
 void fieldModels(bmw::PluginApp* p);
+void warningModels(bmw::PluginApp* p);
 #else
 const char* colorNames[]={"Cyan","White","Blue","Green","Amber","Violet"};
 #endif
@@ -148,7 +149,7 @@ void choiceModels(bmw::PluginApp* p){
  supra::readDashboardChoice(choicePath(false),supra::Cyan,supra::Violet,color);
  char label[64];snprintf(label,sizeof(label),"Dashboard style: %s",styleNames[style-1]);p->updateModel(150,bmw::BasicString<char>(label));
 #ifdef SUPRA_V24_SETTINGS
- readProfile();fieldModels(p);snprintf(label,sizeof(label),"Tach color: %s",supra::displayColorName(color));
+ readProfile();fieldModels(p);warningModels(p);snprintf(label,sizeof(label),"Tach color: %s",supra::displayColorName(color));
 #else
  snprintf(label,sizeof(label),"Tach color: %s",colorNames[color]);
 #endif
@@ -182,6 +183,7 @@ template<unsigned Value,bool IsStyle>bool choose(void* p,const bmw::Parcel&){
 }
 #ifdef SUPRA_V24_SETTINGS
 #include "v24_settings_fields.inc"
+#include "v24_settings_warnings.inc"
 #endif
 void initChoices(bmw::PluginApp* app){
  styleFocused=colorFocused=false;style=supra::Wave;color=supra::Cyan;
@@ -192,7 +194,7 @@ void initChoices(bmw::PluginApp* app){
   {app,choose<3,false>},{app,choose<4,false>},{app,choose<5,false>}};
  for(unsigned i=0;i<9;++i)app->addHandler(i<3?110+i:117+i,selections[i]);
 #ifdef SUPRA_V24_SETTINGS
- displayProfile=supra::DisplayProfile();initFields(app);
+ displayProfile=supra::DisplayProfile();initFields(app);initWarnings(app);
  bmw::ActionDelegate extraColors[]={{app,choose<6,false>},{app,choose<7,false>},{app,choose<8,false>},{app,choose<9,false>},{app,choose<10,false>},{app,choose<11,false>},{app,choose<12,false>}};
  for(unsigned i=0;i<7;++i)app->addHandler(126+i,extraColors[i]);
 #endif

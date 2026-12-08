@@ -48,6 +48,8 @@ The next candidate adds per-position metric selection in the existing Media/Radi
 
 The [tach-scale correction](docs/TACH-MAX-SCALE-2026-12-08.md) now uses the core’s 7,000 RPM maximum independently of the shift-light threshold. All three layouts pass endpoint and threshold-invariance tests; a new worker build/static audit passed. It remains offline and does not alter installed 2.0.1.
 
+The [warning-band restoration](docs/TACH-WARNING-COLORS-2026-12-08.md) restores the three high-RPM color bands in Wave, Converge and Orbit. Public2.1 adds **Tach warning colors** with an independent 13-color choice for each band. Defaults are Amber, Orange and Red; the base tach color and shift-light controls remain independent. Existing public2.1 profiles inherit defaults without losing metric choices. This remains an offline candidate, not an installed or released change.
+
 ## Research boundaries
 
 V3 activation work is paused at the owner's request. Externally supplied 408×132 dashboards work continuously in an **explicitly modified emulator application**, with bounded cleanup/warning-return evidence. No stock external full-area Supra route, supported physical activation procedure or car-deployable V3 package has been demonstrated.

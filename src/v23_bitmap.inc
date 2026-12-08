@@ -36,11 +36,18 @@ struct V23Values {
 #endif
   textV2(p,text[i],x,y,sx,sy,valid[i]?255:90,false);}
 };
-#ifdef SUPRA_V24
 const unsigned char v23Colors[][3]={{90,210,255},{235,240,255},{80,145,255},{70,245,150},{255,170,55},{205,120,255},{255,70,70},{255,115,40},{255,235,65},{255,150,200},{245,70,245},{40,220,190},{170,225,255}};
+unsigned v23SegmentColor(const V2WideOptions& o,unsigned segment){
+ // Last six of24 segments retain the original three two-segment warning
+ // bands. Their location depends on tach maximum, never the shift setting.
+ if(segment>=18){unsigned band=(segment-18)/2;if(band>2)band=2;
+  static const unsigned defaults[]={4,7,6};unsigned c=o.warningColors[band];return c<13?c:defaults[band];}
+#ifdef SUPRA_V24
+ return o.tachColor<13?o.tachColor:0;
 #else
-const unsigned char v23Colors[][3]={{90,210,255},{235,240,255},{80,145,255},{70,245,150},{255,170,55},{205,120,255}};
+ return o.tachColor<6?o.tachColor:0;
 #endif
+}
 void v23Bar(std::vector<unsigned char>& p,double x,double y,double w,double h,unsigned color,bool lit,bool shift){
  const unsigned char* c=v23Colors[color<sizeof(v23Colors)/sizeof(v23Colors[0])?color:0];
  unsigned r=shift?255:c[0],g=shift?90:c[1],b=shift?0:c[2];
@@ -64,10 +71,10 @@ struct V23Arc {
    segment[y][x]=(unsigned char)chosen;coverage[y][x]=(unsigned char)hits;
   }
  }
- void draw(std::vector<unsigned char>& p,unsigned count,unsigned color,bool shift)const{
-  const unsigned char* c=v23Colors[color<sizeof(v23Colors)/sizeof(v23Colors[0])?color:0];
+ void draw(std::vector<unsigned char>& p,unsigned count,const V2WideOptions& o,bool shift)const{
   for(unsigned y=0;y<36;++y)for(unsigned x=0;x<36;++x){
    unsigned hit=coverage[y][x];if(!hit)continue;bool lit=segment[y][x]<count;
+   const unsigned char* c=v23Colors[v23SegmentColor(o,segment[y][x])];
    unsigned r=shift?255:c[0],g=shift?90:c[1],b=shift?0:c[2];if(!lit){r/=7;g/=7;b/=7;}
    unsigned n=4*(y*W+x);p[n]=(b*hit+8)/16;p[n+1]=(g*hit+8)/16;p[n+2]=(r*hit+8)/16;
   }
@@ -84,8 +91,8 @@ std::vector<unsigned char> renderV23(const Frame& f,const V2WideOptions& o){
  bool on=o.shiftEnabled&&f.shiftLights>=5&&(o.shiftMode==V2WideOptions::Steady||!o.shiftPhaseValid||o.nowMs<o.shiftOnsetMs||((o.nowMs-o.shiftOnsetMs)/125)%2==0);
  if(o.dashboardStyle==2){
   for(unsigned i=0;i<12;++i){bool lit=(i+1)*2<=count;double top=1+(11-i)*.35;
-   v23Bar(p,2+i*7.8,top,6,7-top,o.tachColor,lit,false);
-   v23Bar(p,222-i*7.8,top,6,7-top,o.tachColor,lit,false);}
+   v23Bar(p,2+i*7.8,top,6,7-top,v23SegmentColor(o,2*i),lit,false);
+   v23Bar(p,222-i*7.8,top,6,7-top,v23SegmentColor(o,2*i+1),lit,false);}
   v.draw(p,0,41,11,3,2);textV2(p,v.labels[0],83,14,1,1,150,false);
   v.draw(p,1,181,11,2,2);textV2(p,v.labels[1],219,14,1,1,150,false);
   v.draw(p,2,41,26,2,2);textV2(p,v.labels[2],83,29,1,1,150,false);
@@ -96,7 +103,7 @@ std::vector<unsigned char> renderV23(const Frame& f,const V2WideOptions& o){
    roundedV2(p,side?126:97,8,7,2,.6,on?255:30,on?90:12,0);
    roundedV2(p,side?126:97,28,7,2,.6,on?255:30,on?90:12,0);}}
  }else if(o.dashboardStyle==3){
-  static const V23Arc arc;arc.draw(p,count,o.tachColor,on);
+  static const V23Arc arc;arc.draw(p,count,o,on);
   v.draw(p,4,18,9,3,3);textV2(p,v.labels[4],18,29,1,1,130,false);
   v.draw(p,0,85,4,4,4);textV2(p,v.labels[0],85,29,1,1,150,false);
   v.draw(p,1,169,1,3,3);textV2(p,v.labels[1],220,7,1,1,150,false);
@@ -109,7 +116,7 @@ std::vector<unsigned char> renderV23(const Frame& f,const V2WideOptions& o){
 #endif
  }else{
   for(unsigned i=0;i<24;++i){double t=i/23.0,top=7*(1-t*t*(3-2*t));
-   v23Bar(p,2+8.6*i,top,7,10-top,o.tachColor,i<count,false);}
+   v23Bar(p,2+8.6*i,top,7,10-top,v23SegmentColor(o,i),i<count,false);}
   if(o.shiftEnabled)roundedV2(p,215,1,14,7,1.5,on?255:30,on?90:12,0);
   const int centers[]={23,69,115,161,207};
   for(unsigned i=0;i<5;++i){v.draw(p,i,centers[i],13,i==4?3:2,3);textV2(p,v.labels[i],centers[i],30,1,1,150,false);if(i)colorRect(p,46*i,14,1,13,30,30,30);}

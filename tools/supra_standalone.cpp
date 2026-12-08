@@ -256,6 +256,7 @@ options.shiftMode=preferences.flash?V2WideOptions::Flash:V2WideOptions::Steady;
 options.dashboardStyle=preferences.style;options.tachColor=preferences.color;options.shiftRpm=preferences.rpm;options.tachMaxRpm=(unsigned)c.maxRpm;
 #ifdef SUPRA_V24
 for(unsigned i=0;i<5;++i)options.metricSlots[i]=preferences.display.slots[i];
+for(unsigned i=0;i<3;++i)options.warningColors[i]=preferences.display.warningColors[i];
 if(boost)options.extra=boost->extra;
 #endif
 if(log)fprintf(log,"{\"dashboard_style\":%u,\"tach_color\":%u,\"monotonic_ms\":%llu}\n",preferences.style,preferences.color,(unsigned long long)options.nowMs);

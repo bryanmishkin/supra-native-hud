@@ -86,6 +86,49 @@
       <raAction id="130" />
       <raAction id="131" />
       <raAction id="132" />
+      <hmiAction id="103" target="15" />
+      <hmiAction id="220" target="30" />
+      <raAction id="6000" />
+      <raAction id="6001" />
+      <raAction id="6002" />
+      <raAction id="6003" />
+      <raAction id="6004" />
+      <raAction id="6005" />
+      <raAction id="6006" />
+      <raAction id="6007" />
+      <raAction id="6008" />
+      <raAction id="6009" />
+      <raAction id="6010" />
+      <raAction id="6011" />
+      <raAction id="6012" />
+      <hmiAction id="221" target="31" />
+      <raAction id="6013" />
+      <raAction id="6014" />
+      <raAction id="6015" />
+      <raAction id="6016" />
+      <raAction id="6017" />
+      <raAction id="6018" />
+      <raAction id="6019" />
+      <raAction id="6020" />
+      <raAction id="6021" />
+      <raAction id="6022" />
+      <raAction id="6023" />
+      <raAction id="6024" />
+      <raAction id="6025" />
+      <hmiAction id="222" target="32" />
+      <raAction id="6026" />
+      <raAction id="6027" />
+      <raAction id="6028" />
+      <raAction id="6029" />
+      <raAction id="6030" />
+      <raAction id="6031" />
+      <raAction id="6032" />
+      <raAction id="6033" />
+      <raAction id="6034" />
+      <raAction id="6035" />
+      <raAction id="6036" />
+      <raAction id="6037" />
+      <raAction id="6038" />
     </actions>
     <models>
       <textIdModel id="3" textId="1">
@@ -391,6 +434,168 @@
       <textIdModel id="282" textId="5012">
         <synonyms />
       </textIdModel>
+      <textIdModel id="215" textId="20">
+        <synonyms />
+      </textIdModel>
+      <raDataModel id="950" modelType="Richtext" />
+      <raBoolModel id="1200" />
+      <textIdModel id="1300" textId="6000">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1201" />
+      <textIdModel id="1301" textId="6001">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1202" />
+      <textIdModel id="1302" textId="6002">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1203" />
+      <textIdModel id="1303" textId="6003">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1204" />
+      <textIdModel id="1304" textId="6004">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1205" />
+      <textIdModel id="1305" textId="6005">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1206" />
+      <textIdModel id="1306" textId="6006">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1207" />
+      <textIdModel id="1307" textId="6007">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1208" />
+      <textIdModel id="1308" textId="6008">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1209" />
+      <textIdModel id="1309" textId="6009">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1210" />
+      <textIdModel id="1310" textId="6010">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1211" />
+      <textIdModel id="1311" textId="6011">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1212" />
+      <textIdModel id="1312" textId="6012">
+        <synonyms />
+      </textIdModel>
+      <raDataModel id="951" modelType="Richtext" />
+      <raBoolModel id="1213" />
+      <textIdModel id="1313" textId="6000">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1214" />
+      <textIdModel id="1314" textId="6001">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1215" />
+      <textIdModel id="1315" textId="6002">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1216" />
+      <textIdModel id="1316" textId="6003">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1217" />
+      <textIdModel id="1317" textId="6004">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1218" />
+      <textIdModel id="1318" textId="6005">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1219" />
+      <textIdModel id="1319" textId="6006">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1220" />
+      <textIdModel id="1320" textId="6007">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1221" />
+      <textIdModel id="1321" textId="6008">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1222" />
+      <textIdModel id="1322" textId="6009">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1223" />
+      <textIdModel id="1323" textId="6010">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1224" />
+      <textIdModel id="1324" textId="6011">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1225" />
+      <textIdModel id="1325" textId="6012">
+        <synonyms />
+      </textIdModel>
+      <raDataModel id="952" modelType="Richtext" />
+      <raBoolModel id="1226" />
+      <textIdModel id="1326" textId="6000">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1227" />
+      <textIdModel id="1327" textId="6001">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1228" />
+      <textIdModel id="1328" textId="6002">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1229" />
+      <textIdModel id="1329" textId="6003">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1230" />
+      <textIdModel id="1330" textId="6004">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1231" />
+      <textIdModel id="1331" textId="6005">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1232" />
+      <textIdModel id="1332" textId="6006">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1233" />
+      <textIdModel id="1333" textId="6007">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1234" />
+      <textIdModel id="1334" textId="6008">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1235" />
+      <textIdModel id="1335" textId="6009">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1236" />
+      <textIdModel id="1336" textId="6010">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1237" />
+      <textIdModel id="1337" textId="6011">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="1238" />
+      <textIdModel id="1338" textId="6012">
+        <synonyms />
+      </textIdModel>
     </models>
     <events />
     <hmiStates>
@@ -403,6 +608,7 @@
           <button action="100" id="80" model="150" text="Dashboard style" />
           <button action="101" id="81" model="151" text="Tach color" />
           <button id="82" action="102" model="214" text="Data fields" />
+          <button id="83" action="103" model="215" text="Tach warning colors" />
         </components>
       </hmiState>
       <hmiState id="11" text="Shift light RPM" textModel="39">
@@ -517,6 +723,64 @@
           <checkbox action="2047" id="3047" model="1047" text="System voltage (V)" textModel="1147" />
           <checkbox action="2048" id="3048" model="1048" text="Road speed (MPH)" textModel="1148" />
           <checkbox action="2049" id="3049" model="1049" text="Atmospheric pressure (kPa)" textModel="1149" />
+        </components>
+      </hmiState>
+      <hmiState id="15" text="Tach warning colors" textModel="215">
+        <components>
+          <button id="850" action="220" model="950" text="Warning band 1" />
+          <button id="851" action="221" model="951" text="Warning band 2" />
+          <button id="852" action="222" model="952" text="Warning band 3" />
+        </components>
+      </hmiState>
+      <hmiState id="30" text="Warning band 1" textModel="950">
+        <components>
+          <checkbox action="6000" id="7000" model="1200" text="Cyan" textModel="1300" />
+          <checkbox action="6001" id="7001" model="1201" text="White" textModel="1301" />
+          <checkbox action="6002" id="7002" model="1202" text="Blue" textModel="1302" />
+          <checkbox action="6003" id="7003" model="1203" text="Green" textModel="1303" />
+          <checkbox action="6004" id="7004" model="1204" text="Amber" textModel="1304" />
+          <checkbox action="6005" id="7005" model="1205" text="Violet" textModel="1305" />
+          <checkbox action="6006" id="7006" model="1206" text="Red" textModel="1306" />
+          <checkbox action="6007" id="7007" model="1207" text="Orange" textModel="1307" />
+          <checkbox action="6008" id="7008" model="1208" text="Yellow" textModel="1308" />
+          <checkbox action="6009" id="7009" model="1209" text="Pink" textModel="1309" />
+          <checkbox action="6010" id="7010" model="1210" text="Magenta" textModel="1310" />
+          <checkbox action="6011" id="7011" model="1211" text="Teal" textModel="1311" />
+          <checkbox action="6012" id="7012" model="1212" text="Ice Blue" textModel="1312" />
+        </components>
+      </hmiState>
+      <hmiState id="31" text="Warning band 2" textModel="951">
+        <components>
+          <checkbox action="6013" id="7013" model="1213" text="Cyan" textModel="1313" />
+          <checkbox action="6014" id="7014" model="1214" text="White" textModel="1314" />
+          <checkbox action="6015" id="7015" model="1215" text="Blue" textModel="1315" />
+          <checkbox action="6016" id="7016" model="1216" text="Green" textModel="1316" />
+          <checkbox action="6017" id="7017" model="1217" text="Amber" textModel="1317" />
+          <checkbox action="6018" id="7018" model="1218" text="Violet" textModel="1318" />
+          <checkbox action="6019" id="7019" model="1219" text="Red" textModel="1319" />
+          <checkbox action="6020" id="7020" model="1220" text="Orange" textModel="1320" />
+          <checkbox action="6021" id="7021" model="1221" text="Yellow" textModel="1321" />
+          <checkbox action="6022" id="7022" model="1222" text="Pink" textModel="1322" />
+          <checkbox action="6023" id="7023" model="1223" text="Magenta" textModel="1323" />
+          <checkbox action="6024" id="7024" model="1224" text="Teal" textModel="1324" />
+          <checkbox action="6025" id="7025" model="1225" text="Ice Blue" textModel="1325" />
+        </components>
+      </hmiState>
+      <hmiState id="32" text="Warning band 3" textModel="952">
+        <components>
+          <checkbox action="6026" id="7026" model="1226" text="Cyan" textModel="1326" />
+          <checkbox action="6027" id="7027" model="1227" text="White" textModel="1327" />
+          <checkbox action="6028" id="7028" model="1228" text="Blue" textModel="1328" />
+          <checkbox action="6029" id="7029" model="1229" text="Green" textModel="1329" />
+          <checkbox action="6030" id="7030" model="1230" text="Amber" textModel="1330" />
+          <checkbox action="6031" id="7031" model="1231" text="Violet" textModel="1331" />
+          <checkbox action="6032" id="7032" model="1232" text="Red" textModel="1332" />
+          <checkbox action="6033" id="7033" model="1233" text="Orange" textModel="1333" />
+          <checkbox action="6034" id="7034" model="1234" text="Yellow" textModel="1334" />
+          <checkbox action="6035" id="7035" model="1235" text="Pink" textModel="1335" />
+          <checkbox action="6036" id="7036" model="1236" text="Magenta" textModel="1336" />
+          <checkbox action="6037" id="7037" model="1237" text="Teal" textModel="1337" />
+          <checkbox action="6038" id="7038" model="1238" text="Ice Blue" textModel="1338" />
         </components>
       </hmiState>
     </hmiStates>

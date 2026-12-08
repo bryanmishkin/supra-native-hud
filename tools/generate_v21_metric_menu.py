@@ -10,6 +10,7 @@ METRICS = ['RPM','Boost (PSI)','Horsepower','Torque (lb-ft)','Gear',
            'Road speed (MPH)','Atmospheric pressure (kPa)']
 COLORS = ['Cyan','White','Blue','Green','Amber','Violet','Red','Orange','Yellow',
           'Pink','Magenta','Teal','Ice Blue']
+WARNINGS = ['Warning band 1','Warning band 2','Warning band 3']
 
 def generate(output):
     source=Path(__file__).resolve().parents[1]/'settings/SupraV23Settings'
@@ -43,6 +44,21 @@ def generate(output):
         ET.SubElement(actions,'raAction',id=str(120+i));ET.SubElement(models,'raBoolModel',id=str(170+i))
         text_model(270+i,5000+i,COLORS[i])
         ET.SubElement(colors,'checkbox',action=str(120+i),id=str(370+i),model=str(170+i),text=COLORS[i],textModel=str(270+i))
+    text_model(215,20,'Tach warning colors')
+    ET.SubElement(actions,'hmiAction',id='103',target='15')
+    ET.SubElement(main,'button',id='83',action='103',model='215',text='Tach warning colors')
+    warnings=ET.SubElement(ET.SubElement(states,'hmiState',id='15',text='Tach warning colors',textModel='215'),'components')
+    for band,name in enumerate(WARNINGS):
+        ET.SubElement(actions,'hmiAction',id=str(220+band),target=str(30+band))
+        ET.SubElement(models,'raDataModel',id=str(950+band),modelType='Richtext')
+        ET.SubElement(warnings,'button',id=str(850+band),action=str(220+band),model=str(950+band),text=name)
+        choices=ET.SubElement(ET.SubElement(states,'hmiState',id=str(30+band),text=name,textModel=str(950+band)),'components')
+        for color,label in enumerate(COLORS):
+            index=13*band+color
+            ET.SubElement(actions,'raAction',id=str(6000+index))
+            ET.SubElement(models,'raBoolModel',id=str(1200+index))
+            text_model(1300+index,6000+color,label)
+            ET.SubElement(choices,'checkbox',action=str(6000+index),id=str(7000+index),model=str(1200+index),text=label,textModel=str(1300+index))
     ET.indent(root);ET.ElementTree(root).write(output/'SupraV22Settings.xml',encoding='UTF-8',xml_declaration=True)
     shutil.copyfile(source/'SupraV22Settings.manifest',output/'SupraV22Settings.manifest')
     (output/'texts.json').write_text(json.dumps(texts,indent=2)+'\n')

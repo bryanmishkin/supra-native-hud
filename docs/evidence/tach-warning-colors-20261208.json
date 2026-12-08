@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "baseline_commit": "9104cb77db5985dd5c5400205dff208b6a780483",
+  "worker_sha256": "0e2cf7dadc91ddc6b192b500f9f062ea4b8204f0cd763d4e38f54377a4ec862a",
+  "menu_sha256": "00106ef7ed7999c6b5cc3683eabec4a72f1715927b2868e9b6e44c327c79bbce",
+  "menu_xml_sha256": "33bd936eeae1dda17d12dec4c425b6a088567d13a572d5ddf8c2495697544835",
+  "static_worker_gate": true,
+  "static_menu_gate": true,
+  "warning_color_layout_combinations": 117,
+  "threshold_frame_comparisons": 1830,
+  "host_menu_warning_choices": 39,
+  "host_preference_refresh_and_recreation_passed": true,
+  "native_hmi": {
+    "passed": true,
+    "warning_choices": 39,
+    "normal_factory_entry": true,
+    "direct_callbacks": false,
+    "preference_seeding": false,
+    "page_reopen_persistence": true,
+    "process_restart_tested": false,
+    "platform": "Retained QNX HMI with disclosed graphics/input/platform accommodations"
+  },
+  "failed_native_control": {
+    "third_band_page_would_not_open": true,
+    "reproduced_by_additional_settled_controller_press": true,
+    "duplicate_id": 212,
+    "conflict": "hmiAction versus existing dashboard-style text model",
+    "corrected_warning_actions": [
+      220,
+      221,
+      222
+    ],
+    "same_native_binary_in_both_runs": true,
+    "new_cross_table_regression_failed_before_correction": true
+  },
+  "native_package_sha256": {
+    "libSupraV22Settings.so": "00106ef7ed7999c6b5cc3683eabec4a72f1715927b2868e9b6e44c327c79bbce",
+    "SupraV22Settings_ALL_Texts.zip": "682e2695cf3684593d79d4bee90f2518d4fe97176ca4ae3fe4756622b84352d5",
+    "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+    "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+    "SupraV22Settings.xml": "33bd936eeae1dda17d12dec4c425b6a088567d13a572d5ddf8c2495697544835"
+  },
+  "cleanup": {
+    "owned_emulator_stopped": true,
+    "loopback_ports_closed": [
+      43000,
+      43001,
+      41000
+    ],
+    "method": "QMP quit to this run only; launcher completed; no unrelated process touched"
+  },
+  "target_worker_executed": false,
+  "paired_receiver_run_this_turn": false,
+  "physical_car": false,
+  "installed_2_0_1_changed": false,
+  "screenshots": {
+    "warning-layouts.png": "3dab1c036f626482c4bfc7d00f2e783f90c5736746e4df7acd1f91e7fe33d693",
+    "warning-menu.png": "04d0d7adadf6cf28031113076cb3039649eb7c841a1d7ea8b42c5a51efa1081f",
+    "warning-color-choices.png": "5718392c50f19d0877e5e6e83b36c007a07191473c07dad58f80c2acd082d9c2"
+  }
+}
