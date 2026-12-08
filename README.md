@@ -1,52 +1,72 @@
-# Supra Performance HUD
+# Supra Performance HUD 2.0
 
-**[Download release 2.0](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.0.0)** · **[Release details](docs/RELEASE-2.0.md)** · **[Current verification](APP-STATUS.md)**
+A configurable performance dashboard on the Supra's **factory windshield HUD**, with native iDrive menus. The application runs on the head unit without a connected laptop, yields to navigation and the radio selector, and returns automatically afterward.
 
-Public **2.0.0** is the exact internal **V2.3** build, permanently enabled and restart-verified on the reference 2026 Toyota GR Supra 3.0 Premium six-speed manual. Internal names remain unchanged so the release matches the installed binaries. The prior [V1 baseline release](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v1-baseline-2026-11-18) and Gold Master tag are preserved.
+**[Download 2.0](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.0.0)** · **[Install](docs/INSTALL-2.0.md)** · **[Upgrade](docs/UPGRADE-2.0.md)** · **[Release notes](docs/RELEASE-2.0.md)**
 
-A native QNX head-unit application that adds a configurable performance dashboard to the factory windshield HUD. It runs without a connected computer, yields to factory navigation and the radio selector, and returns after acknowledged release.
+Public **2.0.0 = internal V2.3**. It packages the exact installed build; historical internal V2.0 is a different version. The reference car is a **2026 Toyota GR Supra 3.0 Premium six-speed manual**, NBTevo_T24081I / QNX 6.5 ARM32 little-endian. Other vehicles need their own compatibility verification.
 
-<p align="center"><img src="docs/design/v23/layouts-receiver.png" width="750" alt="Wave, Converge and Orbit performance HUD layouts"></p>
+## Three layouts
 
-*Actual paired receiver emulator captures with simulated telemetry, enlarged for readability. Each layout occupies 230 × 36 pixels; these are not windshield photographs.*
+![Wave, Converge and Orbit performance HUD layouts](docs/design/v23/layouts-receiver.png)
 
-## Features
+Wave, Converge and Orbit use the proven **230 × 36** performance area. Choose Cyan, White, Blue, Green, Amber or Violet; the active shift indication remains amber.
 
-- Wave, Converge and Orbit layouts, with six tach colors.
-- RPM, boost, factory HP/torque and the reference car's verified manual gear signal.
-- Native **Media/Radio → Performance HUD** settings: dashboard On/Off, layout/color, shift-light enable, steady/flash and an RPM slider.
-- Immediate shift assertion at the selected threshold, release hysteresis and independent flash timing.
-- Diagnostic connection reuse, bounded outage recovery and multi-trip/error logging.
-- Permanent startup and factory navigation/radio handoff with automatic return.
+*These are actual receiver-emulator captures with simulated telemetry, enlarged for readability. They are not windshield photographs. [Screenshot provenance](docs/SCREENSHOTS-2.0.md).*
 
-RPM polling targets a 100 ms cadence; fresh notifications can wake drawing earlier. This is not a guaranteed end-to-end windshield latency. Invalid or stale readings are withheld. The chosen shift RPM is a display preference, not an engine-limit recommendation.
+## Controls in iDrive
 
-## Download and installation
+Open **Media/Radio → Performance HUD**. Settings save immediately and survive restart.
 
-The compiled runtime ZIP contains the exact application components, production menu, checksums and notices. It is **not a universal installation kit**: a verified private drawing profile, target runtime audit, original startup files and target-specific rollback are required. The reference target is NBTevo_T24081I / QNX 6.5 ARM32 little-endian. Other vehicles require their own compatibility evidence.
+![Native Performance HUD settings page](docs/design/v23/native-main.png)
 
-The current upgrade controller preserves permanent enable through normal upgrades. Use the [V2.3/internal upgrade instructions](docs/V2-3-INSTALL-KIT-README.md) and [permanent-upgrade procedure](docs/PERSISTENT-UPGRADES-2026-12-08.md). Historical one-boot trial tools are not the normal upgrade procedure. Downloading the public release does not reinstall or alter the reference car.
-
-## Verification
-
-The exact installed build passed one owner-performed normal iDrive restart and the short post-restart health check on 8 December 2026. The owner confirmed the HUD updating with both displays normal; machine evidence confirms saved permanent enable and advancing RPM/heartbeat. Earlier vehicle sessions establish gear mapping, native settings and visual factory return. Emulator tests cover selectable layouts, settings persistence and exact full-display cleanup.
-
-Extended road endurance and elimination of every intermittent boost fault remain unverified. This release does not implement full 408 × 132 rendering or modify receiver firmware. See [the installation record](docs/V2-3-PERMANENT-2026-12-08.md) and [release scope](docs/RELEASE-2.0.md).
-
-## Start here
-
-| Need | Read |
+| Control | Behavior |
 | --- | --- |
-| Equipment and initial setup | [Getting started](docs/GETTING-STARTED.md) |
-| Upgrade and rollback | [Current upgrade instructions](docs/V2-3-INSTALL-KIT-README.md) |
-| Foundational installation contracts | [Persistent installation](PERSISTENT-INSTALL.md) |
-| Missing or stopped display | [Operations and recovery](docs/OPERATIONS.md) |
-| Another vehicle | [Compatibility](COMPATIBILITY.md) |
-| Build and test offline | [Build environments](environment/README.md) |
-| Continue engineering | [AGENTS.md](AGENTS.md), [current status](APP-STATUS.md) |
+| Performance dashboard | Turn the performance row on or off |
+| Dashboard style | Wave, Converge or Orbit |
+| Tach color | Six base colors |
+| Enable shift light | Disable the light independently of the dashboard |
+| Flash shift light | Flash or steady indication |
+| Shift light RPM | Rotary slider, 1,000–7,000 RPM in 100-RPM steps |
 
-Building from source requires a compatible ARM-capable QNX SDK and target audit inputs. Vehicle captures, factory binaries/configurations, drawing profiles, SDKs, credentials and license material stay outside public downloads. See [third-party notices](THIRD_PARTY_NOTICES.md); no additional blanket license grant is made for original project files.
+![Native rotary shift-light RPM slider](docs/design/v23/native-rpm-slider.png)
 
-## Credits
+![Native dashboard style selection](docs/design/v23/native-layouts.png)
 
-Thanks to **[ryseek](https://github.com/ryseek)** for the G30 PiP and native pixel-path research, and **[Sq00ky / nanaisu and the Supra Android Auto contributors](https://github.com/Sq00ky/Supra-iDrive6-Android-Auto)** for the upstream work. [Exact references and licensing](THIRD_PARTY_NOTICES.md). The separate G30/V3/V4 investigations are not features of this release.
+*Actual captured head-unit runtime, with disclosed emulator graphics artifacts. The slider is the same native control retained from the V2.2 implementation. [Color menu and capture details](docs/SCREENSHOTS-2.0.md).*
+
+## What's in 2.0
+
+- RPM, boost, factory HP/torque and verified manual gear display: N, R and 1–6 on the reference car.
+- Three layouts, six colors and native settings wired to HUD behavior.
+- Shift indication at the selected threshold, release hysteresis to reduce chatter, and independent flash timing.
+- Reused diagnostic connections, bounded recovery after interruptions, and less repeated rendering work.
+- Multi-session diagnostic/error retention and clearer worker-exit records.
+- Permanent startup, with the corrected upgrade process preserving an already permanent installation.
+
+RPM polling targets **100 ms**; fresh notifications can wake rendering earlier. This is not a guaranteed display frame rate or end-to-end windshield latency. Unavailable or stale readings are withheld. The shift setting controls the display, not an engine limit.
+
+## Install or upgrade
+
+| Your starting point | Use |
+| --- | --- |
+| No HUD installed | [Fresh-install requirements and preparation](docs/INSTALL-2.0.md) |
+| Existing compatible HUD | [Version-aware upgrade and rollback](docs/UPGRADE-2.0.md) |
+| Already running internal V2.3 | You already have public 2.0; no reinstall or rename is needed |
+| Missing HUD, boost or gear | [Operation, logs and recovery](docs/OPERATIONS.md) |
+
+The [compiled runtime ZIP](https://github.com/bryanmishkin/supra-native-hud/releases/download/v2.0.0/Supra-HUD-2.0.0-Runtime.zip) includes application binaries, the production menu and checksums. It is **not a universal installer**. A verified private drawing profile, target runtime audit, original startup files and exact rollback are required. Factory firmware, private vehicle data and SDKs are excluded.
+
+Use the immutable [v2.0.0 source tag](https://github.com/bryanmishkin/supra-native-hud/tree/v2.0.0) for this release. Active HUD engineering is on `v2-ux`; the default branch's documentation does not imply its historical source tree builds 2.0. [Build environment](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/environment/README.md).
+
+## Verification and scope
+
+The reference installation is permanently enabled and passed an owner-performed normal iDrive restart on 8 December 2026, with machine checks for identity and advancing RPM/heartbeat. Previous car sessions confirmed manual gear mapping, menu behavior and factory navigation/radio return. Native menu and paired-receiver tests cover layouts, persistence and exact full-display cleanup. [Current status](APP-STATUS.md).
+
+Extended road endurance and elimination of every intermittent boost fault remain unverified. This release does **not** provide the full 408 × 132 HUD area or modify receiver firmware. The separate V3 modified-emulator result is research, not a deployable feature.
+
+## Documentation and development
+
+[Documentation index](docs/INDEX.md) · [HUD development guide](docs/HUD-DEVELOPMENT-GUIDE.md) · [Agent instructions](AGENTS.md) · [Compatibility](COMPATIBILITY.md) · [Architecture](docs/APP-ARCHITECTURE.md)
+
+Thanks to [ryseek](https://github.com/ryseek) for G30 PiP/native pixel-path research and [Sq00ky / nanaisu and the Supra Android Auto contributors](https://github.com/Sq00ky/Supra-iDrive6-Android-Auto) for upstream work. Preserve [third-party notices](THIRD_PARTY_NOTICES.md) and the bundled licenses. Original project files have no additional blanket license grant. Prior V1 releases and recovery baselines remain preserved.

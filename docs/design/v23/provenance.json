@@ -37,5 +37,11 @@
       ],
       "scale": 3
     }
-  ]
+  ],
+  "rpm_slider": {
+    "file": "native-rpm-slider.png",
+    "source": "outputs/v22-native-slider-20261207/cache/runs/slider-native-f/04-saved-two-turns.png",
+    "sha256": "8103b40a3c2b07e2e279c95234d68603651f276d3e8232ae94c3d97d6a8ae36e",
+    "scope": "Unaltered native HMI capture, successful V2.2 slider implementation retained in public 2.0; not a new vehicle photograph."
+  }
 }

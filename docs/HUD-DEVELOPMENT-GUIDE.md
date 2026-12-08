@@ -1,0 +1,87 @@
+# HUD development guide: capabilities, limits and evidence
+
+This is the working guide for agents and developers extending **Supra Performance HUD 2.0 (internal V2.3)**. Start with [current status](../APP-STATUS.md) and [agent rules](../AGENTS.md). It consolidates findings; original dated reports, failed attempts and private evidence remain authoritative for their exact scope.
+
+## Release and repository map
+
+The deployable reference is the immutable [v2.0.0 tag](https://github.com/bryanmishkin/supra-native-hud/tree/v2.0.0), commit `deb80ea14cb2e783361517609a96affc64ac91e1`. Active HUD engineering is on `v2-ux`; the default branch hosts the current landing documentation without merging unrelated research. V4 is on `v4-live-navigation`. Inspect newer commits and unpublished work before acting.
+
+The reference target is a 2026 GR Supra 3.0 Premium 6MT, NBTevo_T24081I / QNX 6.5 ARM32 little-endian. Target matching, compilation, emulator behavior and vehicle acceptance are separate. Preserve internal filenames and plugin identity; public versioning does not change accepted runtime bytes.
+
+## What we can do now
+
+| Capability | Demonstrated scope | Evidence |
+| --- | --- | --- |
+| Custom dashboard on an unchanged receiver | 230×36 performance row; native head-unit app, no attached computer required during operation |[Permanent installation](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V2-3-PERMANENT-2026-12-08.md) |
+| Three layouts and six colors | Wave/Converge/Orbit, complete-frame correspondence in the paired receiver; native style/color controls |[V2.3 layout report](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V2-3-LAYOUTS-2026-12-08.md) |
+| Native head-unit menus controlling HUD | Media/Radio entry, dashboard/light toggles, flash/steady, RPM slider; native HMI input and persistence, separate car acceptance |[Combined menu/HUD test](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V2-2-MENU-HUD-COMBINED-2026-12-07.md), [installed menus](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V2-2-INSTALLED-2026-12-07.md) |
+| Manual gear while parked | DME 5940 matches N/R/1–6; no movement or ratio inference required on the reference car |[Original source mapping](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V2-1-MANUAL-GEAR-VERIFIED-2026-12-07.md) |
+| Factory navigation/radio priority and return | Existing lease/ACK, cooperative cleanup and supervisor recovery; observed car handoffs |[Installed acceptance](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V2-2-INSTALLED-2026-12-07.md) |
+| Responsive shift and bounded data recovery | 100 ms factory polling target, independent125 ms flash wakes, release hysteresis, shared diagnostic session and bounded retries |[Quality measurements and limitations](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V2-2-2-QUALITY-2026-12-07.md) |
+| Permanent upgrades | Preserved permanent enable under transaction inhibition; exact menu/HUD rollback; final reference restart verified |[Upgrade correction](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/PERSISTENT-UPGRADES-2026-12-08.md) |
+| Continuous externally supplied 408×132 pixels | **Modified emulator receiver application only**; source-correlated dashboard frames without per-frame debugger calls or focus/STOP cycling |[External dashboard](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/HUD-EXTERNAL-DASHBOARD-2026-12-04.md) |
+
+## What is not established
+
+| Question | Supported conclusion and boundary |
+| --- | --- |
+| Can the released app occupy the full 408×132 HUD area? |No stock external full-area Supra route has been demonstrated. The successful adapter changes the emulated receiver; it is not part of 2.0. |
+| Does decoded custom artwork imply a drawable named resource? |No. Native decoding, named-provider admission, consumer binding, GPU resource ownership and invalidation are separate steps. |
+| Is retained type 11 bitmap code an admitted Supra feature? |No general inference is valid. The bounded actual caller/owner audit closes the investigated Supra 008 conversion route: Guidance rejects type 11, its matching getter is an error placeholder, and List excludes 11. [Owner closure](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V3-CONVERTER-OWNER-CLOSURE-2026-12-03.md). |
+| Does working BMW Mid graphics transfer to Supra? |No. Mid type 11/tag 12 is a positive control; Supra admission differs. [OABR comparison](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V3-OABR-EXTERNAL-BITMAP-2026-12-03.md), [destination evidence](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V3-SUPRA-DESTINATION-PRODUCER-2026-12-03.md). |
+| Can a stock RAM loader activate the adapter today? |No supported complete loading/integration procedure has been demonstrated. Actual agent reachability is not application load/start. The normally linked rtserv2 client stopped at license checkout with zero target traffic. [Native activation](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V3-NONFLASH-ACTIVATION-2026-12-04.md), [client boundary](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V3-RTSERV2-LINKAGE-2026-12-04.md). |
+| Does MOST/Jacinto sender execution find a HUD provider? |No. Historical connection and native fixture behavior do not establish an actual drawing registration or receiver consumer. Retained recordings lack the required complete original startup exchange. [RX evidence](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V3-MOST-RX-2026-12-03.md). |
+| Is the early MOST capture kit qualified? |No. Native starter load/exit failure cases invalidate the earlier bounded-startup assumption. Do not deploy that draft. A midstream 35-packet capture is not startup framing/registry coverage. [Qualification failure](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V3-MOST-STARTUP-QUALIFICATION-2026-12-07.md). |
+| Is a fresh registry query ready? |The separate native query investigation remains partial; an already decoded synthetic Status is not a sent Get or a correlated fresh reply. [Query boundary](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V3-REGISTRY-QUERY-2026-12-03.md). |
+| Does cluster video imply HUD video? |No. V4 traced the actual stock video consumer to a cluster scene and measured HUD redraws that did not sample it. Shared GPU infrastructure is insufficient. [Pinned V4 routing report](https://github.com/bryanmishkin/supra-native-hud/blob/81aef46/docs/V4-CLUSTER-HUD-SURFACE-ROUTING.md). |
+| Have all vehicle alerts and long drives been qualified? |No. Navigation/radio tests and a finite modified-emulator refuel-warning test are not every-warning coverage. Host endurance is not road endurance. |
+| Are all boost faults fixed and every trip retained? |No. Measured short-outage behavior improved; the sustained physical fault is not conclusively eliminated. Bounded logs may rotate or lose buffered events. [Operations](OPERATIONS.md). |
+
+These bounded negatives do not prove mathematical impossibility. Firmware modification is neither an automatic solution nor an authorized deployment strategy.
+
+## Telemetry and display contract
+
+Reuse the [architecture](APP-ARCHITECTURE.md), existing factory feeds and single asynchronous diagnostic owner. EngineSpeed2/sport polls target 100 ms; units/scales target 1000 ms. A notification can wake drawing earlier. Separate acquisition, source age, serialization, receiver rendering and physical scanout when reporting latency.
+
+The verified DME 5940 payload mapping is `0c → N`, `c0 → R`, `81/82/84/88/90/a0 → 1/2/3/4/5/6`. This mapping belongs to the pinned reference identity. Transitional/invalid/stale replies must remain unavailable; do not reinterpret the old automatic-style Vehicle228 signal as a forward gear. The cluster's stationary gear display was confirmed by original readings and the owner.
+
+Pressure requires a complete valid pair with original timestamps; retaining a pair across a missed cycle does not extend its freshness. Gear and pressure share the existing owner so a second client does not compete with production polling. RPM freshness also governs the shift light. Invalid settings retain the last accepted preference; default behavior is explicit.
+
+HP/TQ are supplied by the factory sport feed, not measured wheel output. No ethanol controller is installed or integrated. Do not market speculative inputs as released features.
+
+## Modified full-area adapter: exact remaining gap
+
+The external-dashboard adapter retains uploaded encoded input, hands fresh generations to the native renderer, binds/replaces the inactive image resource, invalidates the scene, and releases owned input/graphics during withdrawal. It reuses existing native rendering/thread context and replacement machinery but supplies a new connection between upload ownership and the full-area consumer.
+
+The full-size B00E experiment exceeds the advertised List bitmap dimensions and remains emulator research. It is not newly approved car protocol. B006 full-size acknowledgements did not independently establish a full-size Guidance consumer; do not substitute that claim.
+
+[Lock-contention tests](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/HUD-DASHBOARD-CONTENTION-2026-12-04.md) retain removal/STOP until applied and correlate post-warning generation 50/frame 19 to all 408×132 displayed pixels. These establish the corrected adapter's tested lifecycle. They do not supply the absent physical activation mechanism.
+
+A physical implementation still needs a supported receiver-matched way to load/start and integrate equivalent code into its resource/render lifecycle, with ownership, factory priority and recovery qualified on that target. No available stock interface is established as doing the adapter's complete job. A generic loader/client name, development-agent response or uploaded ELF is not that proof. Activation work remains paused; do not restart it as a side effect of another task.
+
+## Avoid repeating closed investigations
+
+Consult the [V3 path register](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V3-PATH-REGISTER.md) before proposing another run. The existing evidence covers rejected upload-order/selector permutations, retained-image mutation, bounded statechart/guard/timer/animation candidates, named-resource/VFS studies, exact converter owners and cross-firmware admission. Do not repeat these because a new symbol resembles an old one.
+
+The communication-adapter audit was bounded to its actual table/owners, not a universal service census. Its remaining queue lead resolves to the existing check-control text facade, not an artwork provider. [Adapter coverage](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V3-RECEIVER-ADAPTERS-2026-12-03.md), [queue recipient](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V3-RECEIVER-QUEUE-2026-12-03.md).
+
+A new actionable lead must name an ingress, registered handler/owner, admitted resource kind, concrete consumer/destination and unresolved condition. A retained function pointer without an instantiated owner is not enough. Reopen a closure only with new source/configuration/capture evidence that invalidates its premise. Use known working paths as controls; do not replace validation, synthesize a permissive owner or call a patched test “stock.”
+
+## Build, test and preserve evidence
+
+Use the [retained licensed SDK build workflow](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/environment/README.md). Relevant 2.0 scripts are `environment/build-v23-upgrade.sh` and `environment/build-v23-native-settings.sh`. Do not replace installed binaries merely to refresh documentation, reset Docker to fix another job, or rebuild unrelated research. Keep original inputs read-only; use separate outputs and refuse accidental overwrite.
+
+| Evidence level | What it proves | What it does not prove |
+| --- | --- | --- |
+| Source/static ownership analysis |Named code, callers, constructors and configured owners within inspected inputs |That a live external request reaches them |
+| Target compile and ABI/import audit |A specific binary was built and has checked dependencies |Target execution or successful boot |
+| Bounded native fixture |Actual native instructions ran under disclosed inputs/boundaries |Automatic delivery through omitted native lifecycle stages |
+| Fully initialized paired emulator |Observed receiver admission, destination, pixels and cleanup for that exact input/configuration |Vehicle behavior; stock behavior if the image was modified |
+| Native HMI emulator |Actual menu parsing/input/callback behavior |Physical knob feel or whole-head-unit reboot unless separately observed |
+| Vehicle capture/acceptance |Exact files, original traffic, machine state and owner's visible result at recorded times |Universal compatibility or unmeasured long-term reliability |
+
+Test the changed behavior: complete rectangle pixel correspondence, source-generation replacement, repeated unchanged input, stale/sender-loss behavior, factory handoff, ownership release and both complete displays after cleanup. Run paired emulators serially. Record failures, modifications, original input/source/binary hashes and exact run scope. A frame matching content already visible is not proof of a new update.
+
+For capture work, retain original packets, direction/time, sequence gaps, truncation/drop counters and a proven application boundary. Do not infer boundaries from PSH, packet edges or plausible headers. Current registry state cannot reconstruct transient startup history. Native publication plus a separately invoked model callback must remain two claims.
+
+For release work, use `tools/package_public_v2.py` and exact accepted artifacts. Keep public/internal version mapping explicit. Verify Git push and private recovery readback; never include firmware, profiles, SDK/licenses or raw vehicle records in public assets. [Documentation index](INDEX.md) links the maintained user guides; [history](DOCUMENTATION-HISTORY.md) preserves superseded entry points.

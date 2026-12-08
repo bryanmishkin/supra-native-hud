@@ -1,103 +1,38 @@
 # Documentation index
 
-## V2 development
+Public **2.0 = internal V2.3**. This index identifies maintained entry points. Dated reports preserve the scope and state at the time of each experiment; their “next” actions are not automatically current instructions.
 
-- [Own PiP exploration, HUD Gauges inspection and binding timeline](PIP-OWN-EXPLORATION.md)
+## Use, install and recover
 
-- [Current receiver-binding evidence limit; no larger-display candidate ready](PIP-RECEIVER-EVIDENCE-2026-11-18.md)
+| Document | Purpose |
+| --- | --- |
+| [Project page](../README.md) | Features, download and current visual gallery |
+| [Release 2.0](RELEASE-2.0.md) | Exact release identity, contents and limits |
+| [Install 2.0](INSTALL-2.0.md) | Compatibility, equipment, verification and fresh-install prerequisites |
+| [Upgrade 2.0](UPGRADE-2.0.md) | Baseline selection, permanent startup and rollback |
+| [Screenshots and controls](SCREENSHOTS-2.0.md) | Actual native menu/receiver captures and provenance |
+| [Operations](OPERATIONS.md) | Missing values, evidence retention and recovery |
+| [Compatibility](../COMPATIBILITY.md) | Reference configuration and additional target requirements |
+| [Current status](../APP-STATUS.md) | Installed/released state and remaining limits |
 
-- [PiP marker car result: arrow only; V1 restored](PIP-MARKER-RESULT-2026-11-18.md)
+## Develop and verify
 
-- [30-second larger PiP marker experiment and V1 recovery](PIP-MARKER-TEST.md)
+| Document | Purpose |
+| --- | --- |
+| [Agent entry point](../AGENTS.md) | Current rules and preservation requirements |
+| [HUD development guide](HUD-DEVELOPMENT-GUIDE.md) | Proven capabilities, bounded exclusions, source map and evidence standards |
+| [Architecture](APP-ARCHITECTURE.md) | Runtime ownership, data flow and implementation locations |
+| [Build environment at 2.0](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/environment/README.md) | Target SDK/build/audit workflow |
+| [Foundational installer](../PERSISTENT-INSTALL.md) | Historical V1 base-install contract; not routine 2.0 upgrade instructions |
+| [V3 path register at 2.0](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V3-PATH-REGISTER.md) | Detailed bounded research ledger; use latest v2-ux before new research |
+| [Documentation history](DOCUMENTATION-HISTORY.md) | Superseded entry points and preserved chronological reports |
 
-- [Native G30 PiP implementation, author credit and Supra comparison](PIP-G30-REFERENCE-2026-11-18.md)
+## Key acceptance records
 
-- [V2 UX candidate and staged development plan](V2-UX.md)
-- [V2 RAM test, candidate boost and V1 recovery](V2-CAR-TEST.md)
+- [Permanent V2.3 installation](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V2-3-PERMANENT-2026-12-08.md).
+- [Layouts and combined native menus](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V2-3-LAYOUTS-2026-12-08.md).
+- [Manual gear source](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V2-1-MANUAL-GEAR-VERIFIED-2026-12-07.md).
+- [Diagnostic/logging stabilization](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V2-2-1-STABILIZATION-2026-12-07.md) and [quality/timing controls](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V2-2-2-QUALITY-2026-12-07.md).
+- [Public release source/report archive](https://github.com/bryanmishkin/supra-native-hud/tree/v2.0.0/docs). Private captures and target inputs are excluded.
 
-## Current documentation
-
-These documents describe the accepted implementation and current procedure. Historical reports remain useful evidence, but do not override these entry points.
-
-- [Current V1 baseline](V1-BASELINE.md) and [component hashes](V1-BASELINE.json)
-- [Download and install](GETTING-STARTED.md)
-- [Latest drive result](OWN-SLOTS-DRIVE-RESULT.md)
-- [README.md](../README.md)
-- [APP-STATUS.md](../APP-STATUS.md)
-- [docs/APP-ARCHITECTURE.md](APP-ARCHITECTURE.md)
-- [PERSISTENT-INSTALL.md](../PERSISTENT-INSTALL.md)
-- [docs/OPERATIONS.md](OPERATIONS.md)
-- [COMPATIBILITY.md](../COMPATIBILITY.md)
-- [environment/README.md](../environment/README.md)
-- [docs/AGENT-HANDOFF.md](AGENT-HANDOFF.md)
-- [AGENTS.md](../AGENTS.md)
-- [Historical original install evidence](../PERSISTENT-LIVE-VALIDATION.md)
-- [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)
-
-## Historical research and test records
-
-Retained at existing paths so old links keep working. Observed failures and earlier limitations are not rewritten as successes. Their commands may target prototypes or temporary trials; use the current runbook for installation.
-
-- [CAR-VALIDATION.md](../CAR-VALIDATION.md)
-- [CIRCLE-RPM-LIVE-RESULT.md](../CIRCLE-RPM-LIVE-RESULT.md)
-- [CIRCLE-RPM-NAV-NEXT-TEST.md](../CIRCLE-RPM-NAV-NEXT-TEST.md)
-- [CLUSTER-SOURCE-REVIEW.md](../CLUSTER-SOURCE-REVIEW.md)
-- [CONSOLIDATED-CAPTURE-PLAN.md](../CONSOLIDATED-CAPTURE-PLAN.md)
-- [CONTINUOUS-LIVE-RESULT.md](../CONTINUOUS-LIVE-RESULT.md)
-- [DISPLAY-ROUTING.md](../DISPLAY-ROUTING.md)
-- [DISPLAYSINK-REVIEW.md](../DISPLAYSINK-REVIEW.md)
-- [FACTORY-BOOT-TRIAL.md](../FACTORY-BOOT-TRIAL.md)
-- [HUD-PATH-REVIEW.md](../HUD-PATH-REVIEW.md)
-- [LIVE-DRAWING-TEST.md](../LIVE-DRAWING-TEST.md)
-- [LIVE-RPM-SMOOTH-RESULT.md](../LIVE-RPM-SMOOTH-RESULT.md)
-- [NATIVE-BACKEND.md](../NATIVE-BACKEND.md)
-- [NEXT-CAR-SESSION.md](../NEXT-CAR-SESSION.md)
-- [OFFLINE-READINESS.md](../OFFLINE-READINESS.md)
-- [ONE-CAR-SESSION-V1.md](../ONE-CAR-SESSION-V1.md)
-- [OWNED-SESSION-LIFECYCLE.md](../OWNED-SESSION-LIFECYCLE.md)
-- [PASSIVE-CAPTURE-KIT.md](../PASSIVE-CAPTURE-KIT.md)
-- [PROTOCOL-DECODE.md](../PROTOCOL-DECODE.md)
-- [RENDERER-TRANSPORT.md](../RENDERER-TRANSPORT.md)
-- [RIC-BITMAP-RESOURCE.md](../RIC-BITMAP-RESOURCE.md)
-- [RIC-GUIDING-BINDING.md](../RIC-GUIDING-BINDING.md)
-- [RIC-RESOURCE-REMOVAL.md](../RIC-RESOURCE-REMOVAL.md)
-- [RIC-VISIBLE-GRAPH.md](../RIC-VISIBLE-GRAPH.md)
-- [RLE32-LIVE-PROOF.md](../RLE32-LIVE-PROOF.md)
-- [SESSION-CONTRACT.md](../SESSION-CONTRACT.md)
-- [SMOOTH-NAV-NEXT-TEST.md](../SMOOTH-NAV-NEXT-TEST.md)
-- [SPORT-LIVE-RESULT.md](../SPORT-LIVE-RESULT.md)
-- [SPORT-UX.md](../SPORT-UX.md)
-- [STANDALONE-CANDIDATE.md](../STANDALONE-CANDIDATE.md)
-- [STARTUP-AND-CONSOLIDATED-RUNBOOK.md](../STARTUP-AND-CONSOLIDATED-RUNBOOK.md)
-- [STARTUP-ROLLBACK.md](../STARTUP-ROLLBACK.md)
-- [SURFACE-INVESTIGATION.md](../SURFACE-INVESTIGATION.md)
-- [SYMBOL-FREE-LIVE-RESULT.md](../SYMBOL-FREE-LIVE-RESULT.md)
-- [TACHOMETER-LIVE-RESULT.md](../TACHOMETER-LIVE-RESULT.md)
-- [TACHOMETER-NEXT-TEST.md](../TACHOMETER-NEXT-TEST.md)
-- [WINDSHIELD-RENDERER-TRACE.md](../WINDSHIELD-RENDERER-TRACE.md)
-- [docs/car-session-2026-11-16.md](car-session-2026-11-16.md)
-- [docs/history/COMPATIBILITY-RESEARCH.md](history/COMPATIBILITY-RESEARCH.md)
-- [docs/v1-native-validation-2026-11-16.md](v1-native-validation-2026-11-16.md)
-- [environment/REMOTE-BUILD-HANDOFF.md](../environment/REMOTE-BUILD-HANDOFF.md)
-
-- [V2 current recut and focused validation](V2-RECUT.md) — temporary layout candidate on the final V1 baseline.
-
-- [V2 parked layout result and verified V1 restoration](V2-LAYOUT-RESULT.md).
-
-- [V2 live boost integration and offline evidence](V2-BOOST.md).
-
-- [V2 connected/cable-free pressure session and restored V1](V2-BOOST-IDLE-RESULT.md).
-
-- [PiP binding revision: format-limit execution, strict producer contract and bounded candidate](PIP-BINDING-REVISION-2026-11-18.md).
-
-- [Revision-2 PiP live result: arrow only, active local output proven, V1 restored](PIP-REVISION2-RESULT-2026-11-18.md).
-
-- [PiP receiver and identity binding: bounded offline evidence](PIP-RECEIVER-BINDING-2026-11-18.md)
-
-- [PiP identity consumer and ID6 HUD reference review](PIP-CONSUMER-AND-ID6-REVIEW-2026-11-18.md)
-
-- [Direct PiP producer and missing DisplaySink contract](PIP-SINK-CONTRACT-GAP-2026-11-18.md)
-
-- [DisplaySink implementation and recorded exchange replay](PIP-DISPLAYSINK-IMPLEMENTATION-2026-11-18.md)
-
-- [Exact HUD guidance-type selection](PIP-HUD-TYPE-SELECTION-2026-11-18.md)
+The old long index remains linked in history; dated reports have not been deleted or rewritten to imply later results existed earlier.

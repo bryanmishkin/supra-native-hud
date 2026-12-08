@@ -1,42 +1,48 @@
-# Operation, evidence and recovery
+# Operation, logs and recovery
 
-[Current V1 baseline](V1-BASELINE.md) is installed and enabled. No laptop is required. The exact final build has restart and one no-visible-loss drive evidence; do not substitute earlier cold-start acceptance for repeated testing of this final combination.
+Public **2.0 / internal V2.3** is permanently installed on the reference car. [Current status](../APP-STATUS.md). No connected laptop is needed during ordinary operation.
 
-## What to save before unplugging
+## Everyday controls
 
-Prefer the read-only `tools/capture_cold_start.py` collector with the exact current private kit and verified SSH socket. Despite its historical name, it also captures a running or failed drive. It first copies persistent `fault-first.json`, `fault-recent-0.json` through `fault-recent-3.json`, activation/gate state and resident status, then RAM logs and all 15 installed/configuration comparisons. Use a new output directory each time. It neither resets nor reactivates the car.
+Use **Media/Radio → Performance HUD**. Dashboard Off hides the performance row; it does not disable factory speed/navigation. Shift-light enable is independent. The rotary RPM slider saves every turn; layout and color selections save immediately. See [screenshots and controls](SCREENSHOTS-2.0.md).
 
-`persistent_install.py collect` is the older narrower collector; it saves these RAM files:
+Factory navigation and the radio selector take priority. Return requires acknowledged release, not merely a silent connection. The startup gate has a minimum settling interval and requires known factory state; elapsed time alone is not readiness.
 
-- `acceptance.json`: uptime, worker starts, clean stops, active/idle commit counters, availability/quarantine.
-- `worker.starts`, `worker.result`, `worker.stderr`, `last-result`.
-- `active.jsonl`, `previous.jsonl`, `hook.log`, `resident.status`.
+## Interpret a missing value or row
 
-Also retain `heartbeat`, bounded `startup.pcap`, release token state, both factory process identities and mapped-hook evidence, exact current startup/configuration hashes and `/fs/sda0` read-only status. These additional checks are not all performed by `collect`. Save each checkpoint separately; RAM state is reset on restart and bounded logs/previous-worker files are overwritten. The current worker's result may be empty until it exits; use its advancing journal and status for live health.
-
-Keep `installer.json`, kit manifest and exact original/after configuration images together. Record source commit, binary hashes, target identity, phase timestamps, actual user observations, and failures as well as passes. Separate machine evidence from visual confirmation and from inference. Do not place factory files, profiles, packet captures or credentials in GitHub.
-
-## Interpreting a missing tachometer
-
-| Observation | Meaning / next step |
+| Observation | Interpretation and next evidence |
 | --- | --- |
-| First 30 seconds after resident startup | Deliberate minimum settling period. Still needs both acknowledged idle states afterward. |
-| Navigation or radio active | Expected yield. Do not force drawing over it. |
-| `available:false`, not quarantined | One/both lanes unknown/active or requests pending. Inspect captured commits; silence is not idle. |
-| `available:true`, no child briefly | Coalescing/readiness/retry delay may apply; inspect timings and result. |
-| `disabled` exists / `quarantined:true` | Automatic operation stopped. Read the first fault and worker cleanup result; do not remove the token as a fix. |
-| `rpm_transport:...`, cleanup true | Classified input transport failure; bounded retries may occur. After initial 1/2/4-second backoff, clean input failures wait 30 seconds between attempts; they do not disable an otherwise healthy supervisor. |
-| `bitmap pool in use`, zero frames and cleanup true | Only tach slots 8/9 are checked in the current worker; retry with bounded backoff. Permanent records retain the occupied ID in stderr. Do not delete occupied images. |
-| `cleanup_verified:false` or uncertain drawing ACK | Removal is not established. Preserve evidence and use known normal restart/recovery; never claim stopping the process cleared the display. |
-| Factory normal after restart but no hook | Gate may have fallen back (activation, preload, readiness or private-file checks). Inspect actual startup state before changing it. |
-| Warm iDrive restart did not visibly blank HUD | The cluster drives the HUD; its visible continuity alone does not prove the head unit failed to restart. Use boot/process evidence. |
+| Boost dashes or unavailable gear, tach still updating | Diagnostic data may be stale/invalid/unavailable. Do not infer the selected gear from an old automatic-style signal. Preserve pressure/gear timestamps and errors. |
+| Performance row disappears during navigation/radio | Expected factory handoff; verify it returns after acknowledged release. |
+| Performance row absent without factory activity | Check dashboard preference, activation, supervisor/worker state, faults and factory lease status. A running process alone is not proof of visible output. |
+| No HUD after an upgrade restart | Verify permanent `enabled` versus consumed trial state, inhibition and exact installed bytes. Do not reinstall blindly. |
+| `disabled`, quarantine or uncertain cleanup | Preserve the first fault and exit evidence. Do not delete a marker to force startup. |
+| Factory speed also disappears | A different symptom from performance-row withdrawal; record both displays and preserve evidence before recovery. |
 
-The exact server keepalive on a previously unobserved connection and a reset of an unused startup connection are narrowly tolerated. Resets involving tracked shared traffic, missing packets, uncorrelated replies and uncovered writers remain faults. Do not generalize the boot fixes into “ignore all resets.”
+Pressure pairs keep their original timestamps and expire; retries cannot make old data fresh. Brief diagnostic errors should not be represented as a guaranteed fixed physical fault. The reference parked ENET unplug test did not reproduce loss; it does not prove all cable/network transitions harmless.
 
-## Recovery boundaries
+## Collect before resetting
 
-Use [disable/rollback](../PERSISTENT-INSTALL.md#disable-and-restore-factory-startup). The reference owner's volume/power-knob hold was repeatedly verified to restart iDrive normally; another vehicle needs its own established recovery method. No generic hold duration is promised here.
+At an authorized connection, use a new evidence directory and an exact current private manifest. The existing `tools/capture_cold_start.py` is a read-only baseline collector despite its historical name; the current upgrade collector adds the known trip-log paths. Do not use an obsolete kit to declare current identities valid, and do not require a healthy worker merely to preserve fault evidence.
 
-The hook bounds its wait and ultimately allows factory traffic even when tachometer cleanup is uncertain. Quarantine protects against blind app retries; it does not prove the remote display has cleared. Confirm both windshield and gauge cluster visually and check factory functions after recovery.
+Retain original files, not only filtered summaries:
 
-Use the exact baseline evidence scope, not older acceptance wording. A failure during engine-off, sleep/wake or prolonged driving is new evidence, not proof that the parked results were fabricated or that a retry token should be cleared automatically.
+- Activation/fault records, gate state, supervisor/worker identity and mapped-hook evidence.
+- RPM/heartbeat progression, preferences, factory lease commits and cleanup/exit results.
+- Current and rotated worker/diagnostic journals, startup capture and hook logs when present.
+- All retained trip metadata/segments, including empty/partial files and loss counters.
+- Exact installed/menu/configuration identities, mounts/free space, collection times and owner's observations.
+
+Keep raw outputs and a hash manifest privately, then verify the backup. `tools/summarize_trip_logs.py` analyzes copies without repairing original evidence. [Tagged collector/source](https://github.com/bryanmishkin/supra-native-hud/tree/v2.0.0/tools).
+
+## Retention is bounded
+
+The persistent trip journal retains **16 supervisor sessions**, each with two 256 KiB segments, plus metadata. It requires an 8 MiB free-space reserve and margin. A factory handoff stays in the same session; multiple wakes can consume sessions without driving. This is not a promise of 16 complete drives.
+
+RAM journals rotate and reset at boot. Buffered events can be lost on abrupt power loss; storage/locking failures and eviction are reported. Fault slots can survive while the detailed trip data has already rotated away. Saturday's four drives did not all survive as complete logs. [Retention implementation and limits](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V2-2-UPGRADE-2026-12-07.md).
+
+## Recovery
+
+Use the exact matched [upgrade/rollback procedure](UPGRADE-2.0.md), not a broad process kill or filesystem cleanup. Combined rollback restores the menu before the worker/resident pair and preserves activation, preferences and evidence. A known normal owner-operated iDrive restart is a separate recovery action; it loses RAM evidence, so collect first where possible.
+
+Do not assume that stopping the worker removed its graphics. Record cleanup acknowledgement and both displays separately. Full fresh-install removal is documented by the [foundational installer](../PERSISTENT-INSTALL.md), whose historical acceptance sequence is not the routine current upgrade flow.

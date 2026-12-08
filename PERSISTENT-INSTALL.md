@@ -1,8 +1,8 @@
-# Persistent installation and rollback
+# Foundational persistent installer — historical V1 contract
 
-Current installed identity: [V2 installed, 4 December](docs/V2-INSTALLED-2026-12-04.md); [V1 baseline](docs/V1-BASELINE.md) is the preserved historical recovery baseline. The public compiled release supplies runtime components only; fresh installation still requires the target-specific inputs below. The reference car already has an enabled installation: do not rerun fresh preflight/staging over it. Revision08 records are historical; final runtime upgrades are documented in the baseline's private receipts.
+**For public 2.0, start with [fresh-install requirements](docs/INSTALL-2.0.md) or [current upgrades](docs/UPGRADE-2.0.md).** The reference car already runs internal V2.3/public 2.0 permanently and is restart-verified. No fresh install, rearm or persistence correction is pending.
 
-The installed app runs continuously; it is not a 30-second demo. Successful acceptance ends with **commit and leave running**, unless the owner requests removal. Earlier RAM-only runners and one-boot research scripts are not substitutes for this installer.
+The implementation and acceptance sequence below document the original base installation: startup gates, private profile, configuration backups, initial trial/commit and complete removal. They remain useful engineering evidence, but are **not a qualified universal 2.0 fresh installer with the production menu**. The five-minute gate and one-boot flow below belong to that historical installer; they are not the corrected normal version-upgrade process. Do not run these fresh-install phases over an existing installation.
 
 ## Before scheduling car time
 
