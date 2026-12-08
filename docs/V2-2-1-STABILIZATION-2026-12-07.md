@@ -53,3 +53,5 @@ Final source snapshot:64 files match the checkout. Licensed local QNX6.5 SDK, GC
 The [portable preparation and recovery instructions](V2-2-1-INSTALL-KIT-README.md) retain exact installed V2.2 rollback, pinned15-file identities and the original transaction gates. The menu/settings package and startup files are not part of this replacement. V2.1 recovery remains separately preserved. Physical acceptance still needs a newly authorized parked session: fresh baseline health/identities, actual target logging and shared-connection behavior, factory return and owner display confirmation. A later ordinary drive is needed to judge the intermittent dropout.
 
 Private evidence is under `outputs/v221-stabilization-20261207/`, including failed controls, both build iterations, exact source snapshots, request histories, logs, screenshots and rollback. Firmware, profiles, binaries and SDK material remain outside Git. No car connection was made.
+
+Saved: [verified GitHub and private Drive recovery](V2-2-1-BACKUP-2026-12-07.md). The frozen private kit contains the engineering report before this receipt link was appended.
