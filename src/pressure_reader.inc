@@ -27,15 +27,19 @@ fflush(log);
    if(n==5&&b[2]==0x7f&&b[3]==0x22&&b[4]==0x78){++trace.pending;continue;}
    trace.stage="validate";Sample sample;uint64_t received=now();
    #ifdef SUPRA_V22
-   if(did==0x5940){if(n!=6||b[2]!=0x62||b[3]!=0x59||b[4]!=0x40||received<trace.requested||received-trace.requested>100)fail("gear reply rejected");sample.value=b[5];sample.at=trace.requested;sample.valid=true;trace.stage="accepted";return sample;}
+   if(did==0x5940){if(n!=6||b[2]!=0x62||b[3]!=0x59||b[4]!=0x40||received<trace.requested||received-trace.requested>100)fail("gear reply rejected");sample.value=b[5];sample.at=trace.requested;sample.valid=true;trace.stage="accepted";if(session)session->accepted(trace,log);return sample;}
 #endif
    if(!pressureCandidate(sample,did,&b[0]+2,n-2,trace.requested,received)){const char* why=pressureRejection(did,&b[0]+2,n-2,trace.requested,received);fail(why?why:"pressure candidate rejected");}
-   trace.stage="accepted";return sample;
+   trace.stage="accepted";if(session)session->accepted(trace,log);return sample;
   }
   fail("pressure frame limit");
  }catch(const std::exception& e){
-  const int saved=errno;if(session)session->reset();trace.reason=e.what();
+  const int saved=errno;trace.reason=e.what();
   if(trace.reason=="socket"||trace.reason=="local bind"||trace.reason=="connect"||trace.reason=="connect completion"||trace.reason=="select"||trace.reason=="send"||trace.reason=="receive")trace.error=saved;
+  // A correctly attributed unavailable value is not a broken transport.
+  // Keep gear polling eligible when pressure alone is sentinel/out of range.
+  bool ambiguous=trace.reason!="raw_sentinel"&&trace.reason!="pressure_range"&&trace.reason!="uds_negative_response";
+  if(session)session->failed(trace,log,ambiguous);
   throw;
  }
  return Sample();
@@ -51,7 +55,7 @@ struct BoostReader {
 #endif
  {}
  BoostCandidate sample(const char* local,const char* gateway,Monitor& monitor,FILE* log){
-  BoostCandidate result;errors.flush(now(),log);if(now()<retryAt){
+  BoostCandidate result;errors.flush(now(),log);if(now()<retryAt||(connection&&!connection->available(now()))){
 #ifdef SUPRA_V22
  return lastGood;
 #else
@@ -107,7 +111,7 @@ struct ManualGearReader {
  uint64_t retryAt,nextSummary;unsigned failures;ManualLever latest;TripJournal trip;DiagnosticSession* connection;
  ManualGearReader(DiagnosticSession* transport=0):retryAt(0),nextSummary(0),failures(0),connection(transport){}
  ManualLever sample(const char* local,const char* gateway,Monitor& monitor,FILE* log){
-  if(now()<retryAt)return latest;
+  if(now()<retryAt||(connection&&!connection->available(now())))return latest;
   PressureTrace trace;ManualLever value;bool failed=false;unsigned previous=failures;
   try{Sample raw=pressureRead(local,gateway,0x5940,now()+100,monitor,log,trace,connection);value=decodeManualLever((unsigned)raw.value,raw.at);failures=0;retryAt=0;}
   catch(const std::exception&){failed=true;if(failures<5)++failures;retryAt=now()+diagnosticRetryDelay(failures);}

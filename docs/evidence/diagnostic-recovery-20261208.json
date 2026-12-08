@@ -1,0 +1,374 @@
+{
+  "baseline_commit": "17313853ebcf760f4ab50960d504d03d44d78587",
+  "installed_unchanged": true,
+  "vehicle_access": false,
+  "source_sha256": {
+    "src/async_boost.inc": "1d3099fde7e587f47ad06e1ccc4ee53bd06526157af40ee999f9981c13a95104",
+    "src/boost_diagnostics.hpp": "41013d39b7699e4d43ac9f7e36eb2c66cfbb8d293a5e7cd7c08d97b08d035dee",
+    "src/diagnostic_session.inc": "ba826f8438cfddf570326c9b42cccb689e195efb24651fafe275d7b560c0aa05",
+    "src/diagnostic_recovery.hpp": "ac9a2a3342691e2987bf610051a5e069cc7737c9bb80361f942aca5fc7fd8f83",
+    "src/pressure_reader.inc": "cc38921e1c6d8cec02c2d8626e216869b1bc4ea082852c6d6d4977d1a0a8e18d",
+    "src/standard_metric_reader.inc": "843b7e38bc156743a80b735d18cc328d587abba3c3c62ad97b2f79eb47c720bf",
+    "tests/diagnostic_recovery_worker.py": "60f764c9cef141bf5ba961ebdc477f1c76ade74ac910984c69950c9c6a4a4135",
+    "tests/test_diagnostic_recovery.cpp": "015f9a01c6f8d6ba3b0d179eac838d6314d0021a296918e6d532f8b8219b2090"
+  },
+  "target_sha256": {
+    "supra-stabilization-worker-qnx": "6fa126daac6e4986f52e3c3959525d3b3c783ea5cf799be453aba50bb9e7504e",
+    "supra-public21-worker-qnx": "445169521c395df2288f898ae28f3146c7005a8b8e7d1f83ef26160f53bf6ddd"
+  },
+  "target_execution": false,
+  "target_static_audits_passed": true,
+  "original_inputs_reverified": 129,
+  "retained_long_outage": {
+    "all_failed_workers": 17,
+    "all_failed_pressure_attempts": 1658,
+    "max_single_worker_attempts": 725,
+    "scope": "Original retained generation3, pre2.0.1; finite/coalesced records across multiple worker lifetimes, not continuous packet capture."
+  },
+  "original_pcap": {
+    "sha256": "c7b3fa51190526734b51f127b38d088045a566c1ab7a724cb0f51171f3c56655",
+    "bytes": 2097171,
+    "packets": 10368,
+    "truncated_packet_records": 0,
+    "diagnostic_tcp_packets": 2811,
+    "refused_connections": 16,
+    "syn_ack_connections": 1,
+    "min_refusal_latency_us": 129.0,
+    "max_refusal_latency_us": 2180.0,
+    "scope": "Original finite startup capture, distinct from generation3 prolonged outage. No application parsing, inferred missing packets or claim about why the endpoint rejects the connection."
+  },
+  "reference_tests": [
+    {
+      "case": "cross-pressure",
+      "reference": true,
+      "requests": 204,
+      "connections": 3,
+      "failures": 2,
+      "shared_wait_events": 0,
+      "recovery_ms": 142.60000014305115,
+      "max_rpm_gap_ms": 22,
+      "elapsed_seconds": 7.02472999994643,
+      "cleanup": true,
+      "final_boost": true,
+      "final_gear": true,
+      "session_events": 0
+    },
+    {
+      "case": "cross-gear",
+      "reference": true,
+      "requests": 206,
+      "connections": 3,
+      "failures": 2,
+      "shared_wait_events": 0,
+      "recovery_ms": 215.37800002098083,
+      "max_rpm_gap_ms": 18,
+      "elapsed_seconds": 7.028927000006661,
+      "cleanup": true,
+      "final_boost": true,
+      "final_gear": true,
+      "session_events": 0
+    },
+    {
+      "case": "cross-standard",
+      "reference": true,
+      "requests": 218,
+      "connections": 3,
+      "failures": 2,
+      "shared_wait_events": 0,
+      "recovery_ms": 215.83399987220764,
+      "max_rpm_gap_ms": 24,
+      "elapsed_seconds": 7.023379000136629,
+      "cleanup": true,
+      "final_boost": true,
+      "final_gear": true,
+      "session_events": 0
+    }
+  ],
+  "candidate_tests": [
+    {
+      "case": "normal",
+      "reference": false,
+      "requests": 204,
+      "connections": 1,
+      "failures": 0,
+      "shared_wait_events": 0,
+      "recovery_ms": null,
+      "max_rpm_gap_ms": 18,
+      "elapsed_seconds": 7.31731400010176,
+      "cleanup": true,
+      "final_boost": true,
+      "final_gear": true,
+      "session_events": 0
+    },
+    {
+      "case": "cross-pressure",
+      "reference": false,
+      "requests": 200,
+      "connections": 2,
+      "failures": 1,
+      "shared_wait_events": 1,
+      "recovery_ms": 211.93899989128113,
+      "max_rpm_gap_ms": 24,
+      "elapsed_seconds": 7.0226869999896735,
+      "cleanup": true,
+      "final_boost": true,
+      "final_gear": true,
+      "session_events": 2
+    },
+    {
+      "case": "cross-gear",
+      "reference": false,
+      "requests": 204,
+      "connections": 2,
+      "failures": 1,
+      "shared_wait_events": 1,
+      "recovery_ms": 209.00400018692017,
+      "max_rpm_gap_ms": 21,
+      "elapsed_seconds": 7.0208190002013,
+      "cleanup": true,
+      "final_boost": true,
+      "final_gear": true,
+      "session_events": 2
+    },
+    {
+      "case": "cross-standard",
+      "reference": false,
+      "requests": 219,
+      "connections": 2,
+      "failures": 1,
+      "shared_wait_events": 1,
+      "recovery_ms": 212.0860002040863,
+      "max_rpm_gap_ms": 25,
+      "elapsed_seconds": 7.022310999920592,
+      "cleanup": true,
+      "final_boost": true,
+      "final_gear": true,
+      "session_events": 2
+    },
+    {
+      "case": "refused",
+      "reference": false,
+      "requests": 87,
+      "connections": 2,
+      "failures": 6,
+      "shared_wait_events": 1,
+      "recovery_ms": 1106.9329998493195,
+      "max_rpm_gap_ms": 21,
+      "elapsed_seconds": 9.028357000090182,
+      "cleanup": true,
+      "final_boost": true,
+      "final_gear": true,
+      "session_events": 2
+    },
+    {
+      "case": "refused-permanent",
+      "reference": false,
+      "requests": 21,
+      "connections": 1,
+      "failures": 7,
+      "shared_wait_events": 1,
+      "recovery_ms": null,
+      "max_rpm_gap_ms": 22,
+      "elapsed_seconds": 7.021878000115976,
+      "cleanup": true,
+      "final_boost": false,
+      "final_gear": false,
+      "session_events": 1
+    },
+    {
+      "case": "silent",
+      "reference": false,
+      "requests": 80,
+      "connections": 6,
+      "failures": 5,
+      "shared_wait_events": 1,
+      "recovery_ms": null,
+      "max_rpm_gap_ms": 23,
+      "elapsed_seconds": 7.023940999992192,
+      "cleanup": true,
+      "final_boost": true,
+      "final_gear": true,
+      "session_events": 2
+    },
+    {
+      "case": "pressure-sentinel",
+      "reference": false,
+      "requests": 96,
+      "connections": 16,
+      "failures": 15,
+      "shared_wait_events": 0,
+      "recovery_ms": null,
+      "max_rpm_gap_ms": 23,
+      "elapsed_seconds": 7.029235999798402,
+      "cleanup": true,
+      "final_boost": false,
+      "final_gear": true,
+      "session_events": 0
+    },
+    {
+      "case": "stop-during-recovery",
+      "reference": false,
+      "requests": 23,
+      "connections": 5,
+      "failures": 5,
+      "shared_wait_events": 1,
+      "recovery_ms": null,
+      "max_rpm_gap_ms": 22,
+      "elapsed_seconds": 5.029785000020638,
+      "cleanup": true,
+      "final_boost": false,
+      "final_gear": false,
+      "session_events": 1
+    }
+  ],
+  "final_lifecycle_controls": [
+    {
+      "case": "overdue-reply",
+      "reference": false,
+      "requests": 195,
+      "connections": 3,
+      "failures": 2,
+      "shared_wait_events": 1,
+      "recovery_ms": null,
+      "max_rpm_gap_ms": 20,
+      "elapsed_seconds": 7.328526999801397,
+      "cleanup": true,
+      "final_boost": true,
+      "final_gear": true,
+      "session_events": 3
+    },
+    {
+      "case": "refused-permanent",
+      "reference": false,
+      "requests": 21,
+      "connections": 1,
+      "failures": 18,
+      "shared_wait_events": 1,
+      "recovery_ms": null,
+      "max_rpm_gap_ms": 22,
+      "elapsed_seconds": 30.02640899992548,
+      "cleanup": true,
+      "final_boost": false,
+      "final_gear": false,
+      "session_events": 2
+    },
+    {
+      "case": "stop-during-recovery",
+      "reference": false,
+      "requests": 23,
+      "connections": 5,
+      "failures": 5,
+      "shared_wait_events": 1,
+      "recovery_ms": null,
+      "max_rpm_gap_ms": 22,
+      "elapsed_seconds": 5.030684000113979,
+      "cleanup": true,
+      "final_boost": false,
+      "final_gear": false,
+      "session_events": 2
+    }
+  ],
+  "metric_regression": [
+    {
+      "case": "defaults",
+      "cleanup": true,
+      "max_consumed_rpm_gap_ms": 23,
+      "valid_metrics": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "case": "all-extra",
+      "cleanup": true,
+      "max_consumed_rpm_gap_ms": 22,
+      "valid_metrics": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "case": "one-extra",
+      "cleanup": true,
+      "max_consumed_rpm_gap_ms": 25,
+      "valid_metrics": [
+        5
+      ]
+    },
+    {
+      "case": "unsupported",
+      "cleanup": true,
+      "max_consumed_rpm_gap_ms": 22,
+      "valid_metrics": []
+    },
+    {
+      "case": "silent",
+      "cleanup": true,
+      "max_consumed_rpm_gap_ms": 22,
+      "valid_metrics": []
+    },
+    {
+      "case": "wrong-reply",
+      "cleanup": true,
+      "max_consumed_rpm_gap_ms": 20,
+      "valid_metrics": []
+    },
+    {
+      "case": "bad-speed",
+      "cleanup": true,
+      "max_consumed_rpm_gap_ms": 20,
+      "valid_metrics": [
+        5,
+        6,
+        7,
+        9
+      ]
+    }
+  ],
+  "v23_compatibility": [
+    {
+      "case": "normal",
+      "reference": false,
+      "requests": 207,
+      "connections": 1,
+      "failures": 0,
+      "shared_wait_events": 0,
+      "recovery_ms": null,
+      "max_rpm_gap_ms": 22,
+      "elapsed_seconds": 7.215585000114515,
+      "cleanup": true,
+      "final_boost": true,
+      "final_gear": true,
+      "session_events": 1
+    },
+    {
+      "case": "cross-gear",
+      "reference": false,
+      "requests": 201,
+      "connections": 2,
+      "failures": 1,
+      "shared_wait_events": 1,
+      "recovery_ms": 207.0680000782013,
+      "max_rpm_gap_ms": 22,
+      "elapsed_seconds": 7.021152999950573,
+      "cleanup": true,
+      "final_boost": true,
+      "final_gear": true,
+      "session_events": 3
+    }
+  ],
+  "limits": [
+    "Disclosed host peers; not original wire replay or vehicle/ECU timing.",
+    "Native driver/target execution and current incident capture unavailable.",
+    "Shared recovery fixes immediate cross-reader retry, not persistent gateway refusal.",
+    "First100ms wait is policy, not a bound on late-reply lifetime.",
+    "Final shutdown accounting was added after nine-case acquisition matrix; separately exercised in final_lifecycle_controls, metrics and V23 compatibility.",
+    "Full prior controls and fixture failures retained privately."
+  ]
+}

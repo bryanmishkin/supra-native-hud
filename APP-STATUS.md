@@ -38,7 +38,7 @@ The [installed-worker check](docs/V2-0-1-INSTALLED-2026-12-08.md) measured a 15.
 
 Earlier [host/source-age](docs/HUD-RPM-SOURCE-AGE-2026-12-08.md) and [timing fixtures](docs/HUD-RPM-TIMING-2026-12-08.md) remain scoped to their original evidence. Cached-source and delayed-graphics controls still show why engine-to-visible 25/50 ms remains unqualified.
 
-The [latest retained-log hardening review](docs/RECENT-LOG-HARDENING-2026-12-08.md) found six pre-2.0.1 mismatched diagnostic replies after reconnection; all were rejected. Reproducing those cross-request sequences is an additional 2.1 qualification gate. Recent logging/cleanup evidence is improved, but physical dropout elimination remains unproven.
+The [latest retained-log hardening review](docs/RECENT-LOG-HARDENING-2026-12-08.md) found six pre-2.0.1 mismatched diagnostic replies after reconnection; all were rejected. The subsequent [shared diagnostic recovery correction](docs/DIAGNOSTIC-RECOVERY-2026-12-08.md) reproduces the cross-request failure with disclosed peers and coordinates pressure, gear and optional-reader retry timing. It also identifies QNX261 as connection refused in the prolonged original outages. Same-worker recovery in the originals rules out a universal permanent reader latch. Two offline target worker variants are built/audited; neither is installed. The gateway's actual prolonged unavailability and elimination of physical dropouts remain unresolved.
 
 The owner subsequently reported boost and gear unavailable at departure while using installed 2.0.1. Fresh incident logs have not been collected; this is an open reliability incident, separate from the earlier successful installation/timing checks.
 

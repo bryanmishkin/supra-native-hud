@@ -46,15 +46,29 @@ public:
  }
 };
 struct PressureTrace {
- unsigned did,kind,length,source,destination,frames,pending,connectionGeneration;bool connectionReused;uint64_t requested;const char* stage;std::string reason,hex,headerHex;int error;
- PressureTrace():did(0),kind(0),length(0),source(0),destination(0),frames(0),pending(0),connectionGeneration(0),connectionReused(false),requested(0),stage("idle"),error(0){}
+ unsigned did,service,pid,kind,length,source,destination,frames,pending,connectionGeneration,recoveryFailures;bool connectionReused;uint64_t requested,recoveryUntil;const char* stage;std::string reason,hex,headerHex;int error;
+ PressureTrace():did(0),service(0x22),pid(0),kind(0),length(0),source(0),destination(0),frames(0),pending(0),connectionGeneration(0),recoveryFailures(0),connectionReused(false),requested(0),recoveryUntil(0),stage("idle"),error(0){}
+ const char* errorName()const{
+  // Use the compiler's target constants: QNX's261 is ECONNREFUSED, not a
+  // Linux errno. A zero here means no captured system error, not success.
+  if(!error)return "none";
+  if(error==ECONNREFUSED)return "ECONNREFUSED";
+  if(error==ECONNRESET)return "ECONNRESET";
+  if(error==ETIMEDOUT)return "ETIMEDOUT";
+  if(error==ENETUNREACH)return "ENETUNREACH";
+  if(error==EHOSTUNREACH)return "EHOSTUNREACH";
+  if(error==EADDRNOTAVAIL)return "EADDRNOTAVAIL";
+  return "other";
+ }
  void payload(const unsigned char* p,unsigned n){static const char* h="0123456789abcdef";hex.clear();for(unsigned i=0;i<n&&i<64;++i){hex+=h[p[i]>>4];hex+=h[p[i]&15];}}
  std::string fields(uint64_t t)const{
-  std::ostringstream b;b<<"\"did\":"<<boostUnsigned(did)<<",\"stage\":"<<jsonString(stage)<<",\"reason\":"<<jsonString(reason)<<",\"system_errno\":"<<boostSigned(error)
+  std::ostringstream b;b<<"\"did\":"<<boostUnsigned(did)<<",\"stage\":"<<jsonString(stage)<<",\"reason\":"<<jsonString(reason)<<",\"system_errno\":"<<boostSigned(error)<<",\"system_error_name\":"<<jsonString(errorName())
    <<",\"requested_ms\":"<<boostUnsigned(requested)<<",\"elapsed_ms\":"<<boostUnsigned(t>=requested?t-requested:0)
+   <<",\"request_service\":"<<boostUnsigned(service)<<",\"request_pid\":"<<boostUnsigned(pid)
    <<",\"enet_kind\":"<<boostUnsigned(kind)<<",\"enet_length\":"<<boostUnsigned(length)<<",\"source\":"<<boostUnsigned(source)<<",\"destination\":"<<boostUnsigned(destination)
    <<",\"frames_seen\":"<<boostUnsigned(frames)<<",\"pending_responses\":"<<boostUnsigned(pending)<<",\"header_hex\":"<<jsonString(headerHex)
    <<",\"connection_generation\":"<<boostUnsigned(connectionGeneration)<<",\"connection_reused\":"<<(connectionReused?"true":"false")
+   <<",\"shared_recovery_failures\":"<<boostUnsigned(recoveryFailures)<<",\"shared_retry_at_ms\":"<<boostUnsigned(recoveryUntil)
    <<",\"payload_hex\":"<<jsonString(hex)<<",\"payload_truncated\":"<<(length>66?"true":"false");return b.str();
  }
 };

@@ -4,32 +4,38 @@ struct StandardMetricReader {
  StandardSupport support;ExtraReadings latest;uint64_t due[5],retryAt;unsigned cursor;
  StandardMetricReader():retryAt(0),cursor(0){for(unsigned i=0;i<5;++i)due[i]=0;}
  Bytes read(unsigned pid,const char* local,const char* gateway,uint64_t deadline,Monitor& monitor,FILE* log,DiagnosticSession& connection,uint64_t& requested){
-  PressureTrace trace;trace.requested=requested=now();trace.stage="standard_connect";
+  PressureTrace trace;trace.service=1;trace.pid=pid;trace.requested=requested=now();trace.stage="standard_connect";
   try{
    int fd=connection.acquire(local,gateway,deadline,trace);Bytes q;put32(q,4);q.push_back(0);q.push_back(1);q.push_back(0xf4);q.push_back(0x12);q.push_back(1);q.push_back(pid);
-   sendBytes(fd,q,deadline,&monitor);
+   trace.stage="standard_send_request";sendBytes(fd,q,deadline,&monitor);
    for(unsigned i=0;i<24;++i){
-    Bytes h=receive(fd,6,deadline,&monitor);unsigned n=read32(h,0),kind=(h[4]<<8)|h[5];
-    if(n<2||n>8192)fail("standard frame length");
+    trace.stage="standard_read_header";Bytes h=receive(fd,6,deadline,&monitor);unsigned n=read32(h,0),kind=(h[4]<<8)|h[5];
+    trace.kind=kind;trace.length=n;trace.frames=i+1;trace.payload(&h[0],h.size());trace.headerHex=trace.hex;trace.hex.clear();trace.source=trace.destination=0;
+    if(n>8192)fail("standard frame length");
     const char* e=diagnosticGatewayError(kind);if(e)fail(e);
-    Bytes b=receive(fd,n,deadline,&monitor);
+    if(n<2)fail("standard frame length");
+    trace.stage="standard_read_body";Bytes b=receive(fd,n,deadline,&monitor);trace.source=b[0];trace.destination=b[1];trace.payload(&b[0]+2,n-2);
     if(kind==0x12){Bytes ack;put32(ack,2);ack.push_back(0);ack.push_back(0x13);ack.push_back(0);ack.push_back(0xf4);sendBytes(fd,ack,deadline,&monitor);continue;}
     if(kind!=1||b[0]!=0x12||b[1]!=0xf4)continue;
     Bytes p(b.begin()+2,b.end());
     if(p.size()==3&&p[0]==0x7f&&p[1]==1&&p[2]==0x78)continue;
     if(log){fprintf(log,"{\"standard_pid\":%u,\"requested_ms\":%llu,\"received_ms\":%llu,\"reply_hex\":\"",pid,(unsigned long long)requested,(unsigned long long)now());for(unsigned j=0;j<p.size()&&j<64;++j)fprintf(log,"%02x",p[j]);fprintf(log,"\",\"payload_bytes\":%u,\"truncated\":%s}\n",(unsigned)p.size(),p.size()>64?"true":"false");}
+    trace.stage="standard_validate";
     if(p.size()<2||p[0]!=0x41||p[1]!=pid)fail("standard unexpected reply");
-    return p;
+    if(p.size()!=((pid==0||pid==32||pid==64)?6U:pid==0x42?4U:3U))fail("standard payload length");
+    trace.stage="accepted";connection.accepted(trace,log);return p;
    }
    fail("standard frame limit");
-  }catch(...){connection.reset();throw;}
+  }catch(const std::exception& e){const int saved=errno;trace.reason=e.what();
+   if(trace.reason=="socket"||trace.reason=="local bind"||trace.reason=="connect"||trace.reason=="connect completion"||trace.reason=="select"||trace.reason=="send"||trace.reason=="receive")trace.error=saved;
+   connection.failed(trace,log);throw;}
   return Bytes();
  }
  void service(const DisplayProfile& profile,const char* local,const char* gateway,uint64_t cycleStart,Monitor& monitor,FILE* log,DiagnosticSession& connection){
   bool wanted[5]={false,false,false,false,false};bool any=false;
   for(unsigned i=0;i<5;++i)if(profile.slots[i]>=MetricOil){wanted[profile.slots[i]-MetricOil]=true;any=true;}
   for(unsigned i=0;i<5;++i)if(!wanted[i])latest.samples[i]=Sample();
-  uint64_t t=now();if(!any||t<retryAt||t<cycleStart||t-cycleStart>=50)return;
+  uint64_t t=now();if(!any||t<retryAt||!connection.available(t)||t<cycleStart||t-cycleStart>=50)return;
   unsigned selected=5,pid=support.next();
   if(support.done()){
    for(unsigned j=0;j<5;++j){unsigned i=(cursor+j)%5;

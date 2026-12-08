@@ -49,6 +49,8 @@ The verified DME 5940 payload mapping is `0c → N`, `c0 → R`, `81/82/84/88/90
 
 Pressure requires a complete valid pair with original timestamps; retaining a pair across a missed cycle does not extend its freshness. Gear and pressure share the existing owner so a second client does not compete with production polling. RPM freshness also governs the shift light. Invalid settings retain the last accepted preference; default behavior is explicit.
 
+The offline [shared diagnostic recovery correction](DIAGNOSTIC-RECOVERY-2026-12-08.md) adds one retry clock across pressure, gear and optional service01 reads. Do not mistake an accepted new TCP connection for response attribution, or a client recovery fix for demonstrated gateway availability. Retained long outages contain QNX `ECONNREFUSED` and same-worker eventual recovery; the physical service-readiness cause is not yet established. Installed2.0.1 predates this correction.
+
 HP/TQ are supplied by the factory sport feed, not measured wheel output. No ethanol controller is installed or integrated. Do not market speculative inputs as released features.
 
 The [source-age and 25/50 ms qualification](HUD-RPM-SOURCE-AGE-2026-12-08.md) adds exact native-consumer evidence, original receipt-cadence analysis, missed/first-flash accounting, cached-source and delayed-graphics controls, and native receiver rendering/cleanup under the fast candidate. Passing responsive host timing does not qualify engine acquisition age or physical scanout. Matching unsolicited Status cannot be distinguished from GET replies by a nonexistent request token; response pacing is not a universal single-outstanding-RPC guarantee.

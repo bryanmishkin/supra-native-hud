@@ -55,7 +55,11 @@ class AsyncBoost {
    pthread_mutex_lock(&a.lock_);a.latest_=value;pthread_mutex_unlock(&a.lock_);
    while(!a.stopping()&&now()-started<100)usleep(5000);
   }
-  reader.finish(a.log_);return 0;
+  reader.finish(a.log_);
+#ifdef SUPRA_V22
+  connection.finish(a.log_);
+#endif
+  return 0;
  }
 public:
  AsyncBoost():active_(false),stop_(false),log_(0){pthread_mutex_init(&lock_,0);}
