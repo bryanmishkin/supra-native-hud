@@ -5,19 +5,28 @@ class AsyncBoost {
  std::string local_,gateway_;FILE* log_;
  bool stopping(){pthread_mutex_lock(&lock_);bool s=stop_;pthread_mutex_unlock(&lock_);return s;}
  static void* run(void* ptr){
-  AsyncBoost& a=*(AsyncBoost*)ptr;BoostReader reader;Monitor pressureOnly;bool reportedLogFailure=false,reportedBackgroundFailure=false;
+  AsyncBoost& a=*(AsyncBoost*)ptr;
 #ifdef SUPRA_V22
-  ManualGearReader gear;
+  DiagnosticSession connection;BoostReader reader(&connection);ManualGearReader gear(&connection);
+#else
+  BoostReader reader;
 #endif
+  Monitor pressureOnly;bool reportedLogFailure=false,reportedBackgroundFailure=false;
   while(!a.stopping()){
    uint64_t started=now();BoostCandidate value;
    try{
-    if(ftell(a.log_)>1048576){if(fflush(a.log_)||ftruncate(fileno(a.log_),0))fail("pressure journal rotation");rewind(a.log_);}
+    if(a.log_){
+     bool bad=ferror(a.log_)||ftell(a.log_)<0;
+     if(!bad&&ftell(a.log_)>1048576){bad=fflush(a.log_)||ftruncate(fileno(a.log_),0);if(!bad)rewind(a.log_);}
+     if(bad){if(!reportedLogFailure){reportedLogFailure=true;fprintf(stderr,"pressure RAM journal unavailable; acquisition continues; diagnostic coverage incomplete\n");}fclose(a.log_);a.log_=0;}
+    }
     value=reader.sample(a.local_.c_str(),a.gateway_.c_str(),pressureOnly,a.log_);
 #ifdef SUPRA_V22
+    // Publish a complete pressure pair before a slow gear read can delay it.
+    value.gear=gear.latest;pthread_mutex_lock(&a.lock_);a.latest_=value;pthread_mutex_unlock(&a.lock_);
     if(!a.stopping())value.gear=gear.sample(a.local_.c_str(),a.gateway_.c_str(),pressureOnly,a.log_);
 #endif
-    if(ferror(a.log_)&&!reportedLogFailure){reportedLogFailure=true;fprintf(stderr,"pressure RAM journal write failed; diagnostic coverage incomplete\n");}
+    if(a.log_&&ferror(a.log_)&&!reportedLogFailure){reportedLogFailure=true;fprintf(stderr,"pressure RAM journal write failed; diagnostic coverage incomplete\n");}
    }catch(const std::exception& e){value=BoostCandidate();if(!reportedBackgroundFailure){reportedBackgroundFailure=true;fprintf(stderr,"pressure background error: %s\n",e.what());}}
    catch(...){value=BoostCandidate();if(!reportedBackgroundFailure){reportedBackgroundFailure=true;fprintf(stderr,"pressure background error: unknown exception\n");}}
    pthread_mutex_lock(&a.lock_);a.latest_=value;pthread_mutex_unlock(&a.lock_);

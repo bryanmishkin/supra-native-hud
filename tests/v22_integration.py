@@ -4,8 +4,11 @@ from pathlib import Path
 from standalone_integration import Servers,exact
 class V22Server(Servers):
  def __init__(self,mode,root):
-  super().__init__('normal',root/'trigger');self.case=mode;self.expected_pixels=230*36;self.begin=time.monotonic();self.order=[];self.cycle=0
+  super().__init__('normal',root/'trigger');self.case=mode;self.expected_pixels=230*36;self.begin=time.monotonic();self.order=[];self.cycle=0;self.connections=0
  def rpm(self,c):
+  self.connections+=1
+  while not self.stop:self.diagnostic(c)
+ def diagnostic(self,c):
   n,kind=struct.unpack('>IH',exact(c,6));q=exact(c,n);assert kind==1 and q[:2]==b'\xf4\x12'
   if q[2:]==b'\x01\x0c':c.sendall(bytes.fromhex('00000006000112f4410c6590'));return
   did=int.from_bytes(q[3:],'big');assert did in (0x4205,0x4201,0x5940);self.order.append(did)
@@ -30,9 +33,18 @@ def run(exe,profile,out):
  for mode in ('gears','single-loss','sustained-loss','gear-loss','invalid-gear','transition','unverified-neutral','wrong-gear-did','pressure-sentinel'):
   dest=out/mode;dest.mkdir();root=Path(tempfile.mkdtemp(prefix='v22-'));server=V22Server(mode,root);server.start()
   try:
-   env=dict(os.environ,SUPRA_V2_BOOST_ERRORS=str(root/'boost-errors'))
+   env=dict(os.environ,SUPRA_V2_BOOST_ERRORS=str(root/'boost-errors'),SUPRA_V22_TRIP_BASE=str(root/'trip'))
+   for suffix in ('.lock','.jsonl','.previous.jsonl'):
+    f=root/('trip'+suffix);f.touch();f.chmod(0o600)
    p=subprocess.run([str(exe),'--parked-v2-wide-combined-candidate',str(profile),'127.0.0.1','127.0.0.1','127.0.0.1','test-only','4',str(root/'journal')],env=env,capture_output=True,timeout=9)
    (root/'stdout').write_bytes(p.stdout);(root/'stderr').write_bytes(p.stderr)
+   def no_duplicates(items):
+    d={}
+    for k,v in items:
+     assert k not in d,('duplicate key',k)
+     d[k]=v
+    return d
+   for line in (root/'trip.jsonl').read_text().splitlines():json.loads(line,object_pairs_hook=no_duplicates)
    result=json.loads(p.stdout);assert p.returncode==0 and result['cleanup_verified'] and not server.resources and not server.errors,(mode,result,p.stderr,server.errors)
    rows=[json.loads(l) for l in (root/'journal').read_text().splitlines()]
    gears=[r for r in rows if r.get('manual_gear')];frames=[r for r in rows if r.get('v2_frame')]

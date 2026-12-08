@@ -8,6 +8,7 @@
 #include "fault_record.hpp"
 #ifdef SUPRA_V22
 #include "dashboard_preference.hpp"
+#include "worker_exit_record.hpp"
 #endif
 #include <sys/wait.h>
 #include <vector>
@@ -68,10 +69,10 @@ struct Resident {
   lastEvidence=stamp;lastEvidenceKey=key;
  }
  void reap(){if(!child)return;int status=0;pid_t got=waitpid(child,&status,WNOHANG);if(got<=0)return;child=0;std::ifstream f((state+"/worker.result").c_str());std::string text((std::istreambuf_iterator<char>(f)),std::istreambuf_iterator<char>());
-#ifdef SUPRA_V22
-  trip.event("\"worker_exit\":true,\"starts\":"+boostUnsigned(starts)+",\"wait_status\":"+boostSigned(status)+",\"result\":"+jsonString(text.substr(0,1024))+",\"stderr_tail\":"+jsonString(recordTail(state+"/worker.stderr",1024)),now());
-#endif
   lastWaitStatus=status;WorkerOutcome outcome=workerOutcome(text);
+#ifdef SUPRA_V22
+  trip.event(workerExitFields(outcome,text,recordTail(state+"/worker.stderr",1024),status,starts),now());
+#endif
   bool exited=WIFEXITED(status)&&(WEXITSTATUS(status)==0||WEXITSTATUS(status)==2),clean=outcome.valid&&outcome.clean;
   cleanupProven=exited&&clean;
   bool expected=outcome.valid&&(outcome.reason=="factory_navigation_request"||outcome.reason=="admission_denied"||outcome.reason=="disabled"||((quit||stopped)&&outcome.reason=="signal"));

@@ -1,0 +1,579 @@
+{
+  "scope": "Offline candidate; installed V2.2/car/V4 unchanged",
+  "fault_cases": [
+    {
+      "case": "normal",
+      "seconds": 6,
+      "requests": 177,
+      "connections": 1,
+      "pressure_failures": 0,
+      "recovery_events": 0,
+      "unavailable_intervals_ms": [],
+      "max_rpm_gap_ms": 200,
+      "cleanup": true,
+      "trip_events": 3
+    },
+    {
+      "case": "fragmented",
+      "seconds": 6,
+      "requests": 177,
+      "connections": 1,
+      "pressure_failures": 0,
+      "recovery_events": 0,
+      "unavailable_intervals_ms": [],
+      "max_rpm_gap_ms": 200,
+      "cleanup": true,
+      "trip_events": 3
+    },
+    {
+      "case": "alive",
+      "seconds": 6,
+      "requests": 177,
+      "connections": 1,
+      "pressure_failures": 0,
+      "recovery_events": 0,
+      "unavailable_intervals_ms": [],
+      "max_rpm_gap_ms": 200,
+      "cleanup": true,
+      "trip_events": 3
+    },
+    {
+      "case": "gateway-error",
+      "seconds": 6,
+      "requests": 176,
+      "connections": 2,
+      "pressure_failures": 1,
+      "recovery_events": 1,
+      "unavailable_intervals_ms": [],
+      "max_rpm_gap_ms": 200,
+      "cleanup": true,
+      "trip_events": 5
+    },
+    {
+      "case": "unknown-zero",
+      "seconds": 6,
+      "requests": 176,
+      "connections": 2,
+      "pressure_failures": 1,
+      "recovery_events": 1,
+      "unavailable_intervals_ms": [],
+      "max_rpm_gap_ms": 200,
+      "cleanup": true,
+      "trip_events": 5
+    },
+    {
+      "case": "wrong-did",
+      "seconds": 6,
+      "requests": 176,
+      "connections": 2,
+      "pressure_failures": 1,
+      "recovery_events": 1,
+      "unavailable_intervals_ms": [
+        100
+      ],
+      "max_rpm_gap_ms": 200,
+      "cleanup": true,
+      "trip_events": 5
+    },
+    {
+      "case": "late-reply",
+      "seconds": 6,
+      "requests": 173,
+      "connections": 2,
+      "pressure_failures": 1,
+      "recovery_events": 1,
+      "unavailable_intervals_ms": [],
+      "max_rpm_gap_ms": 200,
+      "cleanup": true,
+      "trip_events": 5
+    },
+    {
+      "case": "recorded-sequence",
+      "seconds": 6,
+      "requests": 156,
+      "connections": 6,
+      "pressure_failures": 4,
+      "recovery_events": 1,
+      "unavailable_intervals_ms": [
+        1036
+      ],
+      "max_rpm_gap_ms": 200,
+      "cleanup": true,
+      "trip_events": 7
+    },
+    {
+      "case": "sustained",
+      "seconds": 6,
+      "requests": 112,
+      "connections": 7,
+      "pressure_failures": 6,
+      "recovery_events": 1,
+      "unavailable_intervals_ms": [
+        3333
+      ],
+      "max_rpm_gap_ms": 100,
+      "cleanup": true,
+      "trip_events": 5
+    },
+    {
+      "case": "close-after-reply",
+      "seconds": 6,
+      "requests": 177,
+      "connections": 177,
+      "pressure_failures": 0,
+      "recovery_events": 0,
+      "unavailable_intervals_ms": [],
+      "max_rpm_gap_ms": 200,
+      "cleanup": true,
+      "trip_events": 3
+    },
+    {
+      "case": "oversized",
+      "reference": false,
+      "seconds": 6,
+      "requests": 176,
+      "connections": 2,
+      "pressure_failures": 1,
+      "recovery_events": 1,
+      "unavailable_intervals_ms": [],
+      "max_rpm_gap_ms": 100,
+      "cleanup": true,
+      "trip_events": 5
+    },
+    {
+      "case": "duplicate-reply",
+      "reference": false,
+      "seconds": 6,
+      "requests": 177,
+      "connections": 2,
+      "pressure_failures": 0,
+      "recovery_events": 0,
+      "unavailable_intervals_ms": [],
+      "max_rpm_gap_ms": 200,
+      "cleanup": true,
+      "trip_events": 3
+    }
+  ],
+  "reference_v22": [
+    {
+      "case": "normal",
+      "reference": true,
+      "seconds": 6,
+      "requests": 177,
+      "connections": 177,
+      "pressure_failures": 0,
+      "recovery_events": 0,
+      "unavailable_intervals_ms": [],
+      "max_rpm_gap_ms": 100,
+      "cleanup": true,
+      "trip_events": 3
+    },
+    {
+      "case": "recorded-sequence",
+      "reference": true,
+      "seconds": 6,
+      "requests": 135,
+      "connections": 135,
+      "pressure_failures": 4,
+      "recovery_events": 1,
+      "unavailable_intervals_ms": [
+        2231
+      ],
+      "max_rpm_gap_ms": 200,
+      "cleanup": true,
+      "trip_events": 7
+    },
+    {
+      "case": "sustained",
+      "reference": true,
+      "seconds": 6,
+      "requests": 130,
+      "connections": 130,
+      "pressure_failures": 4,
+      "recovery_events": 1,
+      "unavailable_intervals_ms": [
+        2343
+      ],
+      "max_rpm_gap_ms": 200,
+      "cleanup": true,
+      "trip_events": 5
+    }
+  ],
+  "integration": [
+    {
+      "case": "gears",
+      "cleanup": true,
+      "max_rpm_gap_ms": 100,
+      "frames": 40,
+      "uploads": 13,
+      "gears": [
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "case": "single-loss",
+      "cleanup": true,
+      "max_rpm_gap_ms": 100,
+      "frames": 40,
+      "uploads": 11,
+      "gears": [
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "case": "sustained-loss",
+      "cleanup": true,
+      "max_rpm_gap_ms": 100,
+      "frames": 41,
+      "uploads": 13,
+      "gears": [
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "case": "gear-loss",
+      "cleanup": true,
+      "max_rpm_gap_ms": 100,
+      "frames": 40,
+      "uploads": 9,
+      "gears": [
+        -1,
+        0
+      ]
+    },
+    {
+      "case": "invalid-gear",
+      "cleanup": true,
+      "max_rpm_gap_ms": 100,
+      "frames": 40,
+      "uploads": 9,
+      "gears": []
+    },
+    {
+      "case": "transition",
+      "cleanup": true,
+      "max_rpm_gap_ms": 100,
+      "frames": 40,
+      "uploads": 9,
+      "gears": []
+    },
+    {
+      "case": "unverified-neutral",
+      "cleanup": true,
+      "max_rpm_gap_ms": 100,
+      "frames": 40,
+      "uploads": 8,
+      "gears": []
+    },
+    {
+      "case": "wrong-gear-did",
+      "cleanup": true,
+      "max_rpm_gap_ms": 100,
+      "frames": 40,
+      "uploads": 9,
+      "gears": []
+    },
+    {
+      "case": "pressure-sentinel",
+      "cleanup": true,
+      "max_rpm_gap_ms": 100,
+      "frames": 41,
+      "uploads": 11,
+      "gears": [
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "shift_settings": [
+    {
+      "mode": "steady",
+      "frames": 50,
+      "thresholds": [
+        6400,
+        6500,
+        6600,
+        7000
+      ],
+      "first_active_frames_on": [
+        3,
+        9
+      ],
+      "cleanup": true,
+      "all_uploaded_shift_pixels_matched": true
+    },
+    {
+      "mode": "flash",
+      "frames": 50,
+      "thresholds": [
+        6400,
+        6500,
+        6600,
+        7000
+      ],
+      "first_active_frames_on": [
+        3,
+        16
+      ],
+      "cleanup": true,
+      "all_uploaded_shift_pixels_matched": true
+    }
+  ],
+  "supervisor": [
+    {
+      "case": "saved off on new supervisor startup",
+      "no_worker_or_uploads": true
+    },
+    {
+      "case": "dashboard off/on/invalid preference",
+      "clean_withdrawal": true,
+      "factory_priority_preserved": true,
+      "invalid_suppresses_drawing": true,
+      "automatic_return": true
+    },
+    {
+      "case": "sustained pressure loss/recovery",
+      "seconds": 60.4793608749751,
+      "checks": 60,
+      "worker_restarts": 0,
+      "max_log_bytes": {
+        "active.jsonl": 544438,
+        "active.jsonl.pressure.jsonl": 210030
+      }
+    },
+    {
+      "case": "V2 radio/navigation automatic return",
+      "cycles": 6,
+      "unacknowledged_idle_blocks_drawing": true,
+      "worker_starts": 9,
+      "pressure_failure_keeps_rpm_running": true,
+      "final_cleanup": true
+    },
+    {
+      "case": "saved off on new supervisor startup",
+      "no_worker_or_uploads": true
+    },
+    {
+      "case": "uncertain cleanup",
+      "quarantined": true
+    }
+  ],
+  "supervisor_trip_check": {
+    "events": 63,
+    "worker_exits": [
+      {
+        "starts": 1,
+        "reason": "factory_navigation_request",
+        "cleanup_proven": true,
+        "exit_code": 0,
+        "term_signal": null,
+        "result_valid": true
+      },
+      {
+        "starts": 2,
+        "reason": "factory_navigation_request",
+        "cleanup_proven": true,
+        "exit_code": 0,
+        "term_signal": null,
+        "result_valid": true
+      },
+      {
+        "starts": 3,
+        "reason": "factory_navigation_request",
+        "cleanup_proven": true,
+        "exit_code": 0,
+        "term_signal": null,
+        "result_valid": true
+      },
+      {
+        "starts": 4,
+        "reason": "factory_navigation_request",
+        "cleanup_proven": true,
+        "exit_code": 0,
+        "term_signal": null,
+        "result_valid": true
+      },
+      {
+        "starts": 5,
+        "reason": "factory_navigation_request",
+        "cleanup_proven": true,
+        "exit_code": 0,
+        "term_signal": null,
+        "result_valid": true
+      },
+      {
+        "starts": 6,
+        "reason": "factory_navigation_request",
+        "cleanup_proven": true,
+        "exit_code": 0,
+        "term_signal": null,
+        "result_valid": true
+      },
+      {
+        "starts": 7,
+        "reason": "factory_navigation_request",
+        "cleanup_proven": true,
+        "exit_code": 0,
+        "term_signal": null,
+        "result_valid": true
+      },
+      {
+        "starts": 8,
+        "reason": "factory_navigation_request",
+        "cleanup_proven": true,
+        "exit_code": 0,
+        "term_signal": null,
+        "result_valid": true
+      },
+      {
+        "starts": 9,
+        "reason": "factory_navigation_request",
+        "cleanup_proven": true,
+        "exit_code": 0,
+        "term_signal": null,
+        "result_valid": true
+      },
+      {
+        "starts": 1,
+        "reason": "receive",
+        "cleanup_proven": false,
+        "exit_code": 2,
+        "term_signal": null,
+        "result_valid": true
+      }
+    ],
+    "duplicate_keys": 0
+  },
+  "paired_receiver": {
+    "geometry": [
+      230,
+      36
+    ],
+    "destination": [
+      207,
+      55
+    ],
+    "modes": {
+      "steady": {
+        "matched_screenshots": 45,
+        "gears": [
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "max_rpm_gap_ms": 200
+      },
+      "flash": {
+        "matched_screenshots": 45,
+        "gears": [
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "max_rpm_gap_ms": 200
+      }
+    },
+    "cleanup_pixel_differences": {
+      "steady-cleared-hud": 0,
+      "flash-cleared-hud": 0,
+      "cleared-hud": 0,
+      "steady-cleared-cluster": 0,
+      "flash-cleared-cluster": 0,
+      "cleared-cluster": 0
+    },
+    "receiver_inputs_unchanged": true
+  },
+  "target_audit": [
+    {
+      "name": "supra-v22-resident-qnx",
+      "sha256": "80dda4875bf470a334440bb5192ccf376c09ec7f8eb205b539d4ca4f1d6f2e83",
+      "bytes": 321950,
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "needed": [
+        "libsocket.so.3",
+        "libstdc++.so.6",
+        "libm.so.2",
+        "libc.so.3"
+      ],
+      "unresolved_strong": 0,
+      "unresolved_weak": 12,
+      "checks_passed": true
+    },
+    {
+      "name": "supra-v22-sport-worker-qnx",
+      "sha256": "872299d010117d090e216f6181c6ec0e21ae74f2475522e4e78d4070f32c0de0",
+      "bytes": 285171,
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "needed": [
+        "libsocket.so.3",
+        "libstdc++.so.6",
+        "libm.so.2",
+        "libc.so.3"
+      ],
+      "unresolved_strong": 0,
+      "unresolved_weak": 12,
+      "checks_passed": true
+    }
+  ],
+  "package": {
+    "hashed_files": 34,
+    "all_hashes_match": true,
+    "baseline_matches_saved_installed_manifest": true,
+    "baseline_files": 15,
+    "baseline_version": "2.2",
+    "candidate_version": "2.2.1",
+    "offline_plan_target_writes": false
+  },
+  "persistent_30s": [
+    {
+      "case": "normal",
+      "reference": false,
+      "seconds": 30,
+      "requests": 873,
+      "connections": 1,
+      "pressure_failures": 0,
+      "recovery_events": 0,
+      "unavailable_intervals_ms": [],
+      "max_rpm_gap_ms": 200,
+      "cleanup": true,
+      "trip_events": 7
+    }
+  ]
+}
