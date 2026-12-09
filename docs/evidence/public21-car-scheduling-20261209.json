@@ -1,0 +1,216 @@
+{
+  "date": "2026-12-09",
+  "installed_candidate_worker_sha256": "0e2cf7dadc91ddc6b192b500f9f062ea4b8204f0cd763d4e38f54377a4ec862a",
+  "offline_corrected_worker_sha256": "b8fd44fa50dfe482c7169603f6658004565344d41ff074b5db1e279f004973d0",
+  "candidate_installed": true,
+  "permanent_activation_verified_before_restart": true,
+  "owner_restart_observed": true,
+  "post_restart_machine_check": false,
+  "owner_extra_metrics_failed": [
+    "oil",
+    "coolant",
+    "voltage",
+    "speed",
+    "atmospheric pressure"
+  ],
+  "owned_connections_closed": true,
+  "pre_upgrade_log_commands": 186,
+  "pre_upgrade_output_bytes": 7822706,
+  "pre_upgrade_primary_latency": {
+    "complete_ordered_primary_sequences": 286,
+    "at_least_50ms": 286,
+    "minimum_ms": 52,
+    "median_ms": 58.0,
+    "maximum_ms": 71,
+    "scope": "Original pre-upgrade2.0.1 reply records only; lower bound from first pressure request through gear reply, not post-upgrade proof. Non-response logging records ignored; no response records reordered."
+  },
+  "offline_scheduling": {
+    "scope": "Offline host reproduction and correction; no vehicle deployment",
+    "baseline_controls": [
+      {
+        "case": "slow-primary",
+        "cleanup": true,
+        "standard_requests": 0,
+        "final_valid_metrics": []
+      },
+      {
+        "case": "slow-after-warmup",
+        "cleanup": true,
+        "standard_requests": 12,
+        "final_valid_metrics": []
+      }
+    ],
+    "corrected_cases": [
+      {
+        "case": "defaults",
+        "cleanup": true,
+        "standard_requests": 0,
+        "final_valid_metrics": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "max_consumed_rpm_gap_ms": 14
+      },
+      {
+        "case": "all-extra",
+        "cleanup": true,
+        "standard_requests": 39,
+        "final_valid_metrics": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "max_consumed_rpm_gap_ms": 16
+      },
+      {
+        "case": "one-extra",
+        "cleanup": true,
+        "standard_requests": 11,
+        "final_valid_metrics": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "max_consumed_rpm_gap_ms": 14
+      },
+      {
+        "case": "unsupported",
+        "cleanup": true,
+        "standard_requests": 1,
+        "final_valid_metrics": [],
+        "max_consumed_rpm_gap_ms": 14
+      },
+      {
+        "case": "silent",
+        "cleanup": true,
+        "standard_requests": 20,
+        "final_valid_metrics": [],
+        "max_consumed_rpm_gap_ms": 14
+      },
+      {
+        "case": "wrong-reply",
+        "cleanup": true,
+        "standard_requests": 23,
+        "final_valid_metrics": [],
+        "max_consumed_rpm_gap_ms": 14
+      },
+      {
+        "case": "bad-speed",
+        "cleanup": true,
+        "standard_requests": 36,
+        "final_valid_metrics": [
+          5,
+          6,
+          7,
+          9
+        ],
+        "max_consumed_rpm_gap_ms": 14
+      },
+      {
+        "case": "slow-primary",
+        "cleanup": true,
+        "standard_requests": 39,
+        "final_valid_metrics": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "max_consumed_rpm_gap_ms": 14
+      },
+      {
+        "case": "slow-after-warmup",
+        "cleanup": true,
+        "standard_requests": 39,
+        "final_valid_metrics": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "max_consumed_rpm_gap_ms": 17
+      }
+    ],
+    "source_hashes": {
+      "src/standard_metric_reader.inc": "6d55b302d5bf4ad6bc1ea09bd464f632eacae33808eb07485ea326260dd5185a",
+      "tests/v21_metrics_worker.py": "51710787b9fbc854cc53d59afdb11aeac6b801dd5ca2dc161bd7e441f21a2063",
+      "src/async_boost.inc": "1d3099fde7e587f47ad06e1ccc4ee53bd06526157af40ee999f9981c13a95104"
+    },
+    "binary_hashes": {
+      "baseline-worker": "93017401a54f269e993a4c8f94557519b13e025a077d6892f98bf862c54b8970",
+      "corrected-worker": "76053b6f1f71eab8bb02891591858e9fe6826336f12ae648780274368630a1c4",
+      "target-b/supra-public21-worker-qnx": "b8fd44fa50dfe482c7169603f6658004565344d41ff074b5db1e279f004973d0"
+    },
+    "static_checks": [
+      {
+        "check": "ARM32 little endian",
+        "pass": true
+      },
+      {
+        "check": "dynamic executable with interpreter",
+        "pass": true
+      },
+      {
+        "check": "captured dependency names",
+        "pass": true
+      },
+      {
+        "check": "strong imported symbol names",
+        "pass": true
+      }
+    ],
+    "target_execution": false,
+    "installed": false,
+    "recovery_controls": [
+      {
+        "case": "cross-standard",
+        "reference": false,
+        "simulated_rpm_period_ms": 10,
+        "requests": 219,
+        "connections": 2,
+        "failures": 1,
+        "shared_wait_events": 1,
+        "recovery_ms": 209.4520001411438,
+        "max_rpm_gap_ms": 17,
+        "elapsed_seconds": 7.016239000018686,
+        "cleanup": true,
+        "final_boost": true,
+        "final_gear": true,
+        "session_events": 3
+      },
+      {
+        "case": "stop-during-recovery",
+        "reference": false,
+        "simulated_rpm_period_ms": 10,
+        "requests": 23,
+        "connections": 5,
+        "failures": 5,
+        "shared_wait_events": 1,
+        "recovery_ms": null,
+        "max_rpm_gap_ms": 19,
+        "elapsed_seconds": 5.012049000011757,
+        "cleanup": true,
+        "final_boost": false,
+        "final_gear": false,
+        "session_events": 2
+      }
+    ],
+    "retained_failed_attempts": [
+      "baseline starvation controls",
+      "target build attempted intermediate files in read-only source mount",
+      "default Python lacked pyelftools; retained analysis environment used successfully",
+      "recovery control first used100ms host RPM stub against strict <100ms check; explicit10ms simulated file source selected for rerun"
+    ]
+  },
+  "private_session": "public21-car-20261209T163149Z",
+  "private_correction": "public21-scheduling-20261209"
+}

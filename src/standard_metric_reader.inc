@@ -1,5 +1,5 @@
 // Optional service01 reads share the pressure/gear thread and connection.
-// At most one transaction uses otherwise idle cycle time. No extra DSI client.
+// At most one bounded transaction follows primary publication. No extra DSI client.
 struct StandardMetricReader {
  StandardSupport support;ExtraReadings latest;uint64_t due[5],retryAt;unsigned cursor;
  StandardMetricReader():retryAt(0),cursor(0){for(unsigned i=0;i<5;++i)due[i]=0;}
@@ -35,7 +35,11 @@ struct StandardMetricReader {
   bool wanted[5]={false,false,false,false,false};bool any=false;
   for(unsigned i=0;i<5;++i)if(profile.slots[i]>=MetricOil){wanted[profile.slots[i]-MetricOil]=true;any=true;}
   for(unsigned i=0;i<5;++i)if(!wanted[i])latest.samples[i]=Sample();
-  uint64_t t=now();if(!any||t<retryAt||!connection.available(t)||t<cycleStart||t-cycleStart>=50)return;
+  // A healthy pressure pair plus gear can already cost50ms. An elapsed-time
+  // admission gate here can starve every support/value request indefinitely.
+  // The shared owner still serializes requests and honors recovery; grant one
+  // optional transaction its existing50ms deadline after publishing primaries.
+  uint64_t t=now();if(!any||t<retryAt||!connection.available(t)||t<cycleStart)return;
   unsigned selected=5,pid=support.next();
   if(support.done()){
    for(unsigned j=0;j<5;++j){unsigned i=(cursor+j)%5;

@@ -6,10 +6,14 @@ from standalone_integration import exact
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
 from analyze_metric_timing import analyze
 class Peer(V22Server):
- def __init__(self,root,case):super().__init__('gears',root);self.case=case;self.raw=[]
+ def __init__(self,root,case):super().__init__('gears',root);self.case=case;self.raw=[];self.begin=time.monotonic()
  def diagnostic(self,c):
   n,kind=struct.unpack('>IH',exact(c,6));q=exact(c,n);assert kind==1 and q[:2]==b'\xf4\x12'
   self.raw.append(dict(at=time.monotonic(),hex=q.hex(),connection=self.connections))
+  # Disclosed response latency, not captured vehicle traffic. Three healthy
+  # primary replies can exceed the old50ms admission budget without failing.
+  if q[2]==0x22 and (self.case=='slow-primary' or (self.case=='slow-after-warmup' and time.monotonic()-self.begin>1.2)):
+   time.sleep(.025)
   if q[2]==1:
    assert len(q)==4;pid=q[3]
    if pid in (0,32,64):
@@ -27,9 +31,9 @@ class Peer(V22Server):
    body=b'\x12\xf4\x62'+q[3:]+(b'\x84' if did==0x5940 else (25600).to_bytes(2,'big'))
   c.sendall(struct.pack('>IH',len(body),1)+body)
 
-def run(exe,profile,out):
+def run(exe,profile,out,cases=None,expect_starvation=False):
  out.mkdir(parents=True,exist_ok=False);summary=[]
- for case in ('defaults','all-extra','one-extra','unsupported','silent','wrong-reply','bad-speed'):
+ for case in cases or ('defaults','all-extra','one-extra','unsupported','silent','wrong-reply','bad-speed','slow-primary','slow-after-warmup'):
   root=Path(tempfile.mkdtemp(prefix='v21-fields-'));peer=Peer(root,case);done=threading.Event()
   def source():
    i=0
@@ -51,22 +55,32 @@ def run(exe,profile,out):
    if case=='defaults':assert not pids
    elif case=='unsupported':assert pids==[0]
    elif case=='one-extra':assert set(pids)=={0,32,64,0x5c}
-   else:assert pids[:3]==[0,32,64]
+   elif not expect_starvation:assert pids[:3]==[0,32,64]
    rows=[json.loads(x) for x in (root/'journal').read_text().splitlines()];frames=[r for r in rows if 'metric_frame' in r]
    observed={s['metric'] for f in frames for s in f['sources'] if s['valid']}
    if case=='bad-speed':assert observed=={5,6,7,9},observed
-   if case=='all-extra':
+   if expect_starvation:
+    assert case in ('slow-primary','slow-after-warmup')
+    if case=='slow-primary':assert not pids and not observed,(pids,observed)
+    else:assert observed=={5,6,7,8,9} and not any(s['valid'] for s in frames[-1]['sources'])
+   elif case in ('all-extra','slow-primary','slow-after-warmup'):
     assert observed=={5,6,7,8,9},observed
     warm=frames[0]['render_ms']+1500
     assert all(s['valid'] for f in frames if f['render_ms']>warm for s in f['sources']), 'Healthy inputs expired under optional scheduling'
     speed_times=[r['at'] for r in peer.raw if r['hex']=='f412010d']
     assert max(b-a for a,b in zip(speed_times,speed_times[1:]))<.45
+   if case in ('slow-primary','slow-after-warmup'):
+    primary=[r for r in rows if r.get('v2_frame')]
+    gears=[r for r in rows if r.get('manual_gear')]
+    assert primary[-1]['boost_visible'] and gears[-1]['valid'], 'Primary readings failed'
    if case in ('silent','wrong-reply','unsupported'):assert not observed,observed
    stamps=[r['sample_ms'] for r in rows if 'rpm' in r and 'sample_ms' in r];gap=max(b-a for a,b in zip(stamps,stamps[1:]));assert gap<100,(case,gap)
    timing=analyze(root/'journal');assert not timing['unfinished_frames']
    (root/'requests.json').write_text(json.dumps(peer.raw,indent=2));(root/'timing.json').write_text(json.dumps(timing,indent=2))
-   summary.append(dict(case=case,cleanup=True,standard_pids=sorted(set(pids)),valid_metrics=sorted(observed),max_consumed_rpm_gap_ms=gap,connections=peer.connections,timing=timing))
+   summary.append(dict(case=case,cleanup=True,expected_starvation=expect_starvation,standard_requests=len(pids),standard_pids=sorted(set(pids)),valid_metrics=sorted(observed),final_valid_metrics=sorted(s['metric'] for s in frames[-1]['sources'] if s['valid']),max_consumed_rpm_gap_ms=gap,connections=peer.connections,timing=timing))
   finally:
    done.set();feeder.join();peer.close();shutil.copytree(root,out/case)
  (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
-if __name__=='__main__':run(*(Path(p).resolve() for p in sys.argv[1:]))
+if __name__=='__main__':
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('exe',type=Path);p.add_argument('profile',type=Path);p.add_argument('out',type=Path);p.add_argument('--cases',nargs='+');p.add_argument('--expect-starvation',action='store_true');a=p.parse_args()
+ run(a.exe.resolve(),a.profile.resolve(),a.out.resolve(),a.cases,a.expect_starvation)

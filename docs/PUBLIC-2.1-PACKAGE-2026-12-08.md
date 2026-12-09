@@ -1,5 +1,7 @@
 # Public2.1 upgrade package —8December2026
 
+**9December follow-up:** This exact candidate was installed; startup returned, but the five added metrics failed vehicle acceptance. Do not deploy this kit as a fully qualified release. See [the installation record](PUBLIC-2.1-INSTALLED-2026-12-09.md) and [separate offline worker correction](PUBLIC-2.1-METRIC-SCHEDULING-2026-12-09.md). The original package/rollback hashes below are retained unchanged.
+
 An exact reference-car candidate kit is prepared offline. It upgrades installed **public2.0.1/internal2.3.1** to **public2.1/internal2.4** and retains byte-exact2.0.1 worker/menu rollback. It is not installed, released or a claim that current-trip dropouts are resolved. [Package instructions and next-car sequence](PUBLIC-2.1-UPGRADE-KIT.md).
 
 ## Exact contents

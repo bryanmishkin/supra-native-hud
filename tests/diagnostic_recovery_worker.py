@@ -60,15 +60,26 @@ def unique(items):
  d={}
  for k,v in items:assert k not in d,('duplicate',k);d[k]=v
  return d
-def run(exe,profile,out,cases,reference=False):
+def run(exe,profile,out,cases,reference=False,simulated_rpm_period_ms=0):
  out.mkdir(parents=True,exist_ok=False);summary=[]
  for case in cases:
-  root=Path(tempfile.mkdtemp(prefix='diag-recovery-'));peer=Peer(root,case);control=None
+  root=Path(tempfile.mkdtemp(prefix='diag-recovery-'));peer=Peer(root,case);control=None;feeder=None;feed_done=threading.Event()
   seconds=30 if case=='refused-permanent' else 9 if case=='refused' else 5 if case=='stop-during-recovery' else 7
   for suffix in ('.lock','.jsonl','.previous.jsonl'):
    f=root/('trip'+suffix);f.touch();f.chmod(0o600)
   env={k:v for k,v in os.environ.items() if not k.startswith('SUPRA_')}
   env.update(SUPRA_TEST_DSI_LOG=str(root/'dsi.jsonl'),SUPRA_V22_TRIP_BASE=str(root/'trip'),SUPRA_V2_BOOST_ERRORS=str(root/'errors'))
+  if simulated_rpm_period_ms:
+   # Explicit host-stub input for cadence-sensitive checks. This is neither
+   # factory transport execution nor a vehicle response-time measurement.
+   def source():
+    while not feed_done.is_set():
+     t=time.clock_gettime_ns(time.CLOCK_MONOTONIC)//1000000
+     p=root/'rpm.new';p.write_text(f'4000 {t}\n');p.replace(root/'rpm')
+     feed_done.wait(simulated_rpm_period_ms/1000)
+   feeder=threading.Thread(target=source);feeder.start()
+   while not (root/'rpm').exists():time.sleep(.001)
+   env['SUPRA_TEST_RPM_FILE']=str(root/'rpm')
   if case=='cross-standard':
    pref=root/'display';pref.write_text('SUPRA-DISPLAY-21\ncolor=0\nslots=5,1,2,3,4\n');pref.chmod(0o600);env['SUPRA_V24_DISPLAY_FILE']=str(pref)
   peer.start()
@@ -119,11 +130,13 @@ def run(exe,profile,out,cases,reference=False):
     at=next(e['at_ms'] for e in peer.events if e['event']=='gateway_available')
     recovery_ms=next(f['monotonic_ms']-at for f in frames if f['boost_visible'] and min(f['absolute_ms'],f['ambient_ms'])>at)
     assert recovery_ms<2500,(case,recovery_ms)
-   summary.append(dict(case=case,reference=reference,requests=len(peer.raw),connections=peer.connections,failures=len(failures),shared_wait_events=len(waits),recovery_ms=recovery_ms,max_rpm_gap_ms=gap,elapsed_seconds=elapsed,cleanup=True,final_boost=frames[-1]['boost_visible'],final_gear=gears[-1]['valid'],session_events=sum('diagnostic_session_event' in r for r in trips)))
+   summary.append(dict(case=case,reference=reference,simulated_rpm_period_ms=simulated_rpm_period_ms,requests=len(peer.raw),connections=peer.connections,failures=len(failures),shared_wait_events=len(waits),recovery_ms=recovery_ms,max_rpm_gap_ms=gap,elapsed_seconds=elapsed,cleanup=True,final_boost=frames[-1]['boost_visible'],final_gear=gears[-1]['valid'],session_events=sum('diagnostic_session_event' in r for r in trips)))
   finally:
+   feed_done.set()
+   if feeder:feeder.join()
    if control:control.join()
    peer.close();(root/'requests.json').write_text(json.dumps(peer.raw,indent=2));(root/'peer-events.json').write_text(json.dumps(peer.events,indent=2));shutil.copytree(root,out/case)
   (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
  print(json.dumps(summary))
 if __name__=='__main__':
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('exe',type=Path);p.add_argument('profile',type=Path);p.add_argument('out',type=Path);p.add_argument('--reference',action='store_true');p.add_argument('--cases',nargs='+',default=['normal','cross-pressure','cross-gear','cross-standard','refused','refused-permanent','silent','pressure-sentinel','stop-during-recovery']);a=p.parse_args();run(a.exe.resolve(),a.profile.resolve(),a.out.resolve(),a.cases,a.reference)
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('exe',type=Path);p.add_argument('profile',type=Path);p.add_argument('out',type=Path);p.add_argument('--reference',action='store_true');p.add_argument('--simulated-rpm-period-ms',type=int,choices=(0,10),default=0);p.add_argument('--cases',nargs='+',default=['normal','cross-pressure','cross-gear','cross-standard','refused','refused-permanent','silent','pressure-sentinel','stop-during-recovery']);a=p.parse_args();run(a.exe.resolve(),a.profile.resolve(),a.out.resolve(),a.cases,a.reference,a.simulated_rpm_period_ms)

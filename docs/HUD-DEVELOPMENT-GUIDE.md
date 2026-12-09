@@ -2,6 +2,8 @@
 
 This is the working guide for agents and developers extending **Supra Performance HUD 2.0.1 (internal 2.3.1)**. Start with [current status](../APP-STATUS.md) and [agent rules](../AGENTS.md). It consolidates findings; original dated reports, failed attempts and private evidence remain authoritative for their exact scope.
 
+The9December reference car now runs an unreleased2.1 candidate, with incomplete acceptance: five added readings are blank. [Current vehicle evidence](PUBLIC-2.1-INSTALLED-2026-12-09.md) and [offline scheduling correction](PUBLIC-2.1-METRIC-SCHEDULING-2026-12-09.md) supersede installed-state statements in earlier dated results. Public2.0.1 remains the release.
+
 ## Release and repository map
 
 The current release is [v2.0.1](https://github.com/bryanmishkin/supra-native-hud/tree/v2.0.1), the exact installed faster worker with unchanged support/menu. The original recovery reference is the immutable [v2.0.0 tag](https://github.com/bryanmishkin/supra-native-hud/tree/v2.0.0), commit `deb80ea14cb2e783361517609a96affc64ac91e1`. Active HUD engineering is on `v2-ux`; the default branch hosts the current landing documentation without merging unrelated research. V4 is on `v4-live-navigation`. Inspect newer commits and unpublished work before acting.

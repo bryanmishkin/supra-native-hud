@@ -29,6 +29,7 @@ Current public **2.0.1 = internal 2.3.1**; original 2.0/internal V2.3 remains un
 
 ## Key acceptance records
 
+- [2.1 candidate installation and failed extra-metric acceptance](PUBLIC-2.1-INSTALLED-2026-12-09.md), [offline scheduling correction](PUBLIC-2.1-METRIC-SCHEDULING-2026-12-09.md), and [fresh incident-log review](INCIDENT-LOG-REVIEW-2026-12-09.md).
 - [Installed 2.0.1 and measured response times](V2-0-1-INSTALLED-2026-12-08.md).
 
 - [Permanent V2.3 installation](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V2-3-PERMANENT-2026-12-08.md).
