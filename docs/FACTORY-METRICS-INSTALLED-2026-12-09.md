@@ -27,3 +27,7 @@ ENET was attached during this installation and restart. The next ordinary cold s
 Oil temperature, coolant temperature, voltage, road speed and atmospheric pressure all replied successfully in that earlier probe and passed corrected-worker captured-timing tests. They were not selected during this final installation check because saved settings were preserved. Their displayed behavior under the newly installed build still needs ordinary-use confirmation. Continued road reliability and every failure/recovery scenario are not established by this short idle window.
 
 Implementation and offline validation: [factory metric correction](FACTORY-METRICS-FIX-2026-12-09.md). Exact transaction and future rollback inputs: [worker-only kit](NEXT-FACTORY-METRICS-UPGRADE.md). Machine-readable sanitized facts are in [installation evidence](evidence/factory-metrics-installed-20261209.json); original outputs remain private.
+
+## Recovery verification
+
+Sanitized installation evidence was pushed at `6ab91af8b5c75f74d9cb8e4631a41ee638c33eca`. The private installation archive passed downloaded SHA-256, ZIP integrity and all1,733 member hashes; permissions are owner-only. It contains original session outputs, exact rollback/candidate kit, command records and an incremental source bundle requiring engineering commit `13ae1399c67360d446726e1b7b2a73119517dcf8`. [Recovery identity](evidence/factory-metrics-install-recovery-20261209.json). The earlier implementation/probe archive separately passed all1,706 member hashes.
