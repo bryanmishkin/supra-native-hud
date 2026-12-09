@@ -4,11 +4,14 @@ Read [current status](APP-STATUS.md), the [HUD development guide](docs/HUD-DEVEL
 
 ## Current identity and branches
 
-- Current public **2.0.1 is internal 2.3.1**; use tag `v2.0.1` and its worker-only upgrade instructions.
-- Original public **2.0.0 is internal V2.3**, released at tag `v2.0.0` (`deb80ea14cb2e783361517609a96affc64ac91e1`). Preserve exact binaries, internal paths/plugin names and immutable release assets.
-- The reference car now runs **2.0.1/internal 2.3.1**, the worker-only timing patch, permanently enabled and restart-verified. Published `v2.0.0` stays unchanged. Its session is closed; no reinstall, persistence repair or five-minute test is pending. See `docs/V2-0-1-INSTALLED-2026-12-08.md`.
+- Current public **2.1.0 is internal2.4.1**, the exact installed corrected worker and production2.1 menu. Use tag `v2.1.0` for source and the new install/upgrade guides.
+- Public2.0.0/internal2.3 and2.0.1/internal2.3.1 compiled downloads are withdrawn at the owner's request because their boost/gear path depends on diagnostic availability associated with ENET. Preserve their source history and exact private rollback; do not republish those assets or suggest installing a faulty intermediate.
+- The reference car has permanent2.1.0 startup, verified after restart with unchanged settings. The owner subsequently confirmed cold start without ENET. This is an owner report, not a captured cold-start trace or a completed road-endurance test. See `docs/FACTORY-METRICS-INSTALLED-2026-12-09.md` and `docs/evidence/factory-metrics-cold-start-20261209.json`. The car is disconnected.
 - `v2-ux` holds active HUD engineering. Default `main` has current landing documentation but is not the 2.0 source baseline; use the release tag for reproducible builds. V4 has its own `v4-live-navigation` branch and owner.
+- Public2.1 development uses internal `SUPRA_V24`/`SUPRA_V24_SETTINGS`, separate `display-profile-v21` preferences and selected-only standard diagnostics. The initial candidate failed extra-metric vehicle acceptance; the later factory-route worker correction is now installed and released as described above. Read `docs/PUBLIC-2.1-PACKAGE-2026-12-08.md` and its remaining qualification gates; preserve the installed correction, exact private rollback and immutable source tags. See `docs/PUBLIC-2.1-METRIC-SCHEDULING-2026-12-09.md` before further metric work.
 - Inspect current HEAD, status and worktrees before editing. Preserve newer work, `tools/v22_settings_ux/`, menu-placement research, V4, private rollback and original inputs. Never merge unrelated research to update the landing page.
+
+The9December probe and subsequent worker-only correction installation are complete. Read `docs/FACTORY-METRICS-INSTALLED-2026-12-09.md`: installed worker is `bd2fa99...`; previous `0e2cf7d...` remains exact rollback. Do not use the pre-upgrade baseline check against the corrected installation or repeat service discovery. The pinned kit in `docs/NEXT-FACTORY-METRICS-UPGRADE.md` remains the transaction/recovery record, not a pending installation.
 
 ## Scope and authority
 

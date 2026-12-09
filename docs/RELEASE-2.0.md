@@ -1,5 +1,7 @@
 # Supra Performance HUD 2.0
 
+**Withdrawn:** compiled2.0.x downloads are no longer published because boost/gear could remain unavailable without ENET. Use [2.1.0](RELEASE-2.1.md). This document is historical; private recovery and source tags remain.
+
 **Public release 2.0.0 is the exact internal V2.3 build.** Internal program, plugin and version names are retained to preserve the installed, tested bytes. This release does not rebuild the application or alter the vehicle.
 
 [Release and compiled download](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.0.0)

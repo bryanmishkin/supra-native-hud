@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-09",
+  "worker_sha256": "bd2fa99f857aa9d0481dc88326843a6875de8929b829d3d2fa9293602fab9488",
+  "source": "Owner report in project conversation after leaving the installation session",
+  "owner_statement": "Cold start worked. Car test is next on my pickups.",
+  "owner_cold_start_without_enet_confirmed": true,
+  "machine_capture_of_cold_start": false,
+  "individual_additional_metrics_enumerated_by_owner": false,
+  "road_endurance_verified": false
+}

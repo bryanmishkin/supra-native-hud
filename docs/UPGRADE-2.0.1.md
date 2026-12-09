@@ -1,5 +1,7 @@
 # Upgrade public 2.0 to 2.0.1
 
+**Withdrawn:** compiled2.0.x downloads are no longer published because boost/gear could remain unavailable without ENET. Use [2.1.0](RELEASE-2.1.md). This document is historical; private recovery and source tags remain.
+
 Public **2.0.1 = internal 2.3.1**. This patch replaces only the worker on the exact accepted public 2.0/internal 2.3 installation. Menus, supervisor, startup files and all saved preferences remain unchanged. The reference car has completed this upgrade and one normal restart; do not repeat it on that car.
 
 ## Choose the matching path
@@ -50,4 +52,4 @@ Use `--help` and the existing verified connection/evidence arguments for an expl
 
 Keep the exact 2.0 worker in the private kit and transaction stage. If a reply is lost, inspect exact state before retrying; do not assume the operation failed. Unknown files/tokens remain refusal conditions. Use the controller's exact `rollback` only after verified owned cleanup/inhibition and baseline checks. This worker-only patch never changes the menu, so its rollback does not require reinstalling or replacing that menu. Preserve settings, logs and permanent enable throughout.
 
-The original [2.0 release](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.0.0) remains available. [Completed installation evidence](V2-0-1-INSTALLED-2026-12-08.md) is separate from [offline qualification](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.1/docs/NEXT-V2-RPM-UPGRADE.md) and the [permanent-upgrade failure controls](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.1/docs/PERSISTENT-UPGRADES-2026-12-08.md).
+The original [2.0 release](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.0.0) remains available. [Completed installation evidence](V2-0-1-INSTALLED-2026-12-08.md) is separate from [offline qualification](https://github.com/bryanmishkin/supra-native-hud/blob/v2.1.0/docs/NEXT-V2-RPM-UPGRADE.md) and the [permanent-upgrade failure controls](https://github.com/bryanmishkin/supra-native-hud/blob/v2.1.0/docs/PERSISTENT-UPGRADES-2026-12-08.md).

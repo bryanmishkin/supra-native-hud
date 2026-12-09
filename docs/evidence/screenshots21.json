@@ -1,0 +1,27 @@
+{
+  "native-main.png": {
+    "source": "outputs/tach-warning-native-b-20261208/cache/runs/warnings-a/warnings-01-main.png",
+    "sha256": "725b64dc89515e78a48a3e10654ddcabcb64ed991e056df55c754b18524ca04a",
+    "unaltered_copy": true
+  },
+  "native-metrics.png": {
+    "source": "outputs/public21-combined-20261208/cache/runs/public21-a/v24-oil-voltage.png",
+    "sha256": "7fd0954b8d3131717ecde34c2769705a1b572b2d40f7c71753d6f396f275e9f6",
+    "unaltered_copy": true
+  },
+  "wave-default.png": {
+    "source": "outputs/public21-combined-20261208/combined/v24-wave-default-hud.png",
+    "sha256": "c105dec7967066745e49cd8db6832506104c314e361d5e84432adb12ec4b546b",
+    "unaltered_copy": true
+  },
+  "converge.png": {
+    "source": "outputs/public21-combined-20261208/combined/v24-converge-hud.png",
+    "sha256": "543bd35712c26eba690c7286be3e5711377288161cbb592941033bd86f8447d4",
+    "unaltered_copy": true
+  },
+  "orbit.png": {
+    "source": "outputs/public21-combined-20261208/combined/v24-orbit-hud.png",
+    "sha256": "7a14b241011210ccf51a8e26d867540dcb017cf07c3954705eacf41957b9374a",
+    "unaltered_copy": true
+  }
+}
