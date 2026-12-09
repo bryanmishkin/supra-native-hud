@@ -1,0 +1,13 @@
+{
+  "engineering_commit": "7619b538f5078138c060d00020f2d61e29e99ad4",
+  "drive_file_id": "1nraYegwGHLP7vWTPjWsK2B86V8n5Wtr3",
+  "archive_name": "supra-ramp-upgrade-20261209.zip",
+  "sha256": "0f96165138d09d9a647ebd1df632997f8c21b7f51e4a19ec226b463b03f3b831",
+  "bytes": 3858357,
+  "manifest_members_verified": 160,
+  "downloaded_readback_passed": true,
+  "zip_integrity_passed": true,
+  "owner_only": true,
+  "contains_exact_21_rollback": true,
+  "installed_build_changed": false
+}
