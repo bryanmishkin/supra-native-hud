@@ -369,5 +369,18 @@
     "review_kit_only": true,
     "installation_transaction_qualified": false,
     "road_stability_qualified": false
+  },
+  "transaction_rehearsal": {
+    "passed": 57,
+    "actual_candidate_bytes": true,
+    "actual_filesystem": true,
+    "candidate_sha256": {
+      "libsupra-navigation-handoff-experimental.so": "e8190abebb0beed9d03281494bcab19beca419ded262b4f64b2cc65b12da7676",
+      "supra-resident-qnx": "29e7e82a480877ef97478612d4db302c1705b4d7266a65be8e81fda355b3a6cf"
+    },
+    "transaction_source_sha256": "670a7d090756363d955503a42f0d87303336e87d145eaca727ad1df7de3d5347",
+    "target_process_runtime_and_pool_gates": "modeled; not target qualification",
+    "operations": 23,
+    "installation_applied": false
   }
 }

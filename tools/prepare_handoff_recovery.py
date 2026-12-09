@@ -19,11 +19,18 @@ CANDIDATES = {
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
-def prepare(candidate, baseline, audit, output):
+def prepare(candidate, baseline, audit, output, rehearsal=None):
     accepted, paths = contract()
     report = json.loads(audit.read_text())
     assert len(report) == 2 and all(r['static_gate_passed'] for r in report)
     assert {Path(r['candidate']['file']).name: r['candidate']['sha256'] for r in report} == CANDIDATES
+    rehearsed = None
+    if rehearsal is not None:
+        rehearsed = json.loads(rehearsal.read_text())
+        assert rehearsed['candidate_sha256'] == CANDIDATES
+        assert rehearsed['transaction_source_sha256'] == sha(Path(__file__).with_name('handoff_repair_transaction.py'))
+        assert rehearsed['actual_candidate_bytes'] and rehearsed['actual_filesystem']
+        assert rehearsed['passed'] == len(rehearsed['cases']) and all(r['passed'] for r in rehearsed['cases'])
     for name, digest in CANDIDATES.items():
         assert sha(candidate / name) == digest, 'Candidate changed: ' + name
         assert sha(baseline / name) == accepted[name], 'Rollback changed: ' + name
@@ -33,12 +40,15 @@ def prepare(candidate, baseline, audit, output):
         for name in CANDIDATES:
             shutil.copyfile(source / name, output / directory / name)
     shutil.copyfile(audit, output / 'static-audit.json')
+    if rehearsed:
+        shutil.copyfile(rehearsal, output / 'transaction-rehearsal.json')
     manifest = dict(format='supra-handoff-review-1', baseline_public_version='2.1.0',
                     candidates=CANDIDATES, baseline={n: accepted[n] for n in CANDIDATES},
                     paths={n: paths[n] for n in CANDIDATES},
                     unchanged_contract={n: d for n, d in accepted.items() if n not in CANDIDATES},
                     observed_fault='factory send without pre-send coverage',
                     observed_cleanup_proven=True, target_execution=False,
+                    transaction_core_host_cases=rehearsed['passed'] if rehearsed else 0,
                     installation_controller_qualified=False, installed_files_changed=False,
                     firmware_changes=False, settings_changes=False, startup_changes=False)
     (output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
@@ -55,9 +65,10 @@ head unit. The Linux backlog test does not identify the car's original errno.
 
 Do not feed this manifest to the normal worker/menu upgrade or remove the fault
 marker by hand. The current car remains persistently inhibited after the owner
-canceled restoration. The following still require qualification before a car
-installation: a pinned two-file repair transaction and interruption/rollback
-tests; fresh exact-baseline and clean-ownership checks; isolated target loading
+canceled restoration. The pinned transaction core has an optional attached host
+filesystem rehearsal. Its process/runtime/receiver-ownership gates are modeled
+there and must be implemented against the verified target session before use.
+Remaining physical qualification: fresh baseline and clean-ownership checks; isolated target loading
 and handoff checks; preservation/archiving of the specific fault; normal owner
 restart to load the changed library; then health and factory-return checks.
 Unknown ownership, changed files or a different fault must stop that repair.
@@ -73,7 +84,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('candidate', 'baseline', 'audit', 'output'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--rehearsal', type=Path)
     args = parser.parse_args()
-    result = prepare(args.candidate, args.baseline, args.audit, args.output)
+    result = prepare(args.candidate, args.baseline, args.audit, args.output, args.rehearsal)
     print(json.dumps(dict(output=str(args.output), replacements=list(result['candidates']),
                           exact_rollback_verified=True, target_execution=False)))

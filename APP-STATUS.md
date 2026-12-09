@@ -13,7 +13,7 @@
 | Machine evidence | Post-restart health/RPM/heartbeat; 110 valid pressure pairs and 110 gear replies |
 | Remaining qualification | Longer road operation; individual extra-field moving behavior; every intermittent dropout/failure mode |
 | Vehicle state | Disconnected after read-only collection; permanent enable preserved, fault inhibition still present |
-| Offline correction | Existing hook retries temporary local connect failures within one deadline; supervisor retains exact coverage-failure evidence. Private two-file candidate and rollback built, not installed |
+| Offline correction | Existing hook retries temporary local connect failures within one deadline; supervisor retains exact coverage-failure evidence. Private two-file candidate/rollback built; transaction core passes 57 host cases with target-only gates modeled, not installed |
 | Previous releases | 2.0.0 and 2.0.1 compiled downloads withdrawn for cable-dependent metric faults; private rollback and source history retained |
 
 [Publication and withdrawal checks](docs/RELEASE-2.1-PUBLICATION-2026-12-09.md) · [Installed correction](docs/FACTORY-METRICS-INSTALLED-2026-12-09.md) · [Owner cold-start record](docs/evidence/factory-metrics-cold-start-20261209.json) · [Verified private recovery](docs/evidence/factory-metrics-install-recovery-20261209.json)

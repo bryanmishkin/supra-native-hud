@@ -52,10 +52,12 @@ Exact rollback hashes:
 
 The worker remains `bd2fa99f857aa9d0481dc88326843a6875de8929b829d3d2fa9293602fab9488`. Menu, preferences and startup configuration are unchanged.
 
+The transaction core is `tools/handoff_repair_transaction.py`; `tests/rehearse_handoff_repair.py` runs against the exact private package. It has no connection or activation CLI.
+
 Reproduction entry points: `environment/test-broker-recovery.sh`, `tests/resident_coverage_evidence.py`, `environment/build-handoff-recovery.sh`, `tools/audit_handoff_recovery.py`, and offline-only `tools/prepare_handoff_recovery.py`. The latter makes a private two-file **review kit**, with verified rollback, not a normal upgrade manifest.
 
 ## Remaining installation boundary
 
-The source correction and offline tests are complete; physical reliability is not established. Before asking the owner to return for installation, finish the pinned two-file repair transaction and interruption/rollback rehearsal. The ordinary worker/menu upgrader neither replaces this hook nor authorizes clearing this fault. Preserve enable, settings, menus, worker, original factory files and startup configuration. Archive the exact fault only after fresh identity/cleanup/ownership checks and verified replacement; refuse a different fault or unknown bytes.
+The source correction and offline tests are complete; physical reliability is not established. The pinned transaction core now passes 57 exact-package host-filesystem cases: success, interruptions before/after all 23 mutating operations, rollback, partial staging, wrong files/fault/settings/enable, stale directory symlink, and refused runtime/ownership gates. This preserves enable, settings and fault inhibition through incomplete swaps. Process absence, QNX runtime execution and receiver ownership are explicitly modeled in those host tests; the verified-session backend must supply their actual checks before use. The ordinary worker/menu upgrader neither replaces this hook nor authorizes clearing this fault. Preserve enable, settings, menus, worker, original factory files and startup configuration. Archive the exact fault only after fresh identity/cleanup/ownership checks and verified replacement; refuse a different fault or unknown bytes.
 
 A newly authorized connection must qualify loading and local handoff on QNX before replacement. A normal owner restart is then needed for existing factory processes to load the changed hook, followed by health/factory-return checks. Road stability remains a separate test. No new access method, service restart, receiver modification or firmware operation is included.
