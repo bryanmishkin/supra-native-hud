@@ -1,22 +1,14 @@
 {
-  "engineering_commit": "ff7c71028d9790edad4a7ba5ac68a271409a17a9",
-  "recovery_archive": {
-    "sha256": "7b59794a58fec62234f4b169aefeaa44bd76f708a7ed6bbaf7e9de7f3873db4d",
-    "bytes": 31965836,
-    "verified_members": 12147,
-    "owner_only": true,
-    "complete_download_readback": true,
-    "all_member_hashes_verified": true
-  },
-  "incremental_bundle_prerequisite": "718865f9d74d2456e49f532296519ed0e8d3b61b",
-  "prior_review_archive_sha256": "bb8d38a8f2848fb896a72a0b8ad846075c48af535e6b47f3b4f615ebacf2a9e4",
-  "candidate_kit": {
-    "sha256": "339fdd42ecb587884da5c911cbe07d4ddcbdd37b53b3697945abe65914b9298f",
-    "bytes": 774086,
-    "files": 60
-  },
-  "retained_failed_controls": true,
-  "original_inputs_reused_by_pinned_recovery": true,
-  "installed": false,
-  "vehicle_access": false
+  "private_owner_only": true,
+  "bytes": 20319291,
+  "sha256": "741ac7ba61c9bdce0ac68cae1996e05d9cebc72c9e6902b5960d5c53bf27afed",
+  "full_download_readback": true,
+  "manifest_members_verified": 785,
+  "method": "Validated HTTP206 ranges, ordered reconstruction, full archive SHA256 and every manifest member",
+  "engineering_commit": "2b5f57aa1297c15a158793bcd414f8c29148f538",
+  "archive_name": "Supra-Public-2.1-Metrics-20261208-Private.zip",
+  "local_recovery_directory": "outputs/public21-metrics-recovery-20261208",
+  "source_snapshot_and_incremental_bundle": true,
+  "native_runtime_workspaces_excluded": true,
+  "scope": "Original replies, fixture inputs/results and failed attempts, final target binaries/audits, native menu screenshots/scenes/input logs, source snapshot and incremental Git bundle. Disposable original-input rootfs copies, cache archive and 2 GiB shared-memory workspace excluded; pinned input and run identities retained."
 }
