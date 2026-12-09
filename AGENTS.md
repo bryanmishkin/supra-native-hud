@@ -13,7 +13,7 @@ Read [current status](APP-STATUS.md), the [HUD development guide](docs/HUD-DEVEL
 
 The9December probe and subsequent worker-only correction installation are complete. Read `docs/FACTORY-METRICS-INSTALLED-2026-12-09.md`: installed worker is `bd2fa99...`; previous `0e2cf7d...` remains exact rollback. Do not use the pre-upgrade baseline check against the corrected installation or repeat service discovery. The pinned kit in `docs/NEXT-FACTORY-METRICS-UPGRADE.md` remains the transaction/recovery record, not a pending installation.
 
-Next authorized upgrade: `docs/NEXT-RAMP-UPGRADE.md` and `docs/NEXT-DEPLOYMENT.json` select the private Ramp worker/menu kit against installed public 2.1.0. It is prepared offline, not installed. Preserve the previous compatible style snapshot so rollback from Ramp does not leave style 4 on an older worker. Do not repurpose the completed worker-only correction kit for this combined menu change.
+Ramp upgrade is on hold following the owner's approximately15:23 Central road-failure report on9December. Read `docs/ROAD-FAILURE-2026-12-09.md`; collect new incident evidence before restart or upgrade when parked access is authorized. `docs/NEXT-RAMP-UPGRADE.md` preserves the prepared, uninstalled Ramp kit against public2.1.0. Preserve its compatible-style snapshot/rollback design; do not treat this layout change as a supervisor repair or repurpose the completed worker-only correction kit.
 
 ## Scope and authority
 

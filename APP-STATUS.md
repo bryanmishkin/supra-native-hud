@@ -1,6 +1,6 @@
 # Current HUD status — 9 December 2026
 
-**Public 2.1.0 is the exact installed internal 2.4.1 correction. The owner confirmed a cold start without ENET.** Boost/gear use the factory MOST connection, and the five added diagnostic sources have valid original car replies. Road testing during normal trips is next; it is not yet counted as passed.
+**Public 2.1.0 is installed, but the afternoon road test reported persistent disappearance of the performance row by approximately 3:23 p.m. Central.** The owner confirmed the factory speed display remained visible. Boost and gear worked for roughly the first mile. The earlier cable-free cold start passed by owner observation; road stability has not passed. Fresh incident logs are not yet collected. [Incident and next collection](docs/ROAD-FAILURE-2026-12-09.md). Ramp deployment is on hold while this is diagnosed.
 
 [Download 2.1.0](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.1.0) · [Release notes](docs/RELEASE-2.1.md) · [Install](docs/INSTALL-2.1.md) · [Upgrade](docs/UPGRADE-2.1.md)
 
@@ -12,7 +12,7 @@
 | Owner observation | HUD, boost and gear returned; later reported successful cold start without ENET |
 | Machine evidence | Post-restart health/RPM/heartbeat; 110 valid pressure pairs and 110 gear replies |
 | Remaining qualification | Longer road operation; individual extra-field moving behavior; every intermittent dropout/failure mode |
-| Vehicle state | Session closed; owner back inside; no new car action |
+| Vehicle state | Owner reported afternoon road failure; no connected session or vehicle action authorized |
 | Previous releases | 2.0.0 and 2.0.1 compiled downloads withdrawn for cable-dependent metric faults; private rollback and source history retained |
 
 [Publication and withdrawal checks](docs/RELEASE-2.1-PUBLICATION-2026-12-09.md) · [Installed correction](docs/FACTORY-METRICS-INSTALLED-2026-12-09.md) · [Owner cold-start record](docs/evidence/factory-metrics-cold-start-20261209.json) · [Verified private recovery](docs/evidence/factory-metrics-install-recovery-20261209.json)
@@ -27,7 +27,7 @@ All five added readings—oil/coolant temperature, voltage, road speed and atmos
 
 ## Development and recovery
 
-The next upgrade is packaged with **Ramp**: large italic gear, rising slanted tach and centered shift light with a five-pixel top margin. Native menu selection/reopening and complete receiver-frame matching passed. The exact worker/menu kit now preserves saved preferences and permanent startup, includes public 2.1 rollback, and passed 69 transaction/guard tests plus 66 actual-package host filesystem interruption cases. Installed/released 2.1.0 remains unchanged. [Next car session and rollback](docs/NEXT-RAMP-UPGRADE.md) · [Package evidence](docs/evidence/ramp-upgrade-20261209.json) · [Design and screenshots](docs/RAMP-LAYOUT-2026-12-09.md).
+The next upgrade is packaged with **Ramp**, but deployment is **on hold for the installed 2.1 road failure**. Native menu selection/reopening and complete receiver-frame matching passed. The exact worker/menu kit preserves saved preferences and permanent startup, includes public 2.1 rollback, and passed 69 transaction/guard tests plus 66 actual-package host filesystem interruption cases. Installed/released 2.1.0 remains unchanged. [Prepared upgrade and rollback](docs/NEXT-RAMP-UPGRADE.md) · [Package evidence](docs/evidence/ramp-upgrade-20261209.json) · [Design and screenshots](docs/RAMP-LAYOUT-2026-12-09.md).
 
 `v2-ux` is active engineering. The release tag is the source baseline; `main` carries landing documentation without merging unrelated research. Preserve `tools/v22_settings_ux/`, the separate V4 work and private input originals. The direct 2.0.1 → 2.1.0 transaction uses the released worker and exact new/old menu pair. Earlier candidate installation records are historical, not instructions to redeploy a faulty intermediate.
 

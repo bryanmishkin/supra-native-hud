@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-09",
+  "approximate_local_time": "15:23",
+  "timezone": "America/Chicago",
+  "source": "owner report",
+  "owner_report": "By approximately 3:23 the HUD had stopped returning; boost and gear worked for roughly the first mile and looked good.",
+  "installed_public_version": "2.1.0",
+  "installed_worker_sha256": "bd2fa99f857aa9d0481dc88326843a6875de8929b829d3d2fa9293602fab9488",
+  "installed_supervisor_sha256": "bef7f6faff2c648566ac0959dc0c93a65a845d73ce3317793a85c5af0f2805af",
+  "fresh_runtime_identity_checked": false,
+  "current_incident_logs_collected": false,
+  "process_crash_confirmed": false,
+  "cause_confirmed": false,
+  "display_scope": "performance row only; factory speed display remained visible",
+  "display_scope_source": "owner clarification: Only the performance row",
+  "offline_source_identity": [
+    {
+      "path": "tools/supra_resident.cpp",
+      "sha256": "33634a8237fedde487fd33b45dca80e10ac645896933735e815417f75c43a706",
+      "matches_release_tag": true
+    },
+    {
+      "path": "src/worker_outcome.hpp",
+      "sha256": "0438e7a0a04316bee66a85f03c170e7f1a39f727e1bfc40922c8adafab90378e",
+      "matches_release_tag": true
+    },
+    {
+      "path": "src/worker_exit_record.hpp",
+      "sha256": "837b3aec63be5cfc2793f6cb216091a923768d5f0471fb9ad1473bda720832ff",
+      "matches_release_tag": true
+    },
+    {
+      "path": "src/factory_lease.cpp",
+      "sha256": "03491aad74df327a025d7f6fc884733af1cd54fc9fa49526ce937aadd550b014",
+      "matches_release_tag": true
+    },
+    {
+      "path": "src/factory_stream.cpp",
+      "sha256": "a192006cb7ec51b0e142ed23acc7c8a1e078031ab1b266c1132055bb51e02135",
+      "matches_release_tag": true
+    }
+  ],
+  "bounded_findings": [
+    "Clean attributed RPM failures retry at 1, 2, 4 seconds then every 30 seconds; no current three-attempt give-up latch",
+    "Signal termination, missing/malformed terminal result, unverified cleanup and monitoring faults can quarantine the supervisor",
+    "Observed shared factory TCP closure ends the supervisor; with proven cleanup it is boot-local inhibition, not automatic same-boot reconnection",
+    "Older retained factory-closure record is from December 8; it does not diagnose December 9 at 15:23"
+  ],
+  "next_action": "Preserve current fault, supervisor/worker state and surviving journals before restart using existing authorized read-only collection; no live connection now",
+  "ramp_status": "held pending current installed-road-failure diagnosis",
+  "installed_changes": false
+}

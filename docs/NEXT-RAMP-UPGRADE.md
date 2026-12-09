@@ -1,5 +1,7 @@
 # Next car session: Ramp upgrade from public 2.1.0
 
+**On hold:** the owner's afternoon road test reported persistent HUD disappearance by approximately15:23 Central. [Preserve and diagnose this event first](ROAD-FAILURE-2026-12-09.md). The prepared archive remains unchanged; its existence does not authorize installation or make Ramp a repair for this failure.
+
 This is an offline-prepared, reference-car kit. The installed public 2.1.0/internal 2.4.1 remains unchanged. The candidate is labeled **2.4.2-ramp** internally; it has not been assigned or published as a new public release. It reuses the already tested Ramp worker/menu binaries without rebuilding them.
 
 ## Changes and preservation

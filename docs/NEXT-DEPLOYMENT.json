@@ -3,7 +3,7 @@
   "selected_on": "2026-12-09",
   "version": "2.4.2-ramp",
   "public_version": "next-Ramp-candidate",
-  "status": "offline_packaged_tested_not_installed",
+  "status": "on_hold_pending_installed_21_road_failure_diagnosis",
   "installed_baseline": "2.4.1",
   "installed_public_version": "2.1.0",
   "workspace_relative_kit": "outputs/ramp-upgrade-20261209/upgrade-kit",
@@ -40,9 +40,10 @@
   "temporary_trial": false,
   "physical_restart_owner_confirmed": false,
   "car_session_ended": true,
-  "current_car_action": "none; offline preparation only",
+  "current_car_action": "none authorized; next connection must collect incident logs before restart or upgrade",
   "current_report": "docs/NEXT-RAMP-UPGRADE.md",
   "qualification": "docs/evidence/ramp-upgrade-20261209.json",
   "previous_selection": "1ee6de09e35703c5019a44a62f1fa6fe9c874cf1:docs/NEXT-DEPLOYMENT.json",
-  "repeat_extended_trial_required": false
+  "repeat_extended_trial_required": false,
+  "hold_evidence": "docs/evidence/road-failure-20261209-1523.json"
 }
