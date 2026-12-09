@@ -1,0 +1,53 @@
+"""Host worker, real refused loopback HSFZ endpoint, modeled MOST and RPM.
+Not a vehicle, QNX, native tunnel service or source-age qualification.
+"""
+import argparse,json,os,subprocess,tempfile,threading,time,shutil,signal,socket
+from pathlib import Path
+from v22_integration import V22Server
+
+def run(exe,profile,out):
+ out.mkdir(parents=True,exist_ok=False);results=[]
+ for case in ('defaults','all-extra','missing-provider','wrong-ecu','invalid-gear','slow-provider','stop-wait'):
+  root=Path(tempfile.mkdtemp(prefix='cablefree-metrics-'));server=V22Server('gears',root);done=threading.Event()
+  # Refuse to run over another job's diagnostic listener. We never stop it.
+  with socket.socket() as check:check.bind(('127.0.0.1',6801))
+  listener=socket.socket();listener.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1);listener.bind(('127.0.0.1',30502));listener.listen();listener.settimeout(.1);server.sockets.append(listener)
+  ric_thread=threading.Thread(target=server.serve,args=(listener,server.ric),daemon=True);ric_thread.start();server.threads.append(ric_thread)
+  def rpm():
+   while not done.is_set():
+    t=time.clock_gettime_ns(time.CLOCK_MONOTONIC)//1000000;p=root/'rpm.tmp';p.write_text(f'4000 {t}\n');p.replace(root/'rpm');done.wait(.01)
+  thread=threading.Thread(target=rpm);thread.start()
+  try:
+   slots='5,6,7,8,9' if case=='all-extra' else '0,1,2,3,4'
+   prefs=root/'prefs';prefs.write_text(f'SUPRA-DISPLAY-21\ncolor=3\nslots={slots}\n');prefs.chmod(0o600)
+   env={k:v for k,v in os.environ.items() if not k.startswith('SUPRA_')}
+   env.update(SUPRA_TEST_RPM_FILE=str(root/'rpm'),SUPRA_V24_DISPLAY_FILE=str(prefs),SUPRA_V21_METRIC_TIMING='1',SUPRA_V22_TRIP_BASE=str(root/'trip'),SUPRA_V2_BOOST_ERRORS=str(root/'errors'))
+   if case=='missing-provider':env['SUPRA_TEST_NO_FACTORY_DIAGNOSTICS']='1'
+   if case=='wrong-ecu':env['SUPRA_TEST_FACTORY_WRONG_ECU']='1'
+   if case=='invalid-gear':env['SUPRA_TEST_FACTORY_BAD_GEAR']='1'
+   if case in ('slow-provider','stop-wait'):env['SUPRA_TEST_FACTORY_DIAGNOSTIC_DELAY_MS']='110'
+   while not (root/'rpm').exists():time.sleep(.001)
+   # .1 has NO diagnostic listener; this is real ECONNREFUSED,
+   # not a successful TCP connection followed by a modeled protocol rejection.
+   proc=subprocess.Popen([str(exe),'--parked-v2-wide-combined-candidate',str(profile),'127.0.0.1','127.0.0.1','127.0.0.1','test-only','5',str(root/'journal')],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+   if case=='stop-wait':time.sleep(.9);proc.send_signal(signal.SIGTERM)
+   stdout,stderr=proc.communicate(timeout=10);(root/'stdout').write_bytes(stdout);(root/'stderr').write_bytes(stderr)
+   result=json.loads(stdout);assert proc.returncode==0 and result['cleanup_verified'] and not server.resources and not server.errors,(case,result,stderr,server.errors)
+   rows=[json.loads(x) for x in (root/'journal').read_text().splitlines()];primary=[r for r in rows if r.get('v2_frame')];gears=[r for r in rows if r.get('manual_gear')]
+   diagnostic_rows=[json.loads(x) for x in (root/'journal.pressure.jsonl').read_text().splitlines()]
+   pressures=[r for r in diagnostic_rows if r.get('diagnostic_transport')=='factory_most_candidate' and r.get('pressure_did')]
+   failures=[r for r in diagnostic_rows if r.get('boost_event')=='failure']
+   assert failures and failures[0]['reason']=='connect completion' and failures[0]['system_error_name']=='ECONNREFUSED', 'not a refused connection control'
+   metricframes=[r for r in rows if r.get('metric_frame')];extras=sorted({s['metric'] for r in metricframes for s in r['sources'] if s['valid'] and s['metric']>=5})
+   if case in ('defaults','all-extra'):assert primary[-1]['boost_visible'] and gears[-1]['valid'] and gears[-1]['gear']==3 and pressures
+   if case=='all-extra':assert extras==[5,6,7,8,9] and all(s['valid'] for s in metricframes[-1]['sources']),extras
+   if case=='invalid-gear':assert primary[-1]['boost_visible'] and not any(g['valid'] for g in gears)
+   if case in ('missing-provider','wrong-ecu','slow-provider','stop-wait'):assert not any(r['boost_visible'] for r in primary) and not any(g['valid'] for g in gears)
+   assert server.connections==0,'unexpected HSFZ peer use'
+   stamps=[r['sample_ms'] for r in rows if 'rpm' in r and 'sample_ms' in r];gap=max(b-a for a,b in zip(stamps,stamps[1:]));assert gap<100,(case,gap)
+   results.append(dict(case=case,cleanup=True,hsfz_peer_connections=server.connections,valid_extra_metrics=extras,boost_final=primary[-1]['boost_visible'],gear_final=gears[-1]['valid'],max_rpm_gap_ms=gap,factory_pressure_replies=len(pressures),qualification='modeled MOST and RPM; actual host worker and loopback renderer'))
+  finally:
+   done.set();thread.join();server.close();shutil.copytree(root,out/case)
+ (out/'summary.json').write_text(json.dumps(results,indent=2)+'\n');print(json.dumps(results))
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('exe',type=Path);p.add_argument('profile',type=Path);p.add_argument('out',type=Path);a=p.parse_args();run(a.exe.resolve(),a.profile.resolve(),a.out.resolve())

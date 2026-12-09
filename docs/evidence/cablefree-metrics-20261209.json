@@ -1,0 +1,244 @@
+{
+  "scope": "Offline implementation; no target execution or installation",
+  "original_registry": {
+    "file": "most-canvas-live-2026-11-19/most-baseline/observer.stdout",
+    "sha256": "0816d3c7c2e021dceb7071ceac7ee57ce158f930e10bf222891e98bf31270e8e",
+    "kind": "original DSI registry observation, not raw A01 or tunnel reply",
+    "snapshot_index": 0,
+    "entry_count": 112,
+    "matching_entry": {
+      "address": 4098,
+      "key": 1776
+    }
+  },
+  "original_identity": {
+    "source": "manual-gear-car-20261207/neutral-awake/records.jsonl",
+    "source_sha256": "61d4943189906364ed152f985a51c23e52959cdda1cdfcb6fc551216e1938d9f",
+    "bytes": 68,
+    "response_sha256": "ed2f4f5aa3d632b0de52b0ef08ccf83ed1dd1ae76169cd4e7f88a9753fa19339"
+  },
+  "reference": {
+    "commit": "25bfa75ab5e21c4816ce2357f20718688b960175",
+    "files": {
+      "native/src/most/most_link.c": "b5fc6c5d5c1a4fdcad23b968b0a4a674036fd32fbee32d35b5b804b57668ebf7",
+      "native/src/most/most_proto.c": "72d4d1d92cefe803105269d8e9553b9ac90bc76f17c5c13e8551de67d06e7a91",
+      "native/src/most/dsi_client.c": "3f6d08285d0260007feaa3b9e1798e79f6ff204d220c7d07502829f70c988536",
+      "docs/MOST.md": "5ccef3969859f023ddbe1fac4b84235a52453a1f7cc5f25f0be707ce6ba5d084",
+      "LICENSE": "24df2844c820d956a289637d518974a2baf1dedbebf2d6973307f8be999f6b81"
+    }
+  },
+  "source_sha256": {
+    "src/factory_diagnostics.hpp": "4cd90656f86ab183687888e7bac40f52cbc39296be03648991ecf30f11596c60",
+    "src/factory_diagnostic_probe.inc": "60a74b22287156bb163d9a8b938c03fae61158db504062682cd35526e8e225da",
+    "src/factory_rpm.cpp": "e55e88bfec443b79e456ac7d00961f6ea0b829128d2abb8fc83a75443755c1e0",
+    "src/diagnostic_session.inc": "e26cbf842b604ab4c1bea8cf7536a305626024819e2b5d22226fa061f16cad37",
+    "src/pressure_reader.inc": "75ea7ea1be92212b1639e2312581fa25048cd0bc0afb7cdf59af4e515ab7f390",
+    "src/standard_metric_reader.inc": "e3264aac5f952769c6e7de8aef802fb7f9e269362f8ed559b3d12ca2565c1d91",
+    "src/boost_diagnostics.hpp": "bac6b82a79b965f30468400021bcee18184d1250a08a13f1fcdedf7caa8e1dc1",
+    "tools/supra_standalone.cpp": "674a80c4196ac00e6f51fb2b9171bb25424871a9d0870ecf42f3509872aa2b1e",
+    "environment/build-cablefree-candidate.sh": "35dcc20a0f7873f09a28cc785805acb97fb178b0a13817e3baeb9827e8f10010"
+  },
+  "qnx": {
+    "sha256": "1212382344d13391336bb7a0167dbfa55b3937e130d3777704bcfcc44360c166",
+    "compiler": "ntoarm-g++ (GCC) 4.4.2\nCopyright (C) 2009 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "bits": 32,
+    "machine": "EM_ARM",
+    "interpreter": "/usr/lib/ldqnx.so.2",
+    "needed": [
+      "libsocket.so.3",
+      "libstdc++.so.6",
+      "libm.so.2",
+      "libc.so.3"
+    ],
+    "static_gate_passed": true,
+    "target_execution": false
+  },
+  "worker_cases": [
+    {
+      "case": "defaults",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": true,
+      "gear_final": true,
+      "max_rpm_gap_ms": 14,
+      "factory_pressure_replies": 120,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "all-extra",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "boost_final": true,
+      "gear_final": true,
+      "max_rpm_gap_ms": 16,
+      "factory_pressure_replies": 120,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "missing-provider",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": false,
+      "gear_final": false,
+      "max_rpm_gap_ms": 23,
+      "factory_pressure_replies": 0,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "wrong-ecu",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": false,
+      "gear_final": false,
+      "max_rpm_gap_ms": 16,
+      "factory_pressure_replies": 0,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "invalid-gear",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": true,
+      "gear_final": false,
+      "max_rpm_gap_ms": 14,
+      "factory_pressure_replies": 120,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "slow-provider",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": false,
+      "gear_final": false,
+      "max_rpm_gap_ms": 14,
+      "factory_pressure_replies": 0,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "stop-wait",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": false,
+      "gear_final": false,
+      "max_rpm_gap_ms": 19,
+      "factory_pressure_replies": 0,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    }
+  ],
+  "probe_cases": [
+    {
+      "case": "complete",
+      "exit_code": 0,
+      "requests": [
+        "22f101",
+        "224205",
+        "224201",
+        "225940",
+        "0100",
+        "0120",
+        "0140",
+        "015c",
+        "0105",
+        "0142",
+        "010d",
+        "0133"
+      ],
+      "fixture": "modeled MOST, actual host CLI"
+    },
+    {
+      "case": "identity-mismatch",
+      "exit_code": 2,
+      "requests": [
+        "22f101"
+      ],
+      "fixture": "modeled MOST, actual host CLI"
+    },
+    {
+      "case": "missing-provider",
+      "exit_code": 2,
+      "requests": [
+        "22f101"
+      ],
+      "fixture": "modeled MOST, actual host CLI"
+    },
+    {
+      "case": "late-reply",
+      "exit_code": 2,
+      "requests": [
+        "22f101"
+      ],
+      "fixture": "modeled MOST, actual host CLI"
+    },
+    {
+      "case": "malformed-identity",
+      "exit_code": 2,
+      "requests": [],
+      "fixture": "modeled MOST, actual host CLI"
+    }
+  ],
+  "default_regressions": [
+    {
+      "case": "defaults",
+      "cleanup": true,
+      "final_valid_metrics": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "case": "all-extra",
+      "cleanup": true,
+      "final_valid_metrics": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "case": "slow-primary",
+      "cleanup": true,
+      "final_valid_metrics": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "case": "slow-after-warmup",
+      "cleanup": true,
+      "final_valid_metrics": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ],
+  "limitations": [
+    "Modeled MOST provider and RPM; actual host worker and loopback renderer",
+    "No actual Supra tunneled DME reply",
+    "No physical cold-start acceptance",
+    "No installation or vehicle access"
+  ]
+}

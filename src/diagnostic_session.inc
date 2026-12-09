@@ -1,8 +1,14 @@
 // One sequential reader owns this socket. No receiver/display calls use it.
 // After any failed transaction discard the stream before another request.
 #include "diagnostic_recovery.hpp"
+#ifdef SUPRA_FACTORY_DIAGNOSTICS
+#include "factory_diagnostics.hpp"
+#endif
 class DiagnosticSession {
  Fd socket_;unsigned generation_;DiagnosticRecovery recovery_;
+#ifdef SUPRA_FACTORY_DIAGNOSTICS
+ unsigned connectionFailures_;bool factoryPreferred_;
+#endif
 #ifdef SUPRA_V22
  TripJournal trip_;uint64_t nextFailure_;unsigned failuresTotal_,suppressed_;
  void event(const std::string& fields,uint64_t at,FILE* log){
@@ -12,6 +18,9 @@ class DiagnosticSession {
 #endif
 public:
  DiagnosticSession():generation_(0)
+#ifdef SUPRA_FACTORY_DIAGNOSTICS
+ ,connectionFailures_(0),factoryPreferred_(false)
+#endif
 #ifdef SUPRA_V22
  ,nextFailure_(0),failuresTotal_(0),suppressed_(0)
 #endif
@@ -20,6 +29,10 @@ public:
  void annotate(PressureTrace& trace)const{trace.recoveryFailures=recovery_.failures();trace.recoveryUntil=recovery_.until();}
  void reset(){if(socket_.fd>=0){close(socket_.fd);socket_.fd=-1;}}
  void failed(PressureTrace& trace,FILE* log,bool ambiguous=true){
+#ifdef SUPRA_FACTORY_DIAGNOSTICS
+  if(trace.reason=="connect"||trace.reason=="connect completion"||
+     (trace.reason=="I/O deadline"&&!trace.connectionReused&&(!strcmp(trace.stage,"connect")||!strcmp(trace.stage,"standard_connect")))){if(connectionFailures_<3)++connectionFailures_;if(connectionFailures_==3)factoryPreferred_=true;}
+#endif
   reset();if(!ambiguous)return;
   uint64_t t=now();recovery_.failed(t);annotate(trace);
 #ifdef SUPRA_V22
@@ -33,6 +46,9 @@ public:
 #endif
  }
  void accepted(PressureTrace& trace,FILE* log){
+#ifdef SUPRA_FACTORY_DIAGNOSTICS
+  if(strcmp(trace.stage,"factory_validate"))connectionFailures_=0;
+#endif
   uint64_t t=now();annotate(trace);
 #ifdef SUPRA_V22
   if(recovery_.failures())event("\"diagnostic_session_event\":\"reply_recovered\",\"outage_elapsed_ms\":"+boostUnsigned(t-recovery_.since())+",\"failures_total\":"+boostUnsigned(failuresTotal_)+",\"coalesced_failures\":"+boostUnsigned(suppressed_)+","+trace.fields(t),t,log);
@@ -68,6 +84,17 @@ public:
   }
   trace.connectionGeneration=generation_;return socket_.fd;
  }
+#ifdef SUPRA_FACTORY_DIAGNOSTICS
+ bool useFactory()const{return factoryPreferred_&&factoryDiagnosticAvailable();}
+ Bytes readFactory(const unsigned char*p,size_t n,uint64_t deadline,PressureTrace& trace){
+  if(!available(now()))fail("diagnostic recovery pending");
+  reset();trace.stage="factory_wait";trace.transport="factory_most_candidate";trace.connectionReused=false;
+  Bytes response;if(!factoryDiagnosticRead(p,n,deadline,response))fail("factory diagnostic unavailable or deadline");
+  // These are inner diagnostic bytes, not an ENET frame/header.
+  trace.payload(response.empty()?0:&response[0],response.size());trace.frames=1;
+  trace.stage="factory_validate";return response;
+ }
+#endif
 private:DiagnosticSession(const DiagnosticSession&);DiagnosticSession& operator=(const DiagnosticSession&);
 };
 

@@ -1,5 +1,35 @@
 # Third-party source
 
+## Experimental MOST diagnostic transport
+
+The read-only candidate in `src/factory_diagnostics.hpp` uses the tunnel envelope
+documented by **inotbarnacle / ID6 Apps contributors**, in
+`source/docs/MOST.md` and `source/native/src/most/most_proto.c` of
+`inotbarnacle/ID6_apps_prerelease`, retained revision
+`25bfa75` (full identity and file hashes retained with the investigation).
+It uses our existing NBT-AAD client; the upstream diagnostic workers are not
+installed. The original reported vehicle is a 2018 BMW 320i, not this Supra.
+
+MIT License — Copyright (c) 2026 ID6 Apps contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
 ## PiP research credit
 
 Credit to **[ryseek](https://github.com/ryseek)** for the G30 cluster PiP implementation and investigation of the native Screen/APIX pixel path, picture metadata, and DisplaySink handling. The reference reviewed is [PR #232](https://github.com/Sq00ky/Supra-iDrive6-Android-Auto/pull/232), branch `g30-cluster-map`, pinned at [`a0242e1c30d17b138845c18d6bf86ae0cd99ead6`](https://github.com/ryseek/Supra-iDrive6-Android-Auto/tree/a0242e1c30d17b138845c18d6bf86ae0cd99ead6), with discussion in [issue #226](https://github.com/Sq00ky/Supra-iDrive6-Android-Auto/issues/226).

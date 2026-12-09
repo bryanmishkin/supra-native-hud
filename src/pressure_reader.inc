@@ -4,6 +4,16 @@
 static Sample pressureRead(const char* local,const char* gateway,unsigned did,uint64_t deadline,Monitor& monitor,FILE* log,PressureTrace& trace,DiagnosticSession* session=0){
  trace=PressureTrace();trace.did=did;trace.requested=now();trace.stage="connect";
  try{
+#ifdef SUPRA_FACTORY_DIAGNOSTICS
+  if(session&&session->useFactory()){
+   const unsigned char query[]={0x22,(unsigned char)(did>>8),(unsigned char)did};
+   Bytes p=session->readFactory(query,sizeof(query),deadline,trace);Sample sample;uint64_t received=now();
+   if(did==0x5940){if(p.size()!=4||p[0]!=0x62||p[1]!=0x59||p[2]!=0x40||received<trace.requested||received-trace.requested>100)fail("gear reply rejected");sample.value=p[3];sample.at=trace.requested;sample.valid=true;}
+   else if(!pressureCandidate(sample,did,p.empty()?0:&p[0],p.size(),trace.requested,received)){const char* why=pressureRejection(did,p.empty()?0:&p[0],p.size(),trace.requested,received);fail(why?why:"pressure candidate rejected");}
+   if(log)fprintf(log,"{\"diagnostic_transport\":\"factory_most_candidate\",\"pressure_did\":\"%04x\",\"reply_hex\":\"%s\",\"requested_ms\":%llu,\"received_ms\":%llu}\n",did,trace.hex.c_str(),(unsigned long long)trace.requested,(unsigned long long)received);
+   session->accepted(trace,log);return sample;
+  }
+#endif
   Fd socket;int fd;
   if(session)fd=session->acquire(local,gateway,deadline,trace);
   else{connectTo(socket,gateway,6801,local,deadline);fd=socket.fd;}
@@ -85,7 +95,7 @@ struct BoostReader {
   if(!failed&&(failureReported||t>=nextSummary)){failureReported=false;trip.event(fields.str()+",\"coalesced_failures\":"+boostUnsigned(suppressedFailures)+",\"failures_total\":"+boostUnsigned(totalFailures),t);suppressedFailures=0;nextSummary=t+10000;}
   // Keep ONLY the previous complete accepted pair, with original timestamps.
   // HudCore still expires it at 300ms. Protocol/sentinel rejection clears it.
-  if(failed){if(!strcmp(trace.stage,"validate")&&trace.reason!="response_late")lastGood=BoostCandidate();result=lastGood;}else lastGood=result;
+  if(failed){if((!strcmp(trace.stage,"validate")||!strcmp(trace.stage,"factory_validate"))&&trace.reason!="response_late")lastGood=BoostCandidate();result=lastGood;}else lastGood=result;
 #else
   if(failed)result=BoostCandidate();else lastGood=result;
 #endif

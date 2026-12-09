@@ -1,0 +1,33 @@
+// Disclosed modeled MOST provider for full host-worker tests. Real feed callback
+// and routing code has its separate test_factory_diagnostics.cpp qualification.
+#include "factory_diagnostics.hpp"
+#include <time.h>
+#include <unistd.h>
+#include <cstdlib>
+#include <cstring>
+namespace supra {
+static uint64_t clockMs(){timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return uint64_t(t.tv_sec)*1000+t.tv_nsec/1000000;}
+bool factoryDiagnosticAvailable(){return !getenv("SUPRA_TEST_NO_FACTORY_DIAGNOSTICS");}
+FactoryDiagnosticStatus factoryDiagnosticStatus(){FactoryDiagnosticStatus s;if(factoryDiagnosticAvailable()){s.provider=s.connected=0x1002;s.self=0x205e;s.admitted=true;}return s;}
+bool factoryDiagnosticRead(const unsigned char*p,size_t n,uint64_t deadline,std::vector<unsigned char>& out){
+ if(!factoryDiagnosticAvailable())return false;
+ FactoryDiagnosticState s;s.route(0x1002);s.connected=0x1002;s.self=0x205e;s.admitted=true;out.clear();
+ if(!s.begin(p,n,deadline))return false;nbt::most::Msg m;if(!s.take(clockMs(),m))return false;
+ const char* delay=getenv("SUPRA_TEST_FACTORY_DIAGNOSTIC_DELAY_MS");usleep((delay?atoi(delay):12)*1000);
+ std::vector<unsigned char> value;
+ if(p[0]==0x22){value.push_back(0x62);value.push_back(p[1]);value.push_back(p[2]);
+  if(p[1]==0xf1)value.resize(68,0); // Disclosed identity-shaped fixture, not car bytes.
+  else if(p[1]==0x59)value.push_back(getenv("SUPRA_TEST_FACTORY_BAD_GEAR")?0xff:0x84);
+  else{value.push_back(0x64);value.push_back(0);}
+ }else{value.push_back(0x41);value.push_back(p[1]);
+  if(p[1]==0||p[1]==0x20||p[1]==0x40){unsigned char masks[][4]={{0xbe,0x3e,0xa8,0x13},{0xa0,7,0xb0,0x11},{0xfe,0xd0,0x84,0x11}};value.insert(value.end(),masks[p[1]/32],masks[p[1]/32]+4);}
+  else if(p[1]==0x42){value.push_back(0x39);value.push_back(0xf8);}
+  else value.push_back(p[1]==5?0x88:p[1]==0x5c?0x8f:p[1]==0xd?0x50:0x63);
+ }
+ m.varTag=2;m.src=0x1002;m.dst=0x205e;m.opType=12;
+ unsigned char prefix[]={0xf0,0x63,0x71,1,0xf,0xb,0x12,0,(unsigned char)value.size()};m.data.assign(prefix,prefix+9);m.data.insert(m.data.end(),value.begin(),value.end());
+ if(getenv("SUPRA_TEST_FACTORY_WRONG_ECU"))m.data[6]=0x13;
+ std::vector<unsigned char>b=nbt::most::buildMessage(m);nbt::most::View v;nbt::most::parseView(&b[0],b.size(),v);
+ if(!s.consume(v,clockMs())||s.result!=FactoryDiagnosticState::Complete)return false;out=s.reply;return true;
+}
+}

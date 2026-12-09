@@ -317,6 +317,9 @@ static void acquireAdmission(Monitor& monitor){
 }
 static void checkpoint(Ric& r){heartbeatCheck();r.monitor.guard();if(disabled())fail("disabled");if(r.monitor.yield)fail("factory_navigation_request");if(stopped)fail("signal");}
 static void fresh(uint64_t stamp){if(now()<stamp||now()-stamp>300)fail("RPM stale");}
+#ifdef SUPRA_FACTORY_DIAGNOSTICS
+#include "factory_diagnostic_probe.inc"
+#endif
 static int workerMain(int argc,char** argv){
 #if defined(SUPRA_FACTORY_RPM) && defined(__QNXNTO__)
  // QNX dlopen dependencies require the loader path at process startup.
@@ -337,6 +340,10 @@ static int workerMain(int argc,char** argv){
   try{Bytes raw(21600,0);for(unsigned i=3;i<raw.size();i+=4)raw[i]=255;Bytes image=encodeRle(raw,true);if(image.empty())return 2;puts("{\"self_check\":true,\"vehicle_io\":false}");return 0;}catch(...){return 2;}
  }
 #ifdef SUPRA_FACTORY_RPM
+#ifdef SUPRA_FACTORY_DIAGNOSTICS
+ if(argc==2&&!strcmp(argv[1],"--probe-factory-diagnostic-identity"))return factoryDiagnosticProbe(0);
+ if(argc==3&&!strcmp(argv[1],"--probe-factory-diagnostic-metrics"))return factoryDiagnosticProbe(argv[2]);
+#endif
  if(argc==2 && !strcmp(argv[1],"--probe-factory-rpm")){
   signal(SIGPIPE,SIG_IGN);Monitor monitor;
   try{for(unsigned i=0;i<100;++i){uint64_t stamp;double rpm=rpmSample(0,0,stamp,monitor);fresh(stamp);printf("{\"factory_rpm\":%.2f,\"sample_ms\":%llu}\n",rpm,(unsigned long long)stamp);fflush(stdout);usleep(100000);}return 0;}catch(const std::exception& e){fprintf(stderr,"%s\n",e.what());return 2;}

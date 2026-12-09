@@ -6,6 +6,15 @@ struct StandardMetricReader {
  Bytes read(unsigned pid,const char* local,const char* gateway,uint64_t deadline,Monitor& monitor,FILE* log,DiagnosticSession& connection,uint64_t& requested){
   PressureTrace trace;trace.service=1;trace.pid=pid;trace.requested=requested=now();trace.stage="standard_connect";
   try{
+#ifdef SUPRA_FACTORY_DIAGNOSTICS
+   if(connection.useFactory()){
+    const unsigned char query[]={1,(unsigned char)pid};Bytes p=connection.readFactory(query,sizeof(query),deadline,trace);
+    if(p.size()<2||p[0]!=0x41||p[1]!=pid)fail("standard unexpected reply");
+    if(p.size()!=((pid==0||pid==32||pid==64)?6U:pid==0x42?4U:3U))fail("standard payload length");
+    if(log)fprintf(log,"{\"diagnostic_transport\":\"factory_most_candidate\",\"standard_pid\":%u,\"reply_hex\":\"%s\",\"requested_ms\":%llu,\"received_ms\":%llu}\n",pid,trace.hex.c_str(),(unsigned long long)requested,(unsigned long long)now());
+    connection.accepted(trace,log);return p;
+   }
+#endif
    int fd=connection.acquire(local,gateway,deadline,trace);Bytes q;put32(q,4);q.push_back(0);q.push_back(1);q.push_back(0xf4);q.push_back(0x12);q.push_back(1);q.push_back(pid);
    trace.stage="standard_send_request";sendBytes(fd,q,deadline,&monitor);
    for(unsigned i=0;i<24;++i){
