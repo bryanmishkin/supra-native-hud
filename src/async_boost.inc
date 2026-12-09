@@ -25,7 +25,8 @@ class AsyncBoost {
    try{
 #ifdef SUPRA_V24
     preferences.refresh(started);bool wantBoost=false,wantGear=false;
-    for(unsigned i=0;i<5;++i){wantBoost=wantBoost||preferences.display.slots[i]==MetricBoost;wantGear=wantGear||preferences.display.slots[i]==MetricGear;}
+    DisplayProfile acquisition=preferences.acquisitionProfile();
+    for(unsigned i=0;i<5;++i){wantBoost=wantBoost||acquisition.slots[i]==MetricBoost;wantGear=wantGear||acquisition.slots[i]==MetricGear;}
 #endif
 #ifdef SUPRA_V22
     journal.service(a.log_,now());
@@ -59,7 +60,7 @@ class AsyncBoost {
 #endif
 #ifdef SUPRA_V24
     pthread_mutex_lock(&a.lock_);a.latest_=value;pthread_mutex_unlock(&a.lock_);
-    if(!a.stopping()){preferences.refresh(now());standard.service(preferences.display,a.local_.c_str(),a.gateway_.c_str(),started,pressureOnly,a.log_,connection);value.extra=standard.latest;}
+    if(!a.stopping()){preferences.refresh(now());standard.service(preferences.acquisitionProfile(),a.local_.c_str(),a.gateway_.c_str(),started,pressureOnly,a.log_,connection);value.extra=standard.latest;}
 #endif
 #endif
 #ifdef SUPRA_V22

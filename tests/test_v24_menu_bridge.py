@@ -7,9 +7,9 @@ class Tests(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name)
   self.o=ProfileObserver(self.root,io.StringIO());self.data=b'SUPRA-DISPLAY-21\ncolor=12\nslots=5,6,7,8,9\nwarnings=4,7,6\n'
- def scalars(self):
+ def scalars(self,style='3'):
   self.o.line('SUPRA_NATIVE_STATE seq=1',0)
-  for n,v in [('dashboard-mode','on'),('shift-light-enabled','off'),('shift-mode','flash'),('shift-rpm','6700'),('dashboard-style','3'),('tach-color','5')]:
+  for n,v in [('dashboard-mode','on'),('shift-light-enabled','off'),('shift-mode','flash'),('shift-rpm','6700'),('dashboard-style',style),('tach-color','5')]:
    self.o.line('SUPRA_NATIVE_FILE /var/opt/supra-hud/v1/'+n+' '+v,1);self.o.line('',2)
  def test_no_write_until_complete_native_round(self):
   self.scalars();self.assertEqual(list(self.root.iterdir()),[])
@@ -25,5 +25,10 @@ class Tests(unittest.TestCase):
   self.assertEqual(self.o.count,0);self.assertEqual(list(self.root.iterdir()),[])
   self.scalars();self.o.line('SUPRA_NATIVE_PROFILE_HEX absent',6)
   self.assertEqual(self.o.count,1);self.assertIsNone(self.o.latest[NAME]);self.assertFalse((self.root/NAME).exists())
+ def test_ramp_admitted_but_unknown_style_refused(self):
+  self.scalars('4');self.o.line('SUPRA_NATIVE_PROFILE_HEX '+self.data.hex(),3)
+  self.assertEqual((self.root/'dashboard-style').read_bytes(),b'4\n')
+  self.scalars('5');self.o.line('SUPRA_NATIVE_PROFILE_HEX '+self.data.hex(),3)
+  self.assertEqual((self.root/'dashboard-style').read_bytes(),b'4\n');self.assertEqual(self.o.count,1)
 
 if __name__=='__main__':unittest.main()

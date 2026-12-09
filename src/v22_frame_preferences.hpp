@@ -34,7 +34,11 @@ public:
   if(initialized_&&t>=readAt_&&t-readAt_<100)return;
   readAt_=t;initialized_=true;
 #ifdef SUPRA_V23
+#ifdef SUPRA_V24
+  readDashboardChoice(getenv("SUPRA_V23_STYLE_FILE"),Wave,Ramp,style);
+#else
   readDashboardChoice(getenv("SUPRA_V23_STYLE_FILE"),Wave,Orbit,style);
+#endif
   readDashboardChoice(getenv("SUPRA_V23_COLOR_FILE"),Cyan,Violet,color);
 #ifdef SUPRA_V24
   DisplayProfile latest=display;latest.color=color;
@@ -50,6 +54,13 @@ public:
   bool selected=false;if(readShiftPreference(getenv("SUPRA_V2_SHIFT_MODE_FILE"),selected))flash=selected;
  }
 #ifdef SUPRA_V24
+ // Ramp has one dedicated gear value. Do not rewrite the user's five saved
+ // fields or poll their hidden optional readings while this layout is shown.
+ DisplayProfile acquisitionProfile() const {
+  DisplayProfile result=display;
+  if(style==Ramp)for(unsigned i=0;i<5;++i)result.slots[i]=MetricGear;
+  return result;
+ }
 private: bool initializedProfile_;
 #endif
 };

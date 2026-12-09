@@ -1,6 +1,12 @@
 // Native230x36 implementations of the saved Wave/Converge/Orbit design brief.
 // Included inside wide_v2; all data retain the production freshness gates.
 namespace {
+bool v23Gear(const V2WideOptions& o,char* text){
+ const Sample& g=o.gear;
+ const bool valid=o.gearValidated&&g.valid&&o.nowMs>=g.at&&o.nowMs-g.at<=(o.factoryDiagnostics?400U:300U)&&g.value>=-1&&g.value<=6&&g.value==int(g.value);
+ text[0]=valid?(g.value==-1?'R':g.value==0?'N':char('0'+int(g.value))):'-';text[1]=0;
+ return valid;
+}
 struct V23Values {
  char text[5][16];bool valid[5];const char* labels[5];
  V23Values(const Frame& f,const V2WideOptions& o){
@@ -11,9 +17,7 @@ struct V23Values {
   const Sample a[]={o.horsepower,o.torqueLbFt};
   for(unsigned i=0;i<2;++i){valid[i+2]=o.performanceValidated&&a[i].valid&&o.nowMs>=a[i].at&&o.nowMs-a[i].at<=300&&a[i].value>=0&&a[i].value<=2000;
    if(valid[i+2])snprintf(text[i+2],16,"%.0f",a[i].value);else strcpy(text[i+2],"---");}
-  const Sample& g=o.gear;
-  valid[4]=o.gearValidated&&g.valid&&o.nowMs>=g.at&&o.nowMs-g.at<=(o.factoryDiagnostics?400U:300U)&&g.value>=-1&&g.value<=6&&g.value==int(g.value);
-  text[4][0]=valid[4]?(g.value==-1?'R':g.value==0?'N':char('0'+int(g.value))):'-';text[4][1]=0;
+  valid[4]=v23Gear(o,text[4]);
 #ifdef SUPRA_V24
   char original[5][16];bool accepted[5];memcpy(original,text,sizeof(text));memcpy(accepted,valid,sizeof(valid));
   for(unsigned i=0;i<5;++i){unsigned id=o.metricSlots[i];if(id>=MetricCount)id=i;
@@ -80,15 +84,21 @@ struct V23Arc {
   }
  }
 };
+#ifdef SUPRA_V24
+#include "ramp_bitmap.inc"
+#endif
 std::vector<unsigned char> renderV23(const Frame& f,const V2WideOptions& o){
  std::vector<unsigned char> p(W*H*4,0);for(unsigned i=3;i<p.size();i+=4)p[i]=255;
  if(!f.visible||!(f.rpm>=0&&f.rpm<=7700))return p;
- const V23Values v(f,o);
  // Full-scale RPM comes from the same core configuration as the tach. Moving
  // the shift-light threshold must never stretch or truncate the RPM scale.
  if(o.tachMaxRpm<1000||o.tachMaxRpm>20000)return p;
  unsigned count=(unsigned)(f.rpm*24/o.tachMaxRpm);if(count>24)count=24;
  bool on=o.shiftEnabled&&f.shiftLights>=5&&(o.shiftMode==V2WideOptions::Steady||!o.shiftPhaseValid||o.nowMs<o.shiftOnsetMs||((o.nowMs-o.shiftOnsetMs)/125)%2==0);
+#ifdef SUPRA_V24
+ if(o.dashboardStyle==4){renderRamp(p,o,count,on);return p;}
+#endif
+ const V23Values v(f,o);
  if(o.dashboardStyle==2){
   for(unsigned i=0;i<12;++i){bool lit=(i+1)*2<=count;double top=1+(11-i)*.35;
    v23Bar(p,2+i*7.8,top,6,7-top,v23SegmentColor(o,2*i),lit,false);

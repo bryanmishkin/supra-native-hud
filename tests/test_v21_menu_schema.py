@@ -16,6 +16,7 @@ class Menu(unittest.TestCase):
    ids=[e.get('id') for table in ('actions','models') for e in root.find('.//'+table)]
    self.assertEqual(len(ids),len(set(ids)))
    for slot in range(5):self.assertEqual([x.get('text') for x in root.findall(f".//hmiState[@id='{20+slot}']/components/checkbox")],METRICS)
+   self.assertEqual([x.get('text') for x in root.findall(".//hmiState[@id='12']/components/checkbox")],['Wave','Converge','Orbit','Ramp'])
    self.assertEqual([x.get('text') for x in root.findall(".//hmiState[@id='13']/components/checkbox")],COLORS)
    self.assertEqual(len(root.find(".//hmiState[@id='10']/components")),8)
    self.assertEqual(len(root.find(".//hmiState[@id='15']/components")),3)

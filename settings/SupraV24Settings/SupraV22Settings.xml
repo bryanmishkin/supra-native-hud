@@ -23,6 +23,7 @@
       <raAction id="123" />
       <raAction id="124" />
       <raAction id="125" />
+      <raAction id="113" />
       <hmiAction id="102" target="14" />
       <hmiAction id="200" target="20" />
       <raAction id="2000" />
@@ -196,6 +197,10 @@
       </textIdModel>
       <raBoolModel id="175" />
       <textIdModel id="275" textId="18">
+        <synonyms />
+      </textIdModel>
+      <raBoolModel id="163" />
+      <textIdModel id="263" textId="21">
         <synonyms />
       </textIdModel>
       <textIdModel id="214" textId="19">
@@ -627,6 +632,7 @@
           <checkbox action="110" id="360" model="160" text="Wave" textModel="260" />
           <checkbox action="111" id="361" model="161" text="Converge" textModel="261" />
           <checkbox action="112" id="362" model="162" text="Orbit" textModel="262" />
+          <checkbox action="113" id="363" model="163" text="Ramp" textModel="263" />
         </components>
       </hmiState>
       <hmiState id="13" text="Tach color" textModel="213">

@@ -79,6 +79,8 @@ A new actionable lead must name an ingress, registered handler/owner, admitted r
 
 ## Build, test and preserve evidence
 
+The [Ramp candidate](RAMP-LAYOUT-2026-12-09.md) appends style 4 for the next revision. It uses a dedicated gear value and effective gear-only acquisition without replacing the five saved metric slots. Its native-menu and receiver tests are distinct from installed 2.1.0 acceptance; see its report for artifact identities and the still-required next-release packaging/rollback gate.
+
 Use the [retained licensed SDK build workflow](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/environment/README.md). Relevant 2.0 scripts are `environment/build-v23-upgrade.sh` and `environment/build-v23-native-settings.sh`. Do not replace installed binaries merely to refresh documentation, reset Docker to fix another job, or rebuild unrelated research. Keep original inputs read-only; use separate outputs and refuse accidental overwrite.
 
 | Evidence level | What it proves | What it does not prove |

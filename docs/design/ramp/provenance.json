@@ -1,0 +1,18 @@
+{
+  "scope": "Native paired receiver captures with simulated RPM and modeled factory gear; sequence slowed for inspection, not timing evidence. Approved layout is six-times nearest-neighbor output of the exact230x36 renderer.",
+  "geometry": [
+    230,
+    36
+  ],
+  "lamp_top_margin_px": 5,
+  "gear_typeface": "Original vector outlines, rounded bold italic; N/R/1-6 and unavailable dash",
+  "native_full_frame_source": "1b442812539e38ee80e69f42df5d9688e544ae8af0118abb018af9039f6dbe0d.png",
+  "files": {
+    "approved-layout.png": "36db41e7d48abfd80521105aff64af87749f86e169b062930236e4dc6e51d7cb",
+    "receiver-full.png": "952234741cff51e5cafdd933e82c78792e379973b0b8f266d0c6db82d3129c10",
+    "receiver-sequence.gif": "00d7f282fd0c425850c18ded357fa3e5a8591a5fb8ef4b227fa8a96efebb9393",
+    "ramp-selected.png": "14c6e50e5764c270878dadf7e3e5ab84890c560e6c77d9605644cf5093b65688",
+    "ramp-main-reopened.png": "5bb234388ad2405349306641073e25ab5782636eb6a1cd5ef0118251825cab0b"
+  },
+  "native_menu_scope": "Native HMI screenshot from exact candidate menu in existing graphics/input/platform emulator; Back/reopen, not full head-unit reboot. Lower-screen graphics artifacts are retained emulator output."
+}

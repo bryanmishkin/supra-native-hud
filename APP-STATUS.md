@@ -27,6 +27,8 @@ All five added readings—oil/coolant temperature, voltage, road speed and atmos
 
 ## Development and recovery
 
+The next revision has an offline-tested fourth layout, **Ramp**: large italic gear, rising slanted tach and centered shift light with a five-pixel top margin. Native menu selection/reopening and complete receiver-frame matching passed; saved metric choices and existing layouts are preserved. This is a candidate on `v2-ux`, not a change to installed/released 2.1.0 or a new install package. [Design, screenshots and qualification](docs/RAMP-LAYOUT-2026-12-09.md).
+
 `v2-ux` is active engineering. The release tag is the source baseline; `main` carries landing documentation without merging unrelated research. Preserve `tools/v22_settings_ux/`, the separate V4 work and private input originals. The direct 2.0.1 → 2.1.0 transaction uses the released worker and exact new/old menu pair. Earlier candidate installation records are historical, not instructions to redeploy a faulty intermediate.
 
 Keep logs before restart when investigating faults. Bounded trip retention does not guarantee all records from every drive. The [fresh incident review](docs/INCIDENT-LOG-REVIEW-2026-12-09.md) and [initial failed candidate installation](docs/PUBLIC-2.1-INSTALLED-2026-12-09.md) preserve the original failures. The complete prior status narrative is retained at [the pre-release checkpoint](https://github.com/bryanmishkin/supra-native-hud/blob/b9efadb0bf5e0616cab0df096af1b2848c4fb53b/APP-STATUS.md).

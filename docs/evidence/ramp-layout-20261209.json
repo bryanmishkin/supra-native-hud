@@ -1,0 +1,181 @@
+{
+  "baseline_source": "c9262b3391fa60545031654f1765c1fe3ae5f2c2",
+  "baseline_release": "v2.1.0",
+  "released": false,
+  "installed": false,
+  "design": {
+    "reference_sha256": "0c4b7a05ec447d110ceea2a84d1161e2a8a898251c1ec460713a82990474d820",
+    "owner_approved": "Much better",
+    "approved_preview": "ramp-vector-gear-v3.png",
+    "geometry": [
+      230,
+      36
+    ],
+    "gear": "Large original rounded bold italic vector face, actual gear independent of selected fields",
+    "shift_light": "Centered x115, top y5, width10, height9; existing enable/flash/threshold controls",
+    "bars": "24 rising slanted segments; existing7000RPM scale, saved base and warning colors",
+    "saved_field_profile_unchanged": true,
+    "installed_build_unchanged": true
+  },
+  "host_tests": [
+    {
+      "test": "ramp",
+      "passed": true,
+      "stdout": "Ramp: dedicated N/R/1-6, invalid/stale/future gear, all metric selections, max/threshold independence,13 colors/39 warning choices, flash/disable, hidden cleanup, restart and acquisition-profile preservation passed"
+    },
+    {
+      "test": "menu",
+      "passed": true,
+      "stdout": "50 metric,13 base color,39 warning color selections; guards, atomic failures, restart persistence and100ms production preference-to-renderer bridge passed (host framework boundary)"
+    },
+    {
+      "test": "metrics",
+      "passed": true,
+      "stdout": "150 slot/layout choices;13 colors; support pages; captured conversions; freshness; persistence; tach/shift independence passed"
+    },
+    {
+      "test": "scale",
+      "passed": true,
+      "stdout": "Three layouts: all 61 shift thresholds preserve full frames with light off; max endpoint, overrun clamp, alternate maximum, independent shift onset/flash, invalid scale and hidden controls pass"
+    },
+    {
+      "test": "warnings",
+      "passed": true,
+      "stdout": "117 warning color/layout combinations; disjoint warning pixels; defaults/dimming; shift preservation; strict legacy-profile migration passed"
+    }
+  ],
+  "worker_tests": [
+    {
+      "case": "ramp",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": false,
+      "gear_final": true,
+      "max_rpm_gap_ms": 14,
+      "factory_pressure_replies": 0,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "measured-defaults",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": true,
+      "gear_final": true,
+      "max_rpm_gap_ms": 16,
+      "factory_pressure_replies": 86,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "measured-extra",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "boost_final": false,
+      "gear_final": false,
+      "max_rpm_gap_ms": 14,
+      "factory_pressure_replies": 0,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    }
+  ],
+  "pixel_regression": {
+    "release": "v2.1.0",
+    "existing_complete_frames_compared": 36,
+    "all_identical": true,
+    "ramp_asan_ubsan_passed": true
+  },
+  "receiver": {
+    "cases": [
+      {
+        "mode": "steady",
+        "worker": {
+          "reason": "duration_complete",
+          "frames": 19,
+          "cleanup_verified": true,
+          "factory_activity": false,
+          "monitor_unknown": false,
+          "automatic_resume": false,
+          "shared_instance_preserved": true
+        },
+        "matched_complete_frame_observations": 468,
+        "distinct_matched_frames": 6,
+        "both_displays_exactly_restored": true
+      },
+      {
+        "mode": "flash",
+        "worker": {
+          "reason": "duration_complete",
+          "frames": 34,
+          "cleanup_verified": true,
+          "factory_activity": false,
+          "monitor_unknown": false,
+          "automatic_resume": false,
+          "shared_instance_preserved": true
+        },
+        "matched_complete_frame_observations": 468,
+        "distinct_matched_frames": 8,
+        "both_displays_exactly_restored": true
+      }
+    ],
+    "unchanged_receiver_inputs": true,
+    "physical_timing_proven": false,
+    "scope": "Native paired008 frame matches under fast host worker; modeled source/ignition/diagnostics/admission; PNG observations are not scanout timing"
+  },
+  "host_render_cost": {
+    "first_render_us": 2173.0,
+    "cached_mean_us": 7.785
+  },
+  "qualification": "Native stock receiver with host worker and simulated telemetry; target compilation/static audits are not physical execution; native HMI result recorded separately.",
+  "target": {
+    "worker/supra-cablefree-candidate-qnx": "a263da70d22038c13fa303006c5b3ce6eb1963e76efffaac3269b6a9a4c24786",
+    "libSupraV22Settings.so": "20f4bb702ab993013b99b1c1afe8b1394ec5e0586cac67429c2e97528f002b3d",
+    "worker-audit.json_passed": true,
+    "menu-audit.json_passed": true
+  },
+  "native_menu": {
+    "passed": true,
+    "direct_callbacks": false,
+    "physical_head_unit": false,
+    "identity": {
+      "libSupraV22Settings.so": "20f4bb702ab993013b99b1c1afe8b1394ec5e0586cac67429c2e97528f002b3d",
+      "SupraV22Settings_ALL_Texts.zip": "51be96fe0261c0ae9b125f05d8272802f8425305137f591fc18d68cfb2035e10",
+      "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+      "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+      "SupraV22Settings.xml": "4c5771994eb9063764dbc7715f58ab87cecc0ba1a6e15e37b1824084e498181a"
+    },
+    "native_menu_selection": true,
+    "back_and_reopen_retained": true,
+    "screenshots": {
+      "ramp-layout-options.png": "90973ba13a84a7b3a4455068b12607d574f53d07b8c0cdd8200c952cc7f35e54",
+      "ramp-main-before.png": "725b64dc89515e78a48a3e10654ddcabcb64ed991e056df55c754b18524ca04a",
+      "ramp-selected.png": "14c6e50e5764c270878dadf7e3e5ab84890c560e6c77d9605644cf5093b65688",
+      "ramp-factory-return.png": "6ca758081df290af5b0f55e7dd7541f5b3b3bbd66b40cc1f9f763f5f9d5f97c2",
+      "ramp-main-reopened.png": "5bb234388ad2405349306641073e25ab5782636eb6a1cd5ef0118251825cab0b"
+    },
+    "scope": "Exact production menu in the existing native HMI graphics/input/platform emulator; no added menu observer or focus event. Host tests separately cover plugin recreation.",
+    "qmp_quit_accepted": true,
+    "cleanup": {
+      "owned_hmi_qemu_or_angle_running": false,
+      "method": "process command path tied to isolated HMI output",
+      "qmp_quit_accepted": true
+    }
+  },
+  "additional_checks": {
+    "bridge_tests_passed": 4,
+    "menu_schema_passed": true,
+    "legacy_v23_layout_preferences_passed": true,
+    "final_build_source_hashes_still_match": true
+  },
+  "retained_failed_controls": [
+    "Initial test timestamp was stale; corrected test input only",
+    "Initial worker test counted gear DID as pressure; corrected reporting only",
+    "First native HMI attempt timed out during inspector startup; bounded retry passed with original attempt retained"
+  ]
+}

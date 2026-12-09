@@ -34,7 +34,12 @@ int main(){
  assert(supra::writeDashboardChoice((root+"/color").c_str(),0,5,5));
  baseTable[3]=(void*)&deleting;bmw::IDispatcher d;bmw::Bundle b;bmw::Parcel p;
  bmw::PluginApp* app=pluginAppInfo.create(d,"fixture",b,b);assert(app);void** vt=*(void***)app;assert(((bool(*)(bmw::PluginApp*))vt[22])(app));
- assert(color==5);assert(actions.size()==110);assert(focusActions.size()==14);
+ assert(color==5);assert(actions.size()==111);assert(focusActions.size()==14);
+ assert(!actions[113].stub(app,p));parcelBool=true;assert(focusActions[12].stub(app,p));
+ assert(actions[113].stub(app,p));assert(style==supra::Ramp&&bools[163]&&!bools[160]&&!bools[161]&&!bools[162]);
+ assert(strings[150]=="Dashboard style: Ramp");
+ unsigned selected=0;assert(supra::readDashboardChoice((root+"/style").c_str(),1,4,selected)&&selected==4);
+ parcelBool=false;assert(focusActions[12].stub(app,p));assert(!actions[110].stub(app,p));
  assert(displayProfile.warningColors[0]==4&&displayProfile.warningColors[1]==7&&displayProfile.warningColors[2]==6);
  assert(!actions[6000].stub(app,p));
  for(unsigned band=0;band<3;++band){parcelBool=true;assert(focusActions[30+band].stub(app,p));
@@ -58,6 +63,7 @@ int main(){
  ((void(*)(bmw::PluginApp*))vt[23])(app);assert(!actions[2000].stub(app,p)&&!focusActions[20].stub(app,p)&&!actions[120].stub(app,p)&&!actions[6000].stub(app,p)&&!focusActions[30].stub(app,p));pluginAppInfo.destroy(app);
  actions.clear();focusActions.clear();app=pluginAppInfo.create(d,"fixture",b,b);vt=*(void***)app;assert(((bool(*)(bmw::PluginApp*))vt[22])(app));assert(color==12);for(unsigned i=0;i<5;++i)assert(displayProfile.slots[i]==9);
  for(unsigned i=0;i<3;++i)assert(displayProfile.warningColors[i]==12);
+ assert(style==supra::Ramp&&bools[163]&&strings[150]=="Dashboard style: Ramp");
  // Production menu callbacks feed the production renderer via persisted bytes.
  supra::Frame frame;frame.visible=true;frame.rpm=4250;supra::V2WideOptions opt;opt.dashboardStyle=1;opt.nowMs=1000;opt.extra.samples[4].valid=true;opt.extra.samples[4].at=1000;opt.extra.samples[4].value=99;
  for(unsigned i=0;i<5;++i)opt.metricSlots[i]=displayProfile.slots[i];std::vector<unsigned char> before=supra::tachBitmapV2Wide(frame,opt);

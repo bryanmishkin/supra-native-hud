@@ -5,7 +5,7 @@ import argparse,json,os,subprocess,tempfile,threading,time,shutil,signal,socket
 from pathlib import Path
 from v22_integration import V22Server
 
-CASES=('defaults','all-extra','missing-provider','wrong-ecu','invalid-gear','slow-provider','stop-wait','measured-defaults','measured-extra','measured-mixed','late-recovery','provider-loss')
+CASES=('defaults','all-extra','missing-provider','wrong-ecu','invalid-gear','slow-provider','stop-wait','measured-defaults','measured-extra','measured-mixed','late-recovery','provider-loss','ramp')
 def run(exe,profile,out,cases=CASES):
  out.mkdir(parents=True,exist_ok=False);results=[]
  for case in cases:
@@ -19,10 +19,12 @@ def run(exe,profile,out,cases=CASES):
     t=time.clock_gettime_ns(time.CLOCK_MONOTONIC)//1000000;p=root/'rpm.tmp';p.write_text(f'4000 {t}\n');p.replace(root/'rpm');done.wait(.01)
   thread=threading.Thread(target=rpm);thread.start()
   try:
-   slots='5,6,7,8,9' if case in ('all-extra','measured-extra') else '1,4,5,6,8' if case=='measured-mixed' else '0,1,2,3,4'
+   slots='5,6,7,8,9' if case in ('all-extra','measured-extra','ramp') else '1,4,5,6,8' if case=='measured-mixed' else '0,1,2,3,4'
    prefs=root/'prefs';prefs.write_text(f'SUPRA-DISPLAY-21\ncolor=3\nslots={slots}\n');prefs.chmod(0o600)
    env={k:v for k,v in os.environ.items() if not k.startswith('SUPRA_')}
    env.update(SUPRA_TEST_RPM_FILE=str(root/'rpm'),SUPRA_V24_DISPLAY_FILE=str(prefs),SUPRA_V21_METRIC_TIMING='1',SUPRA_V22_TRIP_BASE=str(root/'trip'),SUPRA_V2_BOOST_ERRORS=str(root/'errors'))
+   if case=='ramp':
+    (root/'style').write_text('4\n');(root/'style').chmod(0o600);env['SUPRA_V23_STYLE_FILE']=str(root/'style')
    if case=='missing-provider':env['SUPRA_TEST_NO_FACTORY_DIAGNOSTICS']='1'
    if case=='wrong-ecu':env['SUPRA_TEST_FACTORY_WRONG_ECU']='1'
    if case=='invalid-gear':env['SUPRA_TEST_FACTORY_BAD_GEAR']='1'
@@ -40,12 +42,16 @@ def run(exe,profile,out,cases=CASES):
    result=json.loads(stdout);assert proc.returncode==0 and result['cleanup_verified'] and not server.resources and not server.errors,(case,result,stderr,server.errors)
    rows=[json.loads(x) for x in (root/'journal').read_text().splitlines()];primary=[r for r in rows if r.get('v2_frame')];gears=[r for r in rows if r.get('manual_gear')]
    diagnostic_rows=[json.loads(x) for x in (root/'journal.pressure.jsonl').read_text().splitlines()]
-   pressures=[r for r in diagnostic_rows if r.get('diagnostic_transport')=='factory_most_candidate' and r.get('pressure_did')]
+   pressures=[r for r in diagnostic_rows if r.get('diagnostic_transport')=='factory_most_candidate' and r.get('pressure_did') in ('4205','4201')]
    failures=[r for r in diagnostic_rows if r.get('boost_event')=='failure']
    if case=='missing-provider':assert failures and failures[0]['reason']=='connect completion' and failures[0]['system_error_name']=='ECONNREFUSED', 'not a refused connection control'
    elif case!='provider-loss':assert not any(r.get('system_error_name')=='ECONNREFUSED' for r in failures),'factory-ready startup tried TCP first'
    metricframes=[r for r in rows if r.get('metric_frame')];extras=sorted({s['metric'] for r in metricframes for s in r['sources'] if s['valid'] and s['metric']>=5})
    if case=='defaults':assert primary[-1]['boost_visible'] and gears[-1]['valid'] and gears[-1]['gear']==3 and pressures
+   if case=='ramp':
+    assert gears[-1]['valid'] and gears[-1]['gear']==3 and not pressures and not extras
+    assert all(r['dashboard_style']==4 for r in rows if 'dashboard_style' in r)
+    assert prefs.read_text()==f'SUPRA-DISPLAY-21\ncolor=3\nslots={slots}\n'
    if case in ('all-extra','measured-extra'):assert not pressures and not any(g['valid'] for g in gears),'hidden primary metrics were polled'
    if case=='all-extra':assert extras==[5,6,7,8,9] and all(s['valid'] for s in metricframes[-1]['sources']),extras
    if case.startswith('measured-'):

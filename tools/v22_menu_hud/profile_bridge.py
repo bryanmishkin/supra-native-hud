@@ -16,7 +16,7 @@ def decode_profile(data):
 
 class ProfileObserver(Observer):
  def __init__(self,root,journal):
-  super().__init__(root,journal,{'dashboard-style':('1','2','3'),'tach-color':tuple('012345'),NAME:()})
+  super().__init__(root,journal,{'dashboard-style':('1','2','3','4'),'tach-color':tuple('012345'),NAME:()})
  def line(self,line,offset):
   if not line.startswith(PREFIX):return super().line(line,offset)
   if self.pending or self.round is None or NAME in self.round:

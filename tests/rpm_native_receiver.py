@@ -14,6 +14,7 @@ def pixels(path):return Image.open(path).convert('RGB').tobytes()
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for key in ('workspace','worker','out'):p.add_argument('--'+key,type=Path,required=True)
+    p.add_argument('--ramp',action='store_true',help='Use Ramp with disclosed file-fed RPM and modeled factory diagnostics')
     a=p.parse_args();root=a.workspace.resolve();out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
     repo=Path(__file__).resolve().parents[1]
     sys.path[:0]=[str(root/'work/hmiemu-reference'),str(repo/'tools')]
@@ -55,6 +56,18 @@ def main():
             time.sleep(.05)
         raise TimeoutError(str(fn))
     short=Path(tempfile.mkdtemp(prefix='rpm-native-'))
+    ramp_env={}
+    if a.ramp:
+        (short/'style').write_text('4\n');(short/'style').chmod(0o600)
+        (short/'display').write_text('SUPRA-DISPLAY-21\ncolor=1\nslots=5,6,7,8,9\nwarnings=4,7,6\n');(short/'display').chmod(0o600)
+        ramp_env=dict(SUPRA_V23_STYLE_FILE=str(short/'style'),SUPRA_V24_DISPLAY_FILE=str(short/'display'),SUPRA_TEST_RPM_FILE=str(short/'rpm'))
+        def ramp_source():
+            n=0
+            while not stop.is_set():
+                stamp=time.clock_gettime_ns(time.CLOCK_MONOTONIC)//1000000
+                value=(3000,4000,5000,6000,6500,7000)[(n//30)%6]
+                tmp=short/'rpm.new';tmp.write_text(f'{value} {stamp}\n');tmp.replace(short/'rpm');n+=1;stop.wait(.01)
+        threaded(ramp_source)
     try:
         boot=subprocess.Popen([sys.executable,'-m','hmiemu','run','supra-mid','--work',str(work),'--json'],env=env,stdin=subprocess.PIPE,stdout=opened('boot.jsonl'),stderr=opened('boot.stderr'),start_new_session=True)
         def ready():
@@ -130,9 +143,13 @@ def main():
         threaded(capture);results=[]
         for mode in ('steady','flash'):
             case=short/mode;case.mkdir();begin=time.monotonic_ns()
-            worker=subprocess.Popen([str(a.worker.resolve()),'--parked-v2-wide-combined-candidate',str(profile),*(['127.0.0.1']*3),'test-only','6',str(case/'journal')],env=dict(os.environ,SUPRA_TEST_DSI_LOG=str(case/'dsi.jsonl'),SUPRA_TEST_SOURCE_PERIOD_MS='0',SUPRA_TEST_SERVICE_MS='3',SUPRA_V2_SHIFT_MODE=mode),stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+            worker=subprocess.Popen([str(a.worker.resolve()),'--parked-v2-wide-combined-candidate',str(profile),*(['127.0.0.1']*3),'test-only','6',str(case/'journal')],env=dict(os.environ,SUPRA_TEST_DSI_LOG=str(case/'dsi.jsonl'),SUPRA_TEST_SOURCE_PERIOD_MS='0',SUPRA_TEST_SERVICE_MS='3',SUPRA_V2_SHIFT_MODE=mode,**ramp_env),stdout=subprocess.PIPE,stderr=subprocess.PIPE)
             stdout,stderr=worker.communicate(timeout=20);(case/'stdout').write_bytes(stdout);(case/'stderr').write_bytes(stderr);result=json.loads(stdout)
             assert worker.returncode==0 and result['cleanup_verified'] and not resources and not errors,(result,stderr,errors)
+            if a.ramp:
+                rows=[json.loads(s) for s in (case/'journal').read_text().splitlines()]
+                assert all(r['dashboard_style']==4 for r in rows if 'dashboard_style' in r)
+                assert any(r.get('manual_gear') and r['valid'] and r['gear']==3 for r in rows)
             first_selected={}
             for s in selections:
                 if s['arrival_ns']>=begin:first_selected.setdefault(s['pixels_sha256'],s['arrival_ns'])

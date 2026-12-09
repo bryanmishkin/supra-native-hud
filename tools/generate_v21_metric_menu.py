@@ -20,10 +20,14 @@ def generate(output):
     main=states.find("hmiState[@id='10']/components")
     texts={1:'Performance HUD',2:'Flash shift light',3:'Performance dashboard',4:'Shift light RPM',
            5:'Turn to set RPM. Saves automatically.',6:'Press to finish. Back returns.',7:'Enable shift light',
-           8:'Dashboard style',9:'Tach color',10:'Wave',11:'Converge',12:'Orbit',19:'Data fields'}
+           8:'Dashboard style',9:'Tach color',10:'Wave',11:'Converge',12:'Orbit',19:'Data fields',21:'Ramp'}
     texts.update({13+i:n for i,n in enumerate(COLORS[:6])})
     def text_model(id,textid,text):
         ET.SubElement(ET.SubElement(models,'textIdModel',id=str(id),textId=str(textid)),'synonyms');texts[textid]=text
+    ET.SubElement(actions,'raAction',id='113')
+    ET.SubElement(models,'raBoolModel',id='163')
+    text_model(263,21,'Ramp')
+    ET.SubElement(states.find("hmiState[@id='12']/components"),'checkbox',action='113',id='363',model='163',text='Ramp',textModel='263')
     text_model(214,19,'Data fields')
     ET.SubElement(actions,'hmiAction',id='102',target='14')
     ET.SubElement(main,'button',id='82',action='102',model='214',text='Data fields')
