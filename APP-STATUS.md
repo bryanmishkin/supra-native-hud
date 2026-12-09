@@ -1,8 +1,10 @@
 # Current HUD status — 9 December 2026
 
-**The factory metric route is now confirmed on the Supra, and its worker-only correction is ready offline.** The [original car probe](docs/FACTORY-METRICS-CAR-2026-12-09.md) accepted all12 fixed identity/support/metric reads. It exposed deadlines too short for the measured replies; [the correction](docs/FACTORY-METRICS-FIX-2026-12-09.md) passes captured-timing, recovery, display-age and upgrade tests. [Next worker-only upgrade](docs/NEXT-FACTORY-METRICS-UPGRADE.md). The corrected target binary is built/audited, not installed or physically cold-start tested.
+**The factory metric correction is now permanently installed and verified after one normal restart.** The owner confirmed HUD return with boost and gear values. Machine checks verified the exact corrected worker, advancing RPM/heartbeat, unchanged native menus/preferences and preserved permanent startup. The vehicle session is closed. [Installation and measured readings](docs/FACTORY-METRICS-INSTALLED-2026-12-09.md).
 
-The car session is closed. Installed worker/menu, settings and permanent enable were verified unchanged after one owner restart; RPM/heartbeat advanced and the owner confirmed normal displays. All temporary probe files were removed. Logs were preserved before testing. The exact current worker remains the rollback baseline. Public release and V4 are unchanged.
+The installed worker is `bd2fa99...` (internal2.4.1/public2.1 corrected candidate); exact previous worker `0e2cf7d...` is retained for rollback. The saved factory journal contains110 valid pressure pairs and110 gear replies. The next cold start without ENET remains unverified. Added metrics passed the earlier factory-service probe and corrected offline tests but were not selected during this short installation check. Public release and V4 remain unchanged.
+
+The following initial2.1 installation and offline reports are retained as history; the corrected installation above supersedes their installed-worker state.
 
 **Public2.0.1 remains the current release. The reference car now has the public2.1/internal2.4 candidate, permanently activated before one owner-operated restart. The owner confirmed the HUD returned, then reported all five additional diagnostic readings blank.** Post-restart machine access could not be reopened; acceptance is incomplete. The session is closed. [Installation and failed metric acceptance](docs/PUBLIC-2.1-INSTALLED-2026-12-09.md). Code is pushed and [private recovery](docs/evidence/public21-car-recovery-20261209.json) passed full downloaded verification for all2,006 logical files.
 
@@ -16,8 +18,8 @@ The [offline scheduling correction](docs/PUBLIC-2.1-METRIC-SCHEDULING-2026-12-09
 | --- | --- |
 | Reference | 2026 GR Supra 3.0 Premium, six-speed manual; NBTevo_T24081I, QNX 6.5 ARM32 little-endian |
 | Release source | `v2.0.1`; exact installed worker, no packaging rebuild. Original `v2.0.0` → `deb80ea14cb2e783361517609a96affc64ac91e1` retained |
-| Reference runtime | Installed public2.1/internal2.4 candidate worker/menu; unchanged supervisor. New diagnostic fields failed owner acceptance. Public release remains2.0.1 |
-| Startup | Exact identities, saved settings and permanent enable reverified after the9December probe/restoration restart; RPM/heartbeat advanced and owner confirmed HUD return |
+| Reference runtime | Installed public2.1/internal2.4.1 corrected worker, existing2.1 menu and unchanged supervisor; boost/gear confirmed after restart. Public release remains2.0.1 |
+| Startup | Exact identities, saved settings and permanent enable verified after the9December corrected-worker restart; RPM/heartbeat advanced and owner confirmed HUD/boost/gear return |
 | Owner observation | Updating HUD with both displays normal after that restart |
 | Recovery | Exact2.0.1 worker/menu rollback retained locally and in the installation stages; earlier baselines preserved privately |
 | Vehicle changes now | None; session closed |

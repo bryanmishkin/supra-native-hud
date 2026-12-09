@@ -1,5 +1,7 @@
 # Worker-only factory metric correction
 
+**Completed9December:** this exact kit was installed and verified after one normal restart. See [installation evidence](FACTORY-METRICS-INSTALLED-2026-12-09.md). The original preparation instructions below are preserved for transaction provenance; the installed car is now the candidate, not its baseline.
+
 Prepared9December for the next owner-authorized parked-car connection. Current installed public2.1/internal2.4 remains unchanged. This kit targets only that exact installation; it is not a general release or a full installation.
 
 ## Exact change

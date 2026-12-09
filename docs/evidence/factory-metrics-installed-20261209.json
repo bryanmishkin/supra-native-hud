@@ -1,0 +1,135 @@
+{
+  "installed_worker_sha256": "bd2fa99f857aa9d0481dc88326843a6875de8929b829d3d2fa9293602fab9488",
+  "rollback_worker_sha256": "0e2cf7dadc91ddc6b192b500f9f062ea4b8204f0cd763d4e38f54377a4ec862a",
+  "supervisor_sha256": "bef7f6faff2c648566ac0959dc0c93a65a845d73ce3317793a85c5af0f2805af",
+  "internal_version": "2.4.1",
+  "public_status": "2.1 corrected candidate; not released",
+  "logs_first": {
+    "commands": 199,
+    "output_bytes": 8250966
+  },
+  "target_self_checks": {
+    "health": {
+      "version": "2.4",
+      "machine_health_verified": true,
+      "visual_verified": false,
+      "restart_verified": false,
+      "target_writes": false
+    },
+    "loader_check": {
+      "self_check": true,
+      "vehicle_io": false
+    },
+    "diagnostic_formatter_passed": true,
+    "settings_unchanged": true,
+    "staged_worker_sha256": "bd2fa99f857aa9d0481dc88326843a6875de8929b829d3d2fa9293602fab9488"
+  },
+  "activation": {
+    "activation": {
+      "permanent_startup_preserved": true,
+      "already_activated": false,
+      "trial_armed": false,
+      "restart_performed": false,
+      "runtime_verified": false
+    },
+    "settings_unchanged": true,
+    "worker_sha256": "bd2fa99f857aa9d0481dc88326843a6875de8929b829d3d2fa9293602fab9488",
+    "menu_unchanged": true
+  },
+  "post_restart": {
+    "health": {
+      "version": "2.4.1",
+      "machine_health_verified": true,
+      "visual_verified": false,
+      "restart_verified": false,
+      "target_writes": false
+    },
+    "settings_unchanged": true,
+    "permanent_startup_preserved": true,
+    "worker_sha256": "bd2fa99f857aa9d0481dc88326843a6875de8929b829d3d2fa9293602fab9488",
+    "menu_unchanged": true
+  },
+  "owner_normal_restart_confirmed": true,
+  "owner_boost_and_gear_visible": true,
+  "selected_readings": {
+    "files": [
+      "00112.stdout",
+      "00116.stdout"
+    ],
+    "json_records": 3914,
+    "undecodable_lines_in_live_snapshot": 0,
+    "factory_diagnostic_replies": 330,
+    "factory_reply_dids": {
+      "4205": 110,
+      "4201": 110,
+      "5940": 110
+    },
+    "failed_pressure_pairs": 0,
+    "valid_pressure_pairs": 110,
+    "last_pressure_pair": [
+      {
+        "boost_candidate": true,
+        "absolute_kpa": 99.164063,
+        "ambient_kpa": 99.046875,
+        "absolute_ms": 116877,
+        "ambient_ms": 116943,
+        "cycle": 110
+      }
+    ],
+    "manual_gear_records": 296,
+    "valid_manual_gear_records": 296,
+    "last_manual_gear": [
+      {
+        "manual_gear": true,
+        "raw": 12,
+        "valid": true,
+        "gear": 0,
+        "gear_sample_ms": 116816
+      }
+    ],
+    "selected_frames": 107,
+    "source_to_ack_ms": {
+      "count": 107,
+      "max": 25,
+      "median": 13
+    },
+    "limitations": [
+      "Finite idle snapshot, not cold start without ENET or road endurance",
+      "Selected metrics only; settings unchanged",
+      "Receipt-to-ACK is not physical end-to-end latency"
+    ],
+    "factory_window_ms": {
+      "first_request": 95469,
+      "last_reply": 117075
+    },
+    "factory_reply_elapsed_ms": {
+      "4201": {
+        "min": 52,
+        "median": 63.5,
+        "max": 78,
+        "count": 110
+      },
+      "4205": {
+        "min": 43,
+        "median": 66.0,
+        "max": 79,
+        "count": 110
+      },
+      "5940": {
+        "min": 48,
+        "median": 63.0,
+        "max": 78,
+        "count": 110
+      }
+    },
+    "input_identities": {
+      "00112.stdout": "61230dcf59c495e839532e98cbfb6f5b00d41949287d74ae04cb69753287c56b",
+      "00116.stdout": "b80863f6d0d2086b1bfce6a3ae81fb850d6c529f56334745cbcd0a87be6e0302"
+    }
+  },
+  "session_closed_utc": "2026-12-09T18:47:54.984279+00:00",
+  "cold_start_without_enet_verified": false,
+  "additional_metrics_selected_during_install": false,
+  "firmware_changed": false,
+  "settings_changed": false
+}

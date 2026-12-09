@@ -1,0 +1,12 @@
+{
+  "verified_utc": "2026-12-09T18:45:24.543578+00:00",
+  "file_id": "1IRagJ5bHHTvsuWGwyJOe8_qgLNaJabIu",
+  "zip_sha256": "35fa82d6931b5b551e8de85585015b122d016e07c8e249d250bce0fddf5fbe50",
+  "bytes": 45997755,
+  "verified_members": 1706,
+  "owner_only": true,
+  "shared": false,
+  "all_member_hashes_passed": true,
+  "engineering_commit": "13ae1399c67360d446726e1b7b2a73119517dcf8",
+  "scope": "Earlier factory service probe, corrected implementation/tests and exact worker-only kit; installation session is saved separately."
+}
