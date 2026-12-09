@@ -15,7 +15,7 @@ TOOLS=('v2_upgrade.py','run_v1_validation.py','verify_current_v1_test_baseline.p
        'verify_installed_v2_baseline.py','verify_installed_v21_baseline.py',
        'verify_installed_v22_baseline.py','verify_installed_v23_baseline.py',
        'verify_installed_v231_baseline.py','verify_installed_v24_baseline.py',
-       'v22_menu_install.py','v23_menu_upgrade.py','v24_menu_upgrade.py','v241_menu_verify.py',
+       'v22_menu_install.py','v23_menu_upgrade.py','v24_menu_upgrade.py','v241_menu_verify.py','verify_installed_v241_baseline.py','ramp_upgrade_settings.py','ramp_menu_upgrade.py',
        'prepare_v2_upgrade.py','prepare_release21_upgrade.py','prepare_v241_upgrade.py',
        'audit_target.py','audit_v2_settings.py')
 DOCS=('V1-BASELINE.json','V1-CURRENT-RECOVERY.json','PERSISTENT-UPGRADES-2026-12-08.md',

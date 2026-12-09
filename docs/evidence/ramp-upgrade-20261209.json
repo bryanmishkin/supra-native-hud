@@ -1,0 +1,68 @@
+{
+  "baseline_public": "2.1.0",
+  "baseline_internal": "2.4.1",
+  "candidate_label": "2.4.2-ramp",
+  "public_release_assigned": false,
+  "installed": false,
+  "vehicle_connected": false,
+  "worker_rebuilt": false,
+  "menu_rebuilt": false,
+  "compiled_source_commit": "e1bcb53e2919564aad46832c80825136f9d99f38",
+  "candidate_binaries": {
+    "supra-resident-qnx": "bef7f6faff2c648566ac0959dc0c93a65a845d73ce3317793a85c5af0f2805af",
+    "supra-standalone-parked-qnx": "a263da70d22038c13fa303006c5b3ce6eb1963e76efffaac3269b6a9a4c24786"
+  },
+  "rollback_binaries": {
+    "supra-resident-qnx": "bef7f6faff2c648566ac0959dc0c93a65a845d73ce3317793a85c5af0f2805af",
+    "supra-standalone-parked-qnx": "bd2fa99f857aa9d0481dc88326843a6875de8929b829d3d2fa9293602fab9488"
+  },
+  "candidate_menu": {
+    "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+    "SupraV22Settings.xml": "4c5771994eb9063764dbc7715f58ab87cecc0ba1a6e15e37b1824084e498181a",
+    "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+    "SupraV22Settings_ALL_Texts.zip": "51be96fe0261c0ae9b125f05d8272802f8425305137f591fc18d68cfb2035e10",
+    "libSupraV22Settings.so": "20f4bb702ab993013b99b1c1afe8b1394ec5e0586cac67429c2e97528f002b3d"
+  },
+  "rollback_menu": {
+    "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+    "SupraV22Settings.xml": "33bd936eeae1dda17d12dec4c425b6a088567d13a572d5ddf8c2495697544835",
+    "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+    "SupraV22Settings_ALL_Texts.zip": "682e2695cf3684593d79d4bee90f2518d4fe97176ca4ae3fe4756622b84352d5",
+    "libSupraV22Settings.so": "00106ef7ed7999c6b5cc3683eabec4a72f1715927b2868e9b6e44c327c79bbce"
+  },
+  "kit_identity": {
+    "hud-upgrade/manifest.json": "0d1213a754002cd18b5d99d0e2517f1f48671e494ca1f2868748548cc8382c9c",
+    "menu-upgrade/menu-install.json": "9ff3d0328f4c975b8e2cf31397137cd7b79cf7ca2aca3b0090a4b865666672f2",
+    "SHA256SUMS": "691be20e79693d79aa4c83ac40c17b118a5af67fba170e5da689106708001643"
+  },
+  "archive": {
+    "name": "upgrade-kit.zip",
+    "sha256": "a627a8e9635328040e228c29557542f5e5b906b9cfe59810ea5604b10d8a5480",
+    "bytes": 829863,
+    "readback_verified": true
+  },
+  "validation": {
+    "transaction_tests_passed": 50,
+    "package_and_menu_guard_tests_passed": 19,
+    "actual_package_host_filesystem_interruption_cases": 66,
+    "all_recovered": true,
+    "permanent_enable_inode_preserved": true,
+    "packaged_offline_cli_plans_passed": 4,
+    "checksums_and_packaged_tools_match": true
+  },
+  "preservation": {
+    "settings_snapshot_before_worker_switch": true,
+    "activation_refuses_preference_change": true,
+    "enable_never_removed_in_normal_upgrade": true,
+    "rollback_original_menu_required_first": true,
+    "rollback_ramp_style_restored_to_baseline": true,
+    "other_current_settings_preserved_on_rollback": true,
+    "unrelated_plugins_preserved": true
+  },
+  "limits": [
+    "Stop/health, runtime-library checks and mount state are modeled in host rehearsal",
+    "No QNX power-loss or physical candidate-worker execution proven",
+    "Current installed identities require fresh comparison at next session",
+    "Normal restart and visible Ramp acceptance remain pending"
+  ]
+}

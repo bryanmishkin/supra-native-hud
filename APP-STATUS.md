@@ -27,7 +27,7 @@ All five added readings—oil/coolant temperature, voltage, road speed and atmos
 
 ## Development and recovery
 
-The next revision has an offline-tested fourth layout, **Ramp**: large italic gear, rising slanted tach and centered shift light with a five-pixel top margin. Native menu selection/reopening and complete receiver-frame matching passed; saved metric choices and existing layouts are preserved. This is a candidate on `v2-ux`, not a change to installed/released 2.1.0 or a new install package. [Design, screenshots and qualification](docs/RAMP-LAYOUT-2026-12-09.md).
+The next upgrade is packaged with **Ramp**: large italic gear, rising slanted tach and centered shift light with a five-pixel top margin. Native menu selection/reopening and complete receiver-frame matching passed. The exact worker/menu kit now preserves saved preferences and permanent startup, includes public 2.1 rollback, and passed 69 transaction/guard tests plus 66 actual-package host filesystem interruption cases. Installed/released 2.1.0 remains unchanged. [Next car session and rollback](docs/NEXT-RAMP-UPGRADE.md) · [Package evidence](docs/evidence/ramp-upgrade-20261209.json) · [Design and screenshots](docs/RAMP-LAYOUT-2026-12-09.md).
 
 `v2-ux` is active engineering. The release tag is the source baseline; `main` carries landing documentation without merging unrelated research. Preserve `tools/v22_settings_ux/`, the separate V4 work and private input originals. The direct 2.0.1 → 2.1.0 transaction uses the released worker and exact new/old menu pair. Earlier candidate installation records are historical, not instructions to redeploy a faulty intermediate.
 

@@ -15,7 +15,8 @@ from verify_installed_v23_baseline import contract as installed_v23_contract
 from verify_installed_v231_baseline import contract as installed_v231_contract
 from verify_installed_v231_baseline import CANDIDATE_WORKER as V24_WORKER
 from verify_installed_v24_baseline import contract as installed_v24_contract, CORRECTED_WORKER as V241_WORKER
-V23_FORMATS=('supra-v23-upgrade-1','supra-v231-upgrade-1','supra-v24-upgrade-1','supra-v241-upgrade-1','supra-public21-upgrade-1')
+from verify_installed_v241_baseline import contract as installed_v241_contract, RAMP_WORKER
+V23_FORMATS=('supra-v23-upgrade-1','supra-v231-upgrade-1','supra-v24-upgrade-1','supra-v241-upgrade-1','supra-public21-upgrade-1','supra-ramp-upgrade-1')
 ROOT='/var/opt/supra-hud/v1';STATE='/tmp/supra-hud-v1'
 NAMES=('supra-resident-qnx','supra-standalone-parked-qnx')
 MARK=b'V2 upgrade transaction; startup inhibited\n'
@@ -25,8 +26,12 @@ def need(ok,why):
  if not ok:raise ValueError(why)
 def load(kit):
  m=json.loads((kit/'manifest.json').read_text())
- need(m.get('format') in ('supra-v2-upgrade-1','supra-v21-upgrade-1','supra-v22-upgrade-1','supra-v221-upgrade-1','supra-v222-upgrade-1','supra-v23-upgrade-1','supra-v231-upgrade-1','supra-v24-upgrade-1','supra-v241-upgrade-1','supra-public21-upgrade-1'),'Unknown upgrade format')
- if m['format']=='supra-public21-upgrade-1':
+ need(m.get('format') in ('supra-v2-upgrade-1','supra-v21-upgrade-1','supra-v22-upgrade-1','supra-v221-upgrade-1','supra-v222-upgrade-1','supra-v23-upgrade-1','supra-v231-upgrade-1','supra-v24-upgrade-1','supra-v241-upgrade-1','supra-public21-upgrade-1','supra-ramp-upgrade-1'),'Unknown upgrade format')
+ if m['format']=='supra-ramp-upgrade-1':
+  h,p=installed_v241_contract();need(m.get('baseline_version')=='2.4.1' and m.get('candidate_version')=='2.4.2-ramp','Wrong Ramp labels')
+  need(m.get('public_baseline')=='2.1.0' and m.get('public_candidate')=='next-Ramp-candidate','Wrong Ramp mapping')
+  need(m['v2']=={NAMES[0]:h[NAMES[0]],NAMES[1]:RAMP_WORKER},'Unreviewed Ramp worker or changed supervisor')
+ elif m['format']=='supra-public21-upgrade-1':
   h,p=installed_v231_contract();need(m.get('baseline_version')=='2.3.1' and m.get('candidate_version')=='2.4.1','Wrong public2.1 release labels')
   need(m.get('public_baseline')=='2.0.1' and m.get('public_candidate')=='2.1.0','Wrong public2.1 version mapping')
   need(m['v2']=={NAMES[0]:h[NAMES[0]],NAMES[1]:V241_WORKER},'Not the released correction; preserve installed supervisor')
@@ -106,6 +111,9 @@ class Upgrade:
   self.b.put(ROOT+'/disabled',MARK,0o600);self.b.sync()
  def switch(self,version):
   self.staged();self.disabled();self.verify('v1',mixed=True)
+  if self.m['format']=='supra-ramp-upgrade-1' and version=='v2':
+   from ramp_upgrade_settings import Settings
+   Settings(self).capture()
   # Archive activation before switching; disabled always wins across power loss.
   # Never remove a permanent installation's enable token merely to upgrade it.
   for name,token in TOKENS.items():
@@ -137,6 +145,9 @@ class Upgrade:
    need(b'rdonly' in self.b.run('df -g /fs/sda0'),'Menu filesystem is not read-only')
   inhibited=self.b.exists(ROOT+'/disabled')
   if inhibited:
+   if self.m['format']=='supra-ramp-upgrade-1':
+    from ramp_upgrade_settings import Settings
+    Settings(self).verify()
    self.disabled();self.b.sync()
    # Recheck immediately before releasing only our inhibition. A fault is
    # never equivalent to the transaction's temporary marker.
@@ -160,10 +171,13 @@ class Upgrade:
   # One-boot arm is durable before removing our exact marker, never a fault marker.
   self.b.put(ROOT+'/armed',TOKENS['armed'],0o600);self.b.sync();self.disabled();self.b.remove(ROOT+'/disabled');self.b.sync()
  def restore(self,companion=None):
-  if self.m['format'] in ('supra-v24-upgrade-1','supra-v241-upgrade-1','supra-public21-upgrade-1'):
+  if self.m['format'] in ('supra-v24-upgrade-1','supra-v241-upgrade-1','supra-public21-upgrade-1','supra-ramp-upgrade-1'):
    need(companion is not None and companion.u is self,'Exact restored menu verification required before HUD rollback')
    self.disabled();companion.runtime();companion.original(companion.m['destination'])
    need(b'rdonly' in self.b.run('df -g /fs/sda0'),'Menu filesystem is not read-only')
+  if self.m['format']=='supra-ramp-upgrade-1':
+   from ramp_upgrade_settings import Settings
+   Settings(self).rollback()
   self.switch('v1');self.disabled()
   need(self.b.read(self.stage+'/saved-enabled')==TOKENS['enabled'],'Prior enable token missing')
   if self.b.exists(ROOT+'/enabled'):
@@ -178,13 +192,13 @@ class Upgrade:
   for name in ('boost-errors.jsonl','boost-errors.jsonl.previous'):
    path=ROOT+'/'+name
    if self.b.exists(path):self.b.read(path)
-  if self.m['format'] in ('supra-v22-upgrade-1','supra-v221-upgrade-1','supra-v222-upgrade-1','supra-v23-upgrade-1','supra-v231-upgrade-1','supra-v24-upgrade-1','supra-v241-upgrade-1','supra-public21-upgrade-1'):
+  if self.m['format'] in ('supra-v22-upgrade-1','supra-v221-upgrade-1','supra-v222-upgrade-1','supra-v23-upgrade-1','supra-v231-upgrade-1','supra-v24-upgrade-1','supra-v241-upgrade-1','supra-public21-upgrade-1','supra-ramp-upgrade-1'):
    for path in (ROOT+'/dashboard-mode',STATE+'/dashboard-mode',ROOT+'/shift-mode',ROOT+'/shift-rpm',ROOT+'/shift-light-enabled'):
     if self.b.exists(path):self.b.read(path)
    if self.m['format'] in V23_FORMATS:
     for path in (ROOT+'/dashboard-style',ROOT+'/tach-color'):
      if self.b.exists(path):self.b.read(path)
-   if self.m['format'] in ('supra-v24-upgrade-1','supra-v241-upgrade-1','supra-public21-upgrade-1'):
+   if self.m['format'] in ('supra-v24-upgrade-1','supra-v241-upgrade-1','supra-public21-upgrade-1','supra-ramp-upgrade-1'):
     path=ROOT+'/display-profile-v21'
     if self.b.exists(path):self.b.read(path)
    names=['index']+[f'trip-{i}{suffix}' for i in range(16) for suffix in ('.start.json','.previous.jsonl','.jsonl')]
@@ -192,19 +206,19 @@ class Upgrade:
     path=ROOT+'/trips-v22/'+name
     if self.b.exists(path):self.b.read(path)
  def dashboard(self,mode):
-  self.verify('v2');need(self.m['format'] in ('supra-v22-upgrade-1','supra-v221-upgrade-1','supra-v222-upgrade-1','supra-v23-upgrade-1','supra-v231-upgrade-1','supra-v24-upgrade-1','supra-v241-upgrade-1','supra-public21-upgrade-1') and mode in ('on','off'),'Dashboard preference requires V2.2 and on/off')
+  self.verify('v2');need(self.m['format'] in ('supra-v22-upgrade-1','supra-v221-upgrade-1','supra-v222-upgrade-1','supra-v23-upgrade-1','supra-v231-upgrade-1','supra-v24-upgrade-1','supra-v241-upgrade-1','supra-public21-upgrade-1','supra-ramp-upgrade-1') and mode in ('on','off'),'Dashboard preference requires V2.2 and on/off')
   path=ROOT+'/dashboard-mode';temp=path+'.v22-new'
   if self.b.exists(path):need(self.b.read(path) in (b'on\n',b'off\n'),'Unknown dashboard preference')
   need(not self.b.exists(temp),'Unresolved dashboard preference update')
   self.b.put(temp,(mode+'\n').encode(),0o600);self.b.sync();self.b.replace(temp,path);self.b.sync()
  def shift_enabled(self,mode):
-  self.verify('v2');need(self.m['format'] in ('supra-v22-upgrade-1','supra-v221-upgrade-1','supra-v222-upgrade-1','supra-v23-upgrade-1','supra-v231-upgrade-1','supra-v24-upgrade-1','supra-v241-upgrade-1','supra-public21-upgrade-1') and mode in ('on','off'),'Shift light preference requires V2.2 and on/off')
+  self.verify('v2');need(self.m['format'] in ('supra-v22-upgrade-1','supra-v221-upgrade-1','supra-v222-upgrade-1','supra-v23-upgrade-1','supra-v231-upgrade-1','supra-v24-upgrade-1','supra-v241-upgrade-1','supra-public21-upgrade-1','supra-ramp-upgrade-1') and mode in ('on','off'),'Shift light preference requires V2.2 and on/off')
   path=ROOT+'/shift-light-enabled';temp=path+'.v22-new'
   if self.b.exists(path):need(self.b.read(path) in (b'on\n',b'off\n'),'Unknown shift light preference')
   need(not self.b.exists(temp),'Unresolved shift light update')
   self.b.put(temp,(mode+'\n').encode(),0o600);self.b.sync();self.b.replace(temp,path);self.b.sync()
  def threshold(self,rpm):
-  self.verify('v2');need(self.m['format'] in ('supra-v22-upgrade-1','supra-v221-upgrade-1','supra-v222-upgrade-1','supra-v23-upgrade-1','supra-v231-upgrade-1','supra-v24-upgrade-1','supra-v241-upgrade-1','supra-public21-upgrade-1') and isinstance(rpm,int) and 1000<=rpm<=7000 and rpm%100==0,'Shift RPM must be 1000..7000 in steps of 100 for V2.2')
+  self.verify('v2');need(self.m['format'] in ('supra-v22-upgrade-1','supra-v221-upgrade-1','supra-v222-upgrade-1','supra-v23-upgrade-1','supra-v231-upgrade-1','supra-v24-upgrade-1','supra-v241-upgrade-1','supra-public21-upgrade-1','supra-ramp-upgrade-1') and isinstance(rpm,int) and 1000<=rpm<=7000 and rpm%100==0,'Shift RPM must be 1000..7000 in steps of 100 for V2.2')
   path=ROOT+'/shift-rpm';temp=path+'.v22-new'
   if self.b.exists(path):
    old=self.b.read(path);need(len(old)==5 and old[:4].isdigit() and old[4:]==b'\n' and 1000<=int(old)<=7000 and int(old)%100==0,'Unknown shift RPM preference')
@@ -271,6 +285,8 @@ class Target:
   with (self.out/'commands.jsonl').open('a') as f:f.write(json.dumps({'command':c,'returncode':r.returncode})+'\n')
   need(r.returncode==0,'Target command failed; retain evidence and inhibition');return r.stdout
  def read(self,p):return self.run('cat '+shlex.quote(p))
+ def regular(self,p):
+  q=shlex.quote(p);return self.run('[ -f '+q+' ] && [ ! -L '+q+' ] && cat '+q)
  def exists(self,p):return self.run('if [ -e '+shlex.quote(p)+' ] || [ -L '+shlex.quote(p)+' ]; then echo yes; else echo no; fi').strip()==b'yes'
  def mkdir(self,p):self.run('umask 077; mkdir '+shlex.quote(p))
  def put(self,p,data,mode):
@@ -294,7 +310,7 @@ class Target:
   raise ValueError('Resident did not finish stopping')
  def wait(self):time.sleep(1.1)
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('phase',choices=['preflight','verify-v1','verify-v2','verify-baseline','verify-candidate','stage','freeze','switch','activate','arm','commit','rollback','collect','collect-baseline','preference','dashboard','threshold','shift-enabled','observe']);p.add_argument('--execute',action='store_true');p.add_argument('--kit',type=Path);p.add_argument('--menu-package',type=Path);p.add_argument('--temporary-trial',action='store_true');p.add_argument('--output',type=Path);p.add_argument('--ssh-socket',type=Path);p.add_argument('--head',default='169.254.199.119');p.add_argument('--visual-acceptance-complete',action='store_true');p.add_argument('--shift-mode',choices=['steady','flash']);p.add_argument('--dashboard-mode',choices=['on','off']);p.add_argument('--shift-rpm',type=int);p.add_argument('--shift-enabled',choices=['on','off']);p.add_argument('--sync-tool');p.add_argument('--sync-sha256');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('phase',choices=['verify-settings','preflight','verify-v1','verify-v2','verify-baseline','verify-candidate','stage','freeze','switch','activate','arm','commit','rollback','collect','collect-baseline','preference','dashboard','threshold','shift-enabled','observe']);p.add_argument('--execute',action='store_true');p.add_argument('--kit',type=Path);p.add_argument('--menu-package',type=Path);p.add_argument('--temporary-trial',action='store_true');p.add_argument('--output',type=Path);p.add_argument('--ssh-socket',type=Path);p.add_argument('--head',default='169.254.199.119');p.add_argument('--visual-acceptance-complete',action='store_true');p.add_argument('--shift-mode',choices=['steady','flash']);p.add_argument('--dashboard-mode',choices=['on','off']);p.add_argument('--shift-rpm',type=int);p.add_argument('--shift-enabled',choices=['on','off']);p.add_argument('--sync-tool');p.add_argument('--sync-sha256');a=p.parse_args()
  need(a.phase!='arm' or a.temporary_trial,'Permanent upgrades use activate; arm requires --temporary-trial')
  if not a.execute:
   m=load(a.kit) if a.kit else {}
@@ -304,12 +320,14 @@ def main():
  need(all((a.kit,a.output,a.ssh_socket)),'Kit, evidence and verified SSH socket required')
  manifest=load(a.kit)
  backend=Target
- companion_required=(a.phase=='activate' and manifest['format'] in V23_FORMATS) or (a.phase=='rollback' and manifest['format'] in ('supra-v24-upgrade-1','supra-v241-upgrade-1','supra-public21-upgrade-1'))
+ companion_required=(a.phase=='activate' and manifest['format'] in V23_FORMATS) or (a.phase=='rollback' and manifest['format'] in ('supra-v24-upgrade-1','supra-v241-upgrade-1','supra-public21-upgrade-1','supra-ramp-upgrade-1'))
  if companion_required:
   need(a.menu_package is not None,'This transaction requires the exact companion menu package')
   from v22_menu_install import MenuTarget
   if manifest['format']=='supra-v241-upgrade-1':
    from v241_menu_verify import UnchangedMenu as MenuUpgrade,load_package
+  elif manifest['format']=='supra-ramp-upgrade-1':
+   from ramp_menu_upgrade import MenuUpgrade,load_package
   elif manifest['format'] in ('supra-v24-upgrade-1','supra-public21-upgrade-1'):
    from v24_menu_upgrade import MenuUpgrade,load_package
   else:
@@ -325,6 +343,10 @@ def main():
  # /var release is on the existing writable data filesystem; no factory /opt edits.
  result=None
  if a.phase in ('preflight','verify-v1','verify-v2','verify-baseline','verify-candidate'):result=u.preflight('v2' if a.phase in ('verify-v2','verify-candidate') else 'v1')
+ elif a.phase=='verify-settings':
+  need(manifest['format']=='supra-ramp-upgrade-1','Settings snapshot belongs to Ramp transaction')
+  from ramp_upgrade_settings import Settings
+  result=Settings(u).verify()
  elif a.phase=='stage':u.stage_files()
  elif a.phase=='freeze':u.freeze()
  elif a.phase=='switch':u.switch('v2')
