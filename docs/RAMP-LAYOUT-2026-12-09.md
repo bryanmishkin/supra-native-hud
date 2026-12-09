@@ -36,6 +36,8 @@ Ramp displays a dedicated gear regardless of the five saved metric selections. I
 
 Private evidence retains the source identities, exact build commands and artifacts, original reference, frames, logs and failed controls. The initial unit fixture supplied a stale timestamp; a worker-test counter classified gear replies as pressure; the first HMI run timed out while the inspector initialized. Those failures are retained alongside the corrected focused tests, with no production validation bypass.
 
+[Private recovery verification](evidence/ramp-recovery-20261209.json) records the owner-only Drive archive and successful downloaded verification of all 469 member hashes and sizes. Reused original emulator inputs and excluded transient memory/draw dumps are explicitly listed; original files remain retained locally.
+
 Target worker SHA-256: `a263da70d22038c13fa303006c5b3ce6eb1963e76efffaac3269b6a9a4c24786`.
 
 Target menu SHA-256: `20f4bb702ab993013b99b1c1afe8b1394ec5e0586cac67429c2e97528f002b3d`.

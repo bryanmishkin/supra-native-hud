@@ -1,0 +1,16 @@
+{
+  "engineering_commit": "e1bcb53e2919564aad46832c80825136f9d99f38",
+  "drive_file_id": "1Td73T8R66s7PZYpFcO7GPQ9V5vlEP0hi",
+  "archive_name": "supra-ramp-layout-20261209.zip",
+  "sha256": "232673673a78b98762e1810458b856c1e7d696fd15a26bdee77088564860d225",
+  "bytes": 3148513,
+  "manifest_members_verified": 469,
+  "downloaded_readback_passed": true,
+  "zip_integrity_passed": true,
+  "owner_only": true,
+  "excluded_scope": [
+    "ramp-layout-20261209/receiver/emulator-work/ (retained original inputs identified by firmware-before.json)",
+    "ramp-native-menu-20261209/rootfs/ and cache/rootfs.tar.gz (retained disposable filesystem; five-file package and run identities included)",
+    "native shared-ram.bin and draws/ (transient memory/draw dumps; actual screenshots, scene records and logs included)"
+  ]
+}
