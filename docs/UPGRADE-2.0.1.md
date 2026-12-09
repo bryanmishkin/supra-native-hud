@@ -1,5 +1,7 @@
 # Upgrade public 2.0 to 2.0.1
 
+**Withdrawn:** compiled2.0.x downloads are no longer published because boost/gear could remain unavailable without ENET. Use [2.1.0](RELEASE-2.1.md). This document is historical; private recovery and source tags remain.
+
 Public **2.0.1 = internal 2.3.1**. This patch replaces only the worker on the exact accepted public 2.0/internal 2.3 installation. Menus, supervisor, startup files and all saved preferences remain unchanged. The reference car has completed this upgrade and one normal restart; do not repeat it on that car.
 
 ## Choose the matching path

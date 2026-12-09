@@ -1,16 +1,10 @@
 # HUD development guide: capabilities, limits and evidence
 
-This is the working guide for agents and developers extending **Supra Performance HUD 2.0.1 (internal 2.3.1)**. Start with [current status](../APP-STATUS.md) and [agent rules](../AGENTS.md). It consolidates findings; original dated reports, failed attempts and private evidence remain authoritative for their exact scope.
-
-The9December reference car now runs an unreleased2.1 candidate, with incomplete acceptance: five added readings are blank. [Current vehicle evidence](PUBLIC-2.1-INSTALLED-2026-12-09.md) and [offline scheduling correction](PUBLIC-2.1-METRIC-SCHEDULING-2026-12-09.md) supersede installed-state statements in earlier dated results. Public2.0.1 remains the release.
-
-The later9December [factory diagnostic probe](FACTORY-METRICS-CAR-2026-12-09.md) accepted pressure, neutral gear and all five added metrics. The [worker-only correction](FACTORY-METRICS-FIX-2026-12-09.md) is built/tested offline and retains the current menu. Original installed bytes and settings were verified after restoration. Service compatibility is now observed; corrected target execution and no-ENET cold-start acceptance remain separate.
-
-The later worker-only correction is now installed and verified after a normal restart: [actual installation evidence](FACTORY-METRICS-INSTALLED-2026-12-09.md). This supersedes the earlier installed-worker state above. A cold start without ENET remains a separate operating-condition check.
+This is the working guide for **Supra Performance HUD2.1.0 (internal2.4.1)**. Start with [current status](../APP-STATUS.md), [agent rules](../AGENTS.md) and [installed correction](FACTORY-METRICS-INSTALLED-2026-12-09.md). The owner confirmed a cold start without ENET. Road endurance and per-extra-field moving validation remain pending. Earlier dated reports retain their original scopes.
 
 ## Release and repository map
 
-The current release is [v2.0.1](https://github.com/bryanmishkin/supra-native-hud/tree/v2.0.1), the exact installed faster worker with unchanged support/menu. The original recovery reference is the immutable [v2.0.0 tag](https://github.com/bryanmishkin/supra-native-hud/tree/v2.0.0), commit `deb80ea14cb2e783361517609a96affc64ac91e1`. Active HUD engineering is on `v2-ux`; the default branch hosts the current landing documentation without merging unrelated research. V4 is on `v4-live-navigation`. Inspect newer commits and unpublished work before acting.
+The current release is [v2.1.0](https://github.com/bryanmishkin/supra-native-hud/tree/v2.1.0), the exact installed factory-route correction and production2.1 menu. The2.0.x compiled downloads are withdrawn; their source tags and private rollback are retained. The original recovery reference is the immutable [v2.0.0 tag](https://github.com/bryanmishkin/supra-native-hud/tree/v2.0.0), commit `deb80ea14cb2e783361517609a96affc64ac91e1`. Active HUD engineering is on `v2-ux`; the default branch hosts the current landing documentation without merging unrelated research. V4 is on `v4-live-navigation`. Inspect newer commits and unpublished work before acting.
 
 The reference target is a 2026 GR Supra 3.0 Premium 6MT, NBTevo_T24081I / QNX 6.5 ARM32 little-endian. Target matching, compilation, emulator behavior and vehicle acceptance are separate. Preserve internal filenames and plugin identity; public versioning does not change accepted runtime bytes.
 
@@ -19,7 +13,7 @@ The reference target is a 2026 GR Supra 3.0 Premium 6MT, NBTevo_T24081I / QNX 6.
 | Capability | Demonstrated scope | Evidence |
 | --- | --- | --- |
 | Custom dashboard on an unchanged receiver | 230×36 performance row; native head-unit app, no attached computer required during operation |[Permanent installation](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V2-3-PERMANENT-2026-12-08.md) |
-| Three layouts and six colors | Wave/Converge/Orbit, complete-frame correspondence in the paired receiver; native style/color controls |[V2.3 layout report](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V2-3-LAYOUTS-2026-12-08.md) |
+| Three layouts and 13 base colors | Wave/Converge/Orbit, complete-frame correspondence in the paired receiver; native style/color controls |[V2.3 layout report](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V2-3-LAYOUTS-2026-12-08.md) |
 | Native head-unit menus controlling HUD | Media/Radio entry, dashboard/light toggles, flash/steady, RPM slider; native HMI input and persistence, separate car acceptance |[Combined menu/HUD test](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V2-2-MENU-HUD-COMBINED-2026-12-07.md), [installed menus](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V2-2-INSTALLED-2026-12-07.md) |
 | Manual gear while parked | DME 5940 matches N/R/1–6; no movement or ratio inference required on the reference car |[Original source mapping](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V2-1-MANUAL-GEAR-VERIFIED-2026-12-07.md) |
 | Factory navigation/radio priority and return | Existing lease/ACK, cooperative cleanup and supervisor recovery; observed car handoffs |[Installed acceptance](https://github.com/bryanmishkin/supra-native-hud/blob/v2.0.0/docs/V2-2-INSTALLED-2026-12-07.md) |
@@ -46,6 +40,8 @@ The reference target is a 2026 GR Supra 3.0 Premium 6MT, NBTevo_T24081I / QNX 6.
 These bounded negatives do not prove mathematical impossibility. Firmware modification is neither an automatic solution nor an authorized deployment strategy.
 
 ## Telemetry and display contract
+
+**Current correction:** boost, gear and selected extra diagnostics now use the factory MOST route. The installed worker has actual factory replies and an owner-confirmed cable-free cold start. The old ENET-dependent failures described below are retained history. See the [current installation](FACTORY-METRICS-INSTALLED-2026-12-09.md).
 
 **Cable-free dashboard startup is not proof that diagnostic metrics work from a cable-free cold start.** V1 replaced diagnostic RPM with EngineSpeed2; the inherited internal TCP address alone did not solve that dependency. The9December owner observation disproves an all-metrics cable-free acceptance claim for the installed candidate. The [separate MOST diagnostic candidate](CABLEFREE-METRICS-2026-12-09.md) passes modeled-provider tests and builds for QNX, but its advertised Supra service still needs actual reply/freshness qualification. Do not enable it in a release or infer service01 support from another vehicle's service22 result.
 

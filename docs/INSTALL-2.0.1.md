@@ -1,5 +1,7 @@
 # Install Supra Performance HUD 2.0.1
 
+**Withdrawn:** compiled2.0.x downloads are no longer published because boost/gear could remain unavailable without ENET. Use [2.1.0](RELEASE-2.1.md). This document is historical; private recovery and source tags remain.
+
 Public **2.0.1** is the installed internal **2.3.1** timing build. This guide separates downloading it from preparing a vehicle-specific installation. There is no supported universal one-command fresh installer in the release ZIP.
 
 If a HUD is already installed, use [Upgrade to 2.0.1](UPGRADE-2.0.1.md). Do not run fresh-install staging over an existing application directory. Already installed internal 2.3.1 requires no reinstall. Internal V2.3/public 2.0 uses the worker-only patch procedure.

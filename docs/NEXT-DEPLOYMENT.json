@@ -1,31 +1,31 @@
 {
   "format": "supra-next-deployment-1",
-  "selected_on": "2026-12-08",
-  "version": "2.3.1",
-  "public_version": "2.0.1",
-  "status": "installed_permanently_enabled_normal_restart_verified",
-  "installed_baseline": "2.3",
-  "engineering_commit": "99e6e9964d30462846c5a5cc98f19d923f8f71ad",
-  "installation_evidence_commit": "ddd27eb",
-  "workspace_relative_kit": "outputs/v231-timing-20261208/upgrade-kit",
+  "selected_on": "2026-12-09",
+  "version": "2.4.1",
+  "public_version": "2.1.0",
+  "status": "installed_permanently_enabled_restart_verified_owner_cold_start_confirmed",
+  "installed_baseline": "2.4",
+  "engineering_commit": "13ae1399c67360d446726e1b7b2a73119517dcf8",
+  "installation_evidence_commit": "b9efadb0bf5e0616cab0df096af1b2848c4fb53b",
+  "workspace_relative_kit": "outputs/factory-metrics-fix-20261209/upgrade-kit",
   "kit_identity": {
-    "manifest.json": "1729de54ccfcdcbbfdacfcf9c66d58a377e0cfe78cf9cd96e5953d009160bdbd",
-    "unchanged-menu/menu-install.json": "ae4ed5cdbf679eb0d86d8259e26458225651a5758ddf0bf67d7a92c11be482ab"
+    "manifest.json": "a8a83c7512decde9efae8916bd9733235cc284bf12fd993caf1a1e27f6971499",
+    "unchanged-menu/menu-install.json": "a4a996be35a86ead8a63fdadb132d08057a5931ffa50329fc5fb41726a7029db"
   },
   "candidate_binaries": {
     "supra-resident-qnx": "bef7f6faff2c648566ac0959dc0c93a65a845d73ce3317793a85c5af0f2805af",
-    "supra-standalone-parked-qnx": "9e76ee379ebd3b189bf554b00fe2b0351cebf988d314a7614e100bdd3b815bf6"
+    "supra-standalone-parked-qnx": "bd2fa99f857aa9d0481dc88326843a6875de8929b829d3d2fa9293602fab9488"
   },
   "candidate_menu": {
     "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
-    "SupraV22Settings.xml": "9ea1eb7b428c4f334df4f2780b8f3461f09c278e08540e3dabffe641030da9e1",
+    "SupraV22Settings.xml": "33bd936eeae1dda17d12dec4c425b6a088567d13a572d5ddf8c2495697544835",
     "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
-    "SupraV22Settings_ALL_Texts.zip": "b999d7fefb279d89e3893fb04f0931e6660043faf92c907757acec85bba4ed30",
-    "libSupraV22Settings.so": "3d9dcce5e60ddcfe0054d5261b3a0ac806d4d1ef782b3fda184d2707579855a3"
+    "SupraV22Settings_ALL_Texts.zip": "682e2695cf3684593d79d4bee90f2518d4fe97176ca4ae3fe4756622b84352d5",
+    "libSupraV22Settings.so": "00106ef7ed7999c6b5cc3683eabec4a72f1715927b2868e9b6e44c327c79bbce"
   },
   "rollback_binaries": {
     "supra-resident-qnx": "bef7f6faff2c648566ac0959dc0c93a65a845d73ce3317793a85c5af0f2805af",
-    "supra-standalone-parked-qnx": "2c1a79453e2f95b54aae26ca9fcea8097a1d9b2e5f4d64946e9db218f1cfef48"
+    "supra-standalone-parked-qnx": "0e2cf7dadc91ddc6b192b500f9f062ea4b8204f0cd763d4e38f54377a4ec862a"
   },
   "permanently_enabled": true,
   "deployment_executed": true,
@@ -35,9 +35,10 @@
   "menus_unchanged": true,
   "car_session_ended": true,
   "current_car_action": "none; session complete and disconnected",
-  "current_report": "docs/V2-0-1-INSTALLED-2026-12-08.md",
-  "previous_selection": "v2.0.0:docs/NEXT-DEPLOYMENT.json",
+  "current_report": "docs/FACTORY-METRICS-INSTALLED-2026-12-09.md",
+  "previous_selection": "v2.0.1:docs/NEXT-DEPLOYMENT.json",
   "normal_upgrade_preserves_enable": true,
   "repeat_extended_trial_required": false,
-  "road_endurance_verified": false
+  "road_endurance_verified": false,
+  "owner_cold_start_without_enet_confirmed": true
 }

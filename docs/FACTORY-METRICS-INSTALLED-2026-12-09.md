@@ -2,7 +2,7 @@
 
 The worker-only correction is permanently installed on the reference car. The owner performed one normal iDrive restart and confirmed normal HUD return, then confirmed boost and gear values after guidance ended. Post-restart checks verified the corrected worker, advancing RPM and heartbeat, unchanged menus/preferences, and preserved permanent enable. Access was closed at18:47:54Z; the owner subsequently confirmed being back inside.
 
-This is internal2.4.1 / public2.1 corrected candidate, not a new public release. Installed worker SHA-256 is `bd2fa99f857aa9d0481dc88326843a6875de8929b829d3d2fa9293602fab9488`. Exact previous-worker rollback is `0e2cf7dadc91ddc6b192b500f9f062ea4b8204f0cd763d4e38f54377a4ec862a`. Supervisor remains `bef7f6faff2c648566ac0959dc0c93a65a845d73ce3317793a85c5af0f2805af`.
+This exact installed internal2.4.1 build is now public2.1.0. Installed worker SHA-256 is `bd2fa99f857aa9d0481dc88326843a6875de8929b829d3d2fa9293602fab9488`. Exact previous-worker rollback is `0e2cf7dadc91ddc6b192b500f9f062ea4b8204f0cd763d4e38f54377a4ec862a`. Supervisor remains `bef7f6faff2c648566ac0959dc0c93a65a845d73ce3317793a85c5af0f2805af`.
 
 ## Transaction and preservation
 
@@ -20,9 +20,9 @@ The final separately bounded rendering journal contains296 valid manual-gear rec
 
 This confirms actual production-worker use of the factory connection for boost and gear, rather than only a standalone service probe. It is not an ECU-source-age or windshield-scanout measurement.
 
-## Remaining operating-condition check
+## Cold-start follow-up and remaining road test
 
-ENET was attached during this installation and restart. The next ordinary cold start with ENET absent remains unverified. The architecture now selects the factory MOST route, whose metric sources were accepted in the [earlier car probe](FACTORY-METRICS-CAR-2026-12-09.md). Do not describe the attached-cable restart as a cable-free cold start.
+ENET was attached during this installation and restart. After leaving the session, the owner reported “Cold start worked” in response to the planned cable-free check. [Owner evidence](evidence/factory-metrics-cold-start-20261209.json). This confirms the owner-observed condition; it is not a machine-captured cold-start trace. Road testing remains next. The architecture now selects the factory MOST route, whose metric sources were accepted in the [earlier car probe](FACTORY-METRICS-CAR-2026-12-09.md). Do not describe the attached-cable restart as a cable-free cold start.
 
 Oil temperature, coolant temperature, voltage, road speed and atmospheric pressure all replied successfully in that earlier probe and passed corrected-worker captured-timing tests. They were not selected during this final installation check because saved settings were preserved. Their displayed behavior under the newly installed build still needs ordinary-use confirmation. Continued road reliability and every failure/recovery scenario are not established by this short idle window.
 
