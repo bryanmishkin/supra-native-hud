@@ -1,19 +1,19 @@
 # Current HUD status — 9 December 2026
 
-**Public 2.1.0 remains installed and persistently inhibited after the 15:23:36 Central road failure.** Fresh logs were collected and privately backed up. The worker withdrew cleanly for factory activity; the supervisor then latched `factory send without pre-send coverage`. No restore, fault reset or installation was applied before disconnection. A reproduced local handoff defect is corrected offline, with target binaries built and static checks passed; it is not a proven road fix or a new release. [Incident, correction and remaining qualifications](docs/ROAD-FAILURE-2026-12-09.md). Ramp stays on hold.
+**The two-file handoff correction is installed on top of public 2.1.0.** Actual QNX private-socket checks and guarded replacement passed; permanent startup, worker, menus and settings were preserved. The exact coverage fault was archived after qualification. The owner reported the HUD normal after a normal restart, then needed to disconnect. Post-restart machine health and road endurance remain unverified; this is not a new release. [Installed repair and evidence](docs/HANDOFF-REPAIR-INSTALLED-2026-12-09.md). Ramp stays on hold and its earlier kit needs the new baseline.
 
 [Download 2.1.0](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.1.0) · [Release notes](docs/RELEASE-2.1.md) · [Install](docs/INSTALL-2.1.md) · [Upgrade](docs/UPGRADE-2.1.md)
 
 | Item | Current evidence |
 | --- | --- |
 | Installed/released worker | `bd2fa99f857aa9d0481dc88326843a6875de8929b829d3d2fa9293602fab9488`; no release rebuild |
-| Supervisor/menu | Existing supervisor and production 2.1 menu; exact identities verified |
+| Supervisor/menu | Corrected supervisor `29e7e82...` and handoff library `e8190ab...`; production 2.1 menu unchanged |
 | Startup/settings | Permanent enable and all saved preferences preserved through one normal restart |
 | Owner observation | HUD, boost and gear returned; later reported successful cold start without ENET |
 | Machine evidence | Post-restart health/RPM/heartbeat; 110 valid pressure pairs and 110 gear replies |
 | Remaining qualification | Longer road operation; individual extra-field moving behavior; every intermittent dropout/failure mode |
-| Vehicle state | Disconnected after read-only collection; permanent enable preserved, fault inhibition still present |
-| Offline correction | Existing hook retries temporary local connect failures within one deadline; supervisor retains exact coverage-failure evidence. Private two-file candidate/rollback built; transaction core passes 57 host cases with target-only gates modeled, not installed |
+| Vehicle state | Owner disconnected after repair and reported normal restart/HUD return; permanent enable verified before restart, exact fault archived |
+| Installed correction | Hook retries temporary local connect failures within one deadline; supervisor retains exact coverage-failure evidence. Ten actual QNX fixture cases passed; no post-restart machine or road-endurance claim |
 | Previous releases | 2.0.0 and 2.0.1 compiled downloads withdrawn for cable-dependent metric faults; private rollback and source history retained |
 
 [Publication and withdrawal checks](docs/RELEASE-2.1-PUBLICATION-2026-12-09.md) · [Installed correction](docs/FACTORY-METRICS-INSTALLED-2026-12-09.md) · [Owner cold-start record](docs/evidence/factory-metrics-cold-start-20261209.json) · [Verified private recovery](docs/evidence/factory-metrics-install-recovery-20261209.json)

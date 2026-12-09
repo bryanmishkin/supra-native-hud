@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-09",
+  "baseline_public": "2.1.0",
+  "engineering_repair_installed": true,
+  "new_release_published": false,
+  "candidates": {
+    "libsupra-navigation-handoff-experimental.so": "e8190abebb0beed9d03281494bcab19beca419ded262b4f64b2cc65b12da7676",
+    "supra-resident-qnx": "29e7e82a480877ef97478612d4db302c1705b4d7266a65be8e81fda355b3a6cf"
+  },
+  "native_fixture_hashes": {
+    "test-nav": "391ba8538ff47b2a7cb1fffd1be27638f916af07b076e750803ee845c638a501",
+    "test-hmi": "3a33023860667b7a6232c1cad767b3de93d1509b1fa28588ba240e5666dacf5b",
+    "libfake-nav.so": "4b4dd6dc150534f0deca9404e0de213411bcf0242c4eb60f451adad896bc2f18",
+    "libfake-hmi.so": "e4379bffb0fd0758bd36bd71b9e1d345da5e7a761a1ddc22f389f38992f65a06"
+  },
+  "native_cases": [
+    {
+      "role": "nav",
+      "mode": "clean",
+      "output": "FACTORY_SEND\nPASS role=nav mode=clean elapsed_ms=2 exact_request=true fake_send_result=37\n",
+      "trace_sha256": "c63401a746c7e2f0a553d8bc927ca32f417d0dc1c5abfc4f94004a8d7c7763df"
+    },
+    {
+      "role": "nav",
+      "mode": "fragmented",
+      "output": "FACTORY_SEND\nPASS role=nav mode=fragmented elapsed_ms=24 exact_request=true fake_send_result=37\n",
+      "trace_sha256": "b0f61ab1aa50fd69453007c554493515680ae464531610fc59cae33048f4ce2d"
+    },
+    {
+      "role": "nav",
+      "mode": "lost",
+      "output": "FACTORY_SEND\nPASS role=nav mode=lost elapsed_ms=1 exact_request=true fake_send_result=37\n",
+      "trace_sha256": "3a1104452b819d9f8c49ac22b72e7820482735486c9e39ccfb8e23f3b25e0e7f"
+    },
+    {
+      "role": "nav",
+      "mode": "timeout",
+      "output": "FACTORY_SEND\nPASS role=nav mode=timeout elapsed_ms=3003 exact_request=true fake_send_result=37\n",
+      "trace_sha256": "fed649f043ff2301a2ecb2fd267bbbb7665de5248268b753c5365ce8a5662919"
+    },
+    {
+      "role": "nav",
+      "mode": "missing",
+      "output": "FACTORY_SEND\nPASS role=nav mode=missing elapsed_ms=3 exact_request=true fake_send_result=37\n",
+      "trace_sha256": "bfc82d24ce35015fee10382561942143a0f12364a540d166d153351129aff97a"
+    },
+    {
+      "role": "hmi",
+      "mode": "clean",
+      "output": "FACTORY_SEND\nPASS role=hmi mode=clean elapsed_ms=2 exact_request=true fake_send_result=37\n",
+      "trace_sha256": "ce8e6f66da7bc24b25fc415aae954c02447dade4c13756472050e9b4f6e48609"
+    },
+    {
+      "role": "hmi",
+      "mode": "fragmented",
+      "output": "FACTORY_SEND\nPASS role=hmi mode=fragmented elapsed_ms=25 exact_request=true fake_send_result=37\n",
+      "trace_sha256": "21827a58d88793a67dceac6f0c5372c633284b1ff380a0ad72f979acce32a8a7"
+    },
+    {
+      "role": "hmi",
+      "mode": "lost",
+      "output": "FACTORY_SEND\nPASS role=hmi mode=lost elapsed_ms=2 exact_request=true fake_send_result=37\n",
+      "trace_sha256": "3517db379f11dbd04e01a6f535cc724e3a64190195c17e2de4272184acd8f8d2"
+    },
+    {
+      "role": "hmi",
+      "mode": "timeout",
+      "output": "FACTORY_SEND\nPASS role=hmi mode=timeout elapsed_ms=3002 exact_request=true fake_send_result=37\n",
+      "trace_sha256": "bb71ca6be56363f440df8d09d105ffa8496d3ca3dcbcf0bf345857ae39b8405c"
+    },
+    {
+      "role": "hmi",
+      "mode": "missing",
+      "output": "FACTORY_SEND\nPASS role=hmi mode=missing elapsed_ms=2 exact_request=true fake_send_result=37\n",
+      "trace_sha256": "81444bd27c55af776f55254bd4e9692894194afbe956a6cd8b581e7ab31579ac"
+    }
+  ],
+  "qualification_scope": "Actual QNX private socket/fake-factory execution. No physical factory traffic or road-endurance claim.",
+  "candidate_supervisor_sync_path_executed": true,
+  "transaction_commands": 536,
+  "transaction_complete": true,
+  "receiver_resource_presence_checks": 2,
+  "worker_unchanged": true,
+  "menus_unchanged": true,
+  "settings_unchanged": true,
+  "permanent_enable_preserved": true,
+  "startup_configuration_unchanged": true,
+  "exact_fault_archived": true,
+  "owner_reported_restart_and_normal_hud": true,
+  "post_restart_machine_health_verified": false,
+  "road_endurance_verified": false,
+  "fresh_collection_commands": 116,
+  "fresh_collection_bytes": 3943899,
+  "fresh_collection_hashes_verified": true,
+  "source_sha256": {
+    "tools/handoff_repair_session.py": "6f6289843dd74b7364ae8ff1fc725188c49438a9214fb17928ae94503bb179d9",
+    "tools/handoff_repair_transaction.py": "670a7d090756363d955503a42f0d87303336e87d145eaca727ad1df7de3d5347",
+    "tests/handoff_target_broker_selftest.cpp": "d54b2d775cf74ddc6ebb3b896924b3438952797ace3d35a4ddacb07d94cacac0",
+    "tests/handoff_fake_factory.cpp": "5b2b4c17620ff6601ca4be435f9b2a536e99e0d5c3f65fd24eae086907e09878",
+    "tools/verify_installed_v241_handoff_baseline.py": "e778b4fbf3a702accacec12b62c7f85a8c5c812342d861a9c828a2eadede8788"
+  }
+}

@@ -2,7 +2,7 @@
 
 This is the working guide for **Supra Performance HUD2.1.0 (internal2.4.1)**. Start with [current status](../APP-STATUS.md), [agent rules](../AGENTS.md) and [installed correction](FACTORY-METRICS-INSTALLED-2026-12-09.md). The owner confirmed a cold start without ENET. Road endurance and per-extra-field moving validation remain pending. Earlier dated reports retain their original scopes.
 
-The 9 December road failure is now attributed to a persistent factory-message coverage fault after clean worker withdrawal. The offline handoff correction is built and tested but not installed or road-qualified; the car remains inhibited. Read the [current incident and candidate](ROAD-FAILURE-2026-12-09.md) before planning any recovery.
+The 9 December road failure was a persistent factory-message coverage fault after clean worker withdrawal. The [two-file handoff correction is now installed](HANDOFF-REPAIR-INSTALLED-2026-12-09.md), with native fixture qualification and owner-confirmed return after restart. Post-restart machine health and road endurance remain unverified. Use the new reference-car hash contract before any future upgrade; the earlier Ramp kit assumes the old supervisor/hook.
 
 ## Release and repository map
 

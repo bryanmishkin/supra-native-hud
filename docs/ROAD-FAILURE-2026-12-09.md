@@ -1,5 +1,7 @@
 # 9 December road failure: clean withdrawal followed by persistent inhibition
 
+**Later update:** the [two-file repair has now been installed](HANDOFF-REPAIR-INSTALLED-2026-12-09.md). The owner confirmed normal HUD return after restart and disconnected before post-restart machine checks. The collection/candidate narrative below describes the preceding state and remains the original engineering record.
+
 The original logs establish a supervisor decision, not a worker crash signal. At **15:23:36 America/Chicago**, it latched `factory send without pre-send coverage`. All three worker exits in that boot had status 0, reason `factory_navigation_request`, and proven cleanup. The last worker stopped about 6.7 seconds before the terminal fault. This matches the owner's report that only the performance row disappeared while factory speed remained visible. [Owner record](evidence/road-failure-20261209-1523.json); [measured evidence](evidence/road-handoff-fix-20261209.json).
 
 The car is disconnected with public 2.1.0/internal 2.4.1 unchanged. Permanent `enabled` is present, but `disabled` contains the coverage fault. **It was not restored.** The owner canceled restoration; the preceding attempt stopped during a read-only binary read, before any mutation. No installation, fault reset, settings/startup change or restart was performed in that collection session. Ramp stays on hold.
