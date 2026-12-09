@@ -1,6 +1,6 @@
 # Current HUD status — 9 December 2026
 
-**Public2.0.1 remains the current release. The reference car now has the public2.1/internal2.4 candidate, permanently activated before one owner-operated restart. The owner confirmed the HUD returned, then reported all five additional diagnostic readings blank.** Post-restart machine access could not be reopened; acceptance is incomplete. The session is closed. [Installation and failed metric acceptance](docs/PUBLIC-2.1-INSTALLED-2026-12-09.md).
+**Public2.0.1 remains the current release. The reference car now has the public2.1/internal2.4 candidate, permanently activated before one owner-operated restart. The owner confirmed the HUD returned, then reported all five additional diagnostic readings blank.** Post-restart machine access could not be reopened; acceptance is incomplete. The session is closed. [Installation and failed metric acceptance](docs/PUBLIC-2.1-INSTALLED-2026-12-09.md). Code is pushed and [private recovery](docs/evidence/public21-car-recovery-20261209.json) passed full downloaded verification for all2,006 logical files.
 
 The [offline scheduling correction](docs/PUBLIC-2.1-METRIC-SCHEDULING-2026-12-09.md) reproduces starvation after slow healthy primary reads and passes nine corrected host-worker cases. It is not installed. All286 complete primary sequences in the latest original pre-upgrade journal exceed the old50ms cutoff. The [fresh log review](docs/INCIDENT-LOG-REVIEW-2026-12-09.md) separately identifies diagnostic connection refusals, stale-RPM exits and recorded factory handoffs.
 

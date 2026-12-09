@@ -1,0 +1,20 @@
+{
+  "engineering_commit": "01c65009c2737e4a6e07f9acfc9b3a242fb5fa0d",
+  "recovery_archive": {
+    "sha256": "03ce4a0ca33a346b70ab2b40b8503f6caa7de925adb74dbbc6df47888ca50b37",
+    "bytes": 22283986,
+    "logical_files_verified": 2006,
+    "unique_blobs_verified": 312,
+    "owner_only": true,
+    "complete_download_readback": true,
+    "all_logical_file_hashes_verified": true,
+    "format": "Content-deduplicated ZIP: FILES.json maps relative original paths to blobs/<SHA256>."
+  },
+  "incremental_bundle_prerequisite": "d3ee995afdf4b421a2fb7bd6508a0367bef1320c",
+  "installed_candidate": true,
+  "offline_scheduling_correction_installed": false,
+  "post_restart_machine_verification": false,
+  "vehicle_session_closed": true,
+  "failed_controls_retained": true,
+  "oversized_archive_and_parts_retained_privately_but_not_the_verified_recovery": true
+}
