@@ -22,4 +22,4 @@ Public2.0.0 and2.0.1 compiled releases were changed to drafts after preserving t
 
 V1 remains published and unchanged. The default branch has current2.1.0 landing documentation, menu/layout screenshots and install/upgrade instructions, without merging unrelated engineering or V4 work. Release tags remain immutable.
 
-Original rollback packages, private upgrade inputs, validation output and source recovery are retained through the existing private recovery workflow. The final verified recovery receipt is recorded separately under `docs/evidence/release21-recovery-20261209.json`.
+Original rollback packages, private upgrade inputs, validation output and source recovery are retained through the existing private recovery workflow. The [verified private recovery receipt](evidence/release21-recovery-20261209.json) records the owner-only Drive archive and complete downloaded readback: all311 members matched their manifest hashes.

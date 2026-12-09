@@ -1,0 +1,16 @@
+{
+  "verified_utc": "2026-12-09T19:15:55.894680+00:00",
+  "file_id": "1U9cKBiW6Tif4bW81QtBh73WhTQ7SeA83",
+  "archive_sha256": "674bfb3db1b2b36b3e53c6f9449c8a421cb5e4330baaeb9bb697df86b5d4de7b",
+  "bytes": 5950776,
+  "all_member_hashes_passed": true,
+  "verified_members": 311,
+  "owner_only": true,
+  "shared": false,
+  "engineering_commit": "3d2891e7ac732c66495bdb05cfc3979062c78c76",
+  "landing_commit": "56a54279a147d22a9172a923c833f71cbca3e50f",
+  "bundle_prerequisites": [
+    "6ab91af8b5c75f74d9cb8e4631a41ee638c33eca",
+    "601998f74d492df75097729f0c512adb3b60e7e7"
+  ]
+}
