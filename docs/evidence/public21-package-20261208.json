@@ -50,7 +50,15 @@
     "review_archive_sha256": "bb8d38a8f2848fb896a72a0b8ad846075c48af535e6b47f3b4f615ebacf2a9e4",
     "review_full_download_and_1199_members_verified": true,
     "review_owner_only": true,
-    "combined_followup": "Pending new source checkpoint and verified private upload"
+    "combined_followup": {
+      "sha256": "7b59794a58fec62234f4b169aefeaa44bd76f708a7ed6bbaf7e9de7f3873db4d",
+      "bytes": 31965836,
+      "verified_members": 12147,
+      "owner_only": true,
+      "complete_download_readback": true,
+      "all_member_hashes_verified": true
+    },
+    "combined_engineering_commit": "ff7c71028d9790edad4a7ba5ac68a271409a17a9"
   },
   "prior_review_kit": {
     "sha256": "70bb6e7f54c7ddfb488c6bd02f5608a6ad1486e1074c434bb3e5560a33da584e",

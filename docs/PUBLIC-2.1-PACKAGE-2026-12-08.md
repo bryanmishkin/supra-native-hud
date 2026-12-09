@@ -46,3 +46,7 @@ The [new native-menu → stock paired-receiver run](PUBLIC-2.1-COMBINED-2026-12-
 The owner reported dropout-and-return windows around4:50,5:18 and5:19 while the installed2.0.1 was still running. No new trip logs are available offline. A visible disappearance does not establish a process crash. Preserve surviving logs before restart or diagnostics and correlate ownership handoffs, RPM freshness, worker identities, pressure/gear faults and clock anchors. No package claim substitutes for that diagnosis.
 
 No vehicle connection, deployment, restart, startup edit, firmware write or V4 modification occurred. Installed/public2.0.1 remains unchanged. The kit is ready for review; remaining gates are explicit, not silently counted as passes.
+
+## Verified recovery
+
+Engineering checkpoint `ff7c71028d9790edad4a7ba5ac68a271409a17a9` is pushed. The private combined recovery archive is31,965,836 bytes with SHA-256 `7b59794a58fec62234f4b169aefeaa44bd76f708a7ed6bbaf7e9de7f3873db4d`; a complete Drive download matched the archive and all12,147 manifest members. Sharing remains owner-only. Original input recoveries and the earlier review archive remain preserved. The new private candidate ZIP is774,086 bytes,60 files, SHA-256 `339fdd42ecb587884da5c911cbe07d4ddcbdd37b53b3697945abe65914b9298f`. It contains the same production worker/menu, the combined qualification and exact rollback. [Sanitized recovery record](evidence/public21-recovery-20261208.json). No private source/firmware or vehicle evidence was published in Git.
