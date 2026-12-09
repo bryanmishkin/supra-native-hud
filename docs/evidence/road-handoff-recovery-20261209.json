@@ -1,0 +1,13 @@
+{
+  "engineering_commit": "fe7d73dded835e3db73f3b18ebe3060b94d72db0",
+  "archive_sha256": "bf1e1bff52532a156b1c26d49c4ca994e4c1e54660ccd0af78095710b71603e1",
+  "bytes": 1251842,
+  "members": 108,
+  "downloaded_readback_verified": true,
+  "every_member_hash_verified": true,
+  "drive_shared": false,
+  "utc": "2026-12-09T23:24:26.685334+00:00",
+  "original_logs_archive_sha256": "7b4949303f0eeb9fff6bec071aec02b85c96685cea6e72937a657e3512a3b089",
+  "original_logs_download_readback_verified": true,
+  "installed_files_changed": false
+}
