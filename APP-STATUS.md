@@ -15,7 +15,7 @@
 | Vehicle state | Session closed; owner back inside; no new car action |
 | Previous releases | 2.0.0 and 2.0.1 compiled downloads withdrawn for cable-dependent metric faults; private rollback and source history retained |
 
-[Installed correction](docs/FACTORY-METRICS-INSTALLED-2026-12-09.md) · [Owner cold-start record](docs/evidence/factory-metrics-cold-start-20261209.json) · [Verified private recovery](https://github.com/bryanmishkin/supra-native-hud/blob/v2.1.0/docs/evidence/factory-metrics-install-recovery-20261209.json)
+[Publication and withdrawal checks](docs/RELEASE-2.1-PUBLICATION-2026-12-09.md) · [Installed correction](docs/FACTORY-METRICS-INSTALLED-2026-12-09.md) · [Owner cold-start record](docs/evidence/factory-metrics-cold-start-20261209.json) · [Verified private recovery](https://github.com/bryanmishkin/supra-native-hud/blob/v2.1.0/docs/evidence/factory-metrics-install-recovery-20261209.json)
 
 ## Current functionality
 

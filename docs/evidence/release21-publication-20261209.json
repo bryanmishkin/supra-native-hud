@@ -1,0 +1,84 @@
+{
+  "checked_at_utc": "2026-12-09T19:13:46.379958+00:00",
+  "authenticated": false,
+  "latest": "v2.1.0",
+  "release_url": "https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.1.0",
+  "checks": [
+    {
+      "url": "https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.0.0",
+      "status": 200,
+      "compiled_assets_listed": false,
+      "note": "Retained source tag may keep a GitHub page; no published release or compiled assets."
+    },
+    {
+      "url": "https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.0.1",
+      "status": 200,
+      "compiled_assets_listed": false,
+      "note": "Retained source tag may keep a GitHub page; no published release or compiled assets."
+    },
+    {
+      "url": "https://api.github.com/repos/bryanmishkin/supra-native-hud/releases/tags/v2.0.0",
+      "status": 404,
+      "expected": 404
+    },
+    {
+      "url": "https://github.com/bryanmishkin/supra-native-hud/releases/download/v2.0.0/SHA256SUMS.txt",
+      "status": 404,
+      "expected": 404
+    },
+    {
+      "url": "https://github.com/bryanmishkin/supra-native-hud/releases/download/v2.0.0/Supra-HUD-2.0.0-Runtime.zip",
+      "status": 404,
+      "expected": 404
+    },
+    {
+      "url": "https://api.github.com/repos/bryanmishkin/supra-native-hud/releases/tags/v2.0.1",
+      "status": 404,
+      "expected": 404
+    },
+    {
+      "url": "https://github.com/bryanmishkin/supra-native-hud/releases/download/v2.0.1/SHA256SUMS.txt",
+      "status": 404,
+      "expected": 404
+    },
+    {
+      "url": "https://github.com/bryanmishkin/supra-native-hud/releases/download/v2.0.1/Supra-HUD-2.0.1-Runtime.zip",
+      "status": 404,
+      "expected": 404
+    },
+    {
+      "url": "https://github.com/bryanmishkin/supra-native-hud/releases/download/v2.0.1/Supra-HUD-2.0.1-Upgrade-Tools.zip",
+      "status": 404,
+      "expected": 404
+    },
+    {
+      "url": "https://api.github.com/repos/bryanmishkin/supra-native-hud/releases/tags/v1-baseline-2026-11-18",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "url": "https://github.com/bryanmishkin/supra-native-hud/releases/download/v2.1.0/SHA256SUMS.txt",
+      "status": 200,
+      "bytes": 194,
+      "sha256": "38036b4a576fa4dd2abee5df8ae39cfb47b4eddaa3e6ceabb73d57d8f1605003",
+      "matches_local": true
+    },
+    {
+      "url": "https://github.com/bryanmishkin/supra-native-hud/releases/download/v2.1.0/Supra-HUD-2.1.0-Runtime.zip",
+      "status": 200,
+      "bytes": 388385,
+      "sha256": "3570a4b907bbbafbb43dc1f54c5ef4998cccc75b4edc82d9e0f17bb564762ad9",
+      "matches_local": true
+    },
+    {
+      "url": "https://github.com/bryanmishkin/supra-native-hud/releases/download/v2.1.0/Supra-HUD-2.1.0-Upgrade-Tools.zip",
+      "status": 200,
+      "bytes": 56409,
+      "sha256": "5cba99f68edaa60d74806e56312eaf4f5373c239407da8810e05c2bebb6c2f33",
+      "matches_local": true
+    }
+  ],
+  "main_readme_sha256": "363f11081b104d4b2b3f7583f15bf13e1b5eb1377bafeb0829d88a1871dacc2b",
+  "old_source_tags_preserved": true,
+  "prior_failed_assertion": "Old tag pages returned 200, not assumed 404; inspection established source-only pages without compiled assets. Release API and old direct compiled downloads return404."
+}
