@@ -2,6 +2,8 @@
 
 This is the working guide for **Supra Performance HUD2.1.0 (internal2.4.1)**. Start with [current status](../APP-STATUS.md), [agent rules](../AGENTS.md) and [installed correction](FACTORY-METRICS-INSTALLED-2026-12-09.md). The owner confirmed a cold start without ENET. Road endurance and per-extra-field moving validation remain pending. Earlier dated reports retain their original scopes.
 
+The 9 December road failure is now attributed to a persistent factory-message coverage fault after clean worker withdrawal. The offline handoff correction is built and tested but not installed or road-qualified; the car remains inhibited. Read the [current incident and candidate](ROAD-FAILURE-2026-12-09.md) before planning any recovery.
+
 ## Release and repository map
 
 The current release is [v2.1.0](https://github.com/bryanmishkin/supra-native-hud/tree/v2.1.0), the exact installed factory-route correction and production2.1 menu. The2.0.x compiled downloads are withdrawn; their source tags and private rollback are retained. The original recovery reference is the immutable [v2.0.0 tag](https://github.com/bryanmishkin/supra-native-hud/tree/v2.0.0), commit `deb80ea14cb2e783361517609a96affc64ac91e1`. Active HUD engineering is on `v2-ux`; the default branch hosts the current landing documentation without merging unrelated research. V4 is on `v4-live-navigation`. Inspect newer commits and unpublished work before acting.

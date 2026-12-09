@@ -34,8 +34,8 @@ static void traceEvent(const char* event){
  if(n>0&&n<(int)sizeof(line)){ssize_t written=write(fd,line,(size_t)n);(void)written;}
  close(fd);
 }
-static bool waitFd(int fd,bool write,long long until){for(;;){long long current=ms();if(current<0)return false;long long left=until-current;if(left<=0||left>3000)return false;timeval tv;tv.tv_sec=left/1000;tv.tv_usec=(left%1000)*1000;fd_set s;FD_ZERO(&s);FD_SET(fd,&s);int r=select(fd+1,write?0:&s,write?&s:0,0,&tv);if(r>0)return true;if(r<0&&errno!=EINTR)return false;}}
-static void handoff(const char* path){
+static bool waitFd(int fd,bool write,long long until){if(fd<0||fd>=FD_SETSIZE)return false;for(;;){long long current=ms();if(current<0)return false;long long left=until-current;if(left<=0||left>3000)return false;timeval tv;tv.tv_sec=left/1000;tv.tv_usec=(left%1000)*1000;fd_set s;FD_ZERO(&s);FD_SET(fd,&s);int r=select(fd+1,write?0:&s,write?&s:0,0,&tv);if(r>0)return true;if(r<0&&errno!=EINTR)return false;}}
+static void handoff(const char* path,long long deadline){
  sockaddr_un a;memset(&a,0,sizeof(a));a.sun_family=AF_UNIX;if(strlen(path)>=sizeof(a.sun_path))return;strcpy(a.sun_path,path);
  int fd=socket(AF_UNIX,SOCK_STREAM,0);if(fd<0)return;
 #ifndef MSG_NOSIGNAL
@@ -45,8 +45,8 @@ static void handoff(const char* path){
  close(fd);return; // Never alter the factory process signal disposition.
 #endif
 #endif
-if(fcntl(fd,F_SETFL,O_NONBLOCK)<0){close(fd);return;}
- long long start=ms();if(start<0){close(fd);return;}long long deadline=start+3000;
+if(fcntl(fd,F_SETFL,O_NONBLOCK)<0||fcntl(fd,F_SETFD,FD_CLOEXEC)<0){close(fd);return;}
+ if(ms()<0){close(fd);return;}
  int r=connect(fd,(sockaddr*)&a,sizeof(a));
  if(r<0&&errno!=EINPROGRESS){close(fd);return;} // No active runtime: leave factory untouched.
  if(r<0){int error=0;socklen_t n=sizeof(error);if(!waitFd(fd,true,deadline)||getsockopt(fd,SOL_SOCKET,SO_ERROR,&error,&n)||error){close(fd);return;}}
@@ -87,33 +87,55 @@ static bool sharedFactoryPacket(const unsigned char* p,unsigned n){
 }
 // Persistent mode forwards the exact pre-send packet to the admission supervisor.
 // It replies only after the running worker has acknowledged removal.
-static int brokerHandoff(const unsigned char* data,unsigned size){
+static void brokerError(const char* stage,int error,unsigned attempts,const char* event){
+ char detail[112];snprintf(detail,sizeof(detail),"stage=%s errno=%d attempts=%u %s",stage,error,attempts,event);traceEvent(detail);
+}
+// Retry only before sending any protocol bytes. A failed nonblocking AF_UNIX
+// connect can mean a full accept queue, not an absent supervisor. Recreate the
+// socket after each failed connect; never replay a partly delivered PRE1 event.
+static int connectBroker(const sockaddr_un& a,long long deadline){
+ unsigned attempts=0;bool reported=false;int lastError=ETIMEDOUT;
+ while(ms()>=0&&ms()<deadline){
+  ++attempts;int fd=socket(AF_UNIX,SOCK_STREAM,0);
+  if(fd<0){brokerError("socket",errno,attempts,"BROKER_CONNECT_FAILED");return -1;}
+  if(fd>=FD_SETSIZE){close(fd);brokerError("fd_bound",EMFILE,attempts,"BROKER_CONNECT_FAILED");return -1;}
+#ifndef MSG_NOSIGNAL
+#ifdef SO_NOSIGPIPE
+  int noPipe=1;if(setsockopt(fd,SOL_SOCKET,SO_NOSIGPIPE,&noPipe,sizeof(noPipe))){int e=errno;close(fd);brokerError("sigpipe",e,attempts,"BROKER_CONNECT_FAILED");return -1;}
+#else
+  close(fd);brokerError("sigpipe",ENOTSUP,attempts,"BROKER_CONNECT_FAILED");return -1;
+#endif
+#endif
+  if(fcntl(fd,F_SETFL,O_NONBLOCK)<0||fcntl(fd,F_SETFD,FD_CLOEXEC)<0){int e=errno;close(fd);brokerError("flags",e,attempts,"BROKER_CONNECT_FAILED");return -1;}
+  int rc=connect(fd,(const sockaddr*)&a,sizeof(a));int error=rc<0?errno:0;
+  if(error==EINPROGRESS){
+   if(!waitFd(fd,true,deadline))error=ETIMEDOUT;
+   else {socklen_t len=sizeof(error);if(getsockopt(fd,SOL_SOCKET,SO_ERROR,&error,&len))error=errno;}
+  }
+  if(!error){if(reported)brokerError("connect",0,attempts,"BROKER_CONNECT_RECOVERED");return fd;}
+  close(fd);lastError=error;
+  if(error!=EAGAIN&&error!=EWOULDBLOCK&&error!=EINTR){brokerError("connect",error,attempts,"BROKER_CONNECT_FAILED");return -1;}
+  if(!reported){brokerError("connect",error,attempts,"BROKER_CONNECT_RETRY");reported=true;}
+  usleep(1000);
+ }
+ brokerError("connect_deadline",lastError,attempts,"BROKER_CONNECT_FAILED");return -1;
+}
+static int brokerHandoff(const unsigned char* data,unsigned size,long long deadline){
  const char* path=getenv("SUPRA_HUD_BROKER_SOCKET");if(!path||!*path)return 0;
  const char* role=getenv("SUPRA_HUD_FACTORY_ROLE");if(!role||(strcmp(role,"nav")&&strcmp(role,"hmi")))return -1;
  sockaddr_un a;memset(&a,0,sizeof(a));a.sun_family=AF_UNIX;if(strlen(path)>=sizeof(a.sun_path))return -1;strcpy(a.sun_path,path);
- int fd=socket(AF_UNIX,SOCK_STREAM,0);if(fd<0)return -1;
-#ifndef MSG_NOSIGNAL
-#ifdef SO_NOSIGPIPE
- int noPipe=1;if(setsockopt(fd,SOL_SOCKET,SO_NOSIGPIPE,&noPipe,sizeof(noPipe))){close(fd);return -1;}
-#else
- close(fd);return -1;
-#endif
-#endif
- if(fcntl(fd,F_SETFL,O_NONBLOCK)<0){close(fd);return -1;}
- long long start=ms();if(start<0){close(fd);return -1;}long long deadline=start+3000;
- int rc=connect(fd,(sockaddr*)&a,sizeof(a));if(rc<0&&errno!=EINPROGRESS){close(fd);return 0;}
- if(rc<0){int e=0;socklen_t len=sizeof(e);if(!waitFd(fd,true,deadline)||getsockopt(fd,SOL_SOCKET,SO_ERROR,&e,&len)||e){close(fd);return 0;}}
+ int fd=connectBroker(a,deadline);if(fd<0)return 0;
  unsigned char header[12]={'P','R','E','1',0,0,0,0,0,0,0,0};header[4]=!strcmp(role,"hmi");for(unsigned i=0;i<4;++i)header[8+i]=(size>>(24-8*i))&255;
  for(unsigned part=0;part<2;++part){const unsigned char* bytes=part?data:header;unsigned count=part?size:12,at=0;
-  while(at<count){if(!waitFd(fd,true,deadline)){close(fd);return -1;}ssize_t n=send(fd,bytes+at,count-at,
+  while(at<count){if(!waitFd(fd,true,deadline)){brokerError(part?"payload_wait":"header_wait",ETIMEDOUT,1,"BROKER_SEND_FAILED");close(fd);return -1;}ssize_t n=send(fd,bytes+at,count-at,
 #ifdef MSG_NOSIGNAL
  MSG_NOSIGNAL
 #else
  0
 #endif
- );if(n>0)at+=n;else if(n==0||(errno!=EINTR&&errno!=EAGAIN)){close(fd);return -1;}}
+ );if(n>0)at+=n;else if(n==0||(errno!=EINTR&&errno!=EAGAIN&&errno!=EWOULDBLOCK)){int e=n==0?EPIPE:errno;brokerError(part?"payload":"header",e,1,"BROKER_SEND_FAILED");close(fd);return -1;}}
  }
- char response[10];unsigned at=0;while(at<sizeof(response)&&waitFd(fd,false,deadline)){ssize_t n=recv(fd,response+at,sizeof(response)-at,0);if(n>0){at+=n;if(at>=6)break;}else if(n==0||(errno!=EINTR&&errno!=EAGAIN))break;}
+ char response[10];unsigned at=0;while(at<sizeof(response)&&waitFd(fd,false,deadline)){ssize_t n=recv(fd,response+at,sizeof(response)-at,0);if(n>0){at+=n;if(at>=6)break;}else if(n==0||(errno!=EINTR&&errno!=EAGAIN&&errno!=EWOULDBLOCK))break;}
  close(fd);bool clean=at==6&&!memcmp(response,"CLEAN\n",6);traceEvent(clean?"BROKER_CLEAN":"BROKER_UNCERTAIN");return clean?1:-1;
 }
 extern "C" int supraAdapter(void*,const void*,void*) __asm__("_ZN6SomeIP22CSomeIPProtocolAdapter13doSendMessageERK8TWeakPtrI21CSocketSenderReceiverI11CDispatcherS0_EERNS_14CSomeIPMessageE");
@@ -133,7 +155,7 @@ static int sendWithHandoff(const char* symbol,void* self,const void* socketRef,v
   // requests then revoke conservatively. A supplied other destination is ignored.
   bool relevant=!dest;
   if(dest&&dest->sa_family==AF_INET){sockaddr_in* ip=(sockaddr_in*)dest;relevant=ntohl(ip->sin_addr.s_addr)==0xa030c760&&ntohs(ip->sin_port)==30502;}
-  if(relevant){traceEvent("HANDOFF_CHECK");pthread_mutex_lock(&mutex);int broker=brokerHandoff(data,n);if(broker==0)handoff(path);pthread_mutex_unlock(&mutex);traceEvent("FACTORY_SEND");if(getenv("SUPRA_HUD_TRACE"))fprintf(stderr,"supra-handoff: factory send at %lld\n",ms());return original(self,socketRef,message);}
+  if(relevant){traceEvent("HANDOFF_CHECK");pthread_mutex_lock(&mutex);long long start=ms();if(start>=0){long long deadline=start+3000;int broker=brokerHandoff(data,n,deadline);if(broker==0)handoff(path,deadline);}pthread_mutex_unlock(&mutex);traceEvent("FACTORY_SEND");if(getenv("SUPRA_HUD_TRACE"))fprintf(stderr,"supra-handoff: factory send at %lld\n",ms());return original(self,socketRef,message);}
  }
  return original(self,socketRef,message);
 }

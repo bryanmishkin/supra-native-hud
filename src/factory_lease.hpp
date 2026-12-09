@@ -14,6 +14,8 @@ public:
  FactoryLease():backgroundFailures(0),fault_(false),generation_(0){for(unsigned i=0;i<2;++i)idleCommits[i]=activeCommits[i]=0;}
  unsigned idleCommits[2],activeCommits[2],backgroundFailures;
  Packet failedRequest,failedReply; // bounded evidence for a correlated rejected request
+ Packet uncoveredObserved,uncoveredPresend; // first valid uncovered request, <=65552 bytes each
+ std::string coverageFailure; // missing registration versus changed bytes; never grants admission
  bool before(const Packet&,unsigned role);
  bool outgoing(const Packet&);
  bool reply(const Packet&);

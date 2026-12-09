@@ -47,7 +47,14 @@ bool FactoryLease::outgoing(const Packet& p){
  if(!valid(p)){fault("invalid observed request");return false;}
  if(u16(p,8)==0x5348)return true;
  std::map<std::string,Pending>::iterator it=pending_.find(key(p));
- if(it==pending_.end()||it->second.packet!=p){fault("factory send without pre-send coverage");return false;}
+ if(it==pending_.end()||it->second.packet!=p){
+  if(!failed()){
+   uncoveredObserved=p;
+   coverageFailure=it==pending_.end()?"missing_registration":"packet_mismatch";
+   if(it!=pending_.end())uncoveredPresend=it->second.packet;
+  }
+  fault("factory send without pre-send coverage");return false;
+ }
  it->second.seen=true;return true;
 }
 bool FactoryLease::reply(const Packet& p){

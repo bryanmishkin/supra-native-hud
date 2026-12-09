@@ -58,6 +58,7 @@ struct Resident {
   std::string key=std::string(event)+"|"+lease.reason()+"|"+observed.reason;
   if(!force&&lastEvidence&&key==lastEvidenceKey&&stamp-lastEvidence<30000)return;
   std::ostringstream b;b<<"{\"schema\":1,\"event\":"<<jsonString(event)<<",\"wall_epoch\":"<<(long long)time(0)<<",\"monotonic_ms\":"<<(unsigned long long)stamp<<",\"worker_starts\":"<<starts<<",\"wait_status\":"<<lastWaitStatus<<",\"cleanup_proven\":"<<(cleanupProven?"true":"false")<<",\"fault\":"<<jsonString(lease.reason());
+  b<<",\"coverage_failure\":"<<jsonString(lease.coverageFailure)<<",\"uncovered_observed_bytes\":"<<lease.uncoveredObserved.size()<<",\"uncovered_presend_bytes\":"<<lease.uncoveredPresend.size();
   const char* names[]={"worker.result","worker.stderr","active.jsonl","previous.jsonl","admission.json","acceptance.json"};
   for(unsigned i=0;i<6;++i)b<<","<<jsonString(names[i])<<":"<<jsonString(recordTail(state+"/"+names[i],i<2?16384:65536));
   b<<",\"failed_request_bytes\":"<<jsonString(std::string(lease.failedRequest.begin(),lease.failedRequest.end()))<<",\"failed_reply_bytes\":"<<jsonString(std::string(lease.failedReply.begin(),lease.failedReply.end()))<<"}\n";
@@ -185,6 +186,9 @@ if(grant)admitted=true;replyText(fd,grant?"GO\n":"WAIT\n");close(fd);return;}
   bool bootOnly=lease.failed()&&(lease.reason()=="clean I/O retry budget exhausted"||lease.reason()=="factory transport closed")&&!child&&cleanupProven;
   if(!lease.failedRequest.empty())saveText(state+"/failed-factory-request.bin",std::string((const char*)&lease.failedRequest[0],lease.failedRequest.size()));
   if(!lease.failedReply.empty())saveText(state+"/failed-factory-reply.bin",std::string((const char*)&lease.failedReply[0],lease.failedReply.size()));
+  if(!lease.uncoveredObserved.empty())saveText(state+"/failed-factory-observed.bin",std::string((const char*)&lease.uncoveredObserved[0],lease.uncoveredObserved.size()));
+  if(!lease.uncoveredPresend.empty())saveText(state+"/failed-factory-presend.bin",std::string((const char*)&lease.uncoveredPresend[0],lease.uncoveredPresend.size()));
+  if(!lease.coverageFailure.empty())saveText(state+"/coverage-failure.json","{\"kind\":"+jsonString(lease.coverageFailure)+"}\n");
 #ifdef SUPRA_V22
   trip.event("\"resident_terminal\":true,\"fault\":"+jsonString(lease.reason())+",\"cleanup_proven\":"+(cleanupProven?"true":"false"),now());
 #endif

@@ -13,7 +13,7 @@ Read [current status](APP-STATUS.md), the [HUD development guide](docs/HUD-DEVEL
 
 The9December probe and subsequent worker-only correction installation are complete. Read `docs/FACTORY-METRICS-INSTALLED-2026-12-09.md`: installed worker is `bd2fa99...`; previous `0e2cf7d...` remains exact rollback. Do not use the pre-upgrade baseline check against the corrected installation or repeat service discovery. The pinned kit in `docs/NEXT-FACTORY-METRICS-UPGRADE.md` remains the transaction/recovery record, not a pending installation.
 
-Ramp upgrade is on hold following the owner's approximately15:23 Central road-failure report on9December. Read `docs/ROAD-FAILURE-2026-12-09.md`; collect new incident evidence before restart or upgrade when parked access is authorized. `docs/NEXT-RAMP-UPGRADE.md` preserves the prepared, uninstalled Ramp kit against public2.1.0. Preserve its compatible-style snapshot/rollback design; do not treat this layout change as a supervisor repair or repurpose the completed worker-only correction kit.
+Ramp stays on hold. Fresh9December logs are collected and backed up: the supervisor persistently inhibited the HUD at15:23:36 Central for `factory send without pre-send coverage`, after proven clean withdrawal. The owner canceled restoration; no fault reset or target change was applied, and the car is disconnected. Read `docs/ROAD-FAILURE-2026-12-09.md` for the offline correction and pending target qualification. The Linux backlog reproduction does not establish the car's errno. The two-file review kit is not compatible with the ordinary worker/menu upgrade controller; finish its transaction/target checks before deployment. Preserve the separate Ramp kit and exact2.1 rollback.
 
 ## Scope and authority
 

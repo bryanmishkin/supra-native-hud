@@ -1,19 +1,61 @@
-# Installed 2.1 road failure — approximately 3:23 p.m. Central
+# 9 December road failure: clean withdrawal followed by persistent inhibition
 
-The owner reports that boost and gear worked and looked good for roughly the first mile, then the performance row disappeared and did not return by approximately 15:23 on 9 December. The owner subsequently confirmed that only our performance row disappeared; the factory speed display remained visible. This is a road-stability failure report. It does not establish a process crash signal or its cause. No logs from this event have been collected. [Owner report and source identities](evidence/road-failure-20261209-1523.json).
+The original logs establish a supervisor decision, not a worker crash signal. At **15:23:36 America/Chicago**, it latched `factory send without pre-send coverage`. All three worker exits in that boot had status 0, reason `factory_navigation_request`, and proven cleanup. The last worker stopped about 6.7 seconds before the terminal fault. This matches the owner's report that only the performance row disappeared while factory speed remained visible. [Owner record](evidence/road-failure-20261209-1523.json); [measured evidence](evidence/road-handoff-fix-20261209.json).
 
-Ramp deployment is on hold. Preserve its prepared package and exact 2.1 rollback. Do not install Ramp as an attempted repair: it changes the layout/menu, not this supervisor's recovery behavior. Installed 2.1, settings, permanent startup and receiver remain unchanged.
+The car is disconnected with public 2.1.0/internal 2.4.1 unchanged. Permanent `enabled` is present, but `disabled` contains the coverage fault. **It was not restored.** The owner canceled restoration; the preceding attempt stopped during a read-only binary read, before any mutation. No installation, fault reset, settings/startup change or restart was performed in that collection session. Ramp stays on hold.
 
-## What the unchanged installed source establishes
+## Original evidence
 
-The current resident, outcome parser and factory lease/stream code match the immutable `v2.1.0` source. Clean, attributed RPM failures retry after 1, 2 and 4 seconds, then every 30 seconds. They do not exhaust a three-attempt recovery budget in this build. A terminal crash signal, malformed/missing worker result, unverified cleanup or loss of factory-state visibility can quarantine the supervisor. An observed shared factory TCP closure ends it; with proven cleanup that is boot-local inhibition, not automatic reconnection during the same boot.
+The new private collection has 116 command outputs, 7,899,370 stdout bytes, fault/status/worker/pressure/trip journals, process state, capture and exact installed identity checks. Every stdout/stderr hash was reverified. The private originals ZIP contains 305 files plus its manifest, is 17,776,662 bytes, and has SHA-256 `7b4949303f0eeb9fff6bec071aec02b85c96685cea6e72937a657e3512a3b089`. Its downloaded Drive copy matches and passes ZIP integrity checks.
 
-The older retained original `BOOT_INHIBITED: factory transport closed` and corresponding fault snapshots belong to the December 8 session. Earlier disappearing-row reports also included clean stale-RPM exits and acknowledged factory handoffs. They demonstrate distinguishable failure paths, not the cause of this new event. Do not remove ownership/freshness guards or broaden automatic recovery based only on visual absence.
+| Evidence | Finding and limit |
+| --- | --- |
+| Latest fault and trip generation 20 | Terminal epoch 1796851416; cleanup proven; three clean stops; persistent coverage quarantine. Older December 8 transport-close faults are separate. |
+| Last worker pressure journal | 497 complete pressure pairs; final reader event reports zero accumulated failures and last success at 260251 ms. This does not qualify every metric or every trip. |
+| Gear journal | 37 valid and 27 unavailable rate-limited events, including unsupported/transitional raw encodings and one diagnostic-unavailable event. These are events, not counts or failure rates of all gear polls. No unvalidated value was remapped. |
+| Hook trace | At 266956 ms, HANDOFF_CHECK is followed at 266969 ms by FACTORY_SEND without a broker-result event. Nearby exchanges record BROKER_CLEAN; a later one records BROKER_UNCERTAIN. Neither errno nor the offending packet was retained. |
+| Startup PCAP | 8,337 complete records, 2,097,138 bytes, no record truncation. It ends about 229.93 seconds before the fault and contains a boot clock correction. It cannot identify the failing message; raw first-to-last wall-clock span is not elapsed capture duration. |
+| Fault packet files | Installed code retained correlated rejected replies, not uncovered outgoing messages. Missing files do not establish an empty packet or false fault. |
 
-## Next authorized collection, before restart
+## Implemented correction
 
-Reuse the established read-only collector and current installed identity, capturing small fault/state files first: `disabled`, `enabled`, `last-resident.status`, all four `fault-recent` slots, current `resident.status`, `resident.stderr`, `acceptance.json`, `admission.json`, `worker.result`, `worker.stderr`, `last-result` and heartbeat. Preserve process identity and car/Mac clock correlation. Copy the current/previous worker and pressure journals, persistent boost-error rotations, retained trip journals, original startup capture and any saved failed factory request/reply bytes. The older `fault-first.json` must not be mistaken for the newest incident.
+The old hook immediately abandoned nonblocking local broker connection errors other than EINPROGRESS without logging why. Holding a real Linux AF_UNIX accept queue full produces EAGAIN; the old hook then sends the factory message in about 12 ms without PRE1 registration. A missing legacy worker socket does not repair that omission. This reproduces a concrete defect and matches the silent-return pattern. **The car's original errno remains unknown.**
 
-An unhealthy HUD is expected during incident collection; it must not prevent copying fault evidence. Verify the installed files without requiring a running worker. Retrieve originals and hashes before any stop, restart, fault clearing or upgrade. Use the existing access workflow only after a new authorized parked connection; none was opened for this investigation.
+The hook now retries EAGAIN/EWOULDBLOCK/EINTR only before sending registration bytes, with a fresh socket per attempt. It logs connection stage, errno, first retry, recovery and final failure. One three-second deadline covers broker connection, registration/reply and legacy fallback; it cannot stack another three-second fallback. Waiting for the existing process mutex is outside that transaction deadline. Requests are never replayed after partial delivery, lost replies or uncertain replies. Factory priority and the exact registration/ownership guard are preserved.
 
-The decisive distinction is worker exit signal/result versus supervisor fault/boot inhibition versus a live supervisor waiting for valid factory idle or an owner setting. The current evidence cannot select between them. Any stabilization change must target the observed path and retain exact cleanup/factory-priority behavior. The first-mile success supports metric availability during that interval; it does not qualify road endurance.
+FactoryLease and the supervisor now save the first bounded uncovered observed packet and, for a mismatch, its registered counterpart. New RAM evidence files are `failed-factory-observed.bin`, `failed-factory-presend.bin` and `coverage-failure.json`. Persistent fault snapshots include the missing-registration/mismatch distinction and both sizes. Full packet files still require retrieval before restart. This evidence never grants drawing or clears quarantine.
+
+## Validation and candidate
+
+| Check | Result |
+| --- | --- |
+| Old-code negative control | Full local socket queue reproduces an unregistered factory send. |
+| Existing ABI suite | 10 cases each for Navigation and HMI pass. |
+| Additional errors | Six per ABI: fragmented CLEAN, missing broker with legacy cleanup, uncertain reply, lost reply, truncated reply and silent-broker deadline. No registration replay or fallback after delivery. |
+| Backlog | Both ABIs/roles: released queue registers exact bytes and receives CLEAN before sending, about 197/199 ms. Permanently full queue returns after about 3.02 seconds with an explicit failure. |
+| Coverage policy | Existing lease suite plus missing/mismatch/first-failure/bounds tests pass. |
+| Actual host supervisor | Two disclosed local test-ingress cases retain exact bytes, preserve enable, persist inhibition and exit without starting a worker or capture interface. |
+| Target compilation | Both affected components build using licensed QNX 6.5, GCC 4.4.2 ARMv7 little-endian, C++98, warnings as errors. |
+| Static audit | ARM32/EABI flags match accepted components; hook exports unchanged; no unresolved strong imports or missing retained libraries. Only added hook import is usleep. Supervisor interpreter remains /usr/lib/ldqnx.so.2; shared hook has none. |
+
+There are **38 socket/ABI and supervisor scenarios**, plus two C++ suites and the retained old-code control. Linux socket behavior and Mac supervisor execution are not QNX execution. Failed build attempts are preserved: qcc initially wrote objects into the read-only source mount; the isolated copy initially omitted an included source file. The final build uses the corrected disposable copy. A relocated host test initially could not load its fake library; explicit local test library lookup fixes that harness dependency. No failed control contacted the car.
+
+Candidate hashes:
+
+- Hook: `e8190abebb0beed9d03281494bcab19beca419ded262b4f64b2cc65b12da7676`.
+- Supervisor: `29e7e82a480877ef97478612d4db302c1705b4d7266a65be8e81fda355b3a6cf`.
+
+Exact rollback hashes:
+
+- Hook: `1014c6db92db42a8a282f2f83a9783d2997c8d374db5ce0725d2d3b6c029c63a`.
+- Supervisor: `bef7f6faff2c648566ac0959dc0c93a65a845d73ce3317793a85c5af0f2805af`.
+
+The worker remains `bd2fa99f857aa9d0481dc88326843a6875de8929b829d3d2fa9293602fab9488`. Menu, preferences and startup configuration are unchanged.
+
+Reproduction entry points: `environment/test-broker-recovery.sh`, `tests/resident_coverage_evidence.py`, `environment/build-handoff-recovery.sh`, `tools/audit_handoff_recovery.py`, and offline-only `tools/prepare_handoff_recovery.py`. The latter makes a private two-file **review kit**, with verified rollback, not a normal upgrade manifest.
+
+## Remaining installation boundary
+
+The source correction and offline tests are complete; physical reliability is not established. Before asking the owner to return for installation, finish the pinned two-file repair transaction and interruption/rollback rehearsal. The ordinary worker/menu upgrader neither replaces this hook nor authorizes clearing this fault. Preserve enable, settings, menus, worker, original factory files and startup configuration. Archive the exact fault only after fresh identity/cleanup/ownership checks and verified replacement; refuse a different fault or unknown bytes.
+
+A newly authorized connection must qualify loading and local handoff on QNX before replacement. A normal owner restart is then needed for existing factory processes to load the changed hook, followed by health/factory-return checks. Road stability remains a separate test. No new access method, service restart, receiver modification or firmware operation is included.

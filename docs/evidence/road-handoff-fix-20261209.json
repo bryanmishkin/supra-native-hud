@@ -1,0 +1,373 @@
+{
+  "collection": {
+    "commands": 116,
+    "stdout_bytes": 7899370,
+    "all_original_hashes_reverified": true,
+    "source_manifest_sha256": "fa4f3d6403bfe3377867036f7dcf7bdb0b6432d128a8aa83a7564a4e2080cea1"
+  },
+  "incident": {
+    "epoch": 1796851416,
+    "monotonic_ms": 267006,
+    "fault": "factory send without pre-send coverage",
+    "cleanup_proven": true,
+    "worker_exits": [
+      {
+        "monotonic_ms": 140398,
+        "starts": 1,
+        "reason": "factory_navigation_request",
+        "frames": 4724,
+        "wait_status": 0,
+        "cleanup_proven": true,
+        "term_signal": null
+      },
+      {
+        "monotonic_ms": 170998,
+        "starts": 2,
+        "reason": "factory_navigation_request",
+        "frames": 1428,
+        "wait_status": 0,
+        "cleanup_proven": true,
+        "term_signal": null
+      },
+      {
+        "monotonic_ms": 260295,
+        "starts": 3,
+        "reason": "factory_navigation_request",
+        "frames": 3783,
+        "wait_status": 0,
+        "cleanup_proven": true,
+        "term_signal": null
+      }
+    ]
+  },
+  "last_worker_pressure": {
+    "complete_pairs": 497,
+    "last_pair": {
+      "boost_candidate": true,
+      "absolute_kpa": 99.875,
+      "ambient_kpa": 98.773438,
+      "absolute_ms": 260093,
+      "ambient_ms": 260179,
+      "cycle": 497
+    },
+    "reader_end": {
+      "monotonic_ms": 260252,
+      "diagnostic_session_event": "reader_stopped",
+      "failures_total": 0,
+      "coalesced_failures": 0,
+      "recovery_pending": false,
+      "shared_retry_at_ms": 0,
+      "last_success_ms": 260251
+    }
+  },
+  "gear_trip_records": {
+    "valid": 37,
+    "unavailable": 27,
+    "values_are_rate_limited_events_not_all_reads": true
+  },
+  "pcap": {
+    "records": 8337,
+    "bytes": 2097138,
+    "truncated_records": 0,
+    "clock_discontinuities": 1,
+    "last_epoch": 1796851186.07383,
+    "seconds_ended_before_fault": 229.92617011070251,
+    "covers_fault": false
+  },
+  "installed_changed": false,
+  "recovery_applied": false,
+  "candidate": {
+    "libsupra-navigation-handoff-experimental.so": {
+      "sha256": "e8190abebb0beed9d03281494bcab19beca419ded262b4f64b2cc65b12da7676",
+      "static_gate_passed": true,
+      "target_execution": false
+    },
+    "supra-resident-qnx": {
+      "sha256": "29e7e82a480877ef97478612d4db302c1705b4d7266a65be8e81fda355b3a6cf",
+      "static_gate_passed": true,
+      "target_execution": false
+    }
+  },
+  "tests": {
+    "legacy_backlog": [
+      {
+        "mode": "legacy",
+        "queue_connections": 2,
+        "queue_released": true,
+        "premature_factory_send": true,
+        "elapsed_seconds": 0.012,
+        "passed": true,
+        "scope": "Real local Linux socket backlog and original hook ABI; not a QNX/vehicle errno measurement"
+      }
+    ],
+    "navigation_abi": [
+      {
+        "case": "clean",
+        "passed": true,
+        "elapsed_seconds": 0.067
+      },
+      {
+        "case": "null-destination",
+        "passed": true,
+        "elapsed_seconds": 0.068
+      },
+      {
+        "case": "uncertain",
+        "passed": true,
+        "elapsed_seconds": 0.066
+      },
+      {
+        "case": "timeout",
+        "passed": true,
+        "elapsed_seconds": 3.026
+      },
+      {
+        "case": "absent",
+        "passed": true,
+        "elapsed_seconds": 0.02
+      },
+      {
+        "case": "non-hud",
+        "passed": true,
+        "elapsed_seconds": 0.274
+      },
+      {
+        "case": "keepalive",
+        "passed": true,
+        "elapsed_seconds": 0.277
+      },
+      {
+        "case": "other-destination",
+        "passed": true,
+        "elapsed_seconds": 0.28
+      },
+      {
+        "case": "disabled",
+        "passed": true,
+        "elapsed_seconds": 0.269
+      },
+      {
+        "case": "persistent-broker-clean",
+        "role": "nav",
+        "passed": true
+      }
+    ],
+    "hmi_abi": [
+      {
+        "case": "clean",
+        "passed": true,
+        "elapsed_seconds": 0.066
+      },
+      {
+        "case": "null-destination",
+        "passed": true,
+        "elapsed_seconds": 0.067
+      },
+      {
+        "case": "uncertain",
+        "passed": true,
+        "elapsed_seconds": 0.07
+      },
+      {
+        "case": "timeout",
+        "passed": true,
+        "elapsed_seconds": 3.028
+      },
+      {
+        "case": "absent",
+        "passed": true,
+        "elapsed_seconds": 0.02
+      },
+      {
+        "case": "non-hud",
+        "passed": true,
+        "elapsed_seconds": 0.274
+      },
+      {
+        "case": "keepalive",
+        "passed": true,
+        "elapsed_seconds": 0.275
+      },
+      {
+        "case": "other-destination",
+        "passed": true,
+        "elapsed_seconds": 0.279
+      },
+      {
+        "case": "disabled",
+        "passed": true,
+        "elapsed_seconds": 0.265
+      },
+      {
+        "case": "persistent-broker-clean",
+        "role": "hmi",
+        "passed": true
+      }
+    ],
+    "nav_errors": [
+      {
+        "case": "split-clean",
+        "role": "nav",
+        "passed": true,
+        "elapsed_seconds": 0.0714
+      },
+      {
+        "case": "missing-broker",
+        "role": "nav",
+        "passed": true,
+        "elapsed_seconds": 0.0152
+      },
+      {
+        "case": "uncertain",
+        "role": "nav",
+        "passed": true,
+        "elapsed_seconds": 0.0386
+      },
+      {
+        "case": "lost-reply",
+        "role": "nav",
+        "passed": true,
+        "elapsed_seconds": 0.0412
+      },
+      {
+        "case": "truncated-reply",
+        "role": "nav",
+        "passed": true,
+        "elapsed_seconds": 0.0428
+      },
+      {
+        "case": "silent-broker",
+        "role": "nav",
+        "passed": true,
+        "elapsed_seconds": 3.025
+      }
+    ],
+    "hmi_errors": [
+      {
+        "case": "split-clean",
+        "role": "hmi",
+        "passed": true,
+        "elapsed_seconds": 0.0712
+      },
+      {
+        "case": "missing-broker",
+        "role": "hmi",
+        "passed": true,
+        "elapsed_seconds": 0.0155
+      },
+      {
+        "case": "uncertain",
+        "role": "hmi",
+        "passed": true,
+        "elapsed_seconds": 0.0346
+      },
+      {
+        "case": "lost-reply",
+        "role": "hmi",
+        "passed": true,
+        "elapsed_seconds": 0.0451
+      },
+      {
+        "case": "truncated-reply",
+        "role": "hmi",
+        "passed": true,
+        "elapsed_seconds": 0.0432
+      },
+      {
+        "case": "silent-broker",
+        "role": "hmi",
+        "passed": true,
+        "elapsed_seconds": 3.0334
+      }
+    ],
+    "nav_backlog": [
+      {
+        "mode": "candidate",
+        "role": "nav",
+        "queue_connections": 2,
+        "queue_released": true,
+        "premature_factory_send": false,
+        "elapsed_seconds": 0.1974,
+        "passed": true,
+        "scope": "Real local Linux socket backlog and original hook ABI; not a QNX/vehicle errno measurement"
+      },
+      {
+        "mode": "candidate",
+        "role": "nav",
+        "queue_connections": 2,
+        "queue_released": false,
+        "premature_factory_send": false,
+        "elapsed_seconds": 3.0212,
+        "passed": true,
+        "scope": "Real local Linux socket backlog and original hook ABI; not a QNX/vehicle errno measurement"
+      }
+    ],
+    "hmi_backlog": [
+      {
+        "mode": "candidate",
+        "role": "hmi",
+        "queue_connections": 2,
+        "queue_released": true,
+        "premature_factory_send": false,
+        "elapsed_seconds": 0.199,
+        "passed": true,
+        "scope": "Real local Linux socket backlog and original hook ABI; not a QNX/vehicle errno measurement"
+      },
+      {
+        "mode": "candidate",
+        "role": "hmi",
+        "queue_connections": 2,
+        "queue_released": false,
+        "premature_factory_send": false,
+        "elapsed_seconds": 3.0206,
+        "passed": true,
+        "scope": "Real local Linux socket backlog and original hook ABI; not a QNX/vehicle errno measurement"
+      }
+    ],
+    "supervisor_evidence": [
+      {
+        "case": "missing_registration",
+        "passed": true,
+        "exact_original_bytes": true,
+        "persistent_inhibition": true,
+        "enable_unchanged": true,
+        "no_worker_started": true
+      },
+      {
+        "case": "packet_mismatch",
+        "passed": true,
+        "exact_original_bytes": true,
+        "persistent_inhibition": true,
+        "enable_unchanged": true,
+        "no_worker_started": true
+      }
+    ]
+  },
+  "originals_recovery": {
+    "sha256": "7b4949303f0eeb9fff6bec071aec02b85c96685cea6e72937a657e3512a3b089",
+    "bytes": 17776662,
+    "members": 306,
+    "downloaded_readback_verified": true,
+    "utc": "2026-12-09T23:05:28.616257+00:00"
+  },
+  "source_sha256": {
+    "tools/navigation_handoff_hook.cpp": "4b3544b9b09684c53d6a849c3e13e3a09a48581451cee3f09aebb1c311fe710a",
+    "src/factory_lease.cpp": "4709e3de4ef835ef3e1b5d75e8ec2145bc72cc67b97d10c8bb7f17d5af468fe5",
+    "src/factory_lease.hpp": "bc753f15fccfed679526922f6e4fb8c614588bd1d784bd9fc1d2e609838e1aff",
+    "tools/supra_resident.cpp": "1508bc9d1b1fc5c9d587fecb7d33c07cfd9efd9d763a5d2afb2d6fbbf790ad59",
+    "environment/build-handoff-recovery.sh": "4eaf39e895e536fe9624f4c8ce138a9cd6f8e7a4d7859d133f2c0cd3c9b8b4bd",
+    "environment/test-broker-recovery.sh": "de9c8fb1cbaa4c21bd1abe371f1bea70a17981028b681fac61d0fb44db22c5fb"
+  },
+  "interpretation": {
+    "recorded_terminal_fault": "factory send without pre-send coverage",
+    "worker_crash_signal": false,
+    "real_car_connect_errno": "not recorded",
+    "backlog_control_scope": "real Linux AF_UNIX queue; inert factory sender",
+    "fault_packet_captured": false,
+    "car_unchanged": true,
+    "persistently_disabled": true,
+    "review_kit_only": true,
+    "installation_transaction_qualified": false,
+    "road_stability_qualified": false
+  }
+}
