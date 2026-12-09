@@ -1,0 +1,13 @@
+{
+  "engineering_commit": "aa9f0d7df60bd514680e28d45c2ffd8765984177",
+  "bundle_prerequisite": "7a7109ad61f3dcd46a8440ee3e5ac208c06d7689",
+  "archive_sha256": "6c3c4e73268b69835aa7383287f366b05fe7c9424ae59f2a283ca3319873490d",
+  "archive_bytes": 2312715,
+  "complete_download_readback": true,
+  "member_hashes_verified": 273,
+  "owner_only": true,
+  "failed_controls_retained": true,
+  "installed_build_unchanged": true,
+  "target_execution": false,
+  "vehicle_session_started": false
+}
