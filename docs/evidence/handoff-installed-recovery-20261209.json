@@ -1,0 +1,11 @@
+{
+  "verified_utc": "2026-12-09T23:50:00.997513+00:00",
+  "engineering_commit": "41eca94d3d63c2d3a79aae5ecf0091e1d0418efc",
+  "archive_sha256": "0b632ecdc04e64965848bfed65ec637e6801503f7b09a92762ecee58b6cce190",
+  "archive_bytes": 9015625,
+  "members": 1383,
+  "complete_download_verified": true,
+  "all_member_hashes_verified": true,
+  "shared": false,
+  "originals_preserved": true
+}

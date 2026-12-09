@@ -91,3 +91,8 @@ surviving logs first, verify these files and permanent enable, then check advanc
 RPM/heartbeat and the repaired factory handoff. Do not repeat a full installation
 merely to finish those observations. The owner can road-test the installed repair;
 continued stability is a measured outcome still to be established.
+
+[Private recovery verification](evidence/handoff-installed-recovery-20261209.json)
+records the downloaded 9,015,625-byte installation archive and all 1,382 file
+hashes. It retains original readings, exact candidate/rollback, target fixture
+artifacts, source and an incremental Git bundle. The archive remains private.
