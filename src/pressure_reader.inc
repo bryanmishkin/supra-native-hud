@@ -1,5 +1,6 @@
-// Read-only diagnostics: original request bytes, 100 ms pressure-pair budget
-// and 300 ms display freshness remain unchanged.
+// Read-only diagnostics: original request bytes and100ms individual reply
+// validation. Factory MOST permits two sequential100ms reads; TCP retains its
+// original100ms pair budget. Display timestamps/freshness are independent.
 #include "diagnostic_session.inc"
 static Sample pressureRead(const char* local,const char* gateway,unsigned did,uint64_t deadline,Monitor& monitor,FILE* log,PressureTrace& trace,DiagnosticSession* session=0){
  trace=PressureTrace();trace.did=did;trace.requested=now();trace.stage="connect";
@@ -72,8 +73,12 @@ struct BoostReader {
  return result;
 #endif
  }
-  uint64_t start=now(),deadline=start+100;++cycle;PressureTrace trace;unsigned previousFailures=failures;bool failed=false;
-  try{result.absolute=pressureRead(local,gateway,0x4205,deadline,monitor,log,trace,connection);result.ambient=pressureRead(local,gateway,0x4201,deadline,monitor,log,trace,connection);failures=0;retryAt=0;}
+  uint64_t start=now();unsigned pairBudget=100;
+#ifdef SUPRA_FACTORY_DIAGNOSTICS
+  if(connection)pairBudget=connection->pressurePairBudget();
+#endif
+  uint64_t deadline=start+pairBudget;++cycle;PressureTrace trace;unsigned previousFailures=failures;bool failed=false;
+  try{result.absolute=pressureRead(local,gateway,0x4205,start+100,monitor,log,trace,connection);uint64_t next=now()+100;if(next>deadline)next=deadline;result.ambient=pressureRead(local,gateway,0x4201,next,monitor,log,trace,connection);failures=0;retryAt=0;}
   catch(const std::exception&){failed=true;
 #ifdef SUPRA_V22
    if(failures<5)++failures;retryAt=now()+diagnosticRetryDelay(failures);

@@ -8,7 +8,7 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def package_controller(out):
  """Make the prepared kit usable without the working checkout; no target I/O."""
  root=Path(__file__).resolve().parents[1]
- for name in ('tools/v2_upgrade.py','tools/run_v1_validation.py','tools/verify_current_v1_test_baseline.py','tools/verify_installed_v2_baseline.py','tools/verify_installed_v21_baseline.py','tools/verify_installed_v22_baseline.py','tools/verify_installed_v23_baseline.py','tools/verify_installed_v231_baseline.py','tools/v24_menu_upgrade.py','tools/v22_menu_install.py','tools/v23_menu_upgrade.py','docs/V1-BASELINE.json','docs/V1-CURRENT-RECOVERY.json','docs/PERSISTENT-UPGRADES-2026-12-08.md'):
+ for name in ('tools/v2_upgrade.py','tools/run_v1_validation.py','tools/verify_current_v1_test_baseline.py','tools/verify_installed_v2_baseline.py','tools/verify_installed_v21_baseline.py','tools/verify_installed_v22_baseline.py','tools/verify_installed_v23_baseline.py','tools/verify_installed_v231_baseline.py','tools/verify_installed_v24_baseline.py','tools/v241_menu_verify.py','tools/v24_menu_upgrade.py','tools/v22_menu_install.py','tools/v23_menu_upgrade.py','docs/V1-BASELINE.json','docs/V1-CURRENT-RECOVERY.json','docs/PERSISTENT-UPGRADES-2026-12-08.md'):
   target=out/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(root/name,target)
  shutil.copyfile(root/'docs/V2-INSTALL-KIT-README.md',out/'README.md')
  files=sorted(p for p in out.rglob('*') if p.is_file() and p.name!='SHA256SUMS')

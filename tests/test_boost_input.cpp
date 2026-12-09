@@ -24,5 +24,12 @@ int main(){
  // two observed unavailable frames. Holding does NOT extend the 300ms limit.
  const uint64_t times[2][3]={{1222500,1222524,1222800},{1256731,1256748,1256968}};
  for(unsigned i=0;i<2;++i){in.manifoldKpa.valid=in.ambientKpa.valid=true;in.manifoldKpa.value=110;in.ambientKpa.value=100;in.manifoldKpa.at=times[i][0];in.ambientKpa.at=times[i][1];in.rpm.at=times[i][2];assert(core.update(in,times[i][2]).frame.boostVisible);in.rpm.at=times[i][0]+301;assert(!core.update(in,in.rpm.at).frame.boostVisible);}
+ // Slower factory diagnostics get an explicit400ms age ceiling. Original
+ // timestamps,100ms pair skew and independent300ms RPM freshness still apply.
+ c.boostStaleMs=400;HudCore factory(c);in.manifoldKpa.at=2000;in.ambientKpa.at=2063;in.rpm.at=2400;
+ assert(factory.update(in,2400).frame.boostVisible);in.rpm.at=2401;assert(!factory.update(in,2401).frame.boostVisible);
+ in.manifoldKpa.at=2500;in.ambientKpa.at=2601;in.rpm.at=2601;assert(!factory.update(in,2601).frame.boostVisible);
+ in.manifoldKpa.at=3000;in.ambientKpa.at=3063;in.rpm.at=3000;assert(!factory.canPresent(in,3301));
+ c.boostStaleMs=401;HudCore invalid(c);in.rpm.at=3100;assert(!invalid.update(in,3100).frame.boostVisible);
  return 0;
 }

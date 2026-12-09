@@ -16,13 +16,13 @@ std::vector<unsigned char> tachBitmapV2(const Frame& frame);
 // Externally rendered 230x36 candidate. Values require validated fresh inputs.
 struct V2WideOptions {
     enum ShiftMode { Steady, Flash };
-    ShiftMode shiftMode; bool shiftEnabled, menu, simulated, performanceValidated, gearValidated;
+    ShiftMode shiftMode; bool shiftEnabled, menu, simulated, performanceValidated, gearValidated, factoryDiagnostics;
     unsigned dashboardStyle,tachColor,shiftRpm,tachMaxRpm,warningColors[3];
     uint64_t nowMs, shiftOnsetMs; bool shiftPhaseValid; Sample horsepower, torqueLbFt, gear;
 #ifdef SUPRA_V24
     unsigned metricSlots[5]; ExtraReadings extra;
 #endif
-    V2WideOptions():shiftMode(Steady),shiftEnabled(true),menu(false),simulated(false),performanceValidated(false),gearValidated(false),dashboardStyle(0),tachColor(0),shiftRpm(6500),tachMaxRpm(7000),nowMs(0),shiftOnsetMs(0),shiftPhaseValid(false){
+    V2WideOptions():shiftMode(Steady),shiftEnabled(true),menu(false),simulated(false),performanceValidated(false),gearValidated(false),factoryDiagnostics(false),dashboardStyle(0),tachColor(0),shiftRpm(6500),tachMaxRpm(7000),nowMs(0),shiftOnsetMs(0),shiftPhaseValid(false){
      warningColors[0]=4;warningColors[1]=7;warningColors[2]=6;
 #ifdef SUPRA_V24
      for(unsigned i=0;i<5;++i)metricSlots[i]=i;

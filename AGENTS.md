@@ -11,6 +11,8 @@ Read [current status](APP-STATUS.md), the [HUD development guide](docs/HUD-DEVEL
 - Public2.1 development uses internal `SUPRA_V24`/`SUPRA_V24_SETTINGS`, separate `display-profile-v21` preferences and selected-only standard diagnostics. The exact offline upgrade kit and combined native-menu/stock-receiver qualification are complete; the candidate is installed but failed extra-metric vehicle acceptance and is not released. Read `docs/PUBLIC-2.1-PACKAGE-2026-12-08.md` and its remaining qualification gates; preserve installed candidate state, exact2.0.1 rollback and immutable releases. See `docs/PUBLIC-2.1-METRIC-SCHEDULING-2026-12-09.md` before further metric work.
 - Inspect current HEAD, status and worktrees before editing. Preserve newer work, `tools/v22_settings_ux/`, menu-placement research, V4, private rollback and original inputs. Never merge unrelated research to update the landing page.
 
+The9December factory metric probe and restoration are now complete. Read `docs/FACTORY-METRICS-CAR-2026-12-09.md` and `docs/FACTORY-METRICS-FIX-2026-12-09.md`: the restored installed worker is still `0e2cf7d...`; the separate reviewed correction is `bd2fa99...`. Use the pinned worker-only kit in `docs/NEXT-FACTORY-METRICS-UPGRADE.md`, preserving the current menu and permanent enable. Do not rerun the service-discovery probe or conflate its target execution with the new binary.
+
 ## Scope and authority
 
 Work offline unless the current user request authorizes vehicle access. No inferred permission to connect, deploy, change startup/coding/firmware, restart services, force reconnects or clear fault state. Prior session permission does not create an ongoing unattended vehicle session. User instructions determine scope and override historical task suggestions.

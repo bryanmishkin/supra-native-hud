@@ -224,7 +224,8 @@ static void metricSnapshot(FILE* log,const Frame& f,const V2WideOptions& o,const
   else if(id==MetricTorque){sample=o.torqueLbFt;sample.valid=sample.valid&&o.performanceValidated;}
   else if(id==MetricGear){sample=o.gear;sample.valid=sample.valid&&o.gearValidated;origin="request_start";}
   else if(id<MetricCount){sample=o.extra.samples[id-MetricOil];origin="request_start";}
-  bool valid=sample.valid&&o.nowMs>=sample.at&&o.nowMs-sample.at<=metricDefinition(id).staleMs;
+  unsigned ttl=metricFreshnessMs(id,o.factoryDiagnostics);
+  bool valid=sample.valid&&o.nowMs>=sample.at&&o.nowMs-sample.at<=ttl;
   fprintf(log,"%s{\"slot\":%u,\"metric\":%u,\"source_ms\":%llu,\"value\":%.6f,\"valid\":%s,\"clock_origin\":\"%s\"}",i?",":"",i,id,(unsigned long long)sample.at,sample.value,valid?"true":"false",origin);
  }
  fprintf(log,"]}\n");
@@ -237,7 +238,7 @@ static Bytes frame(double rpm,uint64_t stamp,bool v2=false,const BoostCandidate*
 static V22FramePreferences preferences;if(wide){preferences.refresh(now());c.shiftRpm=preferences.rpm;}
 bool shiftEnabled=!wide||preferences.enabled;
 #endif
-c.thresholdsValidated=true;c.boostValidated=boost!=0;Input in;in.connected=in.ownershipConfirmed=in.overlayStateKnown=true;in.rpm.valid=true;in.rpm.value=rpm;in.rpm.at=stamp;if(boost)boost->apply(in);HudCore core(c);Update u=core.update(in,now());if(u.action!=Present)fail("invalid/stale RPM");
+c.thresholdsValidated=true;c.boostValidated=boost!=0;if(boost&&boost->factoryDiagnostics)c.boostStaleMs=400;Input in;in.connected=in.ownershipConfirmed=in.overlayStateKnown=true;in.rpm.valid=true;in.rpm.value=rpm;in.rpm.at=stamp;if(boost)boost->apply(in);HudCore core(c);Update u=core.update(in,now());if(u.action!=Present)fail("invalid/stale RPM");
 #ifdef SUPRA_V22
 static V22ShiftTrigger trigger;if(wide)trigger.apply(u.frame,c.shiftRpm,shiftEnabled,now());
 #endif
@@ -278,8 +279,11 @@ fflush(log);
 #else
 (void)sport;
 #endif
+// Sample the presentation clock after taking asynchronous source snapshots.
+// A callback arriving during collection must not look future-dated by1ms.
+options.nowMs=now();
 #ifdef SUPRA_V22
-if(wide&&boost){options.gearValidated=true;options.gear=verifiedManualGearDisplay(boost->gear,options.nowMs);if(log)fprintf(log,"{\"manual_gear\":true,\"raw\":%u,\"valid\":%s,\"gear\":%.0f,\"gear_sample_ms\":%llu}\n",boost->gear.raw,options.gear.valid?"true":"false",options.gear.value,(unsigned long long)boost->gear.at);}
+if(wide&&boost){options.factoryDiagnostics=boost->factoryDiagnostics;options.gearValidated=true;options.gear=verifiedManualGearDisplay(boost->gear,options.nowMs,options.factoryDiagnostics?400:300);if(log)fprintf(log,"{\"manual_gear\":true,\"raw\":%u,\"valid\":%s,\"gear\":%.0f,\"gear_sample_ms\":%llu}\n",boost->gear.raw,options.gear.valid?"true":"false",options.gear.value,(unsigned long long)boost->gear.at);}
 #endif
 #ifdef SUPRA_V22
 options.shiftEnabled=shiftEnabled;

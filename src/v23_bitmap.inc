@@ -12,7 +12,7 @@ struct V23Values {
   for(unsigned i=0;i<2;++i){valid[i+2]=o.performanceValidated&&a[i].valid&&o.nowMs>=a[i].at&&o.nowMs-a[i].at<=300&&a[i].value>=0&&a[i].value<=2000;
    if(valid[i+2])snprintf(text[i+2],16,"%.0f",a[i].value);else strcpy(text[i+2],"---");}
   const Sample& g=o.gear;
-  valid[4]=o.gearValidated&&g.valid&&o.nowMs>=g.at&&o.nowMs-g.at<=300&&g.value>=-1&&g.value<=6&&g.value==int(g.value);
+  valid[4]=o.gearValidated&&g.valid&&o.nowMs>=g.at&&o.nowMs-g.at<=(o.factoryDiagnostics?400U:300U)&&g.value>=-1&&g.value<=6&&g.value==int(g.value);
   text[4][0]=valid[4]?(g.value==-1?'R':g.value==0?'N':char('0'+int(g.value))):'-';text[4][1]=0;
 #ifdef SUPRA_V24
   char original[5][16];bool accepted[5];memcpy(original,text,sizeof(text));memcpy(accepted,valid,sizeof(valid));
@@ -20,7 +20,7 @@ struct V23Values {
    labels[i]=metricDefinition(id).label;
    if(id<MetricOil){strcpy(text[i],original[id]);valid[i]=accepted[id];}
    else{const Sample& a=o.extra.samples[id-MetricOil];
-    valid[i]=a.valid&&o.nowMs>=a.at&&o.nowMs-a.at<=metricDefinition(id).staleMs;
+    valid[i]=a.valid&&o.nowMs>=a.at&&o.nowMs-a.at<=metricFreshnessMs(id,o.factoryDiagnostics);
     double lo=0,hi=0;if(id==MetricOil||id==MetricCoolant){lo=-40;hi=419;}else if(id==MetricVoltage)hi=65.535;else if(id==MetricSpeed)hi=159;else hi=255;
     valid[i]=valid[i]&&a.value>=lo&&a.value<=hi;
     if(valid[i])snprintf(text[i],16,id==MetricVoltage?"%.1f":"%.0f",a.value);else strcpy(text[i],"---");

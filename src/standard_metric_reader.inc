@@ -47,7 +47,8 @@ struct StandardMetricReader {
   // A healthy pressure pair plus gear can already cost50ms. An elapsed-time
   // admission gate here can starve every support/value request indefinitely.
   // The shared owner still serializes requests and honors recovery; grant one
-  // optional transaction its existing50ms deadline after publishing primaries.
+  // optional transaction after publishing primaries. Measured factory replies
+  // took54-66ms; allow100ms there, keeping TCP's50ms deadline.
   uint64_t t=now();if(!any||t<retryAt||!connection.available(t)||t<cycleStart)return;
   unsigned selected=5,pid=support.next();
   if(support.done()){
@@ -61,7 +62,11 @@ struct StandardMetricReader {
    if(selected==5)return;cursor=(selected+1)%5;pid=metricDefinition(selected+MetricOil).pid;
   }
   uint64_t requested=0;
-  try{Bytes p=read(pid,local,gateway,t+50,monitor,log,connection,requested);
+  unsigned budget=50;
+#ifdef SUPRA_FACTORY_DIAGNOSTICS
+  budget=connection.optionalBudget();
+#endif
+  try{Bytes p=read(pid,local,gateway,t+budget,monitor,log,connection,requested);
    if(selected==5){if(!support.accept(&p[0],p.size()))fail("standard support rejected");}
    else{Sample value;if(!decodeStandardMetric(selected+MetricOil,&p[0],p.size(),requested,now(),value))fail("standard value rejected");latest.samples[selected]=value;due[selected]=now()+(selected+MetricOil==MetricSpeed?200:500);}
   }catch(const std::exception& e){

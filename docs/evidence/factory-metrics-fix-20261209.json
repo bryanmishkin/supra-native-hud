@@ -1,0 +1,201 @@
+{
+  "candidate_sha256": "bd2fa99f857aa9d0481dc88326843a6875de8929b829d3d2fa9293602fab9488",
+  "installed_worker_sha256": "0e2cf7dadc91ddc6b192b500f9f062ea4b8204f0cd763d4e38f54377a4ec862a",
+  "target_static_gate": true,
+  "corrected_target_execution": false,
+  "measured_replay": [
+    {
+      "case": "measured-defaults",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": true,
+      "gear_final": true,
+      "max_rpm_gap_ms": 17,
+      "factory_pressure_replies": 128,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "measured-extra",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "boost_final": false,
+      "gear_final": false,
+      "max_rpm_gap_ms": 18,
+      "factory_pressure_replies": 0,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "measured-mixed",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [
+        5,
+        6,
+        8
+      ],
+      "boost_final": true,
+      "gear_final": true,
+      "max_rpm_gap_ms": 19,
+      "factory_pressure_replies": 96,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    }
+  ],
+  "steady_coverage": {
+    "measured-defaults": {
+      "frames": 631,
+      "unavailable_frames": 0,
+      "first_unavailable": []
+    },
+    "measured-extra": {
+      "frames": 572,
+      "unavailable_frames": 0,
+      "first_unavailable": []
+    },
+    "measured-mixed": {
+      "frames": 496,
+      "unavailable_frames": 0,
+      "first_unavailable": []
+    }
+  },
+  "recovery": [
+    {
+      "case": "late-recovery",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": true,
+      "gear_final": true,
+      "max_rpm_gap_ms": 19,
+      "factory_pressure_replies": 77,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "provider-loss",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": false,
+      "gear_final": false,
+      "max_rpm_gap_ms": 16,
+      "factory_pressure_replies": 12,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "stop-wait",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": false,
+      "gear_final": false,
+      "max_rpm_gap_ms": 15,
+      "factory_pressure_replies": 0,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    }
+  ],
+  "upgrade_tests_passed": 86,
+  "car_probe": {
+    "requests": 12,
+    "accepted": 12,
+    "stdout_sha256": "4966a3daff8e2ae000ff4192ed3ecc63265476c86eaa6a2e29b2c989b61ac122",
+    "metric_values": {
+      "scope": "single ENET-connected, identity-gated factory MOST diagnostic probe; not a cable-free cold start or production worker run",
+      "identity_verified": true,
+      "requests": 12,
+      "accepted_responses": 12,
+      "absolute_pressure_kpa": 99.203125,
+      "ambient_pressure_kpa": 99.1171875,
+      "gauge_boost_psi": 0.012464177343749999,
+      "gear_raw": 12,
+      "gear": "N",
+      "oil_c": 96,
+      "oil_f": 204.8,
+      "coolant_c": 89,
+      "coolant_f": 192.20000000000002,
+      "voltage_v": 14.84,
+      "speed_kmh": 0,
+      "standard_atmospheric_kpa": 99,
+      "request_elapsed_ms": {
+        "22f101": 108,
+        "224205": 63,
+        "224201": 60,
+        "225940": 57,
+        "0100": 66,
+        "0120": 60,
+        "0140": 63,
+        "015c": 54,
+        "0105": 60,
+        "0142": 57,
+        "010d": 63,
+        "0133": 66
+      },
+      "pressure_pair_elapsed_ms": 123,
+      "production_budgets_pass": false,
+      "budget_detail": "Observed pressure pair 123ms exceeds current 100ms pair budget; all five optional reads (54-66ms) exceed their 50ms request budget. Gear 57ms fits 100ms. Probe uses separate 1000ms observation ceiling.",
+      "cleanup_verified": true
+    },
+    "budget_comparison_scope": "The original probe exposed the pre-correction100ms pair/50ms optional budgets, not the corrected production policy."
+  },
+  "car_restored": {
+    "closed_at_utc": "2026-12-09T18:17:15.961260+00:00",
+    "master_exit_returncode": 0,
+    "master_check_returncode": 255,
+    "session_closed": true,
+    "owner_confirmed_after_restart": "HUD returned\u2014both displays normal",
+    "machine_health_verified": true,
+    "settings_unchanged": true,
+    "installed_unchanged": true,
+    "permanent_startup_unchanged": true,
+    "no_further_vehicle_actions": true
+  },
+  "display_max_age_ms": {
+    "factory_boost": 400,
+    "factory_gear": 400,
+    "factory_road_speed": 600,
+    "factory_oil_coolant_voltage_barometer": 2000,
+    "rpm_unchanged": 300
+  },
+  "individual_reply_limit_ms": 100,
+  "physical_cold_start_qualified": false,
+  "tcp_regression": [
+    {
+      "case": "defaults",
+      "cleanup": true,
+      "valid_metrics": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "case": "all-extra",
+      "cleanup": true,
+      "valid_metrics": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "case": "wrong-reply",
+      "cleanup": true,
+      "valid_metrics": []
+    },
+    {
+      "case": "silent",
+      "cleanup": true,
+      "valid_metrics": []
+    }
+  ]
+}

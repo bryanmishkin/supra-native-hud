@@ -23,6 +23,10 @@ class AsyncBoost {
   while(!a.stopping()){
    uint64_t started=now();BoostCandidate value;
    try{
+#ifdef SUPRA_V24
+    preferences.refresh(started);bool wantBoost=false,wantGear=false;
+    for(unsigned i=0;i<5;++i){wantBoost=wantBoost||preferences.display.slots[i]==MetricBoost;wantGear=wantGear||preferences.display.slots[i]==MetricGear;}
+#endif
 #ifdef SUPRA_V22
     journal.service(a.log_,now());
 #else
@@ -32,14 +36,27 @@ class AsyncBoost {
      if(bad){if(!reportedLogFailure){reportedLogFailure=true;fprintf(stderr,"pressure RAM journal unavailable; acquisition continues; diagnostic coverage incomplete\n");}fclose(a.log_);a.log_=0;}
     }
 #endif
+#ifdef SUPRA_V24
+    if(wantBoost)
+#endif
     value=reader.sample(a.local_.c_str(),a.gateway_.c_str(),pressureOnly,a.log_);
+#ifdef SUPRA_FACTORY_DIAGNOSTICS
+    value.factoryDiagnostics=connection.useFactory();
+#endif
 #ifdef SUPRA_V22
 #ifdef SUPRA_V24
     value.extra=standard.latest;
 #endif
     // Publish a complete pressure pair before a slow gear read can delay it.
     value.gear=gear.latest;pthread_mutex_lock(&a.lock_);a.latest_=value;pthread_mutex_unlock(&a.lock_);
-    if(!a.stopping())value.gear=gear.sample(a.local_.c_str(),a.gateway_.c_str(),pressureOnly,a.log_);
+    if(!a.stopping()
+#ifdef SUPRA_V24
+       &&wantGear
+#endif
+    )value.gear=gear.sample(a.local_.c_str(),a.gateway_.c_str(),pressureOnly,a.log_);
+#ifdef SUPRA_V24
+    if(!wantGear){gear.latest=ManualLever();value.gear=ManualLever();}
+#endif
 #ifdef SUPRA_V24
     pthread_mutex_lock(&a.lock_);a.latest_=value;pthread_mutex_unlock(&a.lock_);
     if(!a.stopping()){preferences.refresh(now());standard.service(preferences.display,a.local_.c_str(),a.gateway_.c_str(),started,pressureOnly,a.log_,connection);value.extra=standard.latest;}

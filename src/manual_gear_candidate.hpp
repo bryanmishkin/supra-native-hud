@@ -30,19 +30,19 @@ inline ManualLever decodeManualGear5940(const unsigned char* p,size_t n,uint64_t
     return decodeManualLever(p[3],at);
 }
 inline Sample manualGearDisplay(const ManualLever& s,uint64_t now,
-                                bool mappingValidated=false) {
+                                bool mappingValidated=false,unsigned maxAge=300) {
     Sample out;out.at=s.at;
-    if(!mappingValidated||now<s.at||now-s.at>300)return out;
+    if(!mappingValidated||!maxAge||maxAge>400||now<s.at||now-s.at>maxAge)return out;
     if(s.state==LeverEngaged||s.state==LeverNeutral){
         out.value=s.gear;out.valid=true;
     }
     return out;
 }
-inline Sample verifiedManualGearDisplay(const ManualLever& s,uint64_t now) {
+inline Sample verifiedManualGearDisplay(const ManualLever& s,uint64_t now,unsigned maxAge=300) {
     const unsigned r=s.raw;
     const bool verified=r==0x0c||r==0xc0||r==0x81||r==0x82||r==0x84||
                         r==0x88||r==0x90||r==0xa0;
-    return manualGearDisplay(s,now,verified);
+    return manualGearDisplay(s,now,verified,maxAge);
 }
 }
 #endif

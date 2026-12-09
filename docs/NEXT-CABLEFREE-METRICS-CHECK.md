@@ -1,6 +1,8 @@
 # Brief next-car metric check
 
-Prepared offline9December. This is a bounded qualification of the alternate diagnostic route, not an installation or a claim that cable-free cold start is fixed. The owner has a1:00 call; do not expand the session into exploratory testing or a five-minute stability run.
+Completed9December: [results and restoration](FACTORY-METRICS-CAR-2026-12-09.md). The next action is the [worker-only correction](NEXT-FACTORY-METRICS-UPGRADE.md), not another discovery probe.
+
+Original plan, prepared offline9December. This is a bounded qualification of the alternate diagnostic route, not an installation or a claim that cable-free cold start is fixed. The owner has a1:00 call; do not expand the session into exploratory testing or a five-minute stability run.
 
 1. Once the owner confirms parked/connected, save all surviving logs first. Snapshot current candidate worker/supervisor, settings, permanent enable, fault/activation state and advancing RPM/heartbeat using the existing read-only checks. Installed worker is `0e2cf7dadc91ddc6b192b500f9f062ea4b8204f0cd763d4e38f54377a4ec862a`; supervisor is `bef7f6faff2c648566ac0959dc0c93a65a845d73ce3317793a85c5af0f2805af`. Refuse mismatches; do not overwrite fault evidence.
 2. Use only the existing verified connection. Stage the private kit into a new owned temporary directory, verify exact retrieved bytes, and execute its existing `--self-check` and `--self-check-boost-diagnostics` modes before any diagnostic work. Keep installed binaries, menu, preferences and startup files untouched.

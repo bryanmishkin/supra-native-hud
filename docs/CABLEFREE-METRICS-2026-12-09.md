@@ -1,6 +1,6 @@
 # Cable-free metric transport candidate — 9 December 2026
 
-**Implemented and tested offline, not installed or proven on this Supra.** The separate candidate can obtain boost, manual gear and all five selectable additions through the existing factory client when the diagnostic TCP connection is refused. The host tests use a disclosed modeled MOST provider. The original Supra registry advertises the relevant service; no original Supra reply through this tunnel has yet been collected.
+**Original offline candidate; superseded by the [successful car service probe](FACTORY-METRICS-CAR-2026-12-09.md) and [timing correction](FACTORY-METRICS-FIX-2026-12-09.md).** The following describes the original fixture/candidate scope. The separate candidate can obtain boost, manual gear and all five selectable additions through the existing factory client when the diagnostic TCP connection is refused. The host tests use a disclosed modeled MOST provider. The original Supra registry advertises the relevant service; no original Supra reply through this tunnel has yet been collected.
 
 ## What V1 actually solved
 

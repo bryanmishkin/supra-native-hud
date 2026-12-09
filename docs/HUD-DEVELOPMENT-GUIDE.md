@@ -4,6 +4,8 @@ This is the working guide for agents and developers extending **Supra Performanc
 
 The9December reference car now runs an unreleased2.1 candidate, with incomplete acceptance: five added readings are blank. [Current vehicle evidence](PUBLIC-2.1-INSTALLED-2026-12-09.md) and [offline scheduling correction](PUBLIC-2.1-METRIC-SCHEDULING-2026-12-09.md) supersede installed-state statements in earlier dated results. Public2.0.1 remains the release.
 
+The later9December [factory diagnostic probe](FACTORY-METRICS-CAR-2026-12-09.md) accepted pressure, neutral gear and all five added metrics. The [worker-only correction](FACTORY-METRICS-FIX-2026-12-09.md) is built/tested offline and retains the current menu. Original installed bytes and settings were verified after restoration. Service compatibility is now observed; corrected target execution and no-ENET cold-start acceptance remain separate.
+
 ## Release and repository map
 
 The current release is [v2.0.1](https://github.com/bryanmishkin/supra-native-hud/tree/v2.0.1), the exact installed faster worker with unchanged support/menu. The original recovery reference is the immutable [v2.0.0 tag](https://github.com/bryanmishkin/supra-native-hud/tree/v2.0.0), commit `deb80ea14cb2e783361517609a96affc64ac91e1`. Active HUD engineering is on `v2-ux`; the default branch hosts the current landing documentation without merging unrelated research. V4 is on `v4-live-navigation`. Inspect newer commits and unpublished work before acting.

@@ -16,6 +16,15 @@ inline const MetricDefinition& metricDefinition(unsigned id) {
   {"Atmospheric pressure (kPa)","KPA",0x33,1,2000}};
  return definitions[id<MetricCount?id:0];
 }
+// Factory diagnostics are serialized: a mixed pressure/gear/optional cycle is
+// about240ms at the measured54-66ms reply times. Speed shares every other
+// optional turn, so its oldest request can be about550ms old before replacement.
+// These explicit display ceilings never change a sample's original timestamp.
+inline unsigned metricFreshnessMs(unsigned id,bool factoryDiagnostics){
+ if(factoryDiagnostics&&(id==MetricBoost||id==MetricGear))return 400;
+ if(factoryDiagnostics&&id==MetricSpeed)return 600;
+ return metricDefinition(id).staleMs;
+}
 struct ExtraReadings { Sample samples[MetricCount-MetricOil]; };
 // Exact service01 positive replies. No speculative F4xx DID translation.
 inline bool decodeStandardMetric(unsigned id,const unsigned char* p,size_t n,uint64_t requested,uint64_t received,Sample& out) {

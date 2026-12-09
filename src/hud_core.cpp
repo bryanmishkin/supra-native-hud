@@ -44,8 +44,9 @@ Update HudCore::update(const Input& in,uint64_t now) {
     double start=config_.shiftRpm*0.8;
     if(in.rpm.value>=config_.shiftRpm)f.shiftLights=5;
     else if(in.rpm.value>=start)f.shiftLights=1+(unsigned)(4*(in.rpm.value-start)/(config_.shiftRpm-start));
-    if(config_.boostValidated && fresh(in.manifoldKpa,now,config_.staleMs)
-       && fresh(in.ambientKpa,now,config_.staleMs)
+    const uint64_t boostTtl=config_.boostStaleMs?config_.boostStaleMs:config_.staleMs;
+    if(config_.boostValidated && boostTtl<=400 && fresh(in.manifoldKpa,now,boostTtl)
+       && fresh(in.ambientKpa,now,boostTtl)
        && bounded(in.manifoldKpa.value,0,400) && bounded(in.ambientKpa.value,50,120)) {
         uint64_t skew=in.manifoldKpa.at>in.ambientKpa.at?in.manifoldKpa.at-in.ambientKpa.at:in.ambientKpa.at-in.manifoldKpa.at;
         if(skew<=100) { f.boostVisible=true;f.boostPsi=(in.manifoldKpa.value-in.ambientKpa.value)*0.1450377377; }

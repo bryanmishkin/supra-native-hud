@@ -1,8 +1,8 @@
 # Current HUD status — 9 December 2026
 
-**Cable-free correction is implemented as a separate offline-tested candidate, not installed.** [Evidence and implementation](docs/CABLEFREE-METRICS-2026-12-09.md). It reuses the factory client for a fixed diagnostic tunnel after TCP connection failure; the original Supra registry advertises the candidate service, but its actual DME replies and latency are unverified. Seven modeled-provider worker cases, five identity-gated probe controls, target compilation/import audit and default-transport regressions pass. The [brief car check](docs/NEXT-CABLEFREE-METRICS-CHECK.md) is prepared with logs first and no reinstall. Installed files/settings/startup remain unchanged. A connected probe does not qualify cable-free cold start.
+**The factory metric route is now confirmed on the Supra, and its worker-only correction is ready offline.** The [original car probe](docs/FACTORY-METRICS-CAR-2026-12-09.md) accepted all12 fixed identity/support/metric reads. It exposed deadlines too short for the measured replies; [the correction](docs/FACTORY-METRICS-FIX-2026-12-09.md) passes captured-timing, recovery, display-age and upgrade tests. [Next worker-only upgrade](docs/NEXT-FACTORY-METRICS-UPGRADE.md). The corrected target binary is built/audited, not installed or physically cold-start tested.
 
-Engineering is pushed; [private recovery](docs/evidence/cablefree-metrics-recovery-20261209.json) passed complete downloaded readback and all273 member hashes. No car connection has begun.
+The car session is closed. Installed worker/menu, settings and permanent enable were verified unchanged after one owner restart; RPM/heartbeat advanced and the owner confirmed normal displays. All temporary probe files were removed. Logs were preserved before testing. The exact current worker remains the rollback baseline. Public release and V4 are unchanged.
 
 **Public2.0.1 remains the current release. The reference car now has the public2.1/internal2.4 candidate, permanently activated before one owner-operated restart. The owner confirmed the HUD returned, then reported all five additional diagnostic readings blank.** Post-restart machine access could not be reopened; acceptance is incomplete. The session is closed. [Installation and failed metric acceptance](docs/PUBLIC-2.1-INSTALLED-2026-12-09.md). Code is pushed and [private recovery](docs/evidence/public21-car-recovery-20261209.json) passed full downloaded verification for all2,006 logical files.
 
@@ -17,7 +17,7 @@ The [offline scheduling correction](docs/PUBLIC-2.1-METRIC-SCHEDULING-2026-12-09
 | Reference | 2026 GR Supra 3.0 Premium, six-speed manual; NBTevo_T24081I, QNX 6.5 ARM32 little-endian |
 | Release source | `v2.0.1`; exact installed worker, no packaging rebuild. Original `v2.0.0` → `deb80ea14cb2e783361517609a96affc64ac91e1` retained |
 | Reference runtime | Installed public2.1/internal2.4 candidate worker/menu; unchanged supervisor. New diagnostic fields failed owner acceptance. Public release remains2.0.1 |
-| Startup | Permanent enable and exact identities verified before restart; owner confirmed HUD return after one normal restart. Post-restart machine verification unavailable |
+| Startup | Exact identities, saved settings and permanent enable reverified after the9December probe/restoration restart; RPM/heartbeat advanced and owner confirmed HUD return |
 | Owner observation | Updating HUD with both displays normal after that restart |
 | Recovery | Exact2.0.1 worker/menu rollback retained locally and in the installation stages; earlier baselines preserved privately |
 | Vehicle changes now | None; session closed |

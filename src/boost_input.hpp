@@ -40,6 +40,8 @@ inline bool pressureCandidate(Sample& out,unsigned did,const unsigned char* p,
 }
 struct BoostCandidate {
     Sample absolute,ambient;
+    bool factoryDiagnostics;
+    BoostCandidate():factoryDiagnostics(false){}
 #ifdef SUPRA_V24
     ExtraReadings extra;
 #endif

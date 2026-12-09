@@ -19,7 +19,7 @@ class DiagnosticSession {
 public:
  DiagnosticSession():generation_(0)
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
- ,connectionFailures_(0),factoryPreferred_(false)
+ ,connectionFailures_(0),factoryPreferred_(true)
 #endif
 #ifdef SUPRA_V22
  ,nextFailure_(0),failuresTotal_(0),suppressed_(0)
@@ -85,7 +85,11 @@ public:
   trace.connectionGeneration=generation_;return socket_.fd;
  }
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
+ // The reference-car9December probe qualified this existing service for all
+ // selected reads. Prefer it without first depending on diagnostic Ethernet.
  bool useFactory()const{return factoryPreferred_&&factoryDiagnosticAvailable();}
+ unsigned pressurePairBudget()const{return useFactory()?200:100;}
+ unsigned optionalBudget()const{return useFactory()?100:50;}
  Bytes readFactory(const unsigned char*p,size_t n,uint64_t deadline,PressureTrace& trace){
   if(!available(now()))fail("diagnostic recovery pending");
   reset();trace.stage="factory_wait";trace.transport="factory_most_candidate";trace.connectionReused=false;

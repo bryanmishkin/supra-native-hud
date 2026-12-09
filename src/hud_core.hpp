@@ -5,9 +5,9 @@ namespace supra {
 // All timestamps are monotonic milliseconds from one clock. No wall-clock arithmetic.
 struct Sample { double value; uint64_t at; bool valid; Sample():value(0),at(0),valid(false){} };
 struct Config {
-    double maxRpm, shiftRpm; uint64_t staleMs, frameMs;
+    double maxRpm, shiftRpm; uint64_t staleMs, frameMs, boostStaleMs;
     bool thresholdsValidated, boostValidated;
-    Config():maxRpm(0),shiftRpm(0),staleMs(300),frameMs(100),thresholdsValidated(false),boostValidated(false){}
+    Config():maxRpm(0),shiftRpm(0),staleMs(300),frameMs(100),boostStaleMs(0),thresholdsValidated(false),boostValidated(false){}
 };
 struct Input {
     Sample rpm, manifoldKpa, ambientKpa;
