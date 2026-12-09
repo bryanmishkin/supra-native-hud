@@ -13,8 +13,9 @@ p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--workspace', type=Path, required=True)
 p.add_argument('--evidence', type=Path, required=True)
 p.add_argument('--hmi-run', default='combined-a')
-p.add_argument('--v23',action='store_true');p.add_argument('--worker',type=Path);p.add_argument('--supervisor',type=Path)
+p.add_argument('--v24',action='store_true');p.add_argument('--v23',action='store_true');p.add_argument('--worker',type=Path);p.add_argument('--supervisor',type=Path)
 a = p.parse_args()
+if a.v24:a.v23=True
 if a.v23 and (not a.worker or not a.supervisor):p.error("V2.3 requires explicit worker and supervisor binaries")
 root = a.workspace.resolve(); out = a.evidence.resolve()
 repo = Path(__file__).resolve().parents[2]; upgrade = root/'outputs/v22-upgrade-20261207'
@@ -89,7 +90,9 @@ def factory_idle():
 def start_resident(number):
     global state,resident
     state=short/f'state-{number}'
-    resident=subprocess.Popen([str(supervisor),str(persistent),str(state),'test-only'],stdout=opened(f'resident-{number}.stdout'),stderr=opened(f'resident-{number}.stderr'))
+    resident_env=dict(os.environ)
+    if a.v24:resident_env.update(SUPRA_V24_DISPLAY_FILE=str(persistent/'display-profile-v21'),SUPRA_V21_METRIC_TIMING='1')
+    resident=subprocess.Popen([str(supervisor),str(persistent),str(state),'test-only'],env=resident_env,stdout=opened(f'resident-{number}.stdout'),stderr=opened(f'resident-{number}.stderr'))
     wait(lambda:(state/'ready').exists(),10); factory_idle()
 def stop_resident():
     assert command(b'STOPAPP1')==b'CLEAN\n'
@@ -128,7 +131,10 @@ try:
                 if now>=due: can.sendto(pack_can(ident,m.next()),('127.0.0.1',ports['can'][0]['port'])); messages[i]=(m,ident,period,now+period)
             stop.wait(.01)
     threaded(feed)
-    bridge=Observer(persistent,opened('preference-bridge.jsonl'),{'dashboard-style':('1','2','3'),'tach-color':tuple('012345')} if a.v23 else None)
+    if a.v24:
+        from profile_bridge import ProfileObserver
+        bridge=ProfileObserver(persistent,opened('preference-bridge.jsonl'))
+    else:bridge=Observer(persistent,opened('preference-bridge.jsonl'),{'dashboard-style':('1','2','3'),'tach-color':tuple('012345')} if a.v23 else None)
     def mirror():
         wait(lambda:(run/'serial.log').exists(),300)
         with (run/'serial.log').open('rb') as f:
@@ -155,7 +161,11 @@ try:
     wait(lambda:pixels(runtime/'out/hud.png')==reference,70); time.sleep(15)
     assert pixels(runtime/'out/hud.png')==reference
     for d in ('hud','cluster'): shutil.copyfile(runtime/f'out/{d}.png',resultdir/f'baseline-{d}.png')
-    pressure=V22Server('gears',resultdir); ps=socket.socket(); ps.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1); ps.bind(('127.0.0.1',6801)); ps.listen(); ps.settimeout(.1); pressure.sockets.append(ps)
+    if a.v24:
+        from v21_metrics_worker import Peer
+        pressure=Peer(resultdir,'all-extra')
+    else:pressure=V22Server('gears',resultdir)
+    ps=socket.socket(); ps.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1); ps.bind(('127.0.0.1',6801)); ps.listen(); ps.settimeout(.1); pressure.sockets.append(ps)
     threaded(lambda:pressure.serve(ps,pressure.rpm))
     listener=socket.socket(); listener.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1); listener.bind(('127.0.0.1',30502)); listener.listen(); listener.settimeout(.2)
     wire=opened('transactions.jsonl'); samplelog=opened('display-samples.jsonl'); idlelog=opened('idle-transport-records.jsonl')
@@ -208,7 +218,10 @@ try:
     threaded(capture)
     wait(lambda:bridge.latest,360)
     wait(lambda:'focused=1 rpmFocused=0' in (run/'serial.log').read_text(errors='replace'),180)
-    if a.v23:
+    if a.v24:
+        from v24_steps import exercise
+        exercise(globals())
+    elif a.v23:
         from v23_steps import exercise
         exercise(globals())
     else:
@@ -235,8 +248,9 @@ try:
         key('select'); key('ccw'); key('ccw'); prefs(rpm=6500); snapshot('15-restored-flashing',5)
         key('select'); key('back'); key('ccw'); key('ccw'); key('ccw'); key('select'); prefs(dashboard='off'); wait(lambda:not resources,20); time.sleep(15); snapshot('16-final-withdrawal')
         stop_resident()
-    for d in ('hud','cluster'): assert pixels(resultdir/f'baseline-{d}.png')==pixels(resultdir/f"{'v23-final-withdrawal' if a.v23 else '16-final-withdrawal'}-{d}.png")
+    for d in ('hud','cluster'): assert pixels(resultdir/f'baseline-{d}.png')==pixels(resultdir/f"{'v24-final-withdrawal' if a.v24 else 'v23-final-withdrawal' if a.v23 else '16-final-withdrawal'}-{d}.png")
     assert not pressure.errors and not errors
+    if a.v24:dump(resultdir/'diagnostic-requests.json',pressure.raw)
     dump(resultdir/'completed.json',dict(passed=True,stages=len(stages),transactions=len(tx),uploads=len(uploads),observer_rounds=bridge.count,observer_rejected=bridge.rejected,receiver_inputs_unchanged=all(digest(runtime/n)==h for n,h in before.items()),scope='Native instrumented menu callbacks; observed saved bytes mirrored to real host supervisor/worker; simulated 6500 RPM/gear6/14.503774 PSI; factory lease fixture; unchanged paired008 renderer. Two application environments, no physical head-unit reboot.'))
 finally:
     if resident is not None and resident.poll() is None:

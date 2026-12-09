@@ -19,9 +19,23 @@ void runRehearsal(void*) {
  printf("SUPRA_NATIVE_STATE seq=%u active=%u focused=%u rpmFocused=%u dashboard=%u enabled=%u flash=%u rpm=%u\n",phase,active,focused,rpmFocused,dashboard,lightEnabled,flash,threshold);
  const char* paths[]={dashboardPath(),enablePath(),preferencePath(),rpmPath(),choicePath(true),choicePath(false)};
  for(unsigned i=0;i<6;++i){char value[80]={0};FILE* f=fopen(paths[i],"rb");if(f){size_t n=fread(value,1,sizeof(value)-1,f);value[n]=0;fclose(f);printf("SUPRA_NATIVE_FILE %s %s\n",paths[i],value);}else printf("SUPRA_NATIVE_FILE %s absent\n",paths[i]);}
+#ifdef SUPRA_V24_SETTINGS
+ // Observe the original saved bytes. Hex preserves all newlines without
+ // confusing multiline preferences with the six scalar-file observations.
+ {unsigned char value[160];FILE* f=fopen(profilePath(),"rb");
+  if(!f)printf("SUPRA_NATIVE_PROFILE_HEX absent\n");
+  else{size_t n=fread(value,1,sizeof(value),f);bool complete=feof(f)&&!ferror(f);fclose(f);
+   printf("SUPRA_NATIVE_PROFILE_HEX ");if(!complete)printf("invalid");else for(size_t i=0;i<n;++i)printf("%02x",value[i]);printf("\n");}}
+#endif
  // A separate guest supervisor restarts only this emulated HMI process.
  // This condition reads settings that only native menu actions can write.
- if(style==3 && color==5 && !dashboard &&
+ if(style==3 && color==
+#ifdef SUPRA_V24_SETTINGS
+    12
+#else
+    5
+#endif
+    && !dashboard &&
     access("/var/opt/supra-hud/v1/emulator-restart-done",F_OK)!=0){
   if(++savedCount==7){int fd=open("/var/opt/supra-hud/v1/emulator-restart-request",O_WRONLY|O_CREAT|O_EXCL,0600);FILE* f=fd>=0?fdopen(fd,"w"):0;
    if(f){fputs("native-menu-persistence\n",f);fflush(f);fsync(fileno(f));fclose(f);printf("SUPRA_NATIVE_RESTART_REQUEST preferences_unchanged=1\n");}}

@@ -6,7 +6,7 @@ Included changes: shared diagnostic retry/backoff and reply validation; ten sele
 
 ## Qualification and remaining gates
 
-The native HMI accepted the exact menu through ordinary controller input and retained choices on page reopen. Separate host callback/rendering, restart-persistence, worker/recovery and transaction failure tests passed. Worker/menu target compilation, ABI/import checks and exact packaging are separate checks. This candidate worker has not executed on the physical QNX head unit. No new complete native-menu-to-paired-receiver run is claimed by this kit. Consult the dated preparation report before approving deployment; incomplete offline integration must not be represented as a passed car test.
+The native HMI accepted the exact production menu through ordinary controller input and retained choices on page reopen. The combined native-menu-to-stock-receiver test also passed complete230×36 frame correspondence, both application-process restarts and exact whole-display cleanup, using a disclosed read-only preference bridge, host worker and simulated telemetry. Separate recovery and transaction failure tests passed. Worker/menu target compilation and ABI/import checks are separate evidence. This candidate worker has not executed on the physical QNX head unit; its runtime self-checks remain required before freezing the installed HUD. Emulator process restart is not a physical head-unit reboot.
 
 The kit is private: rollback contains reference configuration/profile evidence. Do not publish it as a general download. `SHA256SUMS` covers every member except other checksum lists; each component has its own list. Do not regenerate the menu ZIP files or substitute a newer build without requalification.
 

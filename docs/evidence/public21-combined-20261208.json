@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "geometry": [
+    230,
+    36
+  ],
+  "destination": [
+    207,
+    55
+  ],
+  "full_frame_matches": 1414,
+  "complete_display_cleanup_changed_pixels": {
+    "v24-off-before-restart-hud": 0,
+    "v24-off-before-restart-cluster": 0,
+    "v24-restored-off-hud": 0,
+    "v24-restored-off-cluster": 0,
+    "v24-final-withdrawal-hud": 0,
+    "v24-final-withdrawal-cluster": 0
+  },
+  "selected_optional_pids": [
+    0,
+    32,
+    64,
+    66,
+    92
+  ],
+  "native_hmi_process_restart": true,
+  "hud_supervisor_restart": true,
+  "installed_target_execution": false,
+  "physical_reboot": false,
+  "scope": "Native instrumented callback implementation; seven observed saved files bridged into real host worker; simulated100ms RPM and diagnostic inputs; existing factory lease fixture; unchanged stock paired008 receiver. No latency claim.",
+  "date": "2026-12-08",
+  "public_candidate": "2.1",
+  "internal_candidate": "2.4",
+  "stages": 16,
+  "transactions": 2740,
+  "uploads": 451,
+  "observer_rounds": 103,
+  "observer_rejected": 6,
+  "production_menu": {
+    "libSupraV22Settings.so": "00106ef7ed7999c6b5cc3683eabec4a72f1715927b2868e9b6e44c327c79bbce",
+    "SupraV22Settings_ALL_Texts.zip": "682e2695cf3684593d79d4bee90f2518d4fe97176ca4ae3fe4756622b84352d5",
+    "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+    "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+    "SupraV22Settings.xml": "33bd936eeae1dda17d12dec4c425b6a088567d13a572d5ddf8c2495697544835"
+  },
+  "rehearsal_menu": {
+    "libSupraV22Settings.so": "bbe5897a6bc03a5085974c1c3d333af8add55d55aea5b3bc64b89e823078de48",
+    "SupraV22Settings_ALL_Texts.zip": "682e2695cf3684593d79d4bee90f2518d4fe97176ca4ae3fe4756622b84352d5",
+    "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+    "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+    "SupraV22Settings.xml": "6d57bb7b3d0fc5fedd1d0f2785e27bcc09a707335099b220ef4f4172b0d58f29"
+  },
+  "implementation_sources": 62,
+  "focused_offline_tests": 11,
+  "vehicle_access": false,
+  "retained_failed_controls": [
+    "First host worker link lacked current waitFactoryRpm test stub; corrected only in host stub.",
+    "First combined run completed restart and cleanup, but active Orbit shift light masked color changes. Analyzer refused that color comparison. Second run compares colors with light off, then separately tests light/flash/threshold."
+  ],
+  "receiver_inputs_unchanged": true,
+  "analysis_sha256": "0d18123080341d8af4a0af9485a7fae8d6f8d0b194d6b0f4b910bc54901769c8",
+  "restart_navigation": "Additional ordinary Menu input returned to factory home; native Radio/knob/select reopened settings. Original seven saved files unchanged. Input events retained."
+}

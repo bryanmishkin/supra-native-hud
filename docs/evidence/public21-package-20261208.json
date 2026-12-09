@@ -4,12 +4,12 @@
   "internal_candidate": "2.4",
   "baseline": "public2.0.1/internal2.3.1",
   "kit": {
-    "sha256": "70bb6e7f54c7ddfb488c6bd02f5608a6ad1486e1074c434bb3e5560a33da584e",
-    "bytes": 767510,
-    "files": 56,
-    "review_candidate": true,
+    "sha256": "339fdd42ecb587884da5c911cbe07d4ddcbdd37b53b3697945abe65914b9298f",
+    "bytes": 774086,
+    "files": 60,
     "target_io": false,
-    "new_native_menu_to_paired_receiver_completed": false
+    "installed": false,
+    "new_native_menu_to_paired_receiver_completed": true
   },
   "static_audits": {
     "supra-resident-qnx": {
@@ -41,10 +41,25 @@
   "hardware_access": false,
   "settings_and_permanent_enable_preserved_in_offline_tests": true,
   "remaining": [
-    "New complete native-menu-to-paired-receiver integration",
     "QNX worker loader/logger/diagnostic runtime self-check before freezing installed HUD",
     "Original current-trip logs for4:50/5:18/5:19 symptom correlation",
     "Separate parked-car authorization and one normal restart verification"
   ],
-  "private_recovery": "Pending upload/readback; follow-up record required"
+  "private_recovery": {
+    "review_engineering_commit": "718865f9d74d2456e49f532296519ed0e8d3b61b",
+    "review_archive_sha256": "bb8d38a8f2848fb896a72a0b8ad846075c48af535e6b47f3b4f615ebacf2a9e4",
+    "review_full_download_and_1199_members_verified": true,
+    "review_owner_only": true,
+    "combined_followup": "Pending new source checkpoint and verified private upload"
+  },
+  "prior_review_kit": {
+    "sha256": "70bb6e7f54c7ddfb488c6bd02f5608a6ad1486e1074c434bb3e5560a33da584e",
+    "bytes": 767510,
+    "files": 56,
+    "review_candidate": true,
+    "target_io": false,
+    "new_native_menu_to_paired_receiver_completed": false
+  },
+  "combined_evidence": "public21-combined-20261208.json",
+  "additional_focused_tests": 11
 }

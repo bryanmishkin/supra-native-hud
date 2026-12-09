@@ -62,3 +62,50 @@ graphics/input/platform accommodations remain disclosed.
 Use `run.py --v23 --worker <V23 host worker> --supervisor <V23 host resident>` with the isolated V2.3 native HMI root. The combined observer source is `tools/v23_menu_rehearsal.cpp`, compiled with `SUPRA_V22_SETTINGS` and `SUPRA_V23_SETTINGS`. It is never an installable menu. Add only its initial focus event53 in the disposable rehearsal XML; preserve the separate exact production package.
 
 `analyze_v23.py <evidence>` correlates complete six-file native observations with full230×36 uploads and displayed pixels, all layouts/colors, shift behavior, process restarts and full-display cleanup. `production_menu.py <isolated-production-root> --v23` checks normal Media entry, layout/color selection and Back/reopen using the exact uninstrumented package. Do not run paired receivers concurrently. Private manifests pin original inputs and all emulator accommodations; see the V2.3 report.
+
+## Public2.1 (internal V24)
+
+Use `--v24 --worker <host V24 worker> --supervisor <unchanged host resident>`.
+Compile the same offline rehearsal source with all three settings flags,
+including `SUPRA_V24_SETTINGS`, in a disposable HMI copy. Only the rehearsal
+library and the existing extra native focus event53 differ from the separately
+verified production menu package. Do not package the rehearsal library.
+
+The seventh observed file is the canonical multi-line `display-profile-v21`.
+`profile_bridge.py` validates its bounded hex record and waits for a complete
+seven-file native observation before mirroring anything. Native callbacks
+write the original file; the observer never supplies desired selections.
+The harness sets only the host worker's private profile path. The preserved
+production resident needs no new environment because the car already shares
+the menu's canonical preference path.
+
+`v24_steps.py` exercises all three layouts, Ice Blue, oil temperature and
+voltage selections, one independent warning-band color, all four original
+controls, process restarts and withdrawal. Other field/color combinations
+retain their separate host and native-menu qualification; this sequence does
+not claim exhaustive native combined coverage. Optional diagnostics use the
+existing disclosed `v21_metrics_worker.Peer`. RPM uses the original100ms host
+feed stub, now implementing the current worker's wait entry point; this is
+**not** a measurement of production10ms RPM latency. The paired receiver's
+original inputs remain unchanged.
+
+Run `analyze_v24.py <evidence> --hmi-run <name>` only after normal completion.
+It requires full230×36 correspondence between observed preferences, actual
+uploaded frames and receiver pixels, both flash phases, retained profile bytes
+across native HMI restart, separate supervisor restart and exact restoration
+of both entire displays. Shut down only the owned HMI afterward and record
+its QMP cleanup separately. A physical QNX worker execution/reboot remains a
+separate installation gate.
+
+During HMI restart, ordinary Menu input can return to the factory home page.
+The retained public2.1 run re-entered through native Radio, the registered
+Performance HUD row and its checkbox; its extra input timestamps are retained.
+A historical `focused=1` serial line alone is not proof that the menu still owns
+focus. Use the current native scene for any such recovery; do not invoke a
+callback or rewrite preferences to finish a sequence.
+
+The current restart sequence incorporates that native Media re-entry and checks
+the latest observed focus state. The successful retained run executed this
+re-entry as extra controller inputs; its original harness snapshot and the
+post-run recipe correction are kept distinct. Production source identities
+remain identical to the successful run.

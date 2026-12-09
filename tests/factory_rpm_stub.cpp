@@ -24,4 +24,11 @@ Sample latestFactoryGear(){Sample raw;nbt::most::View m;std::memset(&m,0,sizeof(
 Sample latestFactoryRpm(){
  const char* path=getenv("SUPRA_TEST_RPM_FILE");if(path){Sample r;FILE* f=fopen(path,"r");unsigned long long at=0;double value=0;if(f&&fscanf(f,"%lf %llu",&value,&at)==2){r.valid=true;r.value=value;r.at=at;}if(f)fclose(f);return r;}
  Sample s;s.valid=true;s.value=getenv("SUPRA_TEST_RPM_RAMP")?2000+100*((ms()-initial)/100):6500;s.at=ms()/100*100;if(getenv("SUPRA_TEST_FEED_STALE")&&ms()-initial>400)s.at=initial;return s;}
+// Compatibility for current workers; this remains the disclosed100ms host
+// source stub and is not a fixture for measuring production RPM latency.
+bool waitFactoryRpm(uint64_t previous,unsigned timeoutMs){
+ const uint64_t end=ms()+timeoutMs;
+ while(ms()<end){if(latestFactoryRpm().at!=previous)return true;timespec delay={0,1000000};nanosleep(&delay,0);}
+ return latestFactoryRpm().at!=previous;
+}
 }
