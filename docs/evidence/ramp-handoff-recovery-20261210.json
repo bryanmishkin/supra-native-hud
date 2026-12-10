@@ -1,0 +1,22 @@
+{
+  "archive": "supra-ramp-handoff-20261210-private-recovery.zip",
+  "bytes": 3975713,
+  "sha256": "cec3f7ed13fda9a796fbe8e5aa33fd8d2e5693a38de33bb3881a0ce71265850d",
+  "manifest_sha256": "0bf5cada89b7e8ac1f3a7190c6b9ab62d5c41c01584101af911dad16c5eec83a",
+  "member_count": 192,
+  "engineering_commit": "49cedf66cc51a8c8578bfcede3cce34129704ffd",
+  "remote_branch_verified": "49cedf66cc51a8c8578bfcede3cce34129704ffd",
+  "local_archive_readback": true,
+  "bundle_verified": true,
+  "downloaded_archive_verified": true,
+  "all_downloaded_members_verified": true,
+  "downloaded_members": 192,
+  "format": "supra-private-recovery-receipt-1",
+  "date": "2026-12-10",
+  "branch": "v2-ux",
+  "drive_visibility": "not shared; owner permission only",
+  "drive_reported_sha256": "cec3f7ed13fda9a796fbe8e5aa33fd8d2e5693a38de33bb3881a0ce71265850d",
+  "private_receipt_location": "outputs/ramp-handoff-upgrade-20261210/private-recovery-verified.json",
+  "package_scope": "Private Ramp kit, retained settings, successful and failed preparation evidence, actual-package rehearsal, source snapshots and incremental engineering Git bundle. No vehicle changes.",
+  "public_release_created": false
+}
