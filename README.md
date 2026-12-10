@@ -1,12 +1,12 @@
-# Supra Performance HUD 2.1.0
+# Supra Performance HUD 2.1.1
 
 A configurable performance dashboard on the Supra's **factory windshield HUD**, with native iDrive menus. Choose the readings, layout and colors that matter to you. The app yields to navigation and the radio selector, then returns automatically.
 
-**[Download 2.1.0](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.1.0)** · **[Install](docs/INSTALL-2.1.md)** · **[Upgrade](docs/UPGRADE-2.1.md)** · **[Release notes](docs/RELEASE-2.1.md)**
+**[Download 2.1.1](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.1.1)** · **[Install](docs/INSTALL-2.1.1.md)** · **[Upgrade](docs/UPGRADE-2.1.1.md)** · **[Release notes](docs/RELEASE-2.1.1.md)**
 
-**2.1.0 fixes the ENET-dependent metric path.** Boost, manual gear and the added diagnostic readings now use the factory MOST connection. The reference owner confirmed a cold start without ENET. Longer road testing is pending. Previous 2.0.x compiled downloads are withdrawn because their diagnostic readings could remain unavailable without the cable.
+**2.1.1 packages the installed handoff recovery repair.** The owner reports two completed drives, with intermittent row/boost dropouts still under investigation. It retains cable-free metrics and the existing worker/menu. Original2.1.0 compiled downloads are withdrawn because a handoff fault could leave the row inhibited; earlier2.0.x downloads remain withdrawn.
 
-Public **2.1.0 = internal 2.4.1**. This release packages the exact installed worker without rebuilding it. Reference vehicle: **2026 Toyota GR Supra 3.0 Premium six-speed manual**, NBTevo_T24081I / QNX 6.5 ARM32 little-endian. Other configurations require their own compatibility verification.
+Public **2.1.1 = internal2.4.1 + handoff-20261209**. This release packages the exact installed worker without rebuilding it. Reference vehicle: **2026 Toyota GR Supra 3.0 Premium six-speed manual**, NBTevo_T24081I / QNX 6.5 ARM32 little-endian. Other configurations require their own compatibility verification.
 
 ## Three layouts
 
@@ -72,15 +72,15 @@ After installation, a bounded journal contained **110 valid pressure pairs and 1
 
 | Starting point | Action |
 | --- | --- |
-| No HUD installed | [Fresh-install requirements](docs/INSTALL-2.1.md) |
-| Exact public 2.0.1 | [Direct worker/menu upgrade to 2.1.0](docs/UPGRADE-2.1.md) |
+| No HUD installed | [Fresh-install requirements](docs/INSTALL-2.1.1.md) |
+| Original public2.1.0 | [Matched two-file repair](docs/UPGRADE-2.1.1.md) |
 | Unreleased internal 2.4 candidate | Use its matched worker-only correction kit |
-| Exact internal 2.4.1 already installed | You already have this release; no reinstall |
+| Internal2.4.1 with repaired supervisor/handoff | Already2.1.1; no reinstall |
 | Another version or unknown files | Prepare a matched private kit; do not bypass identity checks |
 
-The [compiled runtime](https://github.com/bryanmishkin/supra-native-hud/releases/download/v2.1.0/Supra-HUD-2.1.0-Runtime.zip) includes application binaries, the production menu and checksums. It is **not a universal installer**. A verified private drawing profile, target runtime audit, original configuration and exact rollback remain required. Firmware, vehicle data, credentials and SDKs are excluded.
+The [compiled runtime](https://github.com/bryanmishkin/supra-native-hud/releases/download/v2.1.1/Supra-HUD-2.1.1-Runtime.zip) includes application binaries, the production menu and checksums. It is **not a universal installer**. A verified private drawing profile, target runtime audit, original configuration and exact rollback remain required. Firmware, vehicle data, credentials and SDKs are excluded.
 
-Use the immutable [v2.1.0 source tag](https://github.com/bryanmishkin/supra-native-hud/tree/v2.1.0) to reproduce this release. Active engineering is on `v2-ux`; the default branch's documentation does not mean its historical source tree builds 2.1.0.
+Use the [v2.1.1 source tag](https://github.com/bryanmishkin/supra-native-hud/tree/v2.1.1) and the package’s separate original worker and handoff source identities; no binaries were rebuilt for publication. Active engineering is on `v2-ux`; the default branch's documentation does not mean its historical source tree builds 2.1.1.
 
 ## Verification and scope
 
