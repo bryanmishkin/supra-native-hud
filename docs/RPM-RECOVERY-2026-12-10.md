@@ -140,3 +140,5 @@ been taken; public2.1.1 remains the released/installed build.
 
 [Machine-readable evidence](evidence/rpm-recovery-20261210.json) ·
 [Selected next package](NEXT-DEPLOYMENT.json)
+
+Private recovery is complete: owner-only Drive archive SHA-256`09c4f28276778cc30fd756a7d9fa77ba9d0429119356fa420fa3a07af11e86f4`, 8497396bytes. The downloaded archive and all607manifest members matched. [Verified recovery receipt](evidence/rpm-recovery-backup-20261210.json).

@@ -1,0 +1,19 @@
+{
+  "sha256": "09c4f28276778cc30fd756a7d9fa77ba9d0429119356fa420fa3a07af11e86f4",
+  "bytes": 8497396,
+  "members": 607,
+  "readback_verified": true,
+  "engineering_commit": "d8abc7e1e33a99148b301369edb91a5a5e126ffd",
+  "drive_id": "1pOCuLQQb-Kqk1P6d1iybYLl3G2jmfoIO",
+  "owner_only": true,
+  "schema": 1,
+  "date": "2026-12-10",
+  "archive_name": "Supra-RPM-recovery-stabilization-20261210.zip",
+  "drive_url": "https://drive.google.com/file/d/1pOCuLQQb-Kqk1P6d1iybYLl3G2jmfoIO/view?usp=drivesdk",
+  "required_prior_checkpoint": "5e98c054c6b05ac125c987cac3a07ab29d9332e5",
+  "local_archive_verified": true,
+  "downloaded_archive_verified": true,
+  "every_manifest_member_verified": true,
+  "installed_build_unchanged": true,
+  "contents": "Pinned target pair, exact upgrade/rollback kit, source changes and incremental Git bundle, commands/static audits, original-log reanalysis, actual host recovery and interrupted transaction evidence including failed controls; original vehicle collection remains separately retained."
+}
