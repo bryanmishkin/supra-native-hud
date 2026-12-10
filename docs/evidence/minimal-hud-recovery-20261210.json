@@ -1,0 +1,17 @@
+{
+  "archive_name": "Supra-minimal-HUD-design-20261210.zip",
+  "sha256": "0017ebeaa4af70f2514e1ba36d26f0d653e9f928b01d3fb8f3b382aa14f757c9",
+  "bytes": 4430851,
+  "members": 216,
+  "engineering_commit": "ad41acc7344fdfcf4e8a564ddfd608a2e5424a02",
+  "required_prior_checkpoint": "6ff301994c6df7d403e11584d8820b29866c97cf",
+  "local_archive_verified": true,
+  "schema": 1,
+  "date": "2026-12-10",
+  "drive_id": "12hSMYhMvZ9W5AGG2FEfeByFcQR_syLG-",
+  "drive_url": "https://drive.google.com/file/d/12hSMYhMvZ9W5AGG2FEfeByFcQR_syLG-/view?usp=drivesdk",
+  "owner_only": true,
+  "downloaded_archive_verified": true,
+  "every_manifest_member_verified": true,
+  "installed_build_unchanged": true
+}
