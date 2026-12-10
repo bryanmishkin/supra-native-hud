@@ -47,3 +47,5 @@ Private archive SHA-256: `5ff550732bc9b084581d0fbe6107412946ae8a96d3ecf6bb4d572a
 [Machine-readable sanitized evidence](evidence/minimal-modes-integration-20261210.json) · [Unedited emulator screenshots](design/minimal-native/README.md).
 
 Private originals are under `outputs/minimal-integration-20261210`, `outputs/minimal-native-combined-20261210` and `outputs/minimal-production-menu-20261210`. Failed build/test controls and the restart-input correction remain retained. Firmware/SDK/vehicle originals remain outside Git; input identities are pinned in the private run manifests. All experiment-owned emulator/worker processes are stopped.
+
+Private Drive readback verified all8572 archived members and the full archive SHA-256. [Recovery checkpoint](evidence/minimal-modes-recovery-20261210.json). The engineering commit is `9fd0f5baf146eefb622fffc8d7100117b5d73065`; source is pushed on `v2-ux` and the isolated integration branch.

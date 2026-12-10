@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "files": 8572,
+  "sha256": "fcc79a0f6c4bc377e8f7f722d6722ab7f1795a463b505632456e4f0ec9b33584",
+  "bytes": 41421681,
+  "drive_file_id": "1AxQk6GN7LNpfLuNYNNuZNL2ZgrmWipYV",
+  "owner_only": true,
+  "engineering_commit": "9fd0f5baf146eefb622fffc8d7100117b5d73065",
+  "format": "supra-private-recovery-verification-1",
+  "archive": "Supra-minimal-modes-stabilized-20261210.zip",
+  "git_verified": true,
+  "private": true,
+  "source_bundle_prerequisite": "6ff301994c6df7d403e11584d8820b29866c97cf",
+  "scope": "Engineering commit, source bundle, exact candidate/rollback package, target/static and host tests, native/receiver screenshots and original transactions, failed controls. Existing stock firmware/SDK/runtime inputs remain separately retained and pinned; giant disposable RAM copies excluded.",
+  "installed": false
+}
