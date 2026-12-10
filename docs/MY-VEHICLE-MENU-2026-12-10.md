@@ -25,3 +25,5 @@ The remaining placement-specific check is the real Toyota My Vehicle entry and B
 [Sanitized evidence](evidence/my-vehicle-menu-20261210.json) · [Actual native screenshots](design/my-vehicle-native/README.md).
 
 Private original outputs, failed controls, manifests and refreshed kit are under `outputs/my-vehicle-menu-20261210`. Firmware, licensed inputs and rollback bytes remain outside Git.
+
+Source engineering commit `62e30ae9b1112cc1e2262585ffbd866d34cce858` is pushed. The owner-only Drive backup was downloaded and all1,249 members plus the complete archive SHA-256 verified. See [recovery verification](evidence/my-vehicle-menu-recovery-20261210.json).

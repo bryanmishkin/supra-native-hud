@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "files": 1249,
+  "sha256": "fb912a05b134981fa8fde667529430de950f9d857813c9f75b6ef6e76f08e6d1",
+  "bytes": 45370193,
+  "engineering_commit": "62e30ae9b1112cc1e2262585ffbd866d34cce858",
+  "source_bundle_prerequisite": "d066777a5957fc5406442a558198dd7b88fea087",
+  "drive_file_id": "1prMKHKrWrYKwa2HyCmQrmw_EiCUoAsR-",
+  "owner_only": true,
+  "downloaded_readback_verified": true,
+  "format": "supra-private-recovery-verification-1",
+  "archive": "Supra-My-Vehicle-menu-20261210.zip",
+  "git_verified": true,
+  "private": true,
+  "scope": "Engineering source bundle, exact My Vehicle candidate/rollback package, native failed and passing runs, unedited screenshots, static audits, focused and actual-package tests. Original firmware/SDK/rootfs remain pinned and separately retained; giant disposable RAM excluded.",
+  "installed": false
+}
