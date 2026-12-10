@@ -1,0 +1,16 @@
+{
+  "archive": "supra-stability-analysis-20261210-private-recovery.zip",
+  "bytes": 1464160,
+  "sha256": "25a632cf724859c7ee053177a6173dddbbb75c241ffeba0148b3fbf687e786b8",
+  "manifest_sha256": "ce6258b786da02a44b0799d862614358296d4566a293f8ac967b6e008e3a334b",
+  "members": 361,
+  "engineering_commit": "95aca765bd0510a0676a54afbd786c3db0e49883",
+  "local_readback_verified": true,
+  "bundle_verified": true,
+  "drive_visibility": "owner-only",
+  "downloaded_archive_verified": true,
+  "all_members_verified": true,
+  "remote_commit_verified": "95aca765bd0510a0676a54afbd786c3db0e49883",
+  "date": "2026-12-10",
+  "private_receipt_location": "outputs/stability-analysis-recovery-20261210/private-recovery-verified.json"
+}

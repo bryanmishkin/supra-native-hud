@@ -6,6 +6,8 @@ The retrieved evidence separates intermittent diagnostic failures from whole-row
 
 All times below are America/Chicago. Input is the original [logs-only collection](STABILITY-LOG-COLLECTION-2026-12-10.md), manifest SHA-256 `67f2022acfa7331130909f17daade06d3bf61b0a2947538a3d6cd25504de1753`. The analyzer independently verifies all278 raw stdout/stderr hashes before interpretation. See [sanitized findings](evidence/stability-analysis-20261210.json); original bytes and detailed derived outputs remain private.
 
+[Verified private recovery](evidence/stability-analysis-recovery-20261210.json) retains the original collection, authoritative analysis, superseded intermediate analysis, compiled host characterizations, source identities and incremental engineering bundle. The owner-only Drive archive was downloaded and all361 member identities rechecked.
+
 | Evidence | Actual retained scope |
 | --- | --- |
 | Morning session, generation22 | Start metadata07:31:21. Detailed trip events07:48:57–08:07:33. Two rotation markers explicitly report discarded older segments. First retained exit is worker start20. |
