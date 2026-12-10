@@ -32,3 +32,5 @@ The brief connection loss was separately explained by the owner accidentally unp
 ## Next work
 
 The [offline diagnostic recovery correction](DIAGNOSTIC-RECOVERY-2026-12-10.md) addresses indefinite application waiting without clearing or reusing an outstanding request. Its new executables are **not installed**. A matched correction package must use the now-installed2.4.4-minimal pair as its baseline and preserve this menu/settings/startup; the original2.1.1 upgrade kit is now a transaction/recovery record, not a pending installation.
+
+Private recovery is verified: original car records, exact installed kit/rollback, offline binaries, source, test failures and results, and the engineering bundle were backed up to owner-only Drive. Downloaded ordered parts reconstructed the exact archive; all3,034 manifested files passed size and SHA-256 checks. [Verification receipt](evidence/minimal-installed-recovery-backup-20261210.json).

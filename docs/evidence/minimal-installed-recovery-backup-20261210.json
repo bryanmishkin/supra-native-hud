@@ -1,0 +1,24 @@
+{
+  "archive_sha256": "9d59f0de79405564af3dfd25082db9aeb41c919245dab8030a93a3b62d085a45",
+  "archive_bytes": 112465510,
+  "members_verified": 3034,
+  "downloaded_readback_verified": true,
+  "owner_only": true,
+  "engineering_commit": "50055ae85cc1fa88394ff8fb4477e463ca26964f",
+  "parts": [
+    {
+      "name": "Supra-Minimal-Install-Diagnostic-Recovery-20261210.zip.part01",
+      "sha256": "1907bb6456aa97d525524625b1507dd89521539a8c297556cc71655ffc9ff55b"
+    },
+    {
+      "name": "Supra-Minimal-Install-Diagnostic-Recovery-20261210.zip.part02",
+      "sha256": "7b55b0b04761cf18ee3c5b8b15addd715110fdc47c2ff4b7c39da5fec3b448a2"
+    },
+    {
+      "name": "split-recovery-index.json",
+      "sha256": "b64c9a8c4c18f1f27706af34bf813564d735959cf46f72870eca583c401f30c5"
+    }
+  ],
+  "storage": "Private owner-only Drive; two ordered ZIP parts plus recovery index. IDs and URLs retained only in private receipt.",
+  "original_single_upload": "Rejected before upload because112465510bytes exceeded the104857600-byte connector limit; split parts succeeded."
+}
