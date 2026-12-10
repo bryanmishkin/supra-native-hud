@@ -1,5 +1,7 @@
 # Next car visit: preserve the 10 December stability logs
 
+**Completed10December2026.** The [collection report](STABILITY-LOG-COLLECTION-2026-12-10.md) records139 completed reads, verified original bytes and closed SSH. This document is the executed plan, not a request for another visit.
+
 **Collection only.** Pull surviving logs for the morning drive before any restart, new tests, installation or settings changes. Ramp remains prepared but on hold. The car is disconnected during this preparation.
 
 ## Owner report and incident window

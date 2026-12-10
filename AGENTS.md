@@ -17,7 +17,7 @@ Ramp stays on hold for stability evidence and a separately authorized session. T
 
 For authorized Mac connection work, distinguish Bavarian's diagnostic gateway from the head-unit SSH endpoint. Read the current Ethernet address and verify both routes; do not reuse a stale bound address or enter the SSH host as the diagnostic gateway. The corrected private9December session records the exact working mapping. Navigation guidance is not SSH enablement.
 
-The owner's next requested car visit is **log collection only**, not Ramp installation or another test. Read `docs/NEXT-LOG-SESSION.md`: the10December7:30–8:05 a.m. Chicago drive had performance-row disappearances/recovery and later boost flicker; factory speed stayed visible. Use the prepared read-only collector after current access is verified, preserve all surviving logs before any restart, and analyze offline. Keep the installed repair, settings, permanent startup and held Ramp kit unchanged.
+The10December **logs-only car visit is complete**. Read `docs/STABILITY-LOG-COLLECTION-2026-12-10.md`: Bavarian enablement and authenticated SSH succeeded,139 planned reads completed, all raw hashes and installed identities verified, and the owned SSH session was closed. All16 retained trip slots were copied. Continue analysis offline from the private original records; do not repeat the car visit or assume every morning-drive event survived retention. The reported7:30–8:05 a.m. Chicago performance-row recovery and later boost flicker remain separate questions. Keep the installed repair, settings, permanent startup and held Ramp kit unchanged.
 
 ## Scope and authority
 

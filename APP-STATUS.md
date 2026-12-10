@@ -4,7 +4,7 @@
 
 [Download 2.1.0](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.1.0) · [Release notes](docs/RELEASE-2.1.md) · [Install](docs/INSTALL-2.1.md) · [Upgrade](docs/UPGRADE-2.1.md)
 
-**Next car visit is logs only.** The owner reports a markedly improved 10 December drive, approximately 7:30–8:05 a.m. Chicago time: the performance display recovered after disappearing, with boost flickering later. Factory speed remained visible. No logs from this drive have been collected yet; the cause and exact coverage remain unknown. The [prepared log expedition](docs/NEXT-LOG-SESSION.md) preserves all surviving evidence before any restart and adds the repaired supervisor's coverage files. No installation or stability exercise is part of that visit.
+**The 10 December logs-only collection is complete.** Bavarian reported SSH enabled and authenticated access succeeded through the current Ethernet connection. All 139 planned reads completed in 6.33 seconds: 127 succeeded and 12 reported absent files, with no read errors or timeouts. The 9,016,597 returned bytes and all 278 raw output/error files were hash-verified; all expected installed identities matched. All 16 retained trip slots and both segments were retrieved. SSH was closed, and the owner was told to disconnect. No installation, restart, settings/startup change or stability exercise was performed. The morning performance-row recovery and later boost flicker still require offline correlation; complete file retrieval does not prove complete drive coverage. [Collection report](docs/STABILITY-LOG-COLLECTION-2026-12-10.md) · [Original collection plan](docs/NEXT-LOG-SESSION.md).
 
 | Item | Current evidence |
 | --- | --- |
