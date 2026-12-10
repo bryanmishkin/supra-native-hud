@@ -1,0 +1,17 @@
+{
+  "archive": "supra-stability-log-prep-20261210-private-recovery.zip",
+  "bytes": 721268,
+  "sha256": "1b5544df7dc104eee1a796dee6d2ac473fc482f2b42948764e8a319fdeba0402",
+  "manifest_sha256": "e9cae6722a025d0f55846026bb2eac112d83b64fa6fb51e3ddaed63daa8228c0",
+  "members": 302,
+  "engineering_commit": "5deab433265f44a811affb898d0164064d32c909",
+  "remote_commit_verified": "5deab433265f44a811affb898d0164064d32c909",
+  "bundle_verified": true,
+  "local_readback_verified": true,
+  "date": "2026-12-10",
+  "drive_visibility": "owner-only",
+  "downloaded_archive_verified": true,
+  "all_members_verified": true,
+  "private_receipt_location": "outputs/stability-log-prep-20261210/private-recovery-verified.json",
+  "scope": "Offline logs-only preparation; historical replay is not new vehicle evidence."
+}
