@@ -10,7 +10,7 @@ def package_controller(out):
  root=Path(__file__).resolve().parents[1]
  for name in ('tools/v2_upgrade.py','tools/run_v1_validation.py','tools/verify_current_v1_test_baseline.py','tools/verify_installed_v2_baseline.py','tools/verify_installed_v21_baseline.py','tools/verify_installed_v22_baseline.py','tools/verify_installed_v23_baseline.py','tools/verify_installed_v231_baseline.py','tools/verify_installed_v24_baseline.py','tools/verify_installed_v241_baseline.py','tools/ramp_upgrade_settings.py','tools/ramp_menu_upgrade.py','tools/v241_menu_verify.py','tools/v24_menu_upgrade.py','tools/v22_menu_install.py','tools/v23_menu_upgrade.py','docs/V1-BASELINE.json','docs/V1-CURRENT-RECOVERY.json','docs/PERSISTENT-UPGRADES-2026-12-08.md'):
   target=out/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(root/name,target)
- for name in ('verify_installed_v241_handoff_baseline.py','prepare_handoff_recovery.py'):
+ for name in ('verify_installed_v241_handoff_baseline.py','prepare_handoff_recovery.py','stability_upgrade_contract.py'):
   shutil.copyfile(root/'tools'/name,out/'tools'/name)
  shutil.copyfile(root/'docs/V2-INSTALL-KIT-README.md',out/'README.md')
  files=sorted(p for p in out.rglob('*') if p.is_file() and p.name!='SHA256SUMS')

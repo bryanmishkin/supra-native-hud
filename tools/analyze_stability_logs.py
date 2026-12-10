@@ -33,6 +33,14 @@ def lines(data, source):
     return rows, {"malformed_complete_lines": malformed, "partial_lines": partial}
 
 
+def rpm_exit_class(reason):
+    if reason == "rpm_transport:factory feed stale":
+        return "factory_cache_unavailable_or_expired"
+    if reason == "RPM stale":
+        return "display_frame_sample_age_rejected"
+    return "other"
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("collection", type=Path, help="Directory containing logs/manifest.json")
@@ -101,7 +109,7 @@ def main():
             "exit_reasons_whole_retained_session": dict(collections.Counter(e["reason"] for e, _ in exits)),
             "exit_reasons_selected_window": dict(collections.Counter(e["reason"] for e, _ in selected)),
             "selected_exits": [{"time": wall(e["wall_epoch"]), "starts": e["starts"],
-                                "reason": e["reason"], "frames": e["frames"],
+                                "reason": e["reason"], "rpm_exit_class": rpm_exit_class(e["reason"]), "frames": e["frames"],
                                 "cleanup_proven": e["cleanup_proven"],
                                 "term_signal": e.get("term_signal"), **p} for e, p in selected],
             "canonical_event_bytes_by_category": dict(sizes),
@@ -160,7 +168,8 @@ def main():
                   "late_validation": [{"time": wall(e["wall_epoch"]), "elapsed_ms": e["elapsed_ms"], **p} for e, p in chosen if e.get("reason") == "response_late"],
                   "recovered_episodes": episodes, "unclosed_selected_episodes": len(first)},
               "recent_fault_snapshots": faults,
-              "limits": ["Files were read sequentially, not as an atomic system snapshot.",
+              "limits": ["Factory-cache expiry does not identify which upstream packet or callback was lost. Display-frame age failure does not establish missing RPM replies.",
+                         "Files were read sequentially, not as an atomic system snapshot.",
                          "Rotation/coalescing may omit events even when dropped_records is zero.",
                          "Boost and trip events overlap and must not be summed.",
                          "No synchronized display video; log events are not measured visible blink durations."]}

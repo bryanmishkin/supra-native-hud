@@ -13,6 +13,7 @@
 #include <cstring>
 #include <cassert>
 #include <deque>
+#include <string>
 namespace {
 uint64_t ms(){timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return uint64_t(t.tv_sec)*1000+t.tv_nsec/1000000;}
 struct Pending {unsigned function;uint64_t requested;};
@@ -23,6 +24,7 @@ struct Boundary {
  Boundary():client(0),callback(0),user(0),started(ms()),cutoff(0),sourcePeriod(0),serviceMs(3),log(0){pthread_mutex_init(&mutex,0);}
 };
 Boundary* state=0;
+std::string control(){const char* p=getenv("SUPRA_TEST_DSI_CONTROL");if(!p)return "";FILE* f=fopen(p,"r");if(!f)return "";char b[64]={0};if(!fgets(b,sizeof(b),f))b[0]=0;fclose(f);return b;}
 void event(unsigned attr,const unsigned char* p,unsigned n){state->callback(state->client,0,attr,0,p,n,state->user);}
 void reply(unsigned function,uint64_t request,uint64_t sampled){
  using namespace nbt::most;
@@ -53,7 +55,9 @@ void* responder(void*){
   if(!have){usleep(500);continue;}
   uint64_t sampled=ms();if(state->sourcePeriod)sampled=state->started+(sampled-state->started)/state->sourcePeriod*state->sourcePeriod;
   usleep(state->serviceMs*1000);
-  if(!state->cutoff||ms()-state->started<state->cutoff)reply(p.function,p.requested,sampled);
+  if(p.function==0xcd0&&control()=="drop-rpm\n"){
+   pthread_mutex_lock(&state->mutex);fprintf(state->log,"{\"event\":\"dropped_rpm\",\"request_ms\":%llu,\"at_ms\":%llu}\n",(unsigned long long)p.requested,(unsigned long long)ms());fflush(state->log);pthread_mutex_unlock(&state->mutex);
+  }else if(!state->cutoff||ms()-state->started<state->cutoff)reply(p.function,p.requested,sampled);
  }
  return 0;
 }
@@ -65,7 +69,9 @@ void DsiClient::putString(std::vector<uint8_t>&,const char*){}
 bool DsiClient::setNotification(uint32_t){return true;}
 bool DsiClient::open(const char*,const char*,int,int){
  assert(!state);state=new Boundary;state->client=this;state->callback=dataCb_;state->user=user_;
- const char* path=getenv("SUPRA_TEST_DSI_LOG");assert(path);state->log=fopen(path,"wx");assert(state->log);
+ const char* path=getenv("SUPRA_TEST_DSI_LOG");const char* dir=getenv("SUPRA_TEST_DSI_DIR");char processPath[1024];
+ if(dir){assert(!path);snprintf(processPath,sizeof(processPath),"%s/%ld.jsonl",dir,(long)getpid());path=processPath;}
+ assert(path);state->log=fopen(path,"wx");assert(state->log);
  const char* period=getenv("SUPRA_TEST_SOURCE_PERIOD_MS");if(period)state->sourcePeriod=atoi(period);
  const char* delay=getenv("SUPRA_TEST_SERVICE_MS");if(delay)state->serviceMs=atoi(delay);
  const char* cutoff=getenv("SUPRA_TEST_SOURCE_STOP_MS");if(cutoff)state->cutoff=atoi(cutoff);
@@ -81,6 +87,7 @@ bool DsiClient::sendRequest(uint32_t request,const std::vector<uint8_t>& payload
  assert(request==kReqProcessMessage&&payload.size()>4);View m;assert(parseView(&payload[4],payload.size()-4,m));
  assert(m.op==kOpGet&&m.src==0x205e&&m.dst==0x5000&&m.fblock==5&&m.inst==0&&m.len==0);
  assert(m.fkt==0xcd0||m.fkt==0xc1f||m.fkt==0xc7a||m.fkt==0xc7b);
+ if(m.fkt==0xc7b&&control()=="block-sport\n")usleep(650000);
  Pending p;p.function=m.fkt;p.requested=ms();pthread_mutex_lock(&state->mutex);state->queue.push_back(p);
  fprintf(state->log,"{\"event\":\"request\",\"function\":%u,\"at_ms\":%llu,\"queued\":%u}\n",p.function,(unsigned long long)p.requested,(unsigned)state->queue.size());fflush(state->log);pthread_mutex_unlock(&state->mutex);return true;
 }

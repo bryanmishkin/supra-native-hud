@@ -105,6 +105,15 @@ struct Feed {
   pthread_mutex_unlock(&f.lock);
 #endif
  }
+ // Only the single polling thread calls this wrapper. No file I/O and no DSI
+ // calls under lock; callbacks can still arrive synchronously. These fields
+ // distinguish waiting for sendLock from blocking in ANY poll-side native send.
+ bool pollSend(const std::vector<uint8_t>& q,unsigned fblock,unsigned function){
+  pthread_mutex_lock(&lock);timing.pollSendWaiting=true;timing.pollSendWaitMs=clockMs();timing.pollSendFblock=fblock;timing.pollSendFunction=function;timing.pollSendStartMs=timing.pollSendEndMs=0;timing.pollSendOK=false;pthread_mutex_unlock(&lock);
+  pthread_mutex_lock(&sendLock);pthread_mutex_lock(&lock);timing.pollSendWaiting=false;timing.pollSendInFlight=true;timing.pollSendStartMs=clockMs();pthread_mutex_unlock(&lock);
+  bool ok=client.sendRequest(kReqProcessMessage,q);
+  pthread_mutex_lock(&lock);timing.pollSendEndMs=clockMs();timing.pollSendInFlight=false;timing.pollSendOK=ok;if(!ok)++timing.pollSendErrors;pthread_mutex_unlock(&lock);pthread_mutex_unlock(&sendLock);return ok;
+ }
  static void* poll(void* ctx){
   Feed& f=*(Feed*)ctx;
   for(;;){
@@ -118,7 +127,7 @@ struct Feed {
    if(ready)f.pendingRpm=true;
 #endif
    uint32_t clientId=f.id;uint16_t own=f.self;if(ready){f.lastRequest=t;++f.timing.requests;f.timing.lastRequestMs=t;}pthread_mutex_unlock(&f.lock);
-   if(ready){Msg m;m.txType=0;m.varTag=1;m.varVal=0;m.dst=0x5000;m.src=own;m.fblock=5;m.inst=0;m.fkt=0xcd0;m.opType=kOpGet;m.hdrTag=0;std::vector<uint8_t> q;putLe32(q,clientId);std::vector<uint8_t>b=buildMessage(m);q.insert(q.end(),b.begin(),b.end());pthread_mutex_lock(&f.sendLock);pthread_mutex_lock(&f.lock);f.timing.sendStartMs=clockMs();f.timing.sendInFlight=true;pthread_mutex_unlock(&f.lock);bool ok=f.client.sendRequest(kReqProcessMessage,q);pthread_mutex_lock(&f.lock);f.timing.sendEndMs=clockMs();f.timing.sendInFlight=false;if(!ok)++f.timing.sendErrors;pthread_mutex_unlock(&f.lock);pthread_mutex_unlock(&f.sendLock);if(!ok){pthread_mutex_lock(&f.lock);f.sample=Sample();
+   if(ready){Msg m;m.txType=0;m.varTag=1;m.varVal=0;m.dst=0x5000;m.src=own;m.fblock=5;m.inst=0;m.fkt=0xcd0;m.opType=kOpGet;m.hdrTag=0;std::vector<uint8_t> q;putLe32(q,clientId);std::vector<uint8_t>b=buildMessage(m);q.insert(q.end(),b.begin(),b.end());pthread_mutex_lock(&f.lock);f.timing.sendStartMs=clockMs();f.timing.sendInFlight=true;pthread_mutex_unlock(&f.lock);bool ok=f.pollSend(q,m.fblock,m.fkt);pthread_mutex_lock(&f.lock);f.timing.sendEndMs=clockMs();f.timing.sendInFlight=false;if(!ok)++f.timing.sendErrors;pthread_mutex_unlock(&f.lock);if(!ok){pthread_mutex_lock(&f.lock);f.sample=Sample();
 #ifdef SUPRA_FACTORY_RPM_FAST
    f.pendingRpm=false;f.retryAfter=clockMs()+100;if(f.wakeReady)pthread_cond_broadcast(&f.updated);
 #endif
@@ -139,7 +148,7 @@ struct Feed {
    for(unsigned i=0;i<sizeof(functions)/sizeof(functions[0]);++i)if(i<2?configDue:valuesDue){
     Msg m;m.txType=0;m.varTag=1;m.varVal=0;m.dst=0x5000;m.src=own;m.fblock=5;m.inst=0;m.fkt=functions[i];m.opType=kOpGet;m.hdrTag=0;
     std::vector<uint8_t> q;putLe32(q,clientId);std::vector<uint8_t>b=buildMessage(m);q.insert(q.end(),b.begin(),b.end());
-    pthread_mutex_lock(&f.sendLock);bool ok=f.client.sendRequest(kReqProcessMessage,q);pthread_mutex_unlock(&f.sendLock);
+    bool ok=f.pollSend(q,m.fblock,m.fkt);
     if(!ok){pthread_mutex_lock(&f.lock);f.readout.reset();f.gear=Sample();pthread_mutex_unlock(&f.lock);break;}
    }
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
@@ -148,7 +157,7 @@ struct Feed {
    Msg diagnostic;pthread_mutex_lock(&f.lock);uint64_t diagnosticGeneration=f.diagnostics.generation;
    bool diagnosticDue=f.diagnostics.take(clockMs(),diagnostic);clientId=f.id;pthread_mutex_unlock(&f.lock);
    if(diagnosticDue){std::vector<uint8_t> q;putLe32(q,clientId);std::vector<uint8_t>b=buildMessage(diagnostic);q.insert(q.end(),b.begin(),b.end());
-    pthread_mutex_lock(&f.sendLock);bool ok=f.client.sendRequest(kReqProcessMessage,q);pthread_mutex_unlock(&f.sendLock);
+    bool ok=f.pollSend(q,diagnostic.fblock,diagnostic.fkt);
     if(!ok){pthread_mutex_lock(&f.lock);if(f.diagnostics.generation==diagnosticGeneration){f.diagnostics.sendUncertain=true;f.diagnostics.expire();}pthread_mutex_unlock(&f.lock);}
    }
 #endif
@@ -166,7 +175,7 @@ struct Feed {
 Feed* feed=0;
 }
 FactoryRpmStatus factoryRpmStatus(){
- if(!feed)return FactoryRpmStatus();pthread_mutex_lock(&feed->lock);FactoryRpmStatus s=feed->timing;s.observedMs=clockMs();s.registered=feed->registered;s.registry=feed->registry;s.subscribed=feed->subscribed;
+ if(!feed)return FactoryRpmStatus();pthread_mutex_lock(&feed->lock);FactoryRpmStatus s=feed->timing;s.observedMs=clockMs();s.registered=feed->registered;s.registry=feed->registry;s.subscribed=feed->subscribed;s.sampleValid=feed->sample.valid;s.sampleMs=feed->sample.at;
 #ifdef SUPRA_FACTORY_RPM_FAST
  s.pending=feed->pendingRpm;
 #endif

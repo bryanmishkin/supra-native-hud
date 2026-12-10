@@ -61,7 +61,7 @@ The initial39–51ms factory failures need these distinctions before attributing
 
 ## Whole row: stale RPM and factory handoffs are separate
 
-The surviving morning journal records RPM exits at07:50:24,07:54:55,07:55:21,07:55:43 and08:03:48. Cleanup succeeded and later workers ran. This explains a class of disappearance/return events without implying the factory speed display failed.
+The [follow-up classification](RPM-RECOVERY-2026-12-10.md) distinguishes one factory-cache expiry from four display-frame age failures; the latter do not prove missing callbacks. The surviving morning journal records RPM exits at07:50:24,07:54:55,07:55:21,07:55:43 and08:03:48. Cleanup succeeded and later workers ran. This explains a class of disappearance/return events without implying the factory speed display failed.
 
 The production fast-RPM loop intentionally permits one pending Get and waits for a matching Status before sending another. There is no pending timeout; one missing response/notification can keep `pendingRpm` set until detach/reset or a later matching Status. The existing native-feed fixture, rerun with production10ms spacing, confirms exactly one request across350ms of silence, continued suppression, and recovery when a matching response arrives. The worker's300ms stale-source guard then causes a clean exit/restart. That is an intentional anti-backlog tradeoff, now a concrete recovery weakness to address—not proof that each road exit involved a lost request.
 

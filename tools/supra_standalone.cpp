@@ -378,7 +378,7 @@ static int workerMain(int argc,char** argv){
  bool continuous=v2Continuous||(argc==9&&!strcmp(argv[1],"--continuous-parked-guidance-stopped"));
  if(argc!=9 || (!continuous && !v2 && strcmp(argv[1],"--parked-guidance-stopped"))){fprintf(stderr,"No connections made. Parked candidate only:\n%s --parked-guidance-stopped PROFILE LOCAL_IP GATEWAY_IP CLUSTER_IP MONITOR_INTERFACE SECONDS NEW_JOURNAL\nV2 layout: 1..120 seconds; explicit boost candidate: 1..30 seconds.\nNo autostart; navigation activity stops writes without canceling factory state.\n",argv[0]);return 64;}
  char* end=0;long seconds=strtol(argv[7],&end,10);if(!end||*end||(continuous?seconds!=0:(seconds<1||seconds>((v2&&!boostMode&&!sport)?120:30))))return 64;
- signal(SIGINT,stop);signal(SIGTERM,stop);signal(SIGPIPE,SIG_IGN);Ric ric;AsyncBoost asyncBoost;Profile profile;bool graph=false,owned[2]={false,false},clean=true;unsigned visible=0x01000009,frames=0;std::string reason="duration_complete";
+ signal(SIGINT,stop);signal(SIGTERM,stop);signal(SIGPIPE,SIG_IGN);Ric ric;AsyncBoost asyncBoost;Profile profile;bool graph=false,owned[2]={false,false},clean=true;unsigned visible=0x01000009,frames=0;std::string reason="duration_complete";uint64_t stamp=0;const char* rpmStage="initialization";
  try{
   if(disabled())fail("disabled");profile=readProfile(argv[2]);int logfd=::open(argv[8],O_WRONLY|O_CREAT|O_EXCL,0600);if(logfd<0)fail("new journal required");ric.log=fdopen(logfd,"w");if(!ric.log){close(logfd);fail("journal");}
   #ifdef SUPRA_TEST
@@ -394,28 +394,28 @@ static int workerMain(int argc,char** argv){
   if(sport&&!startFactorySport())fail("sport_transport:factory feed unavailable");
 #endif
   BoostReader boostReader;BoostCandidate boost;if(combined)asyncBoost.start(argv[3],argv[4],argv[8]);if(boostMode)boost=boostReader.sample(argv[3],argv[4],ric.monitor,ric.log);
-  uint64_t stamp;double rpm=rpmSample(argv[3],argv[4],stamp,ric.monitor);if(combined)boost=asyncBoost.snapshot();Bytes image=frame(rpm,stamp,v2,(boostMode||combined)?&boost:0,ric.log,wide,sport);checkpoint(ric);owned[1]=true;ric.empty(3,bitmapBody(visible,image,wide?230:150),DRAW_ACK_MS);if(!ric.check(visible,DRAW_ACK_MS))fail("upload absent");fresh(stamp);
-  for(unsigned i=0;i<profile.setup.size();++i){fresh(stamp);checkpoint(ric);graph=true;ric.empty(profile.setup[i].method,profile.setup[i].body,DRAW_ACK_MS);}++frames;
+  rpmStage="initial_source_read";double rpm=rpmSample(argv[3],argv[4],stamp,ric.monitor);rpmStage="initial_render";if(combined)boost=asyncBoost.snapshot();Bytes image=frame(rpm,stamp,v2,(boostMode||combined)?&boost:0,ric.log,wide,sport);rpmStage="initial_upload";checkpoint(ric);owned[1]=true;ric.empty(3,bitmapBody(visible,image,wide?230:150),DRAW_ACK_MS);if(!ric.check(visible,DRAW_ACK_MS))fail("upload absent");fresh(stamp);
+  for(unsigned i=0;i<profile.setup.size();++i){rpmStage="setup_sample_check";fresh(stamp);checkpoint(ric);graph=true;ric.empty(profile.setup[i].method,profile.setup[i].body,DRAW_ACK_MS);}++frames;
   #ifdef SUPRA_V24
   metricOutcome(ric.log,"setup_ack");
 #endif
   Bytes lastImage=image;uint64_t lastUpload=now();
   uint64_t deadline=continuous?~uint64_t(0):now()+seconds*1000;
   while(!stopped&&!disabled()&&!ric.monitor.yield&&now()<deadline){
-   uint64_t cycleStart=now();unsigned next=visible==0x01000009?0x01000008:0x01000009;if(boostMode)boost=boostReader.sample(argv[3],argv[4],ric.monitor,ric.log);rpm=rpmSample(argv[3],argv[4],stamp,ric.monitor);if(combined)boost=asyncBoost.snapshot();image=frame(rpm,stamp,v2,(boostMode||combined)?&boost:0,ric.log,wide,sport);fresh(stamp);checkpoint(ric);
+   uint64_t cycleStart=now();unsigned next=visible==0x01000009?0x01000008:0x01000009;if(boostMode)boost=boostReader.sample(argv[3],argv[4],ric.monitor,ric.log);rpmStage="source_read";rpm=rpmSample(argv[3],argv[4],stamp,ric.monitor);rpmStage="render";if(combined)boost=asyncBoost.snapshot();image=frame(rpm,stamp,v2,(boostMode||combined)?&boost:0,ric.log,wide,sport);fresh(stamp);checkpoint(ric);
    // Wide V2 checks fresh inputs every cycle. Suppress identical uploads only;
    // changed pixels (including expiry/flash) bypass the500ms refresh limit.
    // V1 and narrow V2 retain their original upload behavior.
    const bool upload=!wide||image!=lastImage||cycleStart-lastUpload>=500;
-   if(upload){if(ric.check(next,DRAW_ACK_MS))fail("next bitmap in use");checkpoint(ric);owned[next-0x01000008]=true;ric.empty(3,bitmapBody(next,image,wide?230:150),DRAW_ACK_MS);if(!ric.check(next,DRAW_ACK_MS))fail("upload absent");fresh(stamp);checkpoint(ric);
-   Bytes road=profile.setup[4].body;set32(road,32,next);ric.empty(14,road,DRAW_ACK_MS);
+   if(upload){rpmStage="inactive_upload";if(ric.check(next,DRAW_ACK_MS))fail("next bitmap in use");checkpoint(ric);owned[next-0x01000008]=true;ric.empty(3,bitmapBody(next,image,wide?230:150),DRAW_ACK_MS);if(!ric.check(next,DRAW_ACK_MS))fail("upload absent");fresh(stamp);checkpoint(ric);
+   rpmStage="selection_ack";Bytes road=profile.setup[4].body;set32(road,32,next);ric.empty(14,road,DRAW_ACK_MS);
 #ifdef SUPRA_V24
    metricOutcome(ric.log,"selection_ack");
 #endif
 #ifdef SUPRA_V22
    if(ric.log){const uint64_t ackAt=now();fprintf(ric.log,"{\"frame_selected\":true,\"sample_ms\":%llu,\"ack_ms\":%llu,\"source_to_ack_ms\":%llu}\n",(unsigned long long)stamp,(unsigned long long)ackAt,(unsigned long long)(ackAt-stamp));}
 #endif
-   fresh(stamp);ric.empty(8,removeBody(visible),DRAW_ACK_MS);if(ric.check(visible,DRAW_ACK_MS))fail("old image retained");owned[visible-0x01000008]=false;visible=next;++frames;lastImage=image;lastUpload=now();}
+   fresh(stamp);rpmStage="old_resource_removal";ric.empty(8,removeBody(visible),DRAW_ACK_MS);if(ric.check(visible,DRAW_ACK_MS))fail("old image retained");owned[visible-0x01000008]=false;visible=next;++frames;lastImage=image;lastUpload=now();}
    #ifdef SUPRA_V24
    if(!upload)metricOutcome(ric.log,"unchanged_not_uploaded");
 #endif
@@ -428,7 +428,7 @@ fflush(ric.log);
 #ifdef SUPRA_V22
    ric.journal.service(ric.log,now());
 #endif
-   while(!stopped&&!disabled()&&!ric.monitor.yield&&now()<deadline&&now()<(wide?cycleStart:(boostMode?cycleStart:stamp))+(wide?100:250)){ric.monitor.guard();
+   rpmStage="source_wait";while(!stopped&&!disabled()&&!ric.monitor.yield&&now()<deadline&&now()<(wide?cycleStart:(boostMode?cycleStart:stamp))+(wide?100:250)){ric.monitor.guard();
 #if defined(SUPRA_V22) && defined(SUPRA_FACTORY_RPM)
     if(wide&&(latestFactoryRpm().at>stamp||(nextFlashWake&&now()>=nextFlashWake)))break;
 #endif
@@ -441,11 +441,15 @@ fflush(ric.log);
   }
   if(disabled())reason="disabled";else if(stopped)reason="signal";else if(ric.monitor.yield)reason="factory_navigation_request";
  }catch(const std::exception& e){reason=e.what();}
+#if defined(SUPRA_V22) && defined(SUPRA_FACTORY_RPM)
+ // Snapshot before flushing journals or joining telemetry: neither may move
+ // the observation away from the actual failing stage.
+ FactoryRpmStatus exitRpm=factoryRpmStatus();
+#else
+ (void)rpmStage;
+#endif
 #ifdef SUPRA_V22
  ric.journal.service(ric.log,now(),true);
-#endif
- #if defined(SUPRA_V22) && defined(SUPRA_FACTORY_RPM)
- FactoryRpmStatus exitRpm=factoryRpmStatus();
 #endif
  asyncBoost.shutdown();
  // Passive detection is revocation, not permission to cancel shared factory models.
@@ -464,6 +468,10 @@ fflush(ric.log);
 #endif
  #if defined(SUPRA_V22) && defined(SUPRA_FACTORY_RPM)
  std::string rpmFields="\"rpm_exit_state\":true,\"reason\":"+jsonString(reason)+",\"snapshot_ms\":"+boostUnsigned(exitRpm.observedMs)+
+  ",\"stage\":"+jsonString(rpmStage)+",\"frame_sample_ms\":"+boostUnsigned(stamp)+",\"latest_sample_ms\":"+boostUnsigned(exitRpm.sampleMs)+",\"latest_sample_valid\":"+(exitRpm.sampleValid?"true":"false")+
+  ",\"poll_send_function\":"+boostUnsigned(exitRpm.pollSendFunction)+",\"poll_send_fblock\":"+boostUnsigned(exitRpm.pollSendFblock)+",\"poll_send_wait_ms\":"+boostUnsigned(exitRpm.pollSendWaitMs)+
+  ",\"poll_send_start_ms\":"+boostUnsigned(exitRpm.pollSendStartMs)+",\"poll_send_end_ms\":"+boostUnsigned(exitRpm.pollSendEndMs)+",\"poll_send_waiting\":"+(exitRpm.pollSendWaiting?"true":"false")+
+  ",\"poll_send_in_flight\":"+(exitRpm.pollSendInFlight?"true":"false")+",\"poll_send_ok\":"+(exitRpm.pollSendOK?"true":"false")+",\"poll_send_errors\":"+boostUnsigned(exitRpm.pollSendErrors)+
   ",\"last_request_ms\":"+boostUnsigned(exitRpm.lastRequestMs)+",\"last_any_callback_ms\":"+boostUnsigned(exitRpm.lastCallbackMs)+",\"last_valid_ms\":"+boostUnsigned(exitRpm.lastValidMs)+
   ",\"poll_ms\":"+boostUnsigned(exitRpm.pollMs)+",\"send_start_ms\":"+boostUnsigned(exitRpm.sendStartMs)+",\"send_end_ms\":"+boostUnsigned(exitRpm.sendEndMs)+
   ",\"registered\":"+(exitRpm.registered?"true":"false")+",\"registry\":"+(exitRpm.registry?"true":"false")+",\"subscribed\":"+(exitRpm.subscribed?"true":"false")+

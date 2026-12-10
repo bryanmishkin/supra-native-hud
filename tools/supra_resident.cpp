@@ -81,7 +81,11 @@ struct Resident {
   bool busy=exited&&poolRecovery(outcome);
   bool admissionRace=exited&&factoryAdmissionRecovery(outcome);
   bool retryable=exited&&inputRecovery(outcome);
-  if(retryable){if(now()-started>=30000)ioRetries=0;if(++ioRetries<=3)retryAfter=now()+1000*(1U<<(ioRetries-1));else {ioRetries=4;retryAfter=now()+30000;}}
+  if(retryable){if(now()-started>=30000)ioRetries=0;if(ioRetries<4)++ioRetries;unsigned delay=inputRecoveryDelay(outcome,ioRetries);retryAfter=now()+delay;
+#ifdef SUPRA_V22
+   trip.critical("\"input_recovery_scheduled\":true,\"reason\":"+jsonString(outcome.reason)+",\"attempt\":"+boostUnsigned(ioRetries)+",\"delay_ms\":"+boostUnsigned(delay)+",\"not_before_ms\":"+boostUnsigned(retryAfter)+",\"requires_factory_admission\":true",now());
+#endif
+  }
   else if(busy||admissionRace){if(++busyRetries>4)busyRetries=4;retryAfter=now()+(busyRetries<4?1000*(1U<<(busyRetries-1)):30000);}
   else if(!exited||!clean||!expected)lease.fault(WIFEXITED(status)&&!exited?"worker unexpected exit code":unexpectedExit(outcome,exited));
   // Capture BEFORE another worker can truncate the RAM result/journal.

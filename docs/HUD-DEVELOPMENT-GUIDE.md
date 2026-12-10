@@ -43,6 +43,8 @@ These bounded negatives do not prove mathematical impossibility. Firmware modifi
 
 ## Telemetry and display contract
 
+The current offline stabilization candidate and recovery limits are in [RPM recovery](RPM-RECOVERY-2026-12-10.md). Distinguish factory-cache expiry from display-frame age failure. Never clear an unanswered RPM request on a timer or retimestamp old pixels. A clean process restart is now qualified with a250ms first warm-feed-stale cooldown; unknown cleanup/factory ownership still blocks it. The private matched worker/supervisor package includes critical journals and earlier diagnostic fixes; installed/public2.1.1 is unchanged. [Next session](NEXT-STABILITY-UPGRADE.md).
+
 **Current correction:** boost, gear and selected extra diagnostics now use the factory MOST route. The installed worker has actual factory replies and an owner-confirmed cable-free cold start. The old ENET-dependent failures described below are retained history. See the [current installation](FACTORY-METRICS-INSTALLED-2026-12-09.md).
 
 V1 replaced diagnostic RPM with EngineSpeed2; the inherited internal TCP address alone did not solve boost/gear availability. The earlier9December cold-start failure belongs to the superseded candidate. The [factory probe](FACTORY-METRICS-CAR-2026-12-09.md) subsequently obtained actual Supra replies for pressure, gear and all five added diagnostics; the corrected worker was installed and the owner later confirmed cold start without ENET. The final installation preserved default field selections, so that cold-start report does not independently verify every extra field. Longer road operation remains pending.

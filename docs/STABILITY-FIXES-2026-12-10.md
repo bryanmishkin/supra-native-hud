@@ -1,5 +1,7 @@
 # Offline stability correction — 10 December 2026
 
+Follow-up: [RPM recovery and the matched next-session kit](RPM-RECOVERY-2026-12-10.md) supersede this report's pending RPM-recovery item and target binary identities. The tests and intermediate artifacts below remain retained evidence.
+
 The reproduced callback-timing and cached-source defects are corrected and tested offline. Once a diagnostic session has selected the factory provider, temporary unavailability no longer redirects it to Ethernet. Separate critical-event retention now preserves compact diagnostic failures, factory withdrawals, worker exits and RPM exit state independently of routine samples.
 
 These changes are **unreleased and not installed**. Public2.1.1 is the exact previously installed handoff repair; it does not include this work. The vehicle, saved settings, permanent startup, original inputs, V4 and held Ramp kit remain unchanged.

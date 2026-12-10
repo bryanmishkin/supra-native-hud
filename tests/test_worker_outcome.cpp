@@ -12,6 +12,12 @@ int main(){
  WorkerOutcome o=workerOutcome(result("RPM stale"));assert(o.valid&&inputRecovery(o));
  assert(inputRecovery(workerOutcome(result("invalid/stale RPM"))));
  assert(inputRecovery(workerOutcome(result("rpm_transport:factory feed stale"))));
+ o=workerOutcome(result("rpm_transport:factory feed stale"));assert(inputRecoveryDelay(o,1)==250);
+ assert(inputRecoveryDelay(o,2)==2000&&inputRecoveryDelay(o,3)==4000&&inputRecoveryDelay(o,4)==30000&&inputRecoveryDelay(o,99)==30000);
+ o.frames=0;assert(inputRecoveryDelay(o,1)==1000);o.frames=17;o.clean=false;assert(inputRecoveryDelay(o,1)==1000);
+ o.clean=true;o.foreign=true;assert(inputRecoveryDelay(o,1)==1000);o.foreign=false;o.unknown=true;assert(inputRecoveryDelay(o,1)==1000);
+ assert(inputRecoveryDelay(workerOutcome(result("RPM stale")),1)==1000);
+
  assert(!inputRecovery(workerOutcome(result("RPM stale",false))));
  assert(!workerOutcome(result("RPM stale")+"junk").valid);
  assert(!workerOutcome("garbage"+result("RPM stale")).valid);
