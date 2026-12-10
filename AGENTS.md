@@ -19,6 +19,8 @@ For authorized Mac connection work, distinguish Bavarian's diagnostic gateway fr
 
 The10December **logs-only car visit is complete**. Read `docs/STABILITY-LOG-COLLECTION-2026-12-10.md`: Bavarian enablement and authenticated SSH succeeded,139 planned reads completed, all raw hashes and installed identities verified, and the owned SSH session was closed. All16 retained trip slots were copied. Continue analysis offline from the private original records; do not repeat the car visit or assume every morning-drive event survived retention. The reported7:30–8:05 a.m. Chicago performance-row recovery and later boost flicker remain separate questions. Keep the installed repair, settings, permanent startup and held Ramp kit unchanged.
 
+The offline analysis is now in `docs/STABILITY-ANALYSIS-2026-12-10.md`. Reuse it: callback timestamp loss and cached-source freshness changes are reproduced; factory/Ethernet retry amplification and five retained morning RPM-staleness exits are documented. The roughly7:30 whole-row event was rotated out; do not substitute the07:31:57 boost recovery as its proof. No production stability fix has been implemented by this analysis. Preserve late-reply ownership, stale RPM/shift suppression and factory priority when qualifying the next fixes. Keep detailed sample logs separate from compact critical-event retention.
+
 ## Scope and authority
 
 Work offline unless the current user request authorizes vehicle access. No inferred permission to connect, deploy, change startup/coding/firmware, restart services, force reconnects or clear fault state. Prior session permission does not create an ongoing unattended vehicle session. User instructions determine scope and override historical task suggestions.

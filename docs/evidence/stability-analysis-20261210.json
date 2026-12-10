@@ -1,0 +1,556 @@
+{
+  "schema": 1,
+  "collection_manifest_sha256": "67f2022acfa7331130909f17daade06d3bf61b0a2947538a3d6cd25504de1753",
+  "verified_raw_files": 278,
+  "window": {
+    "start": "2026-12-10T07:30:00-06:00",
+    "end_exclusive": "2026-12-10T08:05:01-06:00"
+  },
+  "persistent_boost": {
+    "parse": [
+      {
+        "file": "00036.stdout",
+        "sha256": "ac970ecb4be958814fcb07a02874aa0562e1ab70acf62a944b49da1cbef8aeae",
+        "malformed_complete_lines": 0,
+        "partial_lines": 0
+      },
+      {
+        "file": "00037.stdout",
+        "sha256": "ff32fc076e8dc2dd72468dba9da5eed7808469483387c94d000467b6018d52e4",
+        "malformed_complete_lines": 0,
+        "partial_lines": 0
+      }
+    ],
+    "selected_records": 51,
+    "counts": [
+      {
+        "event": "failure",
+        "stage": "connect",
+        "reason": "connect completion",
+        "count": 9
+      },
+      {
+        "event": "failure",
+        "stage": "factory_validate",
+        "reason": "response_late",
+        "count": 4
+      },
+      {
+        "event": "failure",
+        "stage": "factory_wait",
+        "reason": "factory diagnostic unavailable or deadline",
+        "count": 26
+      },
+      {
+        "event": "recovered",
+        "stage": "factory_validate",
+        "reason": "",
+        "count": 12
+      }
+    ],
+    "late_validation": [
+      {
+        "time": "2026-12-10T07:43:05-06:00",
+        "elapsed_ms": 102,
+        "file": "00036.stdout",
+        "line": 3
+      },
+      {
+        "time": "2026-12-10T07:44:25-06:00",
+        "elapsed_ms": 107,
+        "file": "00036.stdout",
+        "line": 5
+      },
+      {
+        "time": "2026-12-10T07:50:29-06:00",
+        "elapsed_ms": 105,
+        "file": "00036.stdout",
+        "line": 15
+      },
+      {
+        "time": "2026-12-10T07:55:33-06:00",
+        "elapsed_ms": 104,
+        "file": "00036.stdout",
+        "line": 17
+      }
+    ],
+    "recovered_episodes": [
+      {
+        "first_retained_failure": "2026-12-10T07:31:57-06:00",
+        "recovery": "2026-12-10T07:31:57-06:00",
+        "observed_interval_ms": 307,
+        "old_pair_age_at_recovery_ms": 734,
+        "first_failure": {
+          "file": "00037.stdout",
+          "line": 45
+        },
+        "recovery_record": {
+          "file": "00037.stdout",
+          "line": 46
+        }
+      },
+      {
+        "first_retained_failure": "2026-12-10T07:35:59-06:00",
+        "recovery": "2026-12-10T07:36:32-06:00",
+        "observed_interval_ms": 33593,
+        "old_pair_age_at_recovery_ms": 33894,
+        "first_failure": {
+          "file": "00037.stdout",
+          "line": 47
+        },
+        "recovery_record": {
+          "file": "00037.stdout",
+          "line": 64
+        }
+      },
+      {
+        "first_retained_failure": "2026-12-10T07:41:44-06:00",
+        "recovery": "2026-12-10T07:41:44-06:00",
+        "observed_interval_ms": 278,
+        "old_pair_age_at_recovery_ms": 585,
+        "first_failure": {
+          "file": "00037.stdout",
+          "line": 65
+        },
+        "recovery_record": {
+          "file": "00037.stdout",
+          "line": 66
+        }
+      },
+      {
+        "first_retained_failure": "2026-12-10T07:42:00-06:00",
+        "recovery": "2026-12-10T07:42:11-06:00",
+        "observed_interval_ms": 10583,
+        "old_pair_age_at_recovery_ms": 10921,
+        "first_failure": {
+          "file": "00037.stdout",
+          "line": 67
+        },
+        "recovery_record": {
+          "file": "00036.stdout",
+          "line": 2
+        }
+      },
+      {
+        "first_retained_failure": "2026-12-10T07:43:05-06:00",
+        "recovery": "2026-12-10T07:43:05-06:00",
+        "observed_interval_ms": 269,
+        "old_pair_age_at_recovery_ms": 652,
+        "first_failure": {
+          "file": "00036.stdout",
+          "line": 3
+        },
+        "recovery_record": {
+          "file": "00036.stdout",
+          "line": 4
+        }
+      },
+      {
+        "first_retained_failure": "2026-12-10T07:44:25-06:00",
+        "recovery": "2026-12-10T07:44:25-06:00",
+        "observed_interval_ms": 253,
+        "old_pair_age_at_recovery_ms": 578,
+        "first_failure": {
+          "file": "00036.stdout",
+          "line": 5
+        },
+        "recovery_record": {
+          "file": "00036.stdout",
+          "line": 6
+        }
+      },
+      {
+        "first_retained_failure": "2026-12-10T07:45:34-06:00",
+        "recovery": "2026-12-10T07:45:44-06:00",
+        "observed_interval_ms": 10679,
+        "old_pair_age_at_recovery_ms": 10949,
+        "first_failure": {
+          "file": "00036.stdout",
+          "line": 7
+        },
+        "recovery_record": {
+          "file": "00036.stdout",
+          "line": 14
+        }
+      },
+      {
+        "first_retained_failure": "2026-12-10T07:50:29-06:00",
+        "recovery": "2026-12-10T07:50:29-06:00",
+        "observed_interval_ms": 268,
+        "old_pair_age_at_recovery_ms": 562,
+        "first_failure": {
+          "file": "00036.stdout",
+          "line": 15
+        },
+        "recovery_record": {
+          "file": "00036.stdout",
+          "line": 16
+        }
+      },
+      {
+        "first_retained_failure": "2026-12-10T07:55:33-06:00",
+        "recovery": "2026-12-10T07:55:33-06:00",
+        "observed_interval_ms": 257,
+        "old_pair_age_at_recovery_ms": 714,
+        "first_failure": {
+          "file": "00036.stdout",
+          "line": 17
+        },
+        "recovery_record": {
+          "file": "00036.stdout",
+          "line": 18
+        }
+      },
+      {
+        "first_retained_failure": "2026-12-10T07:55:49-06:00",
+        "recovery": "2026-12-10T07:55:49-06:00",
+        "observed_interval_ms": 271,
+        "old_pair_age_at_recovery_ms": 681,
+        "first_failure": {
+          "file": "00036.stdout",
+          "line": 19
+        },
+        "recovery_record": {
+          "file": "00036.stdout",
+          "line": 20
+        }
+      },
+      {
+        "first_retained_failure": "2026-12-10T07:55:51-06:00",
+        "recovery": "2026-12-10T07:55:51-06:00",
+        "observed_interval_ms": 251,
+        "old_pair_age_at_recovery_ms": 662,
+        "first_failure": {
+          "file": "00036.stdout",
+          "line": 21
+        },
+        "recovery_record": {
+          "file": "00036.stdout",
+          "line": 22
+        }
+      },
+      {
+        "first_retained_failure": "2026-12-10T08:04:39-06:00",
+        "recovery": "2026-12-10T08:04:39-06:00",
+        "observed_interval_ms": 257,
+        "old_pair_age_at_recovery_ms": 685,
+        "first_failure": {
+          "file": "00036.stdout",
+          "line": 23
+        },
+        "recovery_record": {
+          "file": "00036.stdout",
+          "line": 24
+        }
+      }
+    ],
+    "unclosed_selected_episodes": 0
+  },
+  "recent_fault_snapshots": [
+    {
+      "file": "00009.stdout",
+      "sha256": "48042bfdf6f6580333b0d6f7f3fb8254d007fc1098f8e0613864b7e2e3a475ae",
+      "time": "2026-12-10T08:40:49-06:00",
+      "starts": 21,
+      "result": {
+        "reason": "rpm_transport:factory feed stale",
+        "frames": 398,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "embedded_tail_quality": {
+        "malformed_complete_lines": 1,
+        "partial_lines": 0
+      },
+      "last_selected_frame": {
+        "frame_selected": true,
+        "sample_ms": 1703615,
+        "ack_ms": 1703650,
+        "source_to_ack_ms": 35
+      },
+      "last_sample_age_at_snapshot_ms": 533,
+      "selected_ack_max_ms": 185
+    },
+    {
+      "file": "00010.stdout",
+      "sha256": "218ab39c29f2323352bdd4e8812dc90f920027b376494785f5a05162616841a0",
+      "time": "2026-12-10T08:41:55-06:00",
+      "starts": 23,
+      "result": {
+        "reason": "RPM stale",
+        "frames": 24,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "embedded_tail_quality": {
+        "malformed_complete_lines": 0,
+        "partial_lines": 0
+      },
+      "last_selected_frame": {
+        "frame_selected": true,
+        "sample_ms": 1770190,
+        "ack_ms": 1770230,
+        "source_to_ack_ms": 40
+      },
+      "last_sample_age_at_snapshot_ms": 411,
+      "selected_ack_max_ms": 77
+    },
+    {
+      "file": "00011.stdout",
+      "sha256": "fd26565fa88b70859699a93f5d9c10f763931e718f37421440bc445bf4b7eafe",
+      "time": "2026-12-10T08:42:45-06:00",
+      "starts": 27,
+      "result": {
+        "reason": "bitmap pool in use",
+        "frames": 0,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "embedded_tail_quality": {
+        "malformed_complete_lines": 0,
+        "partial_lines": 0
+      },
+      "last_selected_frame": null,
+      "last_sample_age_at_snapshot_ms": null,
+      "selected_ack_max_ms": null
+    },
+    {
+      "file": "00012.stdout",
+      "sha256": "462342989214493928a54f0cab31b2bbdbfd49ebdb3ea74749c2ae601f5c3b99",
+      "time": "2026-12-10T08:36:41-06:00",
+      "starts": 14,
+      "result": {
+        "reason": "rpm_transport:factory feed stale",
+        "frames": 1107,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "embedded_tail_quality": {
+        "malformed_complete_lines": 1,
+        "partial_lines": 0
+      },
+      "last_selected_frame": {
+        "frame_selected": true,
+        "sample_ms": 1455701,
+        "ack_ms": 1455734,
+        "source_to_ack_ms": 33
+      },
+      "last_sample_age_at_snapshot_ms": 405,
+      "selected_ack_max_ms": 55
+    }
+  ],
+  "limits": [
+    "Files were read sequentially, not as an atomic system snapshot.",
+    "Rotation/coalescing may omit events even when dropped_records is zero.",
+    "Boost and trip events overlap and must not be summed.",
+    "No synchronized display video; log events are not measured visible blink durations."
+  ],
+  "morning_trip": {
+    "generation": 22,
+    "started": "2026-12-10T07:31:21-06:00",
+    "retained_begin": "2026-12-10T07:48:57-06:00",
+    "retained_end": "2026-12-10T08:07:33-06:00",
+    "records": 393,
+    "parse": [
+      {
+        "file": "00065.stdout",
+        "sha256": "a9efd017c1c8393b16e18a6d7671be330d20d22b38c3cc4dcb0a5d5815525c42",
+        "malformed_complete_lines": 0,
+        "partial_lines": 0
+      },
+      {
+        "file": "00066.stdout",
+        "sha256": "b6b550fd3261ca2314700474b50ccd94876826e3fe77d80ca0cc586ce528e626",
+        "malformed_complete_lines": 0,
+        "partial_lines": 0
+      }
+    ],
+    "rotation_markers": 2,
+    "reported_drops_sum": 0,
+    "exit_reasons_whole_retained_session": {
+      "factory_navigation_request": 9,
+      "rpm_transport:factory feed stale": 1,
+      "RPM stale": 4,
+      "admission_denied": 1
+    },
+    "exit_reasons_selected_window": {
+      "factory_navigation_request": 8,
+      "rpm_transport:factory feed stale": 1,
+      "RPM stale": 4,
+      "admission_denied": 1
+    },
+    "selected_exits": [
+      {
+        "time": "2026-12-10T07:48:57-06:00",
+        "starts": 20,
+        "reason": "factory_navigation_request",
+        "frames": 140,
+        "cleanup_proven": true,
+        "term_signal": null,
+        "file": "00065.stdout",
+        "line": 2
+      },
+      {
+        "time": "2026-12-10T07:50:24-06:00",
+        "starts": 21,
+        "reason": "rpm_transport:factory feed stale",
+        "frames": 3520,
+        "cleanup_proven": true,
+        "term_signal": null,
+        "file": "00065.stdout",
+        "line": 34
+      },
+      {
+        "time": "2026-12-10T07:54:55-06:00",
+        "starts": 22,
+        "reason": "RPM stale",
+        "frames": 2967,
+        "cleanup_proven": true,
+        "term_signal": null,
+        "file": "00065.stdout",
+        "line": 137
+      },
+      {
+        "time": "2026-12-10T07:55:21-06:00",
+        "starts": 23,
+        "reason": "RPM stale",
+        "frames": 169,
+        "cleanup_proven": true,
+        "term_signal": null,
+        "file": "00065.stdout",
+        "line": 155
+      },
+      {
+        "time": "2026-12-10T07:55:43-06:00",
+        "starts": 24,
+        "reason": "RPM stale",
+        "frames": 140,
+        "cleanup_proven": true,
+        "term_signal": null,
+        "file": "00065.stdout",
+        "line": 169
+      },
+      {
+        "time": "2026-12-10T07:56:16-06:00",
+        "starts": 25,
+        "reason": "factory_navigation_request",
+        "frames": 174,
+        "cleanup_proven": true,
+        "term_signal": null,
+        "file": "00065.stdout",
+        "line": 184
+      },
+      {
+        "time": "2026-12-10T07:56:57-06:00",
+        "starts": 26,
+        "reason": "factory_navigation_request",
+        "frames": 56,
+        "cleanup_proven": true,
+        "term_signal": null,
+        "file": "00065.stdout",
+        "line": 194
+      },
+      {
+        "time": "2026-12-10T07:58:39-06:00",
+        "starts": 27,
+        "reason": "factory_navigation_request",
+        "frames": 208,
+        "cleanup_proven": true,
+        "term_signal": null,
+        "file": "00065.stdout",
+        "line": 214
+      },
+      {
+        "time": "2026-12-10T07:59:17-06:00",
+        "starts": 28,
+        "reason": "factory_navigation_request",
+        "frames": 70,
+        "cleanup_proven": true,
+        "term_signal": null,
+        "file": "00065.stdout",
+        "line": 221
+      },
+      {
+        "time": "2026-12-10T08:00:23-06:00",
+        "starts": 29,
+        "reason": "factory_navigation_request",
+        "frames": 573,
+        "cleanup_proven": true,
+        "term_signal": null,
+        "file": "00065.stdout",
+        "line": 250
+      },
+      {
+        "time": "2026-12-10T08:00:23-06:00",
+        "starts": 30,
+        "reason": "admission_denied",
+        "frames": 0,
+        "cleanup_proven": true,
+        "term_signal": null,
+        "file": "00065.stdout",
+        "line": 251
+      },
+      {
+        "time": "2026-12-10T08:01:32-06:00",
+        "starts": 31,
+        "reason": "factory_navigation_request",
+        "frames": 744,
+        "cleanup_proven": true,
+        "term_signal": null,
+        "file": "00065.stdout",
+        "line": 282
+      },
+      {
+        "time": "2026-12-10T08:02:47-06:00",
+        "starts": 32,
+        "reason": "factory_navigation_request",
+        "frames": 3079,
+        "cleanup_proven": true,
+        "term_signal": null,
+        "file": "00065.stdout",
+        "line": 317
+      },
+      {
+        "time": "2026-12-10T08:03:48-06:00",
+        "starts": 33,
+        "reason": "RPM stale",
+        "frames": 2691,
+        "cleanup_proven": true,
+        "term_signal": null,
+        "file": "00065.stdout",
+        "line": 337
+      }
+    ],
+    "canonical_event_bytes_by_category": {
+      "other": 2513,
+      "worker_exit": 27260,
+      "boost_sample": 98085,
+      "gear": 138254,
+      "diagnostic_session": 16696,
+      "boost_failure": 4815,
+      "boost_recovered": 3788
+    }
+  },
+  "later_trip_exit_reasons": {
+    "factory_navigation_request": 21,
+    "admission_denied": 2,
+    "RPM stale": 3,
+    "rpm_transport:factory feed stale": 3,
+    "bitmap pool in use": 4
+  },
+  "analysis_output_sha256": "0e57214c5079c95af7d8996fd9d1217e6fb04db0cfa8ddf21784afadbd1719f2",
+  "characterization_manifest_sha256": "bca2642529252cd0893afa5fa87ff4306aca0d8f758c74bc6497c53fc87a27a5",
+  "scope": "Offline analysis and current-behavior characterization; no production changes or installation."
+}
