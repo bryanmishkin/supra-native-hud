@@ -56,7 +56,7 @@ def plan():
     files('trips', ROOT + '/trips-v22', ('index',))
     for i in range(16):
         files('trips', ROOT + '/trips-v22', tuple('trip-%d%s' % (i, suffix)
-              for suffix in ('.start.json', '.previous.jsonl', '.jsonl')))
+              for suffix in ('.start.json', '.previous.jsonl', '.jsonl', '.critical.previous.jsonl', '.critical.jsonl')))
     for cmd in ('ls -lan ' + ROOT + ' ' + ROOT + '/trips-v22 ' + STATE,
                 'ifconfig -a', 'netstat -rn', 'netstat -an', 'df -k ' + ROOT + ' /tmp',
                 'df -g /fs/sda0'):

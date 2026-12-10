@@ -23,6 +23,9 @@ class AsyncBoost {
   while(!a.stopping()){
    uint64_t started=now();BoostCandidate value;
    try{
+#ifdef SUPRA_FACTORY_DIAGNOSTICS
+    connection.observeFactory(started,a.log_);
+#endif
 #ifdef SUPRA_V24
     preferences.refresh(started);bool wantBoost=false,wantGear=false;
     DisplayProfile acquisition=preferences.acquisitionProfile();
@@ -41,9 +44,6 @@ class AsyncBoost {
     if(wantBoost)
 #endif
     value=reader.sample(a.local_.c_str(),a.gateway_.c_str(),pressureOnly,a.log_);
-#ifdef SUPRA_FACTORY_DIAGNOSTICS
-    value.factoryDiagnostics=connection.useFactory();
-#endif
 #ifdef SUPRA_V22
 #ifdef SUPRA_V24
     value.extra=standard.latest;

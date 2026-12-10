@@ -15,6 +15,12 @@ inline bool decodeFactoryRpm(const nbt::most::View& m,unsigned self,uint64_t at,
  if(raw>30800)return true;
  out.value=raw/4.0;out.at=at;out.valid=true;return true;
 }
+struct FactoryRpmStatus {
+ bool registered,registry,subscribed,pending,sendInFlight;uint64_t observedMs,lastRequestMs,lastCallbackMs,lastValidMs,pollMs,sendStartMs,sendEndMs;
+ unsigned requests,replies,rejected,sendErrors,resets;
+ FactoryRpmStatus():registered(false),registry(false),subscribed(false),pending(false),sendInFlight(false),observedMs(0),lastRequestMs(0),lastCallbackMs(0),lastValidMs(0),pollMs(0),sendStartMs(0),sendEndMs(0),requests(0),replies(0),rejected(0),sendErrors(0),resets(0){}
+};
+FactoryRpmStatus factoryRpmStatus();
 bool startFactoryRpm();
 Sample latestFactoryRpm();
 #ifdef SUPRA_FACTORY_RPM_FAST

@@ -63,9 +63,9 @@ int main(){
  supra::Feed f;fixture=&f;supra::feed=&f;std::vector<unsigned char> client;putLe32(client,1);putLe16(client,0x205e);event(kInfoClientResponse,client);
  event(kInfoConnect,rows(0x1002,false));assert(!supra::factoryDiagnosticAvailable());event(kAttrRegistry,rows(0x1002,true));assert(supra::factoryDiagnosticAvailable());
  pthread_t t;assert(!pthread_create(&t,0,supra::Feed::poll,&f));std::vector<unsigned char> reply;
- for(unsigned i=0;i<30;++i){assert(supra::factoryDiagnosticRead(q,3,supra::clockMs()+100,reply));assert(reply.size()==4&&reply[3]==0x84);}
+ for(unsigned i=0;i<30;++i){supra::FactoryDiagnosticObservation o;assert(supra::factoryDiagnosticRead(q,3,supra::clockMs()+100,reply,&o));assert(o.queuedMs<=o.dispatchMs&&o.dispatchMs<=o.receivedMs&&o.receivedMs<=o.returnedMs&&!strcmp(o.outcome,"factory_complete"));assert(reply.size()==4&&reply[3]==0x84);}
  assert(!pthread_cancel(t));assert(!pthread_join(t,0));assert(diagnosticRequests==30&&rpmRequests>0);
- answer=false;assert(!pthread_create(&t,0,supra::Feed::poll,&f));uint64_t start=supra::clockMs();assert(!supra::factoryDiagnosticRead(q,3,start+20,reply));assert(supra::clockMs()-start<100);assert(!supra::factoryDiagnosticAvailable());
+ answer=false;assert(!pthread_create(&t,0,supra::Feed::poll,&f));uint64_t start=supra::clockMs();supra::FactoryDiagnosticObservation expired;assert(!supra::factoryDiagnosticRead(q,3,start+20,reply,&expired));assert(!strcmp(expired.outcome,"factory_reply_deadline")&&expired.dispatchMs&&!expired.receivedMs);assert(supra::clockMs()-start<100);assert(!supra::factoryDiagnosticAvailable());
  // Lost reply cannot contaminate a repeated query. Factory RPM remains alive.
  usleep(25000);assert(!pthread_cancel(t));assert(!pthread_join(t,0));assert(f.sample.valid&&diagnosticRequests==31);
  std::vector<unsigned char> disconnect;putLe32(disconnect,1);putLe16(disconnect,0x6f0);event(kInfoKeyVector4,disconnect);assert(!supra::factoryDiagnosticAvailable());

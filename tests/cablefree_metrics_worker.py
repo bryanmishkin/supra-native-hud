@@ -5,7 +5,7 @@ import argparse,json,os,subprocess,tempfile,threading,time,shutil,signal,socket
 from pathlib import Path
 from v22_integration import V22Server
 
-CASES=('defaults','all-extra','missing-provider','wrong-ecu','invalid-gear','slow-provider','stop-wait','measured-defaults','measured-extra','measured-mixed','late-recovery','provider-loss','ramp')
+CASES=('defaults','all-extra','missing-provider','wrong-ecu','invalid-gear','slow-provider','stop-wait','measured-defaults','measured-extra','measured-mixed','late-recovery','provider-loss','ramp','delayed-caller','factory-yield')
 def run(exe,profile,out,cases=CASES):
  out.mkdir(parents=True,exist_ok=False);results=[]
  for case in cases:
@@ -29,15 +29,24 @@ def run(exe,profile,out,cases=CASES):
    if case=='wrong-ecu':env['SUPRA_TEST_FACTORY_WRONG_ECU']='1'
    if case=='invalid-gear':env['SUPRA_TEST_FACTORY_BAD_GEAR']='1'
    if case in ('slow-provider','stop-wait'):env['SUPRA_TEST_FACTORY_DIAGNOSTIC_DELAY_MS']='110'
-   if case.startswith('measured-'):env['SUPRA_TEST_FACTORY_MEASURED_TIMING']='1'
+   if case.startswith('measured-') or case=='delayed-caller':env['SUPRA_TEST_FACTORY_MEASURED_TIMING']='1'
+   if case=='delayed-caller':env['SUPRA_TEST_FACTORY_CALLER_DELAY_MS']='55'
    if case in ('late-recovery','provider-loss'):
     env['SUPRA_TEST_FACTORY_MEASURED_TIMING']='1'
     env['SUPRA_TEST_FACTORY_RECOVER_DELAY_AT' if case=='late-recovery' else 'SUPRA_TEST_FACTORY_LOST_AFTER']='7' if case=='late-recovery' else '12'
+   # Host-only journal allocation; no resident/vehicle startup is implied.
+   for suffix in ('.jsonl','.previous.jsonl','.critical.jsonl','.critical.previous.jsonl','.lock'):
+    (root/('trip'+suffix)).write_text('');(root/('trip'+suffix)).chmod(0o600)
    while not (root/'rpm').exists():time.sleep(.001)
    # .1 has NO diagnostic listener; this is real ECONNREFUSED,
    # not a successful TCP connection followed by a modeled protocol rejection.
    proc=subprocess.Popen([str(exe),'--parked-v2-wide-combined-candidate',str(profile),'127.0.0.1','127.0.0.1','127.0.0.1','test-only','8' if case.startswith('measured-') else '5',str(root/'journal')],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
    if case=='stop-wait':time.sleep(.9);proc.send_signal(signal.SIGTERM)
+   if case=='factory-yield':
+    time.sleep(1)
+    with socket.socket(socket.AF_UNIX) as handoff:
+     handoff.settimeout(3);handoff.connect(str(root/'journal')+'.handoff');handoff.sendall(b'YIELD1\n');assert handoff.recv(64)==b'CLEAN\n'
+    assert not server.resources,'handoff acknowledged before cleanup'
    stdout,stderr=proc.communicate(timeout=13);(root/'stdout').write_bytes(stdout);(root/'stderr').write_bytes(stderr)
    result=json.loads(stdout);assert proc.returncode==0 and result['cleanup_verified'] and not server.resources and not server.errors,(case,result,stderr,server.errors)
    rows=[json.loads(x) for x in (root/'journal').read_text().splitlines()];primary=[r for r in rows if r.get('v2_frame')];gears=[r for r in rows if r.get('manual_gear')]
@@ -45,7 +54,7 @@ def run(exe,profile,out,cases=CASES):
    pressures=[r for r in diagnostic_rows if r.get('diagnostic_transport')=='factory_most_candidate' and r.get('pressure_did') in ('4205','4201')]
    failures=[r for r in diagnostic_rows if r.get('boost_event')=='failure']
    if case=='missing-provider':assert failures and failures[0]['reason']=='connect completion' and failures[0]['system_error_name']=='ECONNREFUSED', 'not a refused connection control'
-   elif case!='provider-loss':assert not any(r.get('system_error_name')=='ECONNREFUSED' for r in failures),'factory-ready startup tried TCP first'
+   else:assert not any(r.get('system_error_name')=='ECONNREFUSED' for r in failures),'factory-ready startup tried TCP first'
    metricframes=[r for r in rows if r.get('metric_frame')];extras=sorted({s['metric'] for r in metricframes for s in r['sources'] if s['valid'] and s['metric']>=5})
    if case=='defaults':assert primary[-1]['boost_visible'] and gears[-1]['valid'] and gears[-1]['gear']==3 and pressures
    if case=='ramp':
@@ -67,6 +76,13 @@ def run(exe,profile,out,cases=CASES):
     for r in metricframes[first:]:
      for s in r['sources']:
       if s['metric'] in expected:assert abs(s['value']-expected[s['metric']])<.00001,(case,s)
+   if case=='delayed-caller':
+    assert primary[-1]['boost_visible'] and gears[-1]['valid'] and pressures
+    assert any(r['caller_returned_ms']-r['requested_ms']>100 and r['received_ms']-r['requested_ms']<100 for r in pressures)
+    assert not failures, failures
+   critical=[json.loads(x) for x in (root/'trip.critical.jsonl').read_text().splitlines()]
+   assert any(r.get('rpm_exit_state') for r in critical),'missing retained RPM exit evidence'
+   if case=='provider-loss':assert any(r.get('diagnostic_route_state')==4 for r in critical),critical
    if case=='invalid-gear':assert primary[-1]['boost_visible'] and not any(g['valid'] for g in gears)
    if case=='late-recovery':assert failures and primary[-1]['boost_visible'] and gears[-1]['valid'], 'late-drained transaction did not recover'
    if case=='provider-loss':

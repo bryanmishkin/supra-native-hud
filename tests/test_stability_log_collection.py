@@ -87,7 +87,7 @@ class Tests(unittest.TestCase):
     def test_all_trip_slots_and_both_segments(self):
         paths = {x['source_path'] for x in c.plan()}
         for i in range(16):
-            for suffix in ('.start.json', '.previous.jsonl', '.jsonl'):
+            for suffix in ('.start.json', '.previous.jsonl', '.jsonl', '.critical.previous.jsonl', '.critical.jsonl'):
                 self.assertIn(c.ROOT + '/trips-v22/trip-%d%s' % (i, suffix), paths)
 
     def test_timeout_preserves_partial_bytes_and_unattempted_inventory(self):

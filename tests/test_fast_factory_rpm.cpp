@@ -10,11 +10,12 @@ int main(){
  supra::Feed f;assert(f.wakeReady);supra::feed=&f;registerFeed(f);
  // No reply means one pending request, not a queue of repeated fast GETs.
  counts.clear();run(f,350000);assert(counts[0xcd0]==1&&f.pendingRpm);
+ supra::FactoryRpmStatus waiting=supra::factoryRpmStatus();assert(waiting.pending&&waiting.requests==1&&waiting.replies==0&&waiting.lastRequestMs&&waiting.sendStartMs<=waiting.sendEndMs&&!waiting.sendInFlight);
  unsigned char rpm[]={0x60,0xe0}; // 6200 RPM
  deliver(f,0xcd0,rpm,2,0x5001);assert(f.pendingRpm&&!f.sample.valid);
  run(f,40000);assert(counts[0xcd0]==1);
  deliver(f,0xcd0,rpm,2);assert(!f.pendingRpm&&f.sample.valid);
- run(f,40000);assert(counts[0xcd0]==2&&f.pendingRpm);
+ run(f,40000);assert(counts[0xcd0]==2&&f.pendingRpm);supra::FactoryRpmStatus replied=supra::factoryRpmStatus();assert(replied.replies==1&&replied.lastValidMs&&replied.lastCallbackMs>=replied.lastValidMs);
  // A rejected source reply uses bounded retry, never the fast interval.
  deliver(f,0xcd0,rpm,2,0x5000,15);assert(!f.sample.valid&&!f.pendingRpm);
  run(f,40000);assert(counts[0xcd0]==2);
@@ -35,6 +36,7 @@ int main(){
  assert(counts[0xcd0]==1&&f.pendingRpm);
  for(unsigned i=0;i<3;++i){deliver(f,0xcd0,rpm,2);run(f,100000);}
  assert(counts[0xcd0]==4&&f.pendingRpm&&f.sample.valid);
+ assert(supra::factoryRpmStatus().resets==2&&supra::factoryRpmStatus().rejected>=1);
  supra::feed=0;puts("Fast RPM pending/reply/error/detach/wake/timeout controls passed.");
 }
 #endif

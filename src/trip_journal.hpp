@@ -4,12 +4,17 @@
 #include <sys/statvfs.h>
 #include <string.h>
 #include <time.h>
+#include <pthread.h>
 namespace supra {
 // Persistent, bounded reference-car diagnostics. Sixteen resident sessions,
-// each with two 256 KiB segments plus a small immutable start record. Worker
+// each with two 256 KiB detail segments, two 128 KiB critical segments,
+// plus a small immutable start record. Worker
 // handoffs share their resident session. No fsync on the display/reader path.
 class TripJournal {
  std::string base_; unsigned dropped_; bool failed_;
+ struct LocalGuard { bool owned;static pthread_mutex_t& mutex(){static pthread_mutex_t m=PTHREAD_MUTEX_INITIALIZER;return m;}
+  LocalGuard():owned(pthread_mutex_trylock(&mutex())==0){}~LocalGuard(){if(owned)pthread_mutex_unlock(&mutex());}
+ };
  static int flags(int f){
 #ifdef O_NOFOLLOW
   f|=O_NOFOLLOW;
@@ -46,31 +51,35 @@ public:
   int fd=open(index.c_str(),flags(O_RDWR|O_CREAT|O_NONBLOCK),0600);if(fd<0)return "";
   if(!lock(fd)){close(fd);return "";}
   char b[33];ssize_t n=read(fd,b,32);uint64_t generation=0;bool ok=n>=0;
-  if(n==0){for(unsigned i=0;i<16;++i){const char* old[]={".jsonl",".previous.jsonl",".start.json",".lock"};for(unsigned j=0;j<4;++j){std::string p=dir+"/trip-"+boostUnsigned(i)+old[j];if(!lstat(p.c_str(),&s)||errno!=ENOENT)ok=false;}}}
+  if(n==0){for(unsigned i=0;i<16;++i){const char* old[]={".jsonl",".previous.jsonl",".start.json",".lock",".critical.jsonl",".critical.previous.jsonl"};for(unsigned j=0;j<6;++j){std::string p=dir+"/trip-"+boostUnsigned(i)+old[j];if(!lstat(p.c_str(),&s)||errno!=ENOENT)ok=false;}}}
   if(n){if(n<2||b[n-1]!='\n')ok=false;for(ssize_t i=0;ok&&i<n-1;++i){if(b[i]<'0'||b[i]>'9'||generation>1000000000000ULL)ok=false;else generation=generation*10+b[i]-'0';}}
   if(!ok){close(fd);return "";}++generation;
   std::string base=dir+"/trip-"+boostUnsigned(generation%16);
-  const char* suffix[]={".jsonl",".previous.jsonl",".start.json",".lock"};
-  for(unsigned i=0;i<4;++i)if(!regular(base+suffix[i],i==3?0:262144))ok=false;
+  const char* suffix[]={".jsonl",".previous.jsonl",".start.json",".lock",".critical.jsonl",".critical.previous.jsonl"};
+  for(unsigned i=0;i<6;++i)if(!regular(base+suffix[i],i==3?0:262144))ok=false;
   // Commit allocation before touching an old slot. Interrupted allocation costs
   // a slot, not reuse of an ambiguous generation. Keep original bytes elsewhere.
   std::string number=boostUnsigned(generation)+"\n";
   if(ok&&(lseek(fd,0,SEEK_SET)<0||ftruncate(fd,0)||!writeAll(fd,number)||fsync(fd)))ok=false;
-  if(ok){std::string start="{\"trip_start\":true,\"schema\":1,\"generation\":"+boostUnsigned(generation)+",\"wall_epoch\":"+boostSigned(time(0))+",\"monotonic_ms\":"+boostUnsigned(nowMs)+",\"pid\":"+boostSigned(getpid())+",\"retained_sessions\":16,\"segment_bytes\":262144,\"old_slot_discarded\":"+(generation>16?"true":"false")+"}\n";
-   ok=reset(base+".start.json",start)&&reset(base+".jsonl",start)&&reset(base+".previous.jsonl","")&&reset(base+".lock","");}
+  if(ok){std::string start="{\"trip_start\":true,\"schema\":1,\"generation\":"+boostUnsigned(generation)+",\"wall_epoch\":"+boostSigned(time(0))+",\"monotonic_ms\":"+boostUnsigned(nowMs)+",\"pid\":"+boostSigned(getpid())+",\"retained_sessions\":16,\"segment_bytes\":262144,\"critical_segment_bytes\":131072,\"old_slot_discarded\":"+(generation>16?"true":"false")+"}\n";
+   ok=reset(base+".start.json",start)&&reset(base+".jsonl",start)&&reset(base+".previous.jsonl","")&&reset(base+".lock","")&&reset(base+".critical.jsonl",start)&&reset(base+".critical.previous.jsonl","");}
   close(fd);return ok?base:"";
  }
- void event(const std::string& fields,uint64_t nowMs){
+ void critical(const std::string& fields,uint64_t nowMs){event(fields,nowMs,true);}
+ void event(const std::string& fields,uint64_t nowMs,bool critical=false){
   if(base_.empty())return;
   if(failed_){++dropped_;return;}
-  std::string path=base_+".jsonl",previous=base_+".previous.jsonl",lp=base_+".lock";
-  if(!regular(lp,0,false)||!regular(path,262144,false)||!regular(previous,262144,false)){error();return;}
+  LocalGuard local;if(!local.owned){++dropped_;return;}
+  const unsigned budget=critical?131072:262144;
+  std::string prefix=base_+(critical?".critical":"");
+  std::string path=prefix+".jsonl",previous=prefix+".previous.jsonl",lp=base_+".lock";
+  if(!regular(lp,0,false)||!regular(path,budget,false)||!regular(previous,budget,false)){error();return;}
   int guard=open(lp.c_str(),flags(O_WRONLY|O_NONBLOCK));if(guard<0){error();return;}
   if(!lock(guard)){close(guard);++dropped_;return;}
   bool ok=space(base_.substr(0,base_.find_last_of('/')));struct stat s;bool rotated=false;
   std::string body="{\"monotonic_ms\":"+boostUnsigned(nowMs)+",\"wall_epoch\":"+boostSigned(time(0))+",\"pid\":"+boostSigned(getpid())+",\"dropped_records\":"+boostUnsigned(dropped_)+","+fields+"}\n";
   if(body.size()>8192)ok=false;
-  if(ok&&(stat(path.c_str(),&s)||uint64_t(s.st_size)+body.size()+128>262144)){
+  if(ok&&(stat(path.c_str(),&s)||uint64_t(s.st_size)+body.size()+128>budget)){
    ok=!rename(path.c_str(),previous.c_str());rotated=ok;
   }
   int fd=ok?open(path.c_str(),flags(O_WRONLY|O_CREAT|O_APPEND|O_NONBLOCK),0600):-1;

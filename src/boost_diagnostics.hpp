@@ -46,8 +46,8 @@ public:
  }
 };
 struct PressureTrace {
- unsigned did,service,pid,kind,length,source,destination,frames,pending,connectionGeneration,recoveryFailures;bool connectionReused;uint64_t requested,recoveryUntil;const char* stage;std::string reason,hex,headerHex;int error;const char* transport;
- PressureTrace():did(0),service(0x22),pid(0),kind(0),length(0),source(0),destination(0),frames(0),pending(0),connectionGeneration(0),recoveryFailures(0),connectionReused(false),requested(0),recoveryUntil(0),stage("idle"),error(0),transport("hsfz"){}
+ unsigned did,service,pid,kind,length,source,destination,frames,pending,connectionGeneration,recoveryFailures;bool connectionReused;uint64_t requested,recoveryUntil;const char* stage;std::string reason,hex,headerHex;int error;const char* transport;uint64_t factoryQueuedMs,factoryDispatchMs,receivedMs,returnedMs;unsigned rejectedReplies;const char* factoryOutcome;
+ PressureTrace():did(0),service(0x22),pid(0),kind(0),length(0),source(0),destination(0),frames(0),pending(0),connectionGeneration(0),recoveryFailures(0),connectionReused(false),requested(0),recoveryUntil(0),stage("idle"),error(0),transport("hsfz"),factoryQueuedMs(0),factoryDispatchMs(0),receivedMs(0),returnedMs(0),rejectedReplies(0),factoryOutcome("unused"){}
  const char* errorName()const{
   // Use the compiler's target constants: QNX's261 is ECONNREFUSED, not a
   // Linux errno. A zero here means no captured system error, not success.
@@ -69,6 +69,7 @@ struct PressureTrace {
    <<",\"frames_seen\":"<<boostUnsigned(frames)<<",\"pending_responses\":"<<boostUnsigned(pending)<<",\"header_hex\":"<<jsonString(headerHex)
    <<",\"connection_generation\":"<<boostUnsigned(connectionGeneration)<<",\"connection_reused\":"<<(connectionReused?"true":"false")
    <<",\"shared_recovery_failures\":"<<boostUnsigned(recoveryFailures)<<",\"shared_retry_at_ms\":"<<boostUnsigned(recoveryUntil)
+   <<",\"factory_queued_ms\":"<<boostUnsigned(factoryQueuedMs)<<",\"factory_dispatch_ms\":"<<boostUnsigned(factoryDispatchMs)<<",\"callback_received_ms\":"<<boostUnsigned(receivedMs)<<",\"caller_returned_ms\":"<<boostUnsigned(returnedMs)<<",\"factory_outcome\":"<<jsonString(factoryOutcome)<<",\"rejected_replies\":"<<boostUnsigned(rejectedReplies)
    <<",\"payload_hex\":"<<jsonString(hex)<<",\"payload_truncated\":"<<(length>66?"true":"false");return b.str();
  }
 };

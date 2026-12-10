@@ -10,8 +10,8 @@ namespace supra {
 enum LeverState { LeverUnknown, LeverNeutral, LeverEngaged, LeverSynchronizing,
                   LeverUnlearned };
 struct ManualLever {
-    LeverState state; unsigned raw; int gear; uint64_t at;
-    ManualLever():state(LeverUnknown),raw(0),gear(0),at(0){}
+    LeverState state; unsigned raw; int gear; uint64_t at;bool factoryDiagnostics;uint64_t transportGeneration;
+    ManualLever():state(LeverUnknown),raw(0),gear(0),at(0),factoryDiagnostics(false),transportGeneration(0){}
 };
 inline ManualLever decodeManualLever(unsigned raw,uint64_t at) {
     ManualLever s;s.raw=raw;s.at=at;
@@ -31,7 +31,7 @@ inline ManualLever decodeManualGear5940(const unsigned char* p,size_t n,uint64_t
 }
 inline Sample manualGearDisplay(const ManualLever& s,uint64_t now,
                                 bool mappingValidated=false,unsigned maxAge=300) {
-    Sample out;out.at=s.at;
+    Sample out;out.at=s.at;out.factoryDiagnostics=s.factoryDiagnostics;out.transportGeneration=s.transportGeneration;
     if(!mappingValidated||!maxAge||maxAge>400||now<s.at||now-s.at>maxAge)return out;
     if(s.state==LeverEngaged||s.state==LeverNeutral){
         out.value=s.gear;out.valid=true;

@@ -348,7 +348,7 @@ std::vector<unsigned char> render(const Frame& f,const V2WideOptions& o) {
     bool on=shift&&(o.shiftMode==V2WideOptions::Steady||!o.shiftPhaseValid||o.nowMs<o.shiftOnsetMs||((o.nowMs-o.shiftOnsetMs)/125)%2==0);
     if(o.shiftEnabled)roundedV2(p,215,1,14,7,1.5,on?255:30,on?45:12,on?0:8);
     const Sample& gear=o.gear;
-    const bool gearValid=o.gearValidated&&gear.valid&&o.nowMs>=gear.at&&o.nowMs-gear.at<=(o.factoryDiagnostics?400U:300U)&&gear.value>=-3&&gear.value<=8&&gear.value==int(gear.value);
+    const bool gearValid=o.gearValidated&&gear.valid&&o.nowMs>=gear.at&&o.nowMs-gear.at<=(o.gear.factoryDiagnostics?400U:300U)&&gear.value>=-3&&gear.value<=8&&gear.value==int(gear.value);
     char gearText[2]={'-',0};
     if(gearValid)gearText[0]=gear.value==-3?'D':gear.value==-2?'P':gear.value==-1?'R':gear.value==0?'N':char('0'+int(gear.value));
 #ifdef SUPRA_V22

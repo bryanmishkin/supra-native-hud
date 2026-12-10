@@ -1,18 +1,19 @@
 // Optional service01 reads share the pressure/gear thread and connection.
 // At most one bounded transaction follows primary publication. No extra DSI client.
 struct StandardMetricReader {
+ uint64_t responseMs,responseGeneration;bool responseFactory;
  StandardSupport support;ExtraReadings latest;uint64_t due[5],retryAt;unsigned cursor;
- StandardMetricReader():retryAt(0),cursor(0){for(unsigned i=0;i<5;++i)due[i]=0;}
+ StandardMetricReader():responseMs(0),responseGeneration(0),responseFactory(false),retryAt(0),cursor(0){for(unsigned i=0;i<5;++i)due[i]=0;}
  Bytes read(unsigned pid,const char* local,const char* gateway,uint64_t deadline,Monitor& monitor,FILE* log,DiagnosticSession& connection,uint64_t& requested){
-  PressureTrace trace;trace.service=1;trace.pid=pid;trace.requested=requested=now();trace.stage="standard_connect";
+  responseMs=responseGeneration=0;responseFactory=false;PressureTrace trace;trace.service=1;trace.pid=pid;trace.requested=requested=now();trace.stage="standard_connect";
   try{
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
    if(connection.useFactory()){
     const unsigned char query[]={1,(unsigned char)pid};Bytes p=connection.readFactory(query,sizeof(query),deadline,trace);
     if(p.size()<2||p[0]!=0x41||p[1]!=pid)fail("standard unexpected reply");
     if(p.size()!=((pid==0||pid==32||pid==64)?6U:pid==0x42?4U:3U))fail("standard payload length");
-    if(log)fprintf(log,"{\"diagnostic_transport\":\"factory_most_candidate\",\"standard_pid\":%u,\"reply_hex\":\"%s\",\"requested_ms\":%llu,\"received_ms\":%llu}\n",pid,trace.hex.c_str(),(unsigned long long)requested,(unsigned long long)now());
-    connection.accepted(trace,log);return p;
+    if(log)fprintf(log,"{\"diagnostic_transport\":\"factory_most_candidate\",\"standard_pid\":%u,\"reply_hex\":\"%s\",\"requested_ms\":%llu,\"received_ms\":%llu}\n",pid,trace.hex.c_str(),(unsigned long long)requested,(unsigned long long)trace.receivedMs);
+    responseMs=trace.receivedMs;responseGeneration=trace.connectionGeneration;responseFactory=true;connection.accepted(trace,log);return p;
    }
 #endif
    int fd=connection.acquire(local,gateway,deadline,trace);Bytes q;put32(q,4);q.push_back(0);q.push_back(1);q.push_back(0xf4);q.push_back(0x12);q.push_back(1);q.push_back(pid);
@@ -32,7 +33,7 @@ struct StandardMetricReader {
     trace.stage="standard_validate";
     if(p.size()<2||p[0]!=0x41||p[1]!=pid)fail("standard unexpected reply");
     if(p.size()!=((pid==0||pid==32||pid==64)?6U:pid==0x42?4U:3U))fail("standard payload length");
-    trace.stage="accepted";connection.accepted(trace,log);return p;
+    responseMs=now();trace.stage="accepted";connection.accepted(trace,log);return p;
    }
    fail("standard frame limit");
   }catch(const std::exception& e){const int saved=errno;trace.reason=e.what();
@@ -68,7 +69,7 @@ struct StandardMetricReader {
 #endif
   try{Bytes p=read(pid,local,gateway,t+budget,monitor,log,connection,requested);
    if(selected==5){if(!support.accept(&p[0],p.size()))fail("standard support rejected");}
-   else{Sample value;if(!decodeStandardMetric(selected+MetricOil,&p[0],p.size(),requested,now(),value))fail("standard value rejected");latest.samples[selected]=value;due[selected]=now()+(selected+MetricOil==MetricSpeed?200:500);}
+   else{Sample value;if(!decodeStandardMetric(selected+MetricOil,&p[0],p.size(),requested,responseMs,value))fail("standard value rejected");value.factoryDiagnostics=responseFactory;value.transportGeneration=responseGeneration;latest.samples[selected]=value;due[selected]=now()+(selected+MetricOil==MetricSpeed?200:500);}
   }catch(const std::exception& e){
    connection.reset();
    if(selected<5){latest.samples[selected]=Sample();due[selected]=now()+1000;}

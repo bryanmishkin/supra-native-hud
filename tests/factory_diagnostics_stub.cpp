@@ -10,10 +10,10 @@ static uint64_t clockMs(){timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return ui
 static unsigned requests=0;
 bool factoryDiagnosticAvailable(){const char* lost=getenv("SUPRA_TEST_FACTORY_LOST_AFTER");return !getenv("SUPRA_TEST_NO_FACTORY_DIAGNOSTICS")&&(!lost||requests<unsigned(atoi(lost)));}
 FactoryDiagnosticStatus factoryDiagnosticStatus(){FactoryDiagnosticStatus s;if(factoryDiagnosticAvailable()){s.provider=s.connected=0x1002;s.self=0x205e;s.admitted=true;}return s;}
-bool factoryDiagnosticRead(const unsigned char*p,size_t n,uint64_t deadline,std::vector<unsigned char>& out){
- if(!factoryDiagnosticAvailable())return false;
+bool factoryDiagnosticRead(const unsigned char*p,size_t n,uint64_t deadline,std::vector<unsigned char>& out,FactoryDiagnosticObservation* observation){
+ if(observation)*observation=FactoryDiagnosticObservation();if(!factoryDiagnosticAvailable())return false;
  FactoryDiagnosticState s;s.route(0x1002);s.connected=0x1002;s.self=0x205e;s.admitted=true;out.clear();
- if(!s.begin(p,n,deadline))return false;nbt::most::Msg m;if(!s.take(clockMs(),m))return false;
+ if(!s.begin(p,n,deadline,clockMs()))return false;nbt::most::Msg m;if(!s.take(clockMs(),m))return false;
  ++requests;
  const bool measured=getenv("SUPRA_TEST_FACTORY_MEASURED_TIMING")!=0;
  const char* delay=getenv("SUPRA_TEST_FACTORY_DIAGNOSTIC_DELAY_MS");
@@ -40,6 +40,10 @@ bool factoryDiagnosticRead(const unsigned char*p,size_t n,uint64_t deadline,std:
  unsigned char prefix[]={0xf0,0x63,0x71,1,0xf,0xb,0x12,0,(unsigned char)value.size()};m.data.assign(prefix,prefix+9);m.data.insert(m.data.end(),value.begin(),value.end());
  if(getenv("SUPRA_TEST_FACTORY_WRONG_ECU"))m.data[6]=0x13;
  std::vector<unsigned char>b=nbt::most::buildMessage(m);nbt::most::View v;nbt::most::parseView(&b[0],b.size(),v);
- if(!s.consume(v,clockMs())||s.result!=FactoryDiagnosticState::Complete)return false;out=s.reply;return true;
+ bool consumed=s.consume(v,clockMs());
+ // Callback receipt is timely; deliberately deschedule only the caller after it.
+ const char* caller=getenv("SUPRA_TEST_FACTORY_CALLER_DELAY_MS");
+ if(caller&&((p[0]==0x22&&p[1]==0x42&&p[2]==1)||p[0]==1))usleep(unsigned(atoi(caller))*1000);
+ if(observation)*observation=s.observation(clockMs());if(!consumed||s.result!=FactoryDiagnosticState::Complete)return false;out=s.reply;return true;
 }
 }

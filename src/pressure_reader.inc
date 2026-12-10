@@ -8,11 +8,11 @@ static Sample pressureRead(const char* local,const char* gateway,unsigned did,ui
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
   if(session&&session->useFactory()){
    const unsigned char query[]={0x22,(unsigned char)(did>>8),(unsigned char)did};
-   Bytes p=session->readFactory(query,sizeof(query),deadline,trace);Sample sample;uint64_t received=now();
+   Bytes p=session->readFactory(query,sizeof(query),deadline,trace);Sample sample;uint64_t received=trace.receivedMs;
    if(did==0x5940){if(p.size()!=4||p[0]!=0x62||p[1]!=0x59||p[2]!=0x40||received<trace.requested||received-trace.requested>100)fail("gear reply rejected");sample.value=p[3];sample.at=trace.requested;sample.valid=true;}
    else if(!pressureCandidate(sample,did,p.empty()?0:&p[0],p.size(),trace.requested,received)){const char* why=pressureRejection(did,p.empty()?0:&p[0],p.size(),trace.requested,received);fail(why?why:"pressure candidate rejected");}
-   if(log)fprintf(log,"{\"diagnostic_transport\":\"factory_most_candidate\",\"pressure_did\":\"%04x\",\"reply_hex\":\"%s\",\"requested_ms\":%llu,\"received_ms\":%llu}\n",did,trace.hex.c_str(),(unsigned long long)trace.requested,(unsigned long long)received);
-   session->accepted(trace,log);return sample;
+   if(log)fprintf(log,"{\"diagnostic_transport\":\"factory_most_candidate\",\"pressure_did\":\"%04x\",\"reply_hex\":\"%s\",\"requested_ms\":%llu,\"received_ms\":%llu,\"caller_returned_ms\":%llu}\n",did,trace.hex.c_str(),(unsigned long long)trace.requested,(unsigned long long)received,(unsigned long long)trace.returnedMs);
+   sample.factoryDiagnostics=true;sample.transportGeneration=trace.connectionGeneration;session->accepted(trace,log);return sample;
   }
 #endif
   Fd socket;int fd;
@@ -78,8 +78,8 @@ struct BoostReader {
   if(connection)pairBudget=connection->pressurePairBudget();
 #endif
   uint64_t deadline=start+pairBudget;++cycle;PressureTrace trace;unsigned previousFailures=failures;bool failed=false;
-  try{result.absolute=pressureRead(local,gateway,0x4205,start+100,monitor,log,trace,connection);uint64_t next=now()+100;if(next>deadline)next=deadline;result.ambient=pressureRead(local,gateway,0x4201,next,monitor,log,trace,connection);failures=0;retryAt=0;}
-  catch(const std::exception&){failed=true;
+  try{result.absolute=pressureRead(local,gateway,0x4205,start+100,monitor,log,trace,connection);uint64_t next=now()+100;if(next>deadline)next=deadline;result.ambient=pressureRead(local,gateway,0x4201,next,monitor,log,trace,connection);if(result.absolute.factoryDiagnostics!=result.ambient.factoryDiagnostics||(result.absolute.factoryDiagnostics&&result.absolute.transportGeneration!=result.ambient.transportGeneration))fail("pressure pair source changed");result.factoryDiagnostics=result.absolute.factoryDiagnostics;failures=0;retryAt=0;}
+  catch(const std::exception& e){trace.reason=e.what();failed=true;
 #ifdef SUPRA_V22
    if(failures<5)++failures;retryAt=now()+diagnosticRetryDelay(failures);
 #else
@@ -99,7 +99,7 @@ struct BoostReader {
   if(failed){++totalFailures;if(t>=nextFailure||totalFailures==1){failureReported=true;trip.event(fields.str()+",\"coalesced_failures\":"+boostUnsigned(suppressedFailures),t);suppressedFailures=0;nextFailure=t+30000;}else ++suppressedFailures;}
   if(!failed&&(failureReported||t>=nextSummary)){failureReported=false;trip.event(fields.str()+",\"coalesced_failures\":"+boostUnsigned(suppressedFailures)+",\"failures_total\":"+boostUnsigned(totalFailures),t);suppressedFailures=0;nextSummary=t+10000;}
   // Keep ONLY the previous complete accepted pair, with original timestamps.
-  // HudCore still expires it at 300ms. Protocol/sentinel rejection clears it.
+  // HudCore still expires it at its original source-specific deadline. Protocol/sentinel rejection clears it.
   if(failed){if((!strcmp(trace.stage,"validate")||!strcmp(trace.stage,"factory_validate"))&&trace.reason!="response_late")lastGood=BoostCandidate();result=lastGood;}else lastGood=result;
 #else
   if(failed)result=BoostCandidate();else lastGood=result;
@@ -128,7 +128,7 @@ struct ManualGearReader {
  ManualLever sample(const char* local,const char* gateway,Monitor& monitor,FILE* log){
   if(now()<retryAt||(connection&&!connection->available(now())))return latest;
   PressureTrace trace;ManualLever value;bool failed=false;unsigned previous=failures;
-  try{Sample raw=pressureRead(local,gateway,0x5940,now()+100,monitor,log,trace,connection);value=decodeManualLever((unsigned)raw.value,raw.at);failures=0;retryAt=0;}
+  try{Sample raw=pressureRead(local,gateway,0x5940,now()+100,monitor,log,trace,connection);value=decodeManualLever((unsigned)raw.value,raw.at);value.factoryDiagnostics=raw.factoryDiagnostics;value.transportGeneration=raw.transportGeneration;failures=0;retryAt=0;}
   catch(const std::exception&){failed=true;if(failures<5)++failures;retryAt=now()+diagnosticRetryDelay(failures);}
   uint64_t t=now();
   if(value.raw!=latest.raw||value.state!=latest.state||t>=nextSummary||(!failed&&previous)){

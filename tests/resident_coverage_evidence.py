@@ -55,7 +55,11 @@ for case in ('missing_registration', 'packet_mismatch'):
             assert fault['coverage_failure'] == case and fault['cleanup_proven']
             assert fault['uncovered_observed_bytes'] == len(observed)
             assert fault['uncovered_presend_bytes'] == (len(packet) if case == 'packet_mismatch' else 0)
-            results.append(dict(case=case, passed=True, exact_original_bytes=True,
+            critical=[json.loads(line) for path in (root/'trips-v22').glob('*.critical.jsonl') for line in path.read_text().splitlines()]
+            assert any(r.get('resident_terminal') and r.get('cleanup_proven') for r in critical),critical
+            if case=='packet_mismatch':
+                assert any(r.get('factory_withdrawal') and r['service']==0xb006 and r['method']==8 and r['cleanup'] for r in critical),critical
+            results.append(dict(case=case, retained_critical_evidence=True, passed=True, exact_original_bytes=True,
                                 persistent_inhibition=True, enable_unchanged=True,
                                 no_worker_started=True))
         finally:

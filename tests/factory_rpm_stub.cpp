@@ -7,6 +7,7 @@
 namespace supra {
 static uint64_t initial=0;
 static uint64_t ms(){timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return uint64_t(t.tv_sec)*1000+t.tv_nsec/1000000;}
+FactoryRpmStatus factoryRpmStatus(){return FactoryRpmStatus();}
 bool startFactoryRpm(){initial=ms();return !getenv("SUPRA_TEST_FEED_UNAVAILABLE");}
 bool startFactorySport(){return startFactoryRpm();}
 FactorySportReadings latestFactorySport(){

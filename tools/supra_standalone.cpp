@@ -224,7 +224,7 @@ static void metricSnapshot(FILE* log,const Frame& f,const V2WideOptions& o,const
   else if(id==MetricTorque){sample=o.torqueLbFt;sample.valid=sample.valid&&o.performanceValidated;}
   else if(id==MetricGear){sample=o.gear;sample.valid=sample.valid&&o.gearValidated;origin="request_start";}
   else if(id<MetricCount){sample=o.extra.samples[id-MetricOil];origin="request_start";}
-  unsigned ttl=metricFreshnessMs(id,o.factoryDiagnostics);
+  unsigned ttl=metricFreshnessMs(id,id==MetricBoost?o.factoryDiagnostics:id==MetricGear?o.gear.factoryDiagnostics:o.extra.samples[id>=MetricOil&&id<MetricCount?id-MetricOil:0].factoryDiagnostics);
   bool valid=sample.valid&&o.nowMs>=sample.at&&o.nowMs-sample.at<=ttl;
   fprintf(log,"%s{\"slot\":%u,\"metric\":%u,\"source_ms\":%llu,\"value\":%.6f,\"valid\":%s,\"clock_origin\":\"%s\"}",i?",":"",i,id,(unsigned long long)sample.at,sample.value,valid?"true":"false",origin);
  }
@@ -283,7 +283,7 @@ fflush(log);
 // A callback arriving during collection must not look future-dated by1ms.
 options.nowMs=now();
 #ifdef SUPRA_V22
-if(wide&&boost){options.factoryDiagnostics=boost->factoryDiagnostics;options.gearValidated=true;options.gear=verifiedManualGearDisplay(boost->gear,options.nowMs,options.factoryDiagnostics?400:300);if(log)fprintf(log,"{\"manual_gear\":true,\"raw\":%u,\"valid\":%s,\"gear\":%.0f,\"gear_sample_ms\":%llu}\n",boost->gear.raw,options.gear.valid?"true":"false",options.gear.value,(unsigned long long)boost->gear.at);}
+if(wide&&boost){options.factoryDiagnostics=boost->factoryDiagnostics;options.gearValidated=true;options.gear=verifiedManualGearDisplay(boost->gear,options.nowMs,boost->gear.factoryDiagnostics?400:300);if(log)fprintf(log,"{\"manual_gear\":true,\"raw\":%u,\"valid\":%s,\"gear\":%.0f,\"gear_sample_ms\":%llu}\n",boost->gear.raw,options.gear.valid?"true":"false",options.gear.value,(unsigned long long)boost->gear.at);}
 #endif
 #ifdef SUPRA_V22
 options.shiftEnabled=shiftEnabled;
@@ -444,6 +444,9 @@ fflush(ric.log);
 #ifdef SUPRA_V22
  ric.journal.service(ric.log,now(),true);
 #endif
+ #if defined(SUPRA_V22) && defined(SUPRA_FACTORY_RPM)
+ FactoryRpmStatus exitRpm=factoryRpmStatus();
+#endif
  asyncBoost.shutdown();
  // Passive detection is revocation, not permission to cancel shared factory models.
  // Never send state5/state0 after foreign activity, capture loss or uncertain I/O.
@@ -458,6 +461,15 @@ fflush(ric.log);
  ric.monitor.finishControl(clean);
 #ifdef SUPRA_TEST
  const char* exitDelay=getenv("SUPRA_TEST_EXIT_DELAY_US");if(exitDelay&&clean){unlink(ric.monitor.controlPath.c_str());usleep((unsigned)strtoul(exitDelay,0,10));}
+#endif
+ #if defined(SUPRA_V22) && defined(SUPRA_FACTORY_RPM)
+ std::string rpmFields="\"rpm_exit_state\":true,\"reason\":"+jsonString(reason)+",\"snapshot_ms\":"+boostUnsigned(exitRpm.observedMs)+
+  ",\"last_request_ms\":"+boostUnsigned(exitRpm.lastRequestMs)+",\"last_any_callback_ms\":"+boostUnsigned(exitRpm.lastCallbackMs)+",\"last_valid_ms\":"+boostUnsigned(exitRpm.lastValidMs)+
+  ",\"poll_ms\":"+boostUnsigned(exitRpm.pollMs)+",\"send_start_ms\":"+boostUnsigned(exitRpm.sendStartMs)+",\"send_end_ms\":"+boostUnsigned(exitRpm.sendEndMs)+
+  ",\"registered\":"+(exitRpm.registered?"true":"false")+",\"registry\":"+(exitRpm.registry?"true":"false")+",\"subscribed\":"+(exitRpm.subscribed?"true":"false")+
+  ",\"pending\":"+(exitRpm.pending?"true":"false")+",\"send_in_flight\":"+(exitRpm.sendInFlight?"true":"false")+
+  ",\"requests\":"+boostUnsigned(exitRpm.requests)+",\"replies\":"+boostUnsigned(exitRpm.replies)+",\"rejected\":"+boostUnsigned(exitRpm.rejected)+",\"send_errors\":"+boostUnsigned(exitRpm.sendErrors)+",\"resets\":"+boostUnsigned(exitRpm.resets);
+ TripJournal exitTrip;exitTrip.critical(rpmFields,now());if(ric.log)fprintf(ric.log,"{%s}\n",rpmFields.c_str());
 #endif
  fprintf(stdout,"{\"reason\":\"%s\",\"frames\":%u,\"cleanup_verified\":%s,\"factory_activity\":%s,\"monitor_unknown\":%s,\"automatic_resume\":false,\"shared_instance_preserved\":true}\n",reason.c_str(),frames,clean?"true":"false",ric.monitor.foreign?"true":"false",ric.monitor.unhealthy?"true":"false");
  return clean&&(reason=="duration_complete"||reason=="signal"||reason=="factory_navigation_request"||reason=="disabled")?0:2;

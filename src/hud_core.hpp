@@ -3,7 +3,7 @@
 #include <stdint.h>
 namespace supra {
 // All timestamps are monotonic milliseconds from one clock. No wall-clock arithmetic.
-struct Sample { double value; uint64_t at; bool valid; Sample():value(0),at(0),valid(false){} };
+struct Sample { double value; uint64_t at; bool valid,factoryDiagnostics;uint64_t transportGeneration; Sample():value(0),at(0),valid(false),factoryDiagnostics(false),transportGeneration(0){} };
 struct Config {
     double maxRpm, shiftRpm; uint64_t staleMs, frameMs, boostStaleMs;
     bool thresholdsValidated, boostValidated;

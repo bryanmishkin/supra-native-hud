@@ -1,0 +1,318 @@
+{
+  "schema": 1,
+  "base_commit": "45cdec08612fcfd66803d6ae4b3a7aaec3eecece",
+  "vehicle_actions": false,
+  "published_runtime_unchanged": true,
+  "source_sha256": {
+    "src/async_boost.inc": "1c8b92d982c972c90b86e7b53463528d623290308437a7f607ff3d635f20e129",
+    "src/boost_diagnostics.hpp": "8a2b51229823a8e57ac212a49cd795abefc629d09eda1c258986f72934013cde",
+    "src/diagnostic_session.inc": "d70b328c34246cab8d8aa3fa140ed2398aa5b45c21477416cffe8429b864d729",
+    "src/factory_diagnostics.hpp": "88bca39b180cf888aba14feba081fac350dd69c1be5e1ae391c9cfd6260595e6",
+    "src/factory_rpm.cpp": "30e4db54678ec6474a0da83b329bafb607397688742ce583743c0e3385b98fcd",
+    "src/factory_rpm.hpp": "3e4654cc95a8fe016face3eea57d15c488bcb714b1314101233cd0f29f686403",
+    "src/hud_core.hpp": "9f72036fa79c3177a038ce9c535d63719efcd9b33dea844ae99f39d908a304f3",
+    "src/manual_gear_candidate.hpp": "24689b531c968cb15e2480bdf065c2d207ac06fd162cc0f62f3c40530e8a45c1",
+    "src/pressure_reader.inc": "0ba96809d7fd7336071b410f01ad3a5e5db6fc087ec4d266aa5a3bd31b66cb58",
+    "src/standard_metric_reader.inc": "bd227358f9fc6da8ee900d33b3086c9ccf02e93007992add1de04ad8865640bd",
+    "src/tach_bitmap.cpp": "27fcfd9ed1935d3cfd79f9204138522af1945de645689d71e97b578f10e27ba4",
+    "src/trip_journal.hpp": "880d106e894a6023520470884dc2dcb33c106d85c65fe9d69d85629f0928a7a2",
+    "src/v23_bitmap.inc": "500f8e2fa972e7032015df00f28206e9a734c72631a1de8d909cb7a513364b3d",
+    "tests/cablefree_metrics_worker.py": "520989b9c9c262e02899f584dc0cbf5ceae2c3cbc2229992395056b059caeb26",
+    "tests/factory_diagnostics_stub.cpp": "b770379460ce74704c489dafc3286893c70a74dc468027fab50f8960f8791bcc",
+    "tests/factory_rpm_stub.cpp": "ad0a4be8f2c5452e6cbb7d45975c2be5dfb5e2961671e9c29045b504aa8094c2",
+    "tests/resident_coverage_evidence.py": "b42337e903c176dc135ebc34f3d2961ba8d643ecf95fa0c36007d5451460256c",
+    "tests/test_factory_diagnostics.cpp": "1cfd1d987bec630785a838bbd2417c4419f8f19876042ad13ec00b0924d87c96",
+    "tests/test_fast_factory_rpm.cpp": "ed1236ccab81dd7906ae6b17e9148e5214cbde8819795b3c71e996f1e5dc1df1",
+    "tests/test_stability_log_collection.py": "a3b74eee0829c6e9ba4670c5eb8840701eb8d23602047451d94ad8e8bd8a003a",
+    "tests/test_trip_journal.cpp": "71f3e4382914adb821107488c82d221d049bd6391cf3fb256951440842130d1e",
+    "tests/test_v21_metrics.cpp": "069d2c59f7d433b4c8ca935d0c496568558bf8195964068bcb372cb2cb96cd8e",
+    "tools/collect_hud_stability_logs.py": "0f9e88f326c47a0e3c7f0332fd0c2f97d352b579dbdaaf02e8118784f305b781",
+    "tools/supra_resident.cpp": "cea95afdbf6b3ea86892ce50d9f192c233d09ada6b3e6bcf26b94bdf14790685",
+    "tools/supra_standalone.cpp": "b5d8dcc2411f69d3ac622a7fed3078afa7752b60e1dc3f65db2a980613715a18",
+    "tests/test_stability_readers.cpp": "ff7f682b54f3f4cf36c73c4f0ae80312b0044ca7c540ee8be0b84bfa1be4a3e7"
+  },
+  "worker_cases": [
+    {
+      "case": "defaults",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": true,
+      "gear_final": true,
+      "max_rpm_gap_ms": 14,
+      "factory_pressure_replies": 98,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "all-extra",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "boost_final": false,
+      "gear_final": false,
+      "max_rpm_gap_ms": 15,
+      "factory_pressure_replies": 0,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "missing-provider",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": false,
+      "gear_final": false,
+      "max_rpm_gap_ms": 19,
+      "factory_pressure_replies": 0,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "wrong-ecu",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": false,
+      "gear_final": false,
+      "max_rpm_gap_ms": 28,
+      "factory_pressure_replies": 0,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "invalid-gear",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": true,
+      "gear_final": false,
+      "max_rpm_gap_ms": 14,
+      "factory_pressure_replies": 98,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "slow-provider",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": false,
+      "gear_final": false,
+      "max_rpm_gap_ms": 14,
+      "factory_pressure_replies": 0,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "stop-wait",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": false,
+      "gear_final": false,
+      "max_rpm_gap_ms": 17,
+      "factory_pressure_replies": 0,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "measured-defaults",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": true,
+      "gear_final": true,
+      "max_rpm_gap_ms": 14,
+      "factory_pressure_replies": 86,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "measured-extra",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "boost_final": false,
+      "gear_final": false,
+      "max_rpm_gap_ms": 20,
+      "factory_pressure_replies": 0,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "measured-mixed",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [
+        5,
+        6,
+        8
+      ],
+      "boost_final": true,
+      "gear_final": true,
+      "max_rpm_gap_ms": 14,
+      "factory_pressure_replies": 64,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "late-recovery",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": true,
+      "gear_final": true,
+      "max_rpm_gap_ms": 18,
+      "factory_pressure_replies": 52,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "provider-loss",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": false,
+      "gear_final": false,
+      "max_rpm_gap_ms": 15,
+      "factory_pressure_replies": 8,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "ramp",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": false,
+      "gear_final": true,
+      "max_rpm_gap_ms": 21,
+      "factory_pressure_replies": 0,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "delayed-caller",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": true,
+      "gear_final": true,
+      "max_rpm_gap_ms": 14,
+      "factory_pressure_replies": 42,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    },
+    {
+      "case": "factory-yield",
+      "cleanup": true,
+      "hsfz_peer_connections": 0,
+      "valid_extra_metrics": [],
+      "boost_final": true,
+      "gear_final": true,
+      "max_rpm_gap_ms": 14,
+      "factory_pressure_replies": 20,
+      "qualification": "modeled MOST and RPM; actual host worker and loopback renderer"
+    }
+  ],
+  "focused_checks": [
+    {
+      "name": "worker",
+      "compile": 0
+    },
+    {
+      "name": "readers",
+      "compile": 0,
+      "test": 0
+    },
+    {
+      "name": "diagnostic",
+      "compile": 0,
+      "test": 0
+    },
+    {
+      "name": "rpm",
+      "compile": 0,
+      "test": 0
+    },
+    {
+      "name": "trip",
+      "compile": 0,
+      "test": 0
+    }
+  ],
+  "resident_coverage": [
+    {
+      "case": "missing_registration",
+      "retained_critical_evidence": true,
+      "passed": true,
+      "exact_original_bytes": true,
+      "persistent_inhibition": true,
+      "enable_unchanged": true,
+      "no_worker_started": true
+    },
+    {
+      "case": "packet_mismatch",
+      "retained_critical_evidence": true,
+      "passed": true,
+      "exact_original_bytes": true,
+      "persistent_inhibition": true,
+      "enable_unchanged": true,
+      "no_worker_started": true
+    }
+  ],
+  "target": {
+    "worker": {
+      "sha256": "fffd0c9a5038c5366a57c8d94f6ac3fae6fd4e6f993d5450f3204a161eb9f989",
+      "machine": "EM_ARM",
+      "bits": 32,
+      "little_endian": true,
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "needed": [
+        "libsocket.so.3",
+        "libstdc++.so.6",
+        "libm.so.2",
+        "libc.so.3"
+      ],
+      "static_gate_passed": true,
+      "executed_on_qnx": false
+    },
+    "resident": {
+      "sha256": "695972df6b4bc30b0ddfae5b9d99130d106419f1981c2ee11d107eb1d3bdaa84",
+      "machine": "EM_ARM",
+      "bits": 32,
+      "little_endian": true,
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "needed": [
+        "libsocket.so.3",
+        "libstdc++.so.6",
+        "libm.so.2",
+        "libc.so.3"
+      ],
+      "static_gate_passed": true,
+      "executed_on_qnx": false
+    }
+  },
+  "test_limitations": [
+    "Modeled MOST/RPM/ECU and loopback renderer, not native receiver graphics.",
+    "Retained-library import-name audit, not target loader execution.",
+    "No road-endurance or end-to-end physical display latency claim.",
+    "RPM pending-request behavior unchanged; new exit observation tested against actual feed code."
+  ],
+  "collector_tests": 13,
+  "threaded_journal_test": "passed",
+  "resident_lifecycle": [
+    {
+      "case": "V2 radio/navigation automatic return",
+      "cycles": 2,
+      "unacknowledged_idle_blocks_drawing": true,
+      "worker_starts": 3,
+      "pressure_failure_keeps_rpm_running": true,
+      "final_cleanup": true
+    },
+    {
+      "case": "uncertain cleanup",
+      "quarantined": true
+    }
+  ],
+  "metrics_pixel_test": "passed"
+}

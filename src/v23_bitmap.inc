@@ -3,7 +3,7 @@
 namespace {
 bool v23Gear(const V2WideOptions& o,char* text){
  const Sample& g=o.gear;
- const bool valid=o.gearValidated&&g.valid&&o.nowMs>=g.at&&o.nowMs-g.at<=(o.factoryDiagnostics?400U:300U)&&g.value>=-1&&g.value<=6&&g.value==int(g.value);
+ const bool valid=o.gearValidated&&g.valid&&o.nowMs>=g.at&&o.nowMs-g.at<=(o.gear.factoryDiagnostics?400U:300U)&&g.value>=-1&&g.value<=6&&g.value==int(g.value);
  text[0]=valid?(g.value==-1?'R':g.value==0?'N':char('0'+int(g.value))):'-';text[1]=0;
  return valid;
 }
@@ -24,7 +24,7 @@ struct V23Values {
    labels[i]=metricDefinition(id).label;
    if(id<MetricOil){strcpy(text[i],original[id]);valid[i]=accepted[id];}
    else{const Sample& a=o.extra.samples[id-MetricOil];
-    valid[i]=a.valid&&o.nowMs>=a.at&&o.nowMs-a.at<=metricFreshnessMs(id,o.factoryDiagnostics);
+    valid[i]=a.valid&&o.nowMs>=a.at&&o.nowMs-a.at<=metricFreshnessMs(id,id==MetricBoost?o.factoryDiagnostics:id==MetricGear?o.gear.factoryDiagnostics:o.extra.samples[id>=MetricOil&&id<MetricCount?id-MetricOil:0].factoryDiagnostics);
     double lo=0,hi=0;if(id==MetricOil||id==MetricCoolant){lo=-40;hi=419;}else if(id==MetricVoltage)hi=65.535;else if(id==MetricSpeed)hi=159;else hi=255;
     valid[i]=valid[i]&&a.value>=lo&&a.value<=hi;
     if(valid[i])snprintf(text[i],16,id==MetricVoltage?"%.1f":"%.0f",a.value);else strcpy(text[i],"---");

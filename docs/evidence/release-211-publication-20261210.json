@@ -1,0 +1,63 @@
+{
+  "format": "supra-public-runtime-2",
+  "release_version": "2.1.1",
+  "internal_version": "2.4.1+handoff-20261209",
+  "tag": "v2.1.1",
+  "source_commit": "45cdec08612fcfd66803d6ae4b3a7aaec3eecece",
+  "compiled_worker_source_commit": "fc320165c67d451cf3a4aef2b89bb0c8addd5e2a",
+  "compiled_handoff_source_commit": "6dff68597c5e680c32a8006d20dd697cd2aa3688",
+  "binary_rebuild": false,
+  "geometry": [
+    230,
+    36
+  ],
+  "internal_names_preserved": true,
+  "owner_reports_two_completed_drives": true,
+  "known_intermittent_dropouts": true,
+  "further_stabilization_included": false,
+  "ramp_included": false,
+  "scope": "Exact installed repaired runtime; bounded road improvement, not fault-free endurance; matched private installation/repair required",
+  "archive": {
+    "archive": "Supra-HUD-2.1.1-Runtime.zip",
+    "sha256": "8629e626813f9b7ab320cf086a487784c6c7c13630fb6db69f6bbbf82348aaec",
+    "bytes": 391808,
+    "files": 22,
+    "archive_readback_verified": true
+  },
+  "components": {
+    "libsupra-navigation-handoff-experimental.so": "e8190abebb0beed9d03281494bcab19beca419ded262b4f64b2cc65b12da7676",
+    "supra-nav-start-qnx": "bc8664099f5685f63b062fda67833cd8e5686fe90163867a38d3177fe66c3279",
+    "supra-hmi-start-qnx": "39b10dcce62c61008b7ec9bfc1ffa99f4ad3dfd066645144bcaf64a756887817",
+    "supra-persistent-state-qnx": "18654d2f2e602236bdc0108cb4264abd517113e4d7460600a415aed9e3b6695a",
+    "supra-startup-transaction-qnx": "60953d24d25b4cc375c39f90229e9f77721ccf365a2209aa132f1c349f6925fb",
+    "supra-system-transaction-qnx": "65474c2b9cb97d06763bf202524d2a118d78647dc147213d56863df37b06cebd",
+    "supra-resident-qnx": "29e7e82a480877ef97478612d4db302c1705b4d7266a65be8e81fda355b3a6cf",
+    "supra-standalone-parked-qnx": "bd2fa99f857aa9d0481dc88326843a6875de8929b829d3d2fa9293602fab9488"
+  },
+  "changed_components": [
+    "libsupra-navigation-handoff-experimental.so",
+    "supra-resident-qnx"
+  ],
+  "private_inputs_included": false,
+  "publication_checks": [
+    {
+      "asset": "Supra-HUD-2.1.1-Runtime.zip",
+      "sha256": "8629e626813f9b7ab320cf086a487784c6c7c13630fb6db69f6bbbf82348aaec",
+      "anonymous_readback_matches": true
+    },
+    {
+      "asset": "SHA256SUMS.txt",
+      "sha256": "0c19e43ce800121edff1122d8c4c95b8f320a4fbe7febd6d95e2df387a2cdb0b",
+      "anonymous_readback_matches": true
+    },
+    {
+      "withdrawn_url": "https://api.github.com/repos/bryanmishkin/supra-native-hud/releases/tags/v2.1.0",
+      "status": 404
+    },
+    {
+      "withdrawn_url": "https://github.com/bryanmishkin/supra-native-hud/releases/download/v2.1.0/Supra-HUD-2.1.0-Runtime.zip",
+      "status": 404
+    }
+  ],
+  "main_documentation_commit": "577dd350e3525a8243ef86014303dd9d31bd3703"
+}

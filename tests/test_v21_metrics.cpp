@@ -48,14 +48,14 @@ int main(int argc,char** argv){
  o.dashboardStyle=1;for(unsigned i=0;i<DisplayColors;++i){o.tachColor=i;colors.insert(tachBitmapV2Wide(f,o));}assert(colors.size()==DisplayColors);
  // Complete pixels: factory gear stays visible through400ms, expires at401,
  // and normal-transport gear retains300ms. No timestamp is advanced by hold.
- for(unsigned layout=1;layout<=3;++layout){o.dashboardStyle=layout;o.metricSlots[0]=MetricGear;o.gear.valid=true;o.gear.at=1000;o.nowMs=1301;o.factoryDiagnostics=false;
-  std::vector<unsigned char> unavailable=tachBitmapV2Wide(f,o);o.factoryDiagnostics=true;
+ for(unsigned layout=1;layout<=3;++layout){o.dashboardStyle=layout;o.metricSlots[0]=MetricGear;o.gear.valid=true;o.gear.at=1000;o.nowMs=1301;o.factoryDiagnostics=true;o.gear.factoryDiagnostics=false;
+  std::vector<unsigned char> unavailable=tachBitmapV2Wide(f,o);o.factoryDiagnostics=false;o.gear.factoryDiagnostics=true;
   assert(tachBitmapV2Wide(f,o)!=unavailable);o.nowMs=1400;assert(tachBitmapV2Wide(f,o)!=unavailable);
   o.nowMs=1401;assert(tachBitmapV2Wide(f,o)==unavailable);
  }
  o.nowMs=1000;o.factoryDiagnostics=false;o.dashboardStyle=1;
  o.metricSlots[0]=MetricSpeed;o.extra.samples[MetricSpeed-MetricOil].at=1000;o.extra.samples[MetricSpeed-MetricOil].valid=true;
- o.nowMs=1501;std::vector<unsigned char> noSpeed=tachBitmapV2Wide(f,o);o.factoryDiagnostics=true;
+ o.nowMs=1501;std::vector<unsigned char> noSpeed=tachBitmapV2Wide(f,o);o.extra.samples[MetricSpeed-MetricOil].factoryDiagnostics=true;
  assert(tachBitmapV2Wide(f,o)!=noSpeed);o.nowMs=1600;assert(tachBitmapV2Wide(f,o)!=noSpeed);
  o.nowMs=1601;assert(tachBitmapV2Wide(f,o)==noSpeed);o.nowMs=1000;o.factoryDiagnostics=false;
  f.shiftLights=5;std::vector<unsigned char> first=tachBitmapV2Wide(f,o);o.tachColor=0;std::vector<unsigned char> second=tachBitmapV2Wide(f,o);for(unsigned y=1;y<8;++y)for(unsigned x=215;x<230;++x)for(unsigned c=0;c<4;++c)assert(first[(y*230+x)*4+c]==second[(y*230+x)*4+c]);

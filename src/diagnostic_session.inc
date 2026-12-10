@@ -7,25 +7,30 @@
 class DiagnosticSession {
  Fd socket_;unsigned generation_;DiagnosticRecovery recovery_;
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
- unsigned connectionFailures_;bool factoryPreferred_;
+ unsigned connectionFailures_;bool factoryPreferred_;mutable bool factorySelected_;unsigned observedRoute_,routeSuppressed_;uint64_t nextRoute_;
 #endif
 #ifdef SUPRA_V22
  TripJournal trip_;uint64_t nextFailure_;unsigned failuresTotal_,suppressed_;
  void event(const std::string& fields,uint64_t at,FILE* log){
   if(log)fprintf(log,"{\"monotonic_ms\":%llu,%s}\n",(unsigned long long)at,fields.c_str());
-  trip_.event(fields,at);
+  trip_.event(fields,at);trip_.critical(fields,at);
  }
 #endif
 public:
  DiagnosticSession():generation_(0)
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
- ,connectionFailures_(0),factoryPreferred_(true)
+ ,connectionFailures_(0),factoryPreferred_(true),factorySelected_(false),observedRoute_(0),routeSuppressed_(0),nextRoute_(0)
 #endif
 #ifdef SUPRA_V22
  ,nextFailure_(0),failuresTotal_(0),suppressed_(0)
 #endif
  {}
- bool available(uint64_t at)const{return recovery_.ready(at);}
+ bool available(uint64_t at)const{
+#ifdef SUPRA_FACTORY_DIAGNOSTICS
+  if(useFactory()&&!factoryDiagnosticAvailable())return false;
+#endif
+  return recovery_.ready(at);
+ }
  void annotate(PressureTrace& trace)const{trace.recoveryFailures=recovery_.failures();trace.recoveryUntil=recovery_.until();}
  void reset(){if(socket_.fd>=0){close(socket_.fd);socket_.fd=-1;}}
  void failed(PressureTrace& trace,FILE* log,bool ambiguous=true){
@@ -87,13 +92,32 @@ public:
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
  // The reference-car9December probe qualified this existing service for all
  // selected reads. Prefer it without first depending on diagnostic Ethernet.
- bool useFactory()const{return factoryPreferred_&&factoryDiagnosticAvailable();}
+ bool useFactory()const{
+  FactoryDiagnosticStatus s=factoryDiagnosticStatus();
+  if(s.provider||s.poisoned||factoryDiagnosticAvailable())factorySelected_=true;
+  return factoryPreferred_&&factorySelected_;
+ }
+ void observeFactory(uint64_t at,FILE* log){
+  if(!useFactory())return;
+  FactoryDiagnosticStatus s=factoryDiagnosticStatus();
+  unsigned state=s.poisoned?5:!s.provider?4:s.abandoned?3:factoryDiagnosticAvailable()?1:2;
+  if(state==observedRoute_)return;
+  if(at<nextRoute_){++routeSuppressed_;return;}
+#ifdef SUPRA_V22
+  event("\"diagnostic_route_state\":"+boostUnsigned(state)+",\"previous_state\":"+boostUnsigned(observedRoute_)+",\"provider\":"+boostUnsigned(s.provider)+",\"generation\":"+boostUnsigned(s.generation)+",\"native_state\":"+boostUnsigned(s.state)+",\"coalesced_observations\":"+boostUnsigned(routeSuppressed_),at,log);
+#else
+  (void)log;
+#endif
+  observedRoute_=state;routeSuppressed_=0;nextRoute_=at+1000;
+ }
  unsigned pressurePairBudget()const{return useFactory()?200:100;}
  unsigned optionalBudget()const{return useFactory()?100:50;}
  Bytes readFactory(const unsigned char*p,size_t n,uint64_t deadline,PressureTrace& trace){
   if(!available(now()))fail("diagnostic recovery pending");
   reset();trace.stage="factory_wait";trace.transport="factory_most_candidate";trace.connectionReused=false;
-  Bytes response;if(!factoryDiagnosticRead(p,n,deadline,response))fail("factory diagnostic unavailable or deadline");
+  Bytes response;FactoryDiagnosticObservation o;bool ok=factoryDiagnosticRead(p,n,deadline,response,&o);
+  trace.factoryQueuedMs=o.queuedMs;trace.factoryDispatchMs=o.dispatchMs;trace.receivedMs=o.receivedMs;trace.returnedMs=o.returnedMs;trace.factoryOutcome=o.outcome;trace.rejectedReplies=o.rejectedReplies;trace.connectionGeneration=(unsigned)o.generation;
+  if(!ok)fail(o.outcome);
   // These are inner diagnostic bytes, not an ENET frame/header.
   trace.payload(response.empty()?0:&response[0],response.size());trace.frames=1;
   trace.stage="factory_validate";return response;

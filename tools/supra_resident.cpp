@@ -73,6 +73,7 @@ struct Resident {
   lastWaitStatus=status;WorkerOutcome outcome=workerOutcome(text);
 #ifdef SUPRA_V22
   trip.event(workerExitFields(outcome,text,recordTail(state+"/worker.stderr",1024),status,starts),now());
+  trip.critical(workerExitFields(outcome,"","",status,starts),now());
 #endif
   bool exited=WIFEXITED(status)&&(WEXITSTATUS(status)==0||WEXITSTATUS(status)==2),clean=outcome.valid&&outcome.clean;
   cleanupProven=exited&&clean;
@@ -159,6 +160,9 @@ if(grant)admitted=true;replyText(fd,grant?"GO\n":"WAIT\n");close(fd);return;}
   bool background=lease.background(packet);bool tracked=lease.before(packet,h[4]);
   bool keep=tracked&&background&&(!child||(admitted&&!cleanAck&&authorizeBackground(state+"/active.jsonl.handoff",packet)));
   bool clean=keep||stop();replyText(fd,tracked&&clean?"CLEAN\n":"UNCERTAIN\n");close(fd);
+#ifdef SUPRA_V22
+  if(!keep)trip.critical("\"factory_withdrawal\":true,\"role\":"+boostUnsigned(h[4])+",\"service\":"+boostUnsigned((unsigned(packet[0])<<8)|packet[1])+",\"method\":"+boostUnsigned((unsigned(packet[2])<<8)|packet[3])+",\"bytes\":"+boostUnsigned(packet.size())+",\"generation\":"+boostUnsigned(lease.generation())+",\"background\":"+(background?"true":"false")+",\"tracked\":"+(tracked?"true":"false")+",\"cleanup\":"+(clean?"true":"false")+",\"nav_state\":"+boostUnsigned(lease.state(0))+",\"radio_state\":"+boostUnsigned(lease.state(1)),now());
+#endif
  }
  void status(){
   if(now()-lastStatus<1000)return;lastStatus=now();char b[512];snprintf(b,sizeof(b),"{\"uptime_ms\":%llu,\"worker_starts\":%u,\"worker_running\":%s,\"clean_stops\":%u,\"navigation_idle_commits\":%u,\"navigation_active_commits\":%u,\"radio_idle_commits\":%u,\"radio_active_commits\":%u,\"available\":%s,\"quarantined\":%s}\n",(unsigned long long)(now()-bootTime),starts,child?"true":"false",cleanStops,lease.idleCommits[0],lease.activeCommits[0],lease.idleCommits[1],lease.activeCommits[1],lease.available()?"true":"false",lease.failed()?"true":"false");saveText(state+"/acceptance.json",b);char admission[256];snprintf(admission,sizeof(admission),"{\"navigation_state\":%u,\"radio_state\":%u,\"pending_requests\":%u,\"cleanup_proven\":%s,\"input_retry_wait\":%s,\"input_retry_count\":%u,\"pool_retry_count\":%u}\n",unsigned(lease.state(0)),unsigned(lease.state(1)),lease.pendingCount(),cleanupProven?"true":"false",(!child&&now()<retryAfter)?"true":"false",ioRetries,busyRetries);saveText(state+"/admission.json",admission);
@@ -191,6 +195,7 @@ if(grant)admitted=true;replyText(fd,grant?"GO\n":"WAIT\n");close(fd);return;}
   if(!lease.coverageFailure.empty())saveText(state+"/coverage-failure.json","{\"kind\":"+jsonString(lease.coverageFailure)+"}\n");
 #ifdef SUPRA_V22
   trip.event("\"resident_terminal\":true,\"fault\":"+jsonString(lease.reason())+",\"cleanup_proven\":"+(cleanupProven?"true":"false"),now());
+  trip.critical("\"resident_terminal\":true,\"fault\":"+jsonString(lease.reason())+",\"cleanup_proven\":"+(cleanupProven?"true":"false"),now());
 #endif
   if(lease.failed())evidence("resident_terminal",true);
   if(lease.failed()&&!bootOnly&&!durableRecord(root+"/disabled",lease.reason()+"\n"))fail("persistent disable write");
