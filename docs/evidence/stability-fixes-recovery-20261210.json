@@ -1,0 +1,17 @@
+{
+  "archive_sha256": "a14c3794022be6215b4a884a68fffc2db71d2744786e6f0c2acdcffe1f874ff9",
+  "bytes": 4101814,
+  "members_verified": 526,
+  "owner_only": true,
+  "downloaded_readback_verified": true,
+  "engineering_commit": "ef619ef568f25574d35193d0b2b03797a82a2eec",
+  "release": "v2.1.1",
+  "includes": [
+    "QNX artifacts and static audits",
+    "source and incremental Git recovery bundle",
+    "all successful and failed offline fixtures",
+    "release2.1.1 and withdrawn2.1.0 runtime assets",
+    "publication readback and withdrawal evidence"
+  ],
+  "car_unchanged": true
+}

@@ -14,3 +14,5 @@ At the owner's request, public2.1.1 packages the exact installed internal2.4.1 w
 The release notes explicitly retain the known intermittent row/boost dropout limitation. The owner report is not a claim of fault-free endurance. Installed files, settings and startup were not changed by publication.
 
 [Release notes](RELEASE-2.1.1.md) · [Package verification](evidence/release-211-publication-20261210.json) · [Separate uninstalled fixes](STABILITY-FIXES-2026-12-10.md).
+
+The release assets, withdrawn runtime and publication evidence are included in the [verified private recovery](evidence/stability-fixes-recovery-20261210.json).

@@ -48,3 +48,5 @@ Failed controls are retained privately: Docker was initially closed and was open
 The next candidate can incorporate these two binaries after a matched upgrade/rollback transaction is prepared and reviewed. Preserve the installed2.1.1 pair until then. Obtain new critical records during ordinary use after separately authorized qualification. Do not describe the unresolved lost-reply/RPM cause as fixed or the held Ramp archive as containing these changes.
 
 See [source incident analysis](STABILITY-ANALYSIS-2026-12-10.md), [sanitized verification](evidence/stability-fixes-20261210.json), and [current release](RELEASE-2.1.1.md).
+
+Private recovery is complete: owner-only Drive metadata and a downloaded archive readback matched all526 manifested members. [Verification receipt](evidence/stability-fixes-recovery-20261210.json).
