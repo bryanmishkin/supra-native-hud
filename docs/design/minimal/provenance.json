@@ -1,0 +1,187 @@
+{
+  "shift-cue-off": {
+    "input_sha256": "bf02c3780cda6b4255116731e95f99240622576a5fcbe52d455ad6589f213459",
+    "native_size": [
+      230,
+      36
+    ],
+    "scale": "Lanczos enlargement for presentation;230x36 PNG is exact native pixels",
+    "source": "Actual experimental host renderer with simulated values; not receiver/emulator scanout"
+  },
+  "shift-cue-on": {
+    "input_sha256": "4ce2e391d1e40a357a6858b262f07e979cf1aec99626837be81e009f06b5499d",
+    "native_size": [
+      230,
+      36
+    ],
+    "scale": "Lanczos enlargement for presentation;230x36 PNG is exact native pixels",
+    "source": "Actual experimental host renderer with simulated values; not receiver/emulator scanout"
+  },
+  "shift-tach-ramp": {
+    "input_sha256": "034c27f0003b54253142159b3ad29dc970517a71b3c1dab221db352bdc960429",
+    "native_size": [
+      230,
+      36
+    ],
+    "scale": "Lanczos enlargement for presentation;230x36 PNG is exact native pixels",
+    "source": "Actual experimental host renderer with simulated values; not receiver/emulator scanout"
+  },
+  "shift-tach-wave": {
+    "input_sha256": "8b247be511e1d3833249bb143b586a0c8a43baacf0844783ee446343fe3d535d",
+    "native_size": [
+      230,
+      36
+    ],
+    "scale": "Lanczos enlargement for presentation;230x36 PNG is exact native pixels",
+    "source": "Actual experimental host renderer with simulated values; not receiver/emulator scanout"
+  },
+  "speed-alert-amber": {
+    "input_sha256": "0b9a96b256a5e0f99991f82fbcf9cf340935fc73bca7821a771b15f142bb8dc8",
+    "native_size": [
+      230,
+      36
+    ],
+    "scale": "Lanczos enlargement for presentation;230x36 PNG is exact native pixels",
+    "source": "Actual experimental host renderer with simulated values; not receiver/emulator scanout"
+  },
+  "speed-alert-red": {
+    "input_sha256": "30aa787d3def5e70ddaef648044b49778fa1e88da8cabfa70c00da56ab2a94a8",
+    "native_size": [
+      230,
+      36
+    ],
+    "scale": "Lanczos enlargement for presentation;230x36 PNG is exact native pixels",
+    "source": "Actual experimental host renderer with simulated values; not receiver/emulator scanout"
+  },
+  "speed-glyph-0": {
+    "input_sha256": "aeca145d6dacc311de1242c1465f6fbb21d4dd24889bf5a98563b82e294d960a",
+    "native_size": [
+      230,
+      36
+    ],
+    "scale": "Lanczos enlargement for presentation;230x36 PNG is exact native pixels",
+    "source": "Actual experimental host renderer with simulated values; not receiver/emulator scanout"
+  },
+  "speed-glyph-1": {
+    "input_sha256": "715b527f9bd4a7bbac5ee49e7bec0646f025f87abda42cf989f69b2d27700ed9",
+    "native_size": [
+      230,
+      36
+    ],
+    "scale": "Lanczos enlargement for presentation;230x36 PNG is exact native pixels",
+    "source": "Actual experimental host renderer with simulated values; not receiver/emulator scanout"
+  },
+  "speed-glyph-159": {
+    "input_sha256": "e3fe3cb2f783560e5e63e653daf898ca2a00bef6b2c51bca796c6f3e528806d4",
+    "native_size": [
+      230,
+      36
+    ],
+    "scale": "Lanczos enlargement for presentation;230x36 PNG is exact native pixels",
+    "source": "Actual experimental host renderer with simulated values; not receiver/emulator scanout"
+  },
+  "speed-glyph-2": {
+    "input_sha256": "1ce86b968ba2edc68a390f1210587a2f96b718abba40092caba3161bb18fba0b",
+    "native_size": [
+      230,
+      36
+    ],
+    "scale": "Lanczos enlargement for presentation;230x36 PNG is exact native pixels",
+    "source": "Actual experimental host renderer with simulated values; not receiver/emulator scanout"
+  },
+  "speed-glyph-3": {
+    "input_sha256": "e8925009938eff0cf926914c6bd05335e4a94fe22b5c87a386cad2ebbbf3ac43",
+    "native_size": [
+      230,
+      36
+    ],
+    "scale": "Lanczos enlargement for presentation;230x36 PNG is exact native pixels",
+    "source": "Actual experimental host renderer with simulated values; not receiver/emulator scanout"
+  },
+  "speed-glyph-4": {
+    "input_sha256": "296e00e709e49b977cdc66a07d4317254eaf7d312d8583ea9f98d4e90ce5f44f",
+    "native_size": [
+      230,
+      36
+    ],
+    "scale": "Lanczos enlargement for presentation;230x36 PNG is exact native pixels",
+    "source": "Actual experimental host renderer with simulated values; not receiver/emulator scanout"
+  },
+  "speed-glyph-5": {
+    "input_sha256": "b22550d1ace96f9fda32afb767c000ba6f9e03a8f483827d8da3b5dc0028e225",
+    "native_size": [
+      230,
+      36
+    ],
+    "scale": "Lanczos enlargement for presentation;230x36 PNG is exact native pixels",
+    "source": "Actual experimental host renderer with simulated values; not receiver/emulator scanout"
+  },
+  "speed-glyph-6": {
+    "input_sha256": "079ad3480cc184bc2990bb88289568154a5ecc15904288121595298c18a578a9",
+    "native_size": [
+      230,
+      36
+    ],
+    "scale": "Lanczos enlargement for presentation;230x36 PNG is exact native pixels",
+    "source": "Actual experimental host renderer with simulated values; not receiver/emulator scanout"
+  },
+  "speed-glyph-7": {
+    "input_sha256": "9ffc88442dfdd1b6dc45646630847568318efdb41e2f30c49b3c2360f241158d",
+    "native_size": [
+      230,
+      36
+    ],
+    "scale": "Lanczos enlargement for presentation;230x36 PNG is exact native pixels",
+    "source": "Actual experimental host renderer with simulated values; not receiver/emulator scanout"
+  },
+  "speed-glyph-8": {
+    "input_sha256": "174b1290e3e574a7a14ec8026a9fde1ef664559f8ed1cff8dcecfad93d1d8abf",
+    "native_size": [
+      230,
+      36
+    ],
+    "scale": "Lanczos enlargement for presentation;230x36 PNG is exact native pixels",
+    "source": "Actual experimental host renderer with simulated values; not receiver/emulator scanout"
+  },
+  "speed-glyph-9": {
+    "input_sha256": "c77ae2d644c37fd4af585aca393219a0863d78ec36378d9cdafd7437cb2506b7",
+    "native_size": [
+      230,
+      36
+    ],
+    "scale": "Lanczos enlargement for presentation;230x36 PNG is exact native pixels",
+    "source": "Actual experimental host renderer with simulated values; not receiver/emulator scanout"
+  },
+  "speed-only": {
+    "input_sha256": "f31056e93f528265c475f88ff16d88e141fbb0bc21f33f0451a7a24a7307031a",
+    "native_size": [
+      230,
+      36
+    ],
+    "scale": "Lanczos enlargement for presentation;230x36 PNG is exact native pixels",
+    "source": "Actual experimental host renderer with simulated values; not receiver/emulator scanout"
+  },
+  "tach-ramp-no-cue": {
+    "input_sha256": "1c0a1367c67ef3b88d209d963ec61e3fcf50ccf358c9bb67b6452517d5c1f6de",
+    "native_size": [
+      230,
+      36
+    ],
+    "scale": "Lanczos enlargement for presentation;230x36 PNG is exact native pixels",
+    "source": "Actual experimental host renderer with simulated values; not receiver/emulator scanout"
+  },
+  "tach-wave-no-cue": {
+    "input_sha256": "037a59fcff1034e7a00b8a8f528c4a3008c8121b84171f446ac96cf7ac911da0",
+    "native_size": [
+      230,
+      36
+    ],
+    "scale": "Lanczos enlargement for presentation;230x36 PNG is exact native pixels",
+    "source": "Actual experimental host renderer with simulated values; not receiver/emulator scanout"
+  },
+  "speed-alert-preview.gif": {
+    "source": "One-shot illustrative assembly of simulated renderer fixtures; not a captured state-machine or receiver run",
+    "duration_ms": 4000,
+    "loop": false
+  }
+}

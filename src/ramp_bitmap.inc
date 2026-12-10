@@ -31,13 +31,13 @@ void rampGearContours(RampContour* p,RampContour* hole){
  hole[8].line(6,15.5);hole[8].line(18,15.5);hole[8].curve(20,15.5,20,17.5);hole[8].curve(20,19.5,18,19.5);hole[8].line(8,19.5);hole[8].curve(6,19.5,6,17.5);
 }
 struct RampShape {
- unsigned char segment[36][230],coverage[36][230],gear[9][26][35];
- RampShape(){
+ unsigned char segment[36][230],coverage[36][230],gear[9][26][35];unsigned samples;
+ explicit RampShape(unsigned quality=4):samples(quality==8?8:4){
   memset(segment,0,sizeof(segment));memset(coverage,0,sizeof(coverage));
   for(unsigned y=10;y<35;++y)for(unsigned x=40;x<230;++x){
    unsigned hit=0,chosen=0;
-   for(unsigned sy=0;sy<4;++sy)for(unsigned sx=0;sx<4;++sx){
-    double px=x+(sx+.5)/4,py=y+(sy+.5)/4;
+   for(unsigned sy=0;sy<samples;++sy)for(unsigned sx=0;sx<samples;++sx){
+    double px=x+(sx+.5)/samples,py=y+(sy+.5)/samples;
     double pos=(px-40-.24*(35-py))/7.55;
     if(pos<0||pos>=24)continue;
     unsigned i=(unsigned)pos;
@@ -61,7 +61,7 @@ struct RampShape {
    unsigned hit=coverage[y][x];if(!hit)continue;
    const unsigned char* c=v23Colors[v23SegmentColor(o,segment[y][x])];
    unsigned n=4*(y*230+x);
-   for(unsigned k=0;k<3;++k){unsigned value=c[2-k];if(segment[y][x]>=count)value/=7;p[n+k]=(value*hit+8)/16;}
+   for(unsigned k=0;k<3;++k){unsigned value=c[2-k];if(segment[y][x]>=count)value/=7;p[n+k]=(value*hit+samples*samples/2)/(samples*samples);}
   }
   char text[2];bool valid=v23Gear(o,text);
   unsigned index=text[0]=='N'?1:text[0]=='R'?2:text[0]>='1'&&text[0]<='6'?3+text[0]-'1':0;

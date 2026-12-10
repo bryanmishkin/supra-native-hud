@@ -1,3 +1,6 @@
+#ifdef SUPRA_MINIMAL_HUD
+#include "minimal_hud.hpp"
+#endif
 #include "tach_bitmap.hpp"
 #include <cstdio>
 #include <cstring>
@@ -385,7 +388,13 @@ std::vector<unsigned char> render(const Frame& f,const V2WideOptions& o) {
     if(o.simulated)textV2(p,"SIM",181,10,1,1,180,false);
     return p;
 }
+#ifdef SUPRA_MINIMAL_HUD
+#include "minimal_bitmap.inc"
+#endif
 } // wide_v2
 std::vector<unsigned char> tachBitmapV2Wide(const Frame& f,const V2WideOptions& o) { return wide_v2::render(f,o); }
+#ifdef SUPRA_MINIMAL_HUD
+std::vector<unsigned char> minimalHudBitmap(const Frame& f,const V2WideOptions& o,const Sample& speed,const MinimalOptions& m,MinimalSpeedAlert& alert){return wide_v2::renderMinimal(f,o,speed,m,alert);}
+#endif
 std::vector<unsigned char> tachBitmapV2Wide(const Frame& f) { return wide_v2::render(f,V2WideOptions()); }
 }
