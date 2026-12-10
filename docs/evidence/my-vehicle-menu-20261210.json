@@ -1,0 +1,111 @@
+{
+  "format": "supra-my-vehicle-menu-1",
+  "passed": true,
+  "entry": "My Vehicle \u2192 Performance HUD",
+  "production_menu": {
+    "libSupraV22Settings.so": "a34c2b89183b28bec432581f32c105576974e2b10e6e24ac3ebb518fb972e321",
+    "SupraV22Settings_ALL_Texts.zip": "4fc3c9e4944e2ad11bfcf0d0edcdaae866da2bea1db263b7831a49f5dd1c8f6d",
+    "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+    "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+    "SupraV22Settings.xml": "3aa252d3ec470030742ff541119e924fa073416a6b66b8149cba2d483333b27e"
+  },
+  "native_production": {
+    "passed": true,
+    "direct_callbacks": false,
+    "physical_head_unit": false,
+    "identity": {
+      "libSupraV22Settings.so": "a34c2b89183b28bec432581f32c105576974e2b10e6e24ac3ebb518fb972e321",
+      "SupraV22Settings_ALL_Texts.zip": "4fc3c9e4944e2ad11bfcf0d0edcdaae866da2bea1db263b7831a49f5dd1c8f6d",
+      "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+      "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+      "SupraV22Settings.xml": "3aa252d3ec470030742ff541119e924fa073416a6b66b8149cba2d483333b27e"
+    },
+    "native_menu_selection": true,
+    "back_and_reopen_retained": true,
+    "entry": "My Vehicle",
+    "screenshots": {
+      "minimal-main-before.png": "725b64dc89515e78a48a3e10654ddcabcb64ed991e056df55c754b18524ca04a",
+      "initial-home-observation.png": "c37c1a18519bd1a7913f4fc562e833cff7a8c4c52eabbe690c199aeee6ad92f0",
+      "my-vehicle-parent-ready.png": "d29c1289e3b680807d0c04529cc56dc6f114d7bfb611ca9f0c9cfeeeda14eb31",
+      "minimal-layouts-original.png": "0cbf441fd8436b75057b573eb36914de09c8122428516fb3364bee0051a4b1ca",
+      "minimal-production-brightness.png": "1570f3a533e19a12c236ac383a10a24ea0dbbff3c6bad33636e0bbeaec7164bc",
+      "minimal-production-style-8.png": "26e7caecaecae3ff0a7bed02024acba489e13e7b41fdf93b80ac13d37b5eb74e",
+      "minimal-production-settings-retained.png": "b1f4a452fc6ec0dbe8b1f4393f97a8e41d167a3555002566b41d9b15a9f9df3f",
+      "my-vehicle-highlight.png": "3710f7ae21e161218fc72aac821379996600a4d184ebf8ba68a3c11e5ec9a7f6",
+      "minimal-production-style-7.png": "2cdcb6d7febe37539f466ea7baf810f79913b2c1c5a2fade4e2cd748245763e8",
+      "minimal-production-style-6.png": "e8829b4ea29388b4106a885f28834988ae5c37d15e6d7d3c248be08bb9ff8f29",
+      "minimal-production-settings.png": "df2af02cc835e1df7a470a19d8e4f6c19996fda70bb26ddc5602ec43ac61a79c",
+      "minimal-production-style-5.png": "dc902689e4972590323db73b7c621113b206004074a64cc11dda69d4d1c3ee7f",
+      "minimal-production-reopened.png": "1d838b2afd2a758790d794df68f346953310c4c051dacfdcc7ba2e3d4d661091",
+      "my-vehicle-home-ready.png": "6e0f5684e39ab93f8f02a53c01c928c326e980c4fcd67bb8d4f8a53a228a6291",
+      "minimal-production-factory-return.png": "3710f7ae21e161218fc72aac821379996600a4d184ebf8ba68a3c11e5ec9a7f6",
+      "minimal-production-speed-threshold.png": "23c3b2422a53a7fe5908707dc9da4b458d47cb9d9e37b09e4d17874dbe2d9fbf"
+    },
+    "scope": "Exact production My Vehicle menu in the existing native HMI graphics/input/platform emulator; ordinary Home/knob input recorded in order. No added menu observer or direct callbacks. Unchanged library and worker retain the prior combined native/receiver restart proof.",
+    "qmp_quit_accepted": true
+  },
+  "descriptor_change": {
+    "before": {
+      "applicationType": "Custom",
+      "applicationWeight": "200",
+      "entryButtonFocusID": "32754",
+      "insertAfterFocusID": "2270",
+      "insertStateID": "20",
+      "text": "Performance HUD"
+    },
+    "after": {
+      "applicationType": "VehicleInformation",
+      "applicationWeight": "200",
+      "text": "Performance HUD"
+    },
+    "only_registration_changed": true,
+    "sha256": {
+      "libSupraV22Settings.so": "a34c2b89183b28bec432581f32c105576974e2b10e6e24ac3ebb518fb972e321",
+      "SupraV22Settings_ALL_Texts.zip": "4fc3c9e4944e2ad11bfcf0d0edcdaae866da2bea1db263b7831a49f5dd1c8f6d",
+      "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+      "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+      "SupraV22Settings.xml": "3aa252d3ec470030742ff541119e924fa073416a6b66b8149cba2d483333b27e"
+    }
+  },
+  "compiled_source_reuse": {
+    "all_sources_exact": true,
+    "source_files": 72,
+    "engineering_commit": "9fd0f5baf146eefb622fffc8d7100117b5d73065",
+    "combined_test_rerun": false,
+    "reason": "Only registration attributes changed. Source, library, worker and settings tree remain identical."
+  },
+  "unchanged_binaries": {
+    "only_xml_changed": true,
+    "unchanged_menu_library": "a34c2b89183b28bec432581f32c105576974e2b10e6e24ac3ebb518fb972e321",
+    "unchanged_supervisor": "0bbd0f4fbb6ec73f21abbdea448586189ebc5fc31ac383d57c3073fc81c82866",
+    "unchanged_worker": "ee4a73f59c00929302328cbf8c32a6835b78d23ebcdc69e86fd05b73e01b1d1a",
+    "old_xml": "6c6ed557d11f175f1ae8dc5c6373b0655d92e1f962a2801e970eb3cca830bb4d",
+    "new_xml": "3aa252d3ec470030742ff541119e924fa073416a6b66b8149cba2d483333b27e"
+  },
+  "package_archive": {
+    "workspace_relative_path": "outputs/my-vehicle-menu-20261210/upgrade-kit.zip",
+    "sha256": "a7e090971e3ad7ac1e7e9b6598575c43e44676cf98471bd1826b7916127cc8fb",
+    "bytes": 873803
+  },
+  "focused_tests": 23,
+  "actual_package_interruption_cases": 82,
+  "original_paths_guarded_per_mutation": 14,
+  "retained_owner_preferences": true,
+  "rollback_restores_original_media_radio": true,
+  "physical_my_vehicle_verified": false,
+  "vehicle_connected": false,
+  "installed": false,
+  "combined_receiver_retested": false,
+  "previous_combined_evidence": "minimal-modes-integration-20261210.json",
+  "native_failed_controls": [
+    "Localized factory row exposed as text handle, not literal; first assertion corrected.",
+    "Initial Home rendering had not settled before navigation; ordinary-input timing corrected."
+  ],
+  "screenshots": {
+    "entry.png": "3710f7ae21e161218fc72aac821379996600a4d184ebf8ba68a3c11e5ec9a7f6",
+    "settings.png": "725b64dc89515e78a48a3e10654ddcabcb64ed991e056df55c754b18524ca04a",
+    "minimal-ramp.png": "e8829b4ea29388b4106a885f28834988ae5c37d15e6d7d3c248be08bb9ff8f29",
+    "retained-settings.png": "b1f4a452fc6ec0dbe8b1f4393f97a8e41d167a3555002566b41d9b15a9f9df3f"
+  },
+  "back_verification": "Native My Vehicle list and focused row5 verified in inspector; ordinary reopen retained settings. Immediate Back screenshot caught an incomplete repaint and remains in private originals."
+}

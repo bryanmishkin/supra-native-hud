@@ -6,7 +6,11 @@ from generate_v21_metric_menu import generate as base,COLORS
 STYLES=['Shift cue','Shift cue + Ramp','Speed only (MPH)','Speed alert (MPH)']
 LABELS=['Brightness','Shift cue color','Speed digit color','Speed alert color','Speed alert threshold (MPH)','Speed alert cadence','Speed alert pulses']
 def generate(output):
- root=base(output);app=root.find('pluginApp');actions,models,states=(app.find(x) for x in ('actions','models','hmiStates'))
+ root=base(output);app=root.find('pluginApp')
+ # Native My Vehicle registration; preserve the complete controls/state tree.
+ app.set('applicationType','VehicleInformation')
+ for key in ('entryButtonFocusID','insertAfterFocusID','insertStateID'):app.attrib.pop(key,None)
+ actions,models,states=(app.find(x) for x in ('actions','models','hmiStates'))
  texts=json.loads((output/'texts.json').read_text())
  def text_model(i,t):
   ET.SubElement(ET.SubElement(models,'textIdModel',id=str(i),textId=str(i+20000)),'synonyms');texts[str(i+20000)]=t

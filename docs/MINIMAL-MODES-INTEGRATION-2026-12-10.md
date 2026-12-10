@@ -2,6 +2,8 @@
 
 The four optional minimal modes are connected to the native Media/Radio menu and the stabilized HUD worker. The combined native-menu / stock receiver emulator completed21 stages and2083 complete230×36 frame correlations. Settings survived native HMI application recreation and a separate host supervisor restart. The physical car and installed public2.1.1 remain unchanged. This is a new private candidate, not a published release or a vehicle endurance result.
 
+The subsequent [My Vehicle relocation](MY-VEHICLE-MENU-2026-12-10.md) supersedes this report’s package selection and Media/Radio entry. It reuses the unchanged worker/menu-library and combined runtime evidence below.
+
 ## Behavior
 
 Dashboard style retains Wave, Converge and Orbit, adds the previously held Ramp, and adds Shift cue, Shift cue + Ramp, Speed only (MPH), and Speed alert (MPH). The sparse modes are optional. The accepted smoothed Ramp geometry is reused; the separate square remains above it with black separation. The full dashboard's saved metric fields are not rewritten by a mode change.

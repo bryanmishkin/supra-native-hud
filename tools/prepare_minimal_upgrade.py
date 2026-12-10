@@ -32,6 +32,7 @@ def prepare(stability,menu,worker,runtime,qualification,out):
  proof=json.loads(qualification.read_text())
  if not proof.get('passed') or proof.get('target_worker')!=CANDIDATES[NAMES[1]] or proof.get('production_menu')!=CANDIDATE:raise ValueError('Wrong or incomplete qualification')
  if not proof.get('combined',{}).get('passed') or not proof.get('native_production',{}).get('passed') or proof['native_production'].get('identity')!=CANDIDATE or len(proof.get('host_recovery',[]))!=10:raise ValueError('Incomplete native/receiver/recovery qualification')
+ if proof['native_production'].get('entry')!='My Vehicle' or not proof['native_production'].get('back_and_reopen_retained'):raise ValueError('My Vehicle entry/return qualification required')
  out.mkdir(parents=True,mode=0o700);hud=out/'hud-upgrade';hud.mkdir()
  for v in ('v1','v2'):(hud/v).mkdir()
  for n,p in sources.items():shutil.copyfile(p,hud/'v1'/n)
@@ -50,7 +51,7 @@ def prepare(stability,menu,worker,runtime,qualification,out):
  dest=out/'menu-upgrade';dest.mkdir();(dest/'rollback').mkdir()
  for n in FILES:
   shutil.copyfile(menu/n,dest/n);shutil.copyfile(stability/'unchanged-menu'/n,dest/'rollback'/n)
- (dest/'menu-install.json').write_text(json.dumps(dict(format='supra-minimal-menu-upgrade-1',destination=DEST,baseline=BASELINE,sha256=CANDIDATE,instrumented=False,entry='Media/Radio',preferences_retained=True,rollback='Exact original menu first, read-only protection, then matched HUD rollback with compatible saved style.'),indent=2)+'\n')
+ (dest/'menu-install.json').write_text(json.dumps(dict(format='supra-minimal-menu-upgrade-1',destination=DEST,baseline=BASELINE,sha256=CANDIDATE,instrumented=False,entry='My Vehicle',preferences_retained=True,rollback='Exact original menu first, read-only protection, then matched HUD rollback with compatible saved style.'),indent=2)+'\n')
  package_controller(hud);load(hud);load_package(dest)
  shutil.copyfile(qualification,out/'qualification.json')
  repo=Path(__file__).resolve().parents[1]

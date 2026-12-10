@@ -52,3 +52,5 @@ Do not bypass unknown hashes, pending faults or uncertain cleanup. Restore the e
 ## Completion
 
 Update the current status when facts change, add a dated report for new evidence, and use the [development guide](docs/HUD-DEVELOPMENT-GUIDE.md) and V3 path register to avoid redundant investigation. Keep user documentation and public/internal version mapping aligned. Commit only intended files, verify the remote commit and preserve private recovery. Do not mark an installation permanent or a display restored without its corresponding evidence.
+
+The expanded minimal candidate now registers under **My Vehicle → Performance HUD**. Read `docs/MY-VEHICLE-MENU-2026-12-10.md` and the updated next-deployment identity. Only XML registration changed; the candidate worker, supervisor, menu library and settings tree remain exact. The installed Media/Radio package and rollback stay unchanged. Physical My Vehicle entry still needs the next authorized session; do not repeat combined receiver/recovery tests solely for relocation.

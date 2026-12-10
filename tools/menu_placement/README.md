@@ -44,3 +44,7 @@ The connected-services descriptor has only been checked for XML structure and pr
 ### Exact-firmware project reference
 
 [SupraLink](https://github.com/kchan438/supralink) reports working on T24081I. Its [shipped XML](https://github.com/kchan438/supralink/blob/main/installer/payload/BoostDeck/BoostDeck.xml) uses VehicleInformation, weight 210 and an optional preview model. It occupies the BoostDeck slot. [Issue 25](https://github.com/kchan438/supralink/issues/25) distinguishes F32 emulator navigation from pending parked-car verification of its swipe and Back behavior. Our independent Performance HUD row used weight 200 and the existing SupraV22Settings plugin.
+
+## Current candidate, December 10
+
+The expanded stabilized/minimal-mode candidate now selects this My Vehicle registration. See [the current relocation report](../../docs/MY-VEHICLE-MENU-2026-12-10.md). The installed Media/Radio menu is unchanged; exact rollback retains it.
