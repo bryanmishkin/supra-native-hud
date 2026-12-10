@@ -40,7 +40,7 @@
   "temporary_trial": false,
   "physical_restart_owner_confirmed": false,
   "car_session_ended": true,
-  "current_car_action": "none authorized; collect surviving logs and verify repaired baseline, health and saved settings at a separately authorized session",
+  "current_car_action": "No car action now. Next requested visit: preserve all surviving stability logs only, before any restart; no Ramp installation, settings changes, diagnostics or test drive.",
   "current_report": "docs/RAMP-HANDOFF-UPGRADE-2026-12-10.md",
   "qualification": "docs/evidence/ramp-handoff-upgrade-20261210.json",
   "previous_selection": "491f65e5dbaa30f36e023ba1b33a3fd063698112:docs/NEXT-DEPLOYMENT.json",
@@ -55,5 +55,6 @@
   "preserved_components": {
     "libsupra-navigation-handoff-experimental.so": "e8190abebb0beed9d03281494bcab19beca419ded262b4f64b2cc65b12da7676",
     "supra-resident-qnx": "29e7e82a480877ef97478612d4db302c1705b4d7266a65be8e81fda355b3a6cf"
-  }
+  },
+  "next_car_session": "docs/NEXT-LOG-SESSION.md"
 }

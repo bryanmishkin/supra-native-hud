@@ -1,0 +1,56 @@
+{
+  "format": "supra-stability-log-preparation-1",
+  "date": "2026-12-10",
+  "starting_checkpoint": "76c3614bff2dd70b30dce69f8d50f499b840fb07",
+  "owner_observation": {
+    "date": "2026-12-10",
+    "source": "Owner report in this conversation; no new vehicle logs collected",
+    "timezone": "America/Chicago",
+    "approximate_drive_start": "2026-12-10T07:30:00-06:00",
+    "approximate_drive_end": "2026-12-10T08:05:00-06:00",
+    "times_approximate": true,
+    "markedly_improved": true,
+    "performance_display_disappeared_and_recovered": true,
+    "factory_speed_disappeared": false,
+    "boost_flicker_later_in_drive": true,
+    "exact_event_times": null,
+    "boost_numeric_versus_dashes_or_blank": null,
+    "owner_report_not_machine_qualification": true,
+    "approximate_drive_start_utc": "2026-12-10T13:30:00+00:00",
+    "approximate_drive_end_utc": "2026-12-10T14:05:00+00:00"
+  },
+  "next_car_scope": "Collection only through an existing verified session. No installation, restart, settings, diagnostic traffic, new capture, or fault clearing.",
+  "baseline_revision": "handoff-20261209",
+  "collector": "tools/collect_hud_stability_logs.py",
+  "collector_sha256": "bbcac297ee428241fffc0065490b300dda1c9ad616d0bfaa96a3e5e72517e7f0",
+  "tests_sha256": "6673131ab0644ad0878977aef16d42815fb314891d239db6fb4f91c9766c4126",
+  "tests_passed": 13,
+  "planned_read_records": 139,
+  "historical_replay": {
+    "original_records_verified": 116,
+    "historical_response_uses": 136,
+    "new_commands_without_fixture": 3,
+    "original_outputs_exact": true,
+    "old_repair_components_correctly_mismatch": 2,
+    "scope": "Original 9 December pre-repair collection; replay only, not current vehicle data"
+  },
+  "newly_included_repair_files": [
+    "coverage-failure.json",
+    "failed-factory-observed.bin",
+    "failed-factory-presend.bin"
+  ],
+  "no_vehicle_connection": true,
+  "no_target_mutation": true,
+  "installed_build_settings_and_startup_unchanged": true,
+  "morning_logs_collected": false,
+  "private_evidence_sha256": {
+    "owner-observation.json": "d7478f7f12e2b2dc08876737568c63b732706dc8836ea9216434faf0b603d41e",
+    "offline-plan.json": "2aa01fba7651d1e7700bf51536b645df677250c0c9c6cd3f9f09cf2a7605ad3a",
+    "tests-command.json": "11d9b2f188e17a58f049bdce5dbbdfc536c1ce8eb17a4f12305a39de7f227fb7",
+    "tests.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests.stderr": "a08faa8927f402d7678e4510fe6fb0a4a8dd7d0b4218a81cfdfc89ce3966a9ad",
+    "replay-verification.json": "31e96342174bb9c13e239c92e1ce3a0c498a5176a8c48dda7fb47b3767743372",
+    "historical-replay/manifest.json": "186a3e491aa14e5f7d99782a6658b63927ba2879398f0f12fce75c04095e9931"
+  },
+  "remaining": "Obtain the surviving original morning-drive records at the next owner-authorized parked session. No diagnosis or complete-retention claim yet."
+}

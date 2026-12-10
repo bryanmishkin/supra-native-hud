@@ -1,6 +1,6 @@
 # Operation, logs and recovery
 
-Public **2.0 / internal V2.3** is permanently installed on the reference car. [Current status](../APP-STATUS.md). No connected laptop is needed during ordinary operation.
+Public **2.1.0 / internal 2.4.1** is installed on the reference car, with the separately recorded 9 December supervisor/handoff repair. [Current status](../APP-STATUS.md). No connected laptop is needed during ordinary operation.
 
 ## Everyday controls
 
@@ -23,7 +23,7 @@ Pressure pairs keep their original timestamps and expire; retries cannot make ol
 
 ## Collect before resetting
 
-At an authorized connection, use a new evidence directory and an exact current private manifest. The existing `tools/capture_cold_start.py` is a read-only baseline collector despite its historical name; the current upgrade collector adds the known trip-log paths. Do not use an obsolete kit to declare current identities valid, and do not require a healthy worker merely to preserve fault evidence.
+At an authorized connection, use a new evidence directory and an exact current private manifest. For the repaired reference car, `tools/collect_hud_stability_logs.py` is the dedicated logs-first collector; it is offline by default and uses an existing verified SSH session only when explicitly executed. It includes all known trip slots and the repaired coverage files. [Next log session](NEXT-LOG-SESSION.md). The older `tools/capture_cold_start.py` is a read-only baseline collector despite its historical name. Do not use an obsolete kit to declare current identities valid, and do not require a healthy worker merely to preserve fault evidence.
 
 Retain original files, not only filtered summaries:
 

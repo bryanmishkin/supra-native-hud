@@ -4,6 +4,8 @@
 
 [Download 2.1.0](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.1.0) · [Release notes](docs/RELEASE-2.1.md) · [Install](docs/INSTALL-2.1.md) · [Upgrade](docs/UPGRADE-2.1.md)
 
+**Next car visit is logs only.** The owner reports a markedly improved 10 December drive, approximately 7:30–8:05 a.m. Chicago time: the performance display recovered after disappearing, with boost flickering later. Factory speed remained visible. No logs from this drive have been collected yet; the cause and exact coverage remain unknown. The [prepared log expedition](docs/NEXT-LOG-SESSION.md) preserves all surviving evidence before any restart and adds the repaired supervisor's coverage files. No installation or stability exercise is part of that visit.
+
 | Item | Current evidence |
 | --- | --- |
 | Installed/released worker | `bd2fa99f857aa9d0481dc88326843a6875de8929b829d3d2fa9293602fab9488`; no release rebuild |
