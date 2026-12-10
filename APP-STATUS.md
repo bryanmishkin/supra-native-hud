@@ -1,6 +1,6 @@
-# Current HUD status — 9 December 2026
+# Current HUD status — 10 December 2026
 
-**The two-file handoff correction is installed on top of public 2.1.0.** Actual QNX private-socket checks and guarded replacement passed; permanent startup, worker, menus and settings were preserved. The exact coverage fault was archived after qualification. The owner reported the HUD normal after a normal restart, then needed to disconnect. Post-restart machine health and road endurance remain unverified; this is not a new release. [Installed repair and evidence](docs/HANDOFF-REPAIR-INSTALLED-2026-12-09.md). Ramp stays on hold and its earlier kit needs the new baseline.
+**The two-file handoff correction is installed on top of public 2.1.0.** Actual QNX private-socket checks and guarded replacement passed; permanent startup, worker, menus and settings were preserved. The exact coverage fault was archived after qualification. The owner reported the HUD normal after a normal restart, then needed to disconnect. Post-restart machine health and road endurance remain unverified; this is not a new release. [Installed repair and evidence](docs/HANDOFF-REPAIR-INSTALLED-2026-12-09.md). Ramp has now been repackaged and tested offline against that repaired baseline; deployment remains on hold for stability evidence and a separately authorized session.
 
 [Download 2.1.0](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.1.0) · [Release notes](docs/RELEASE-2.1.md) · [Install](docs/INSTALL-2.1.md) · [Upgrade](docs/UPGRADE-2.1.md)
 
@@ -10,7 +10,7 @@
 | Supervisor/menu | Corrected supervisor `29e7e82...` and handoff library `e8190ab...`; production 2.1 menu unchanged |
 | Startup/settings | Permanent enable and all saved preferences preserved through one normal restart |
 | Owner observation | HUD, boost and gear returned; later reported successful cold start without ENET |
-| Machine evidence | Post-restart health/RPM/heartbeat; 110 valid pressure pairs and 110 gear replies |
+| Earlier worker-installation machine evidence | Post-restart health/RPM/heartbeat; 110 valid pressure pairs and 110 gear replies, before the later handoff repair |
 | Remaining qualification | Longer road operation; individual extra-field moving behavior; every intermittent dropout/failure mode |
 | Vehicle state | Owner disconnected after repair and reported normal restart/HUD return; permanent enable verified before restart, exact fault archived |
 | Installed correction | Hook retries temporary local connect failures within one deadline; supervisor retains exact coverage-failure evidence. Ten actual QNX fixture cases passed; no post-restart machine or road-endurance claim |
@@ -28,7 +28,7 @@ All five added readings—oil/coolant temperature, voltage, road speed and atmos
 
 ## Development and recovery
 
-The next upgrade is packaged with **Ramp**, but deployment is **on hold for the installed 2.1 road failure**. Native menu selection/reopening and complete receiver-frame matching passed. The exact worker/menu kit preserves saved preferences and permanent startup, includes public 2.1 rollback, and passed 69 transaction/guard tests plus 66 actual-package host filesystem interruption cases. Installed/released 2.1.0 remains unchanged. [Prepared upgrade and rollback](docs/NEXT-RAMP-UPGRADE.md) · [Package evidence](docs/evidence/ramp-upgrade-20261209.json) · [Design and screenshots](docs/RAMP-LAYOUT-2026-12-09.md).
+The replacement **Ramp** kit targets public 2.1.0/internal 2.4.1 plus `handoff-20261209`. Both upgrade and rollback preserve the repaired supervisor/hook, saved preferences and permanent startup. It passed 74 focused tests and 66 actual-package host filesystem interruption cases using the owner's retained settings; 15 original paths stayed untouched at every transaction mutation. Process health/stop and mount behavior were modeled. The exact previously tested Ramp worker/menu binaries were reused, with their original compiled-source identities verified. This turn made no vehicle changes and no public release. The earlier 9 December Ramp kit is historical and must not be deployed against the repaired car. [New package report](docs/RAMP-HANDOFF-UPGRADE-2026-12-10.md) · [Prepared upgrade and rollback](docs/NEXT-RAMP-UPGRADE.md) · [Design and screenshots](docs/RAMP-LAYOUT-2026-12-09.md).
 
 `v2-ux` is active engineering. The release tag is the source baseline; `main` carries landing documentation without merging unrelated research. Preserve `tools/v22_settings_ux/`, the separate V4 work and private input originals. The direct 2.0.1 → 2.1.0 transaction uses the released worker and exact new/old menu pair. Earlier candidate installation records are historical, not instructions to redeploy a faulty intermediate.
 

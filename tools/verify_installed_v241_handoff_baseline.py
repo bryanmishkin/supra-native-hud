@@ -6,6 +6,8 @@ so; the earlier Ramp kit targets the previous supervisor/hook baseline.
 """
 from verify_installed_v241_baseline import contract as previous
 from prepare_handoff_recovery import CANDIDATES
+REVISION = 'handoff-20261209'
+PRESERVED = dict(CANDIDATES)
 
 def contract():
     hashes, paths = previous()

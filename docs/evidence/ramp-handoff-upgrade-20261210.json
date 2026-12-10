@@ -1,0 +1,130 @@
+{
+  "format": "supra-ramp-handoff-upgrade-1",
+  "date": "2026-12-10",
+  "starting_commit": "491f65e5dbaa30f36e023ba1b33a3fd063698112",
+  "branch": "v2-ux",
+  "baseline_version": "2.4.1",
+  "baseline_revision": "handoff-20261209",
+  "candidate_version": "2.4.2-ramp",
+  "public_release_created": false,
+  "vehicle_connected": false,
+  "installed_build_changed": false,
+  "package": {
+    "workspace_relative_path": "outputs/ramp-handoff-upgrade-20261210/upgrade-kit.zip",
+    "sha256": "e15e7597c84b66fb6d9339a38a4879ab172693275fb9d095277599f596f2e470",
+    "bytes": 849325
+  },
+  "kit_identity": {
+    "hud-upgrade/manifest.json": "833d0a3b611f114086ce4e6a0281c6cebe280490bc4ad7eb1ae3feaeaf88706e",
+    "menu-upgrade/menu-install.json": "9ff3d0328f4c975b8e2cf31397137cd7b79cf7ca2aca3b0090a4b865666672f2",
+    "SHA256SUMS": "7ff458b4cad650f71e41afe0e2ae966b3d68b00300bb2d5b19e7f6f0ccd8cbd0"
+  },
+  "candidate_binaries": {
+    "supra-resident-qnx": "29e7e82a480877ef97478612d4db302c1705b4d7266a65be8e81fda355b3a6cf",
+    "supra-standalone-parked-qnx": "a263da70d22038c13fa303006c5b3ce6eb1963e76efffaac3269b6a9a4c24786"
+  },
+  "rollback_binaries": {
+    "supra-resident-qnx": "29e7e82a480877ef97478612d4db302c1705b4d7266a65be8e81fda355b3a6cf",
+    "supra-standalone-parked-qnx": "bd2fa99f857aa9d0481dc88326843a6875de8929b829d3d2fa9293602fab9488"
+  },
+  "preserved_components": {
+    "libsupra-navigation-handoff-experimental.so": "e8190abebb0beed9d03281494bcab19beca419ded262b4f64b2cc65b12da7676",
+    "supra-resident-qnx": "29e7e82a480877ef97478612d4db302c1705b4d7266a65be8e81fda355b3a6cf"
+  },
+  "candidate_menu": {
+    "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+    "SupraV22Settings.xml": "4c5771994eb9063764dbc7715f58ab87cecc0ba1a6e15e37b1824084e498181a",
+    "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+    "SupraV22Settings_ALL_Texts.zip": "51be96fe0261c0ae9b125f05d8272802f8425305137f591fc18d68cfb2035e10",
+    "libSupraV22Settings.so": "20f4bb702ab993013b99b1c1afe8b1394ec5e0586cac67429c2e97528f002b3d"
+  },
+  "rollback_menu": {
+    "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+    "SupraV22Settings.xml": "33bd936eeae1dda17d12dec4c425b6a088567d13a572d5ddf8c2495697544835",
+    "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+    "SupraV22Settings_ALL_Texts.zip": "682e2695cf3684593d79d4bee90f2518d4fe97176ca4ae3fe4756622b84352d5",
+    "libSupraV22Settings.so": "00106ef7ed7999c6b5cc3683eabec4a72f1715927b2868e9b6e44c327c79bbce"
+  },
+  "ramp_compiled_source_commit": "e1bcb53e2919564aad46832c80825136f9d99f38",
+  "compiled_source_identity_count": 67,
+  "binaries_rebuilt": false,
+  "prior_menu_receiver_evidence": "docs/evidence/ramp-layout-20261209.json",
+  "new_native_emulator_or_target_execution": false,
+  "tests": {
+    "unit_tests": {
+      "controller": 50,
+      "artifact_and_menu": 24
+    },
+    "total_unit_tests": 74,
+    "interrupted_upgrade_cases": 30,
+    "interrupted_rollback_cases": 36,
+    "all_interruption_cases_recovered": true,
+    "original_paths_guarded_at_every_mutation": 15,
+    "retained_owner_preferences_used": true,
+    "settings_source": "Verified prior logs-first collection, not a current car read",
+    "later_owner_settings_preserved_on_rollback": true,
+    "old_baseline_refusals": [
+      {
+        "component": "libsupra-navigation-handoff-experimental.so",
+        "rejected_before_writes": true
+      },
+      {
+        "component": "supra-resident-qnx",
+        "rejected_before_writes": true
+      }
+    ],
+    "modeled_boundaries": [
+      "process stop and health",
+      "transaction runtime-library match",
+      "target mount responses"
+    ],
+    "filesystem_scope": "Real host filesystem; not QNX power-loss or target process execution"
+  },
+  "artifact_checks": {
+    "checksum_file_counts": {
+      ".": 63,
+      "hud-upgrade": 48,
+      "menu-upgrade": 11
+    },
+    "zip_exact_member_readback": true,
+    "zip_member_count": 66,
+    "external_pythonpath_removed": true,
+    "static_gates": {
+      "supra-resident-qnx": true,
+      "supra-standalone-parked-qnx": true,
+      "libSupraV22Settings.so": true,
+      "libsupra-navigation-handoff-experimental.so": true
+    }
+  },
+  "packaged_offline_cli_plans": 4,
+  "failed_attempts": [
+    {
+      "description": "Older intermediate Ramp worker rejected by exact SHA-256 check; final kit uses the already qualified final worker.",
+      "evidence": "preparation.stderr",
+      "kit_produced_by_failed_attempt": false
+    }
+  ],
+  "private_evidence_sha256": {
+    "preparation.stderr": "04e8b847eadfda8853b7ca9bb92ed11c8fb1a089cbcf2dc16ffb18c2c095fd97",
+    "preparation-final.json": "7260aeeacaf8b16894255570f8e7ba98d3dfee7f7c75565f1c0aa833f92f0f73",
+    "preparation-final.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "prepare-command.json": "8064ebd18d890fc99a238f5ff6cad8439809f9658f1cf1245f48f1f233674c92",
+    "prepare-final-command.json": "9db2f0bf49190732dd23758a1d429bb405a6df0020e86365566caf932ca37ae4",
+    "controller-tests-command.json": "429d24d84fed3279762532aba059586655dbb49a1f31b6ca9c030b78d68b2001",
+    "controller-tests.log": "c906524d8afeeefaf615d75966b133499e83b8e6d89c5bf622e474a7e647b745",
+    "package-guards-command.json": "70a931a3193adcff0ad119abf2e841446b4e1c86f203bd2b48053ab6adcd3af3",
+    "package-guards.log": "9df17564e413c5c1ca2301b67cb402d6cd35f7e2b3fef8102ff6df47be8e4a25",
+    "rehearsal-command.json": "4ef4d1b7e8783e383271d4abea57f83e82500f5f0729c83b27b52f974243d4ed",
+    "rehearsal.log": "2897432a20fcdeaf3337e503c055c0728c0b64f56585188b6d7ec04973a4984a",
+    "rehearsal/verification.json": "544b3b82177ec1617f2b2636eb1dbfd124e9088aabf9e2c5ef130e07c4741e4c",
+    "artifact-verification.json": "402ccc301785cf41e27681c4dac8db81267719c6f4165ce90f3422cca946bb34",
+    "retained-owner-settings.json": "8e230fbc847208d53e8098641ada5f8d4926c501a14d65b5558ecd7b5977a203",
+    "previous-next-deployment.json": "cc926a0c607b41d16986790febdd796e5ba7d628be3fddd6ba48378afb0401fa"
+  },
+  "remaining_qualification": [
+    "Installed repair post-restart machine health",
+    "Road stability evidence",
+    "Separate authorization and actual target validation for Ramp upgrade"
+  ],
+  "scope": "Offline repackaging and upgrade/rollback rehearsal only. Installed repair, saved settings, permanent startup, V1/V2 originals and V4 were not modified."
+}

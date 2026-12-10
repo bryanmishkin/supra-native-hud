@@ -1,19 +1,19 @@
 {
   "format": "supra-next-deployment-1",
-  "selected_on": "2026-12-09",
+  "selected_on": "2026-12-10",
   "version": "2.4.2-ramp",
   "public_version": "next-Ramp-candidate",
-  "status": "on_hold_pending_installed_21_road_failure_diagnosis",
+  "status": "offline_qualified_pending_handoff_stability_and_owner_session",
   "installed_baseline": "2.4.1",
   "installed_public_version": "2.1.0",
-  "workspace_relative_kit": "outputs/ramp-upgrade-20261209/upgrade-kit",
+  "workspace_relative_kit": "outputs/ramp-handoff-upgrade-20261210/upgrade-kit",
   "kit_identity": {
-    "hud-upgrade/manifest.json": "0d1213a754002cd18b5d99d0e2517f1f48671e494ca1f2868748548cc8382c9c",
+    "hud-upgrade/manifest.json": "833d0a3b611f114086ce4e6a0281c6cebe280490bc4ad7eb1ae3feaeaf88706e",
     "menu-upgrade/menu-install.json": "9ff3d0328f4c975b8e2cf31397137cd7b79cf7ca2aca3b0090a4b865666672f2",
-    "SHA256SUMS": "691be20e79693d79aa4c83ac40c17b118a5af67fba170e5da689106708001643"
+    "SHA256SUMS": "7ff458b4cad650f71e41afe0e2ae966b3d68b00300bb2d5b19e7f6f0ccd8cbd0"
   },
   "candidate_binaries": {
-    "supra-resident-qnx": "bef7f6faff2c648566ac0959dc0c93a65a845d73ce3317793a85c5af0f2805af",
+    "supra-resident-qnx": "29e7e82a480877ef97478612d4db302c1705b4d7266a65be8e81fda355b3a6cf",
     "supra-standalone-parked-qnx": "a263da70d22038c13fa303006c5b3ce6eb1963e76efffaac3269b6a9a4c24786"
   },
   "candidate_menu": {
@@ -24,7 +24,7 @@
     "libSupraV22Settings.so": "20f4bb702ab993013b99b1c1afe8b1394ec5e0586cac67429c2e97528f002b3d"
   },
   "rollback_binaries": {
-    "supra-resident-qnx": "bef7f6faff2c648566ac0959dc0c93a65a845d73ce3317793a85c5af0f2805af",
+    "supra-resident-qnx": "29e7e82a480877ef97478612d4db302c1705b4d7266a65be8e81fda355b3a6cf",
     "supra-standalone-parked-qnx": "bd2fa99f857aa9d0481dc88326843a6875de8929b829d3d2fa9293602fab9488"
   },
   "rollback_menu": {
@@ -40,10 +40,20 @@
   "temporary_trial": false,
   "physical_restart_owner_confirmed": false,
   "car_session_ended": true,
-  "current_car_action": "none authorized; next connection must collect incident logs before restart or upgrade",
-  "current_report": "docs/NEXT-RAMP-UPGRADE.md",
-  "qualification": "docs/evidence/ramp-upgrade-20261209.json",
-  "previous_selection": "1ee6de09e35703c5019a44a62f1fa6fe9c874cf1:docs/NEXT-DEPLOYMENT.json",
+  "current_car_action": "none authorized; collect surviving logs and verify repaired baseline, health and saved settings at a separately authorized session",
+  "current_report": "docs/RAMP-HANDOFF-UPGRADE-2026-12-10.md",
+  "qualification": "docs/evidence/ramp-handoff-upgrade-20261210.json",
+  "previous_selection": "491f65e5dbaa30f36e023ba1b33a3fd063698112:docs/NEXT-DEPLOYMENT.json",
   "repeat_extended_trial_required": false,
-  "hold_evidence": "docs/evidence/road-failure-20261209-1523.json"
+  "hold_evidence": "docs/evidence/handoff-repair-installed-20261209.json",
+  "installed_baseline_revision": "handoff-20261209",
+  "archive_identity": {
+    "workspace_relative_path": "outputs/ramp-handoff-upgrade-20261210/upgrade-kit.zip",
+    "sha256": "e15e7597c84b66fb6d9339a38a4879ab172693275fb9d095277599f596f2e470",
+    "bytes": 849325
+  },
+  "preserved_components": {
+    "libsupra-navigation-handoff-experimental.so": "e8190abebb0beed9d03281494bcab19beca419ded262b4f64b2cc65b12da7676",
+    "supra-resident-qnx": "29e7e82a480877ef97478612d4db302c1705b4d7266a65be8e81fda355b3a6cf"
+  }
 }

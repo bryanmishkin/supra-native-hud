@@ -16,6 +16,7 @@ from verify_installed_v231_baseline import contract as installed_v231_contract
 from verify_installed_v231_baseline import CANDIDATE_WORKER as V24_WORKER
 from verify_installed_v24_baseline import contract as installed_v24_contract, CORRECTED_WORKER as V241_WORKER
 from verify_installed_v241_baseline import contract as installed_v241_contract, RAMP_WORKER
+from verify_installed_v241_handoff_baseline import contract as installed_handoff_contract, REVISION as HANDOFF_REVISION, PRESERVED as HANDOFF_PRESERVED
 V23_FORMATS=('supra-v23-upgrade-1','supra-v231-upgrade-1','supra-v24-upgrade-1','supra-v241-upgrade-1','supra-public21-upgrade-1','supra-ramp-upgrade-1')
 ROOT='/var/opt/supra-hud/v1';STATE='/tmp/supra-hud-v1'
 NAMES=('supra-resident-qnx','supra-standalone-parked-qnx')
@@ -28,7 +29,15 @@ def load(kit):
  m=json.loads((kit/'manifest.json').read_text())
  need(m.get('format') in ('supra-v2-upgrade-1','supra-v21-upgrade-1','supra-v22-upgrade-1','supra-v221-upgrade-1','supra-v222-upgrade-1','supra-v23-upgrade-1','supra-v231-upgrade-1','supra-v24-upgrade-1','supra-v241-upgrade-1','supra-public21-upgrade-1','supra-ramp-upgrade-1'),'Unknown upgrade format')
  if m['format']=='supra-ramp-upgrade-1':
-  h,p=installed_v241_contract();need(m.get('baseline_version')=='2.4.1' and m.get('candidate_version')=='2.4.2-ramp','Wrong Ramp labels')
+  revision=m.get('baseline_revision')
+  need(revision in (None,HANDOFF_REVISION),'Unknown Ramp baseline revision')
+  if revision==HANDOFF_REVISION:
+   h,p=installed_handoff_contract()
+   need(m.get('preserved_components')==HANDOFF_PRESERVED,'Repaired handoff preservation contract differs')
+  else:
+   h,p=installed_v241_contract()
+   need('preserved_components' not in m,'Repair preservation requires the exact baseline revision')
+  need(m.get('baseline_version')=='2.4.1' and m.get('candidate_version')=='2.4.2-ramp','Wrong Ramp labels')
   need(m.get('public_baseline')=='2.1.0' and m.get('public_candidate')=='next-Ramp-candidate','Wrong Ramp mapping')
   need(m['v2']=={NAMES[0]:h[NAMES[0]],NAMES[1]:RAMP_WORKER},'Unreviewed Ramp worker or changed supervisor')
  elif m['format']=='supra-public21-upgrade-1':
