@@ -33,3 +33,5 @@ The collection manifest SHA-256 is `67f2022acfa7331130909f17daade06d3bf61b0a2947
 The owner reported performance-row disappearance/recovery and later boost flicker during roughly 7:30–8:05 a.m.; factory speed stayed visible. These new original records are available for offline correlation. No root cause or complete incident-window coverage is claimed by this collection report. Retention, rotation, coalescing, clock alignment and partial trailing records still require analysis.
 
 Keep performance-row handoffs/worker exits separate from pressure-pair freshness and request/reply failures. Preserve original inputs and use the existing analysis tools on copies. Ramp remains held. No further vehicle session is authorized by this report.
+
+[Private recovery verification](evidence/stability-log-collection-recovery-20261210.json) confirms the owner-only Drive archive, complete download SHA-256, all303 member identities and the incremental Git bundle. Raw vehicle files remain outside Git.
