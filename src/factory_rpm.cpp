@@ -192,7 +192,7 @@ Sample latestFactoryGear(){if(!feed)return Sample();pthread_mutex_lock(&feed->lo
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
 FactoryDiagnosticStatus factoryDiagnosticStatus(){
  FactoryDiagnosticStatus s;if(!feed)return s;pthread_mutex_lock(&feed->lock);const FactoryDiagnosticState& d=feed->diagnostics;
- s.provider=d.provider;s.connected=d.connected;s.self=d.self;s.admitted=d.admitted;s.poisoned=d.poisoned;s.abandoned=d.abandoned;s.state=d.result;s.generation=d.generation;pthread_mutex_unlock(&feed->lock);return s;
+ s.provider=d.provider;s.connected=d.connected;s.self=d.self;s.admitted=d.admitted;s.poisoned=d.poisoned;s.abandoned=d.abandoned;s.state=d.result;s.generation=d.generation;s.dispatchMs=d.dispatchMs;pthread_mutex_unlock(&feed->lock);return s;
 }
 bool factoryDiagnosticAvailable(){if(!feed)return false;pthread_mutex_lock(&feed->lock);bool ok=feed->diagnostics.ready()&&feed->diagnostics.result!=FactoryDiagnosticState::Waiting&&feed->diagnostics.result!=FactoryDiagnosticState::Queued;pthread_mutex_unlock(&feed->lock);return ok;}
 bool factoryDiagnosticRead(const unsigned char*p,size_t n,uint64_t deadline,std::vector<unsigned char>& out,FactoryDiagnosticObservation* observation){

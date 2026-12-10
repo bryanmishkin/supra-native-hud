@@ -1,8 +1,14 @@
 // Included after the existing pressure reader. This thread owns only read-only
 // pressure sockets and its separate journal; never the RIC monitor or display.
+#ifdef SUPRA_FACTORY_DIAGNOSTICS
+#include "diagnostic_stall_recovery.hpp"
+#endif
 class AsyncBoost {
  pthread_mutex_t lock_;pthread_t thread_;bool active_,stop_;BoostCandidate latest_;
  std::string local_,gateway_;FILE* log_;
+#ifdef SUPRA_FACTORY_DIAGNOSTICS
+ DiagnosticStallRecovery recovery_;
+#endif
  bool stopping(){pthread_mutex_lock(&lock_);bool s=stop_;pthread_mutex_unlock(&lock_);return s;}
  static void* run(void* ptr){
   AsyncBoost& a=*(AsyncBoost*)ptr;
@@ -30,6 +36,12 @@ class AsyncBoost {
     preferences.refresh(started);bool wantBoost=false,wantGear=false;
     DisplayProfile acquisition=preferences.acquisitionProfile();
     for(unsigned i=0;i<5;++i){wantBoost=wantBoost||acquisition.slots[i]==MetricBoost;wantGear=wantGear||acquisition.slots[i]==MetricGear;}
+#ifdef SUPRA_FACTORY_DIAGNOSTICS
+    bool wanted=wantBoost||wantGear;
+    for(unsigned i=0;i<5;++i)wanted=wanted||(acquisition.slots[i]>=MetricOil&&acquisition.slots[i]<MetricCount);
+    FactoryDiagnosticStatus status=factoryDiagnosticStatus();
+    pthread_mutex_lock(&a.lock_);a.recovery_.observe(status,wanted,started);pthread_mutex_unlock(&a.lock_);
+#endif
 #endif
 #ifdef SUPRA_V22
     journal.service(a.log_,now());
@@ -83,12 +95,25 @@ public:
  AsyncBoost():active_(false),stop_(false),log_(0){pthread_mutex_init(&lock_,0);}
  ~AsyncBoost(){shutdown();pthread_mutex_destroy(&lock_);}
  void start(const char* local,const char* gateway,const char* journal){
+#ifdef SUPRA_FACTORY_DIAGNOSTICS
+  // Private supervisor policy only; malformed inherited values keep the
+  // default. These are outage-recovery delays, not sample freshness limits.
+  const char* attempt=getenv("SUPRA_DIAGNOSTIC_RECOVERY_ATTEMPT");
+  if(attempt&&strlen(attempt)==1&&attempt[0]>='0'&&attempt[0]<='3')recovery_.waitMs=diagnosticStallWait(attempt[0]-'0');
+#endif
   local_=local;gateway_=gateway;std::string path=std::string(journal)+".pressure.jsonl";
   int fd=::open(path.c_str(),O_WRONLY|O_CREAT|O_EXCL,0600);if(fd<0)fail("new pressure journal required");
   log_=fdopen(fd,"w");if(!log_){close(fd);fail("pressure journal");}
   if(pthread_create(&thread_,0,run,this)){fclose(log_);log_=0;fail("pressure thread");}active_=true;
  }
  BoostCandidate snapshot(){pthread_mutex_lock(&lock_);BoostCandidate value=latest_;pthread_mutex_unlock(&lock_);return value;}
+#ifdef SUPRA_FACTORY_DIAGNOSTICS
+ bool recoveryNeeded(){
+  pthread_mutex_lock(&lock_);DiagnosticStallRecovery value=recovery_;pthread_mutex_unlock(&lock_);
+  // Recheck after copying: a final late reply may already have drained it.
+  return value.applies(factoryDiagnosticStatus());
+ }
+#endif
  void shutdown(){
   if(active_){pthread_mutex_lock(&lock_);stop_=true;pthread_mutex_unlock(&lock_);pthread_join(thread_,0);active_=false;}
   if(log_){fclose(log_);log_=0;}

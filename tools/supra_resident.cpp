@@ -34,12 +34,12 @@ struct Resident {
  FactoryLease lease;FactoryStream stream;pcap_t* cap;FILE* bootTrace;unsigned traceBytes;int server;pid_t child;std::string root,state,socketPath,lastEvidenceKey;bool quit,cleanAck,admitted,cleanupProven;unsigned starts,cleanStops,lastGeneration,ioRetries,busyRetries;uint64_t started,lastStatus,bootTime,lastFactory,retryAfter,lastEvidence;unsigned evidenceSlot;int lastWaitStatus;
  Resident(const char* r,const char* s):stream(lease),cap(0),bootTrace(0),traceBytes(0),server(-1),child(0),root(r),state(s),quit(false),cleanAck(false),admitted(false),cleanupProven(true),starts(0),cleanStops(0),lastGeneration(0),ioRetries(0),busyRetries(0),started(0),lastStatus(0),bootTime(now()),lastFactory(now()),retryAfter(0),lastEvidence(0),evidenceSlot(0),lastWaitStatus(-1)
 #ifdef SUPRA_V22
- ,dashboardState(1),lastPreferenceCheck(0)
+ ,dashboardState(1),lastPreferenceCheck(0),diagnosticRetries(0)
 #endif
  {}
  ~Resident(){if(bootTrace)fclose(bootTrace);if(cap)pcap_close(cap);if(server>=0)close(server);if(!socketPath.empty())unlink(socketPath.c_str());}
 #ifdef SUPRA_V22
- TripJournal trip;int dashboardState;uint64_t lastPreferenceCheck;
+ TripJournal trip;int dashboardState;uint64_t lastPreferenceCheck;unsigned diagnosticRetries;
  void refreshDashboard(){if(lastPreferenceCheck&&now()-lastPreferenceCheck<100)return;lastPreferenceCheck=now();int selected=dashboardPreference((root+"/dashboard-mode").c_str());if(selected!=dashboardState){dashboardState=selected;trip.event("\"dashboard_preference\":"+boostSigned(selected),now());saveText(state+"/dashboard-mode",selected==1?"on\n":selected==0?"off\n":"invalid\n");}}
  void beginTrip(){dashboardState=1;lastPreferenceCheck=0;std::string base=TripJournal::begin(root,now());if(base.empty())fprintf(stderr,"V2.2 session allocation failed; retained diagnostic coverage unavailable\n");setenv("SUPRA_V22_TRIP_BASE",base.c_str(),1);trip=TripJournal();}
 #endif
@@ -81,7 +81,21 @@ struct Resident {
   bool busy=exited&&poolRecovery(outcome);
   bool admissionRace=exited&&factoryAdmissionRecovery(outcome);
   bool retryable=exited&&inputRecovery(outcome);
-  if(retryable){if(now()-started>=30000)ioRetries=0;if(ioRetries<4)++ioRetries;unsigned delay=inputRecoveryDelay(outcome,ioRetries);retryAfter=now()+delay;
+  bool diagnostic=exited&&diagnosticRecovery(outcome);
+  if(diagnostic){
+#ifdef SUPRA_V22
+   // Keep RPM/the row visible during increasingly long diagnostic-only
+   // outage waits in the NEXT worker, rather than leaving the HUD absent
+   // for a30/60-second supervisor cooldown. Never overlap worker processes.
+   if(now()-started>=120000)diagnosticRetries=0;
+   if(diagnosticRetries<3)++diagnosticRetries;
+   retryAfter=now()+250;
+   trip.critical("\"diagnostic_recovery_scheduled\":true,\"reason\":"+jsonString(outcome.reason)+",\"attempt\":"+boostUnsigned(diagnosticRetries)+",\"delay_ms\":250,\"not_before_ms\":"+boostUnsigned(retryAfter)+",\"requires_factory_admission\":true",now());
+#else
+   lease.fault("diagnostic recovery requires matched supervisor");
+#endif
+  }
+  else if(retryable){if(now()-started>=30000)ioRetries=0;if(ioRetries<4)++ioRetries;unsigned delay=inputRecoveryDelay(outcome,ioRetries);retryAfter=now()+delay;
 #ifdef SUPRA_V22
    trip.critical("\"input_recovery_scheduled\":true,\"reason\":"+jsonString(outcome.reason)+",\"attempt\":"+boostUnsigned(ioRetries)+",\"delay_ms\":"+boostUnsigned(delay)+",\"not_before_ms\":"+boostUnsigned(retryAfter)+",\"requires_factory_admission\":true",now());
 #endif
@@ -89,7 +103,7 @@ struct Resident {
   else if(busy||admissionRace){if(++busyRetries>4)busyRetries=4;retryAfter=now()+(busyRetries<4?1000*(1U<<(busyRetries-1)):30000);}
   else if(!exited||!clean||!expected)lease.fault(WIFEXITED(status)&&!exited?"worker unexpected exit code":unexpectedExit(outcome,exited));
   // Capture BEFORE another worker can truncate the RAM result/journal.
-  if(retryable||busy||admissionRace||lease.failed())evidence("worker_exit",lease.failed());
+  if(diagnostic||retryable||busy||admissionRace||lease.failed())evidence("worker_exit",lease.failed());
   if(exited&&clean&&outcome.frames>0)busyRetries=0;
   saveText(state+"/last-result",text);
  }
@@ -127,6 +141,8 @@ struct Resident {
    const char* workerMode="--continuous-v2-wide-combined";
    setenv("SUPRA_V2_SHIFT_MODE_FILE",(root+"/shift-mode").c_str(),1);
 #ifdef SUPRA_V22
+   char diagnosticAttempt[2]={(char)('0'+diagnosticRetries),0};
+   setenv("SUPRA_DIAGNOSTIC_RECOVERY_ATTEMPT",diagnosticAttempt,1);
    setenv("SUPRA_V22_SHIFT_RPM_FILE",(root+"/shift-rpm").c_str(),1);
    setenv("SUPRA_V22_SHIFT_ENABLED_FILE",(root+"/shift-light-enabled").c_str(),1);
 #ifdef SUPRA_V23

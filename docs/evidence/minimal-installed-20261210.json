@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "engineering_commit_installed": "a201948ea7f4a2ceaa6d1705b6f5c610e9feaded",
+  "installed_version": "2.4.4-minimal",
+  "public_candidate": "2.2.0-candidate",
+  "candidate_binaries": {
+    "supra-resident-qnx": "0bbd0f4fbb6ec73f21abbdea448586189ebc5fc31ac383d57c3073fc81c82866",
+    "supra-standalone-parked-qnx": "ee4a73f59c00929302328cbf8c32a6835b78d23ebcdc69e86fd05b73e01b1d1a"
+  },
+  "production_menu": {
+    "libSupraV22Settings.so": "a34c2b89183b28bec432581f32c105576974e2b10e6e24ac3ebb518fb972e321",
+    "SupraV22Settings_ALL_Texts.zip": "4fc3c9e4944e2ad11bfcf0d0edcdaae866da2bea1db263b7831a49f5dd1c8f6d",
+    "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+    "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+    "SupraV22Settings.xml": "3aa252d3ec470030742ff541119e924fa073416a6b66b8149cba2d483333b27e"
+  },
+  "rollback_binaries": {
+    "supra-resident-qnx": "29e7e82a480877ef97478612d4db302c1705b4d7266a65be8e81fda355b3a6cf",
+    "supra-standalone-parked-qnx": "bd2fa99f857aa9d0481dc88326843a6875de8929b829d3d2fa9293602fab9488"
+  },
+  "kit_manifest_sha256": "22ad701c4fbd26a5823f573dafb65dc826acd0b33785fef623dbf68db5c993ab",
+  "collections": [
+    {
+      "collection": "logs-before",
+      "sha256": "0c042c358196ed8a770f122f3d5f25cbde680c957a1b934bb3fcfa5a3854627e",
+      "finished": true,
+      "failure": null,
+      "records": 171,
+      "verified_output_files": 342,
+      "bytes": 7967718,
+      "seconds": 9.064873709001404,
+      "old_baseline_identity_matches": true
+    },
+    {
+      "collection": "logs-after",
+      "sha256": "079cf9471bc26b8ed135ee908f5439e14f0b2c42fcc06683c6a893a0407b7abc",
+      "finished": true,
+      "failure": null,
+      "records": 171,
+      "verified_output_files": 342,
+      "bytes": 8141903,
+      "seconds": 9.661419375006517,
+      "old_baseline_identity_matches": false
+    },
+    {
+      "collection": "logs-recovered",
+      "sha256": "323596c5d4a1a1aa19e595fa9c8c75c599e6332aebed94aa78b5b07de0451412",
+      "finished": true,
+      "failure": null,
+      "records": 171,
+      "verified_output_files": 342,
+      "bytes": 8453066,
+      "seconds": 8.194636791995435,
+      "old_baseline_identity_matches": false
+    }
+  ],
+  "owner": {
+    "restart": "HUD updating, both displays normal",
+    "failure": "Everything blanked except RPM",
+    "cable": "Owner accidentally disconnected; reconnected",
+    "recovered": "Readings back; My Vehicle menu opens",
+    "decision": "Keep new build; fix recovery offline",
+    "final_candidate_health": true,
+    "final_settings_unchanged": true,
+    "settings_checked": 8,
+    "permanent_startup_preserved": true,
+    "rollback_performed": false,
+    "additional_vehicle_test_required": false
+  },
+  "access_closed": true,
+  "stability_accepted": false,
+  "new_minimal_mode_physically_selected": false,
+  "new_recovery_installed": false,
+  "failure": {
+    "request_did": 16901,
+    "dispatch_ms": 51183,
+    "deadline_failure_ms": 51286,
+    "last_pressure_ms": [
+      50978,
+      51042
+    ],
+    "last_gear_ms": 51105,
+    "observed_stale_frame_ms": 125087,
+    "indefinite_pending_status": 3,
+    "scope": "Application timeout and continued lack of fresh diagnostic samples; no captured proof of why the factory reply was missing."
+  },
+  "recovery": {
+    "worker_exit_reasons": [
+      "factory_navigation_request",
+      "factory_navigation_request",
+      "factory_navigation_request",
+      "admission_denied"
+    ],
+    "exit_cleanup_proven": true,
+    "later_worker_starts": 5,
+    "later_frame_ms": 382204,
+    "later_pressure_ms": [
+      382003,
+      382064
+    ],
+    "later_gear_ms": 382131,
+    "boost_visible": true,
+    "gear_valid": true,
+    "scope": "Normal factory handoff/new worker, not automatic recovery of the abandoned request."
+  }
+}

@@ -413,6 +413,13 @@ static int workerMain(int argc,char** argv){
   Bytes lastImage=image;uint64_t lastUpload=now();
   uint64_t deadline=continuous?~uint64_t(0):now()+seconds*1000;
   while(!stopped&&!disabled()&&!ric.monitor.yield&&now()<deadline){
+#ifdef SUPRA_FACTORY_DIAGNOSTICS
+   if(combined&&asyncBoost.recoveryNeeded()){
+    // Honor a concurrent factory/STOP request before initiating self-recovery.
+    checkpoint(ric);if(ric.monitor.yield||stopped||disabled())break;
+    if(asyncBoost.recoveryNeeded())fail("diagnostic_transport:reply stuck");
+   }
+#endif
    uint64_t cycleStart=now();unsigned next=visible==0x01000009?0x01000008:0x01000009;if(boostMode)boost=boostReader.sample(argv[3],argv[4],ric.monitor,ric.log);rpmStage="source_read";rpm=rpmSample(argv[3],argv[4],stamp,ric.monitor);rpmStage="render";if(combined)boost=asyncBoost.snapshot();image=frame(rpm,stamp,v2,(boostMode||combined)?&boost:0,ric.log,wide,sport);fresh(stamp);checkpoint(ric);
    // Wide V2 checks fresh inputs every cycle. Suppress identical uploads only;
    // changed pixels (including expiry/flash) bypass the500ms refresh limit.
@@ -456,6 +463,9 @@ fflush(ric.log);
  // Snapshot before flushing journals or joining telemetry: neither may move
  // the observation away from the actual failing stage.
  FactoryRpmStatus exitRpm=factoryRpmStatus();
+#ifdef SUPRA_FACTORY_DIAGNOSTICS
+ FactoryDiagnosticStatus exitDiagnostic=factoryDiagnosticStatus();
+#endif
 #else
  (void)rpmStage;
 #endif
@@ -489,6 +499,13 @@ fflush(ric.log);
   ",\"pending\":"+(exitRpm.pending?"true":"false")+",\"send_in_flight\":"+(exitRpm.sendInFlight?"true":"false")+
   ",\"requests\":"+boostUnsigned(exitRpm.requests)+",\"replies\":"+boostUnsigned(exitRpm.replies)+",\"rejected\":"+boostUnsigned(exitRpm.rejected)+",\"send_errors\":"+boostUnsigned(exitRpm.sendErrors)+",\"resets\":"+boostUnsigned(exitRpm.resets);
  TripJournal exitTrip;exitTrip.critical(rpmFields,now());if(ric.log)fprintf(ric.log,"{%s}\n",rpmFields.c_str());
+#ifdef SUPRA_FACTORY_DIAGNOSTICS
+ std::string diagnosticFields="\"diagnostic_exit_state\":true,\"reason\":"+jsonString(reason)+",\"snapshot_ms\":"+boostUnsigned(exitRpm.observedMs)+
+  ",\"generation\":"+boostUnsigned(exitDiagnostic.generation)+",\"dispatch_ms\":"+boostUnsigned(exitDiagnostic.dispatchMs)+
+  ",\"state\":"+boostUnsigned(exitDiagnostic.state)+",\"abandoned\":"+(exitDiagnostic.abandoned?"true":"false")+
+  ",\"poisoned\":"+(exitDiagnostic.poisoned?"true":"false");
+ exitTrip.critical(diagnosticFields,now());if(ric.log)fprintf(ric.log,"{%s}\n",diagnosticFields.c_str());
+#endif
 #endif
  fprintf(stdout,"{\"reason\":\"%s\",\"frames\":%u,\"cleanup_verified\":%s,\"factory_activity\":%s,\"monitor_unknown\":%s,\"automatic_resume\":false,\"shared_instance_preserved\":true}\n",reason.c_str(),frames,clean?"true":"false",ric.monitor.foreign?"true":"false",ric.monitor.unhealthy?"true":"false");
  return clean&&(reason=="duration_complete"||reason=="signal"||reason=="factory_navigation_request"||reason=="disabled")?0:2;

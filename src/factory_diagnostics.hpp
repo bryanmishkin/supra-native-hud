@@ -88,8 +88,8 @@ struct FactoryDiagnosticState {
 bool factoryDiagnosticAvailable();
 bool factoryDiagnosticRead(const unsigned char*,size_t,uint64_t,std::vector<unsigned char>&,FactoryDiagnosticObservation* =0);
 struct FactoryDiagnosticStatus {
- unsigned provider,connected,self;bool admitted,poisoned,abandoned;unsigned state;uint64_t generation;
- FactoryDiagnosticStatus():provider(0),connected(0),self(0),admitted(false),poisoned(false),abandoned(false),state(FactoryDiagnosticState::Idle),generation(0){}
+ unsigned provider,connected,self;bool admitted,poisoned,abandoned;unsigned state;uint64_t generation,dispatchMs;
+ FactoryDiagnosticStatus():provider(0),connected(0),self(0),admitted(false),poisoned(false),abandoned(false),state(FactoryDiagnosticState::Idle),generation(0),dispatchMs(0){}
 };
 FactoryDiagnosticStatus factoryDiagnosticStatus();
 }

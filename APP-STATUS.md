@@ -4,7 +4,9 @@
 
 [Download2.1.1](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.1.1) · [Release notes](docs/RELEASE-2.1.1.md) · [Install](docs/INSTALL-2.1.1.md) · [Upgrade](docs/UPGRADE-2.1.1.md)
 
-**The next candidate combines stabilization with the new minimal modes and native controls.** Internal2.4.4-minimal / public2.2.0-candidate builds on the bounded RPM-recovery/critical-journal fixes. Four optional views are added alongside Wave/Converge/Orbit/Ramp, with separate minimal brightness, color and speed-alert controls. The next package places Performance HUD directly under My Vehicle. The native-menu/stock-receiver combined test passed21 stages and2083 complete-frame correlations; saved settings survived both application restarts and both full displays restored exactly. The exact target worker is statically audited; physical worker execution, restart and road acceptance remain pending. Installed/public2.1.1 remains untouched. [Integration report](docs/MINIMAL-MODES-INTEGRATION-2026-12-10.md) · [Next session](docs/NEXT-MINIMAL-UPGRADE.md).
+**The reference car now has the stabilized minimal/My Vehicle candidate, internal2.4.4-minimal.** Logs-first installation, target self-checks, one normal restart, exact component verification, all eight saved settings and permanent startup passed. The owner confirmed My Vehicle → Performance HUD opens. Boost/gear became stale after an unanswered diagnostic request and returned following normal factory handoff/new worker. The owner chose to retain the new build; access is closed. Road stability and the diagnostic outage are not accepted as fixed. [Installation](docs/MINIMAL-INSTALLED-2026-12-10.md).
+
+**An offline recovery correction is implemented and tested, not installed.** Eight diagnostic lifecycle cases and five RPM regressions passed; both QNX artifacts compiled and passed static imports. It bounds abandoned-request waiting through a clean worker exit/new process, preserves late-reply ownership and factory priority, and spaces repeated recovery while RPM stays visible during the longer wait. A matched correction kit against the newly installed baseline and target acceptance are still required. [Correction and limits](docs/DIAGNOSTIC-RECOVERY-2026-12-10.md).
 
 The earlier standalone stabilization pair remains preserved, not installed or released. Its underlying findings still apply: one morning exit was factory-cache expiry; four were display-frame age failures. Recovery retains pending request ownership, freshness, factory priority and cleanup gates. [RPM evidence](docs/RPM-RECOVERY-2026-12-10.md).
 
@@ -14,13 +16,13 @@ The earlier standalone stabilization pair remains preserved, not installed or re
 
 | Item | Current evidence |
 | --- | --- |
-| Installed/released worker | `bd2fa99f857aa9d0481dc88326843a6875de8929b829d3d2fa9293602fab9488`; no release rebuild |
+| Public release worker (prior installed baseline) | `bd2fa99f857aa9d0481dc88326843a6875de8929b829d3d2fa9293602fab9488`; no release rebuild |
 | Supervisor/menu | Corrected supervisor `29e7e82...` and handoff library `e8190ab...`; production 2.1 menu unchanged |
 | Startup/settings | Permanent enable and all saved preferences preserved through one normal restart |
 | Owner observation | HUD, boost and gear returned; later reported successful cold start without ENET |
 | Earlier worker-installation machine evidence | Post-restart health/RPM/heartbeat; 110 valid pressure pairs and 110 gear replies, before the later handoff repair |
 | Remaining qualification | Longer road operation; individual extra-field moving behavior; every intermittent dropout/failure mode |
-| Vehicle state | Owner disconnected after repair and reported normal restart/HUD return; permanent enable verified before restart, exact fault archived |
+| Vehicle state | Current candidate installed; owner chose to retain it after recovered readings/My Vehicle confirmation; final settings/startup/health verified and SSH closed |
 | Installed correction | Hook retries temporary local connect failures within one deadline; supervisor retains exact coverage-failure evidence. Ten actual QNX fixture cases passed; no post-restart machine or road-endurance claim |
 | Previous releases | 2.1.0 compiled download withdrawn for persistent handoff failure;2.0.0 and2.0.1 withdrawn for cable-dependent metric faults; private rollback and source history retained |
 

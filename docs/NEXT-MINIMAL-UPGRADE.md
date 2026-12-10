@@ -1,5 +1,7 @@
 # Next car session: stabilized minimal HUD modes
 
+**Completed10December:** this exact candidate is now installed, with restart/settings/startup verified and My Vehicle entry confirmed. The owner retained it after a diagnostic stall recovered through factory handoff. Read [installation and remaining failure](MINIMAL-INSTALLED-2026-12-10.md). The instructions below are the historical transaction/rollback record, not an instruction to reinstall. A separate offline recovery pair requires a newly prepared current-baseline correction kit.
+
 Prepared offline for the next separately authorized car session. This combined candidate is **internal 2.4.4-minimal / public 2.2.0-candidate**, from installed public **2.1.1 / internal 2.4.1 + handoff-20261209**. It is not installed or publicly released.
 
 ## Changes and preservation

@@ -3,10 +3,10 @@
   "selected_on": "2026-12-10",
   "version": "2.4.4-minimal",
   "public_version": "2.2.0-candidate",
-  "status": "offline_qualified_pending_target_loader_and_owner_session",
-  "installed_baseline": "2.4.1",
-  "installed_public_version": "2.1.1",
-  "installed_baseline_revision": "handoff-20261209",
+  "status": "installed_owner_retained_with_diagnostic_stall_followup",
+  "installed_baseline": "2.4.4-minimal",
+  "installed_public_version": "2.2.0-candidate",
+  "installed_baseline_revision": "my-vehicle-20261210",
   "workspace_relative_kit": "outputs/my-vehicle-menu-20261210/upgrade-kit",
   "kit_identity": {
     "hud-upgrade/manifest.json": "22ad701c4fbd26a5823f573dafb65dc826acd0b33785fef623dbf68db5c993ab",
@@ -28,10 +28,10 @@
   "settings_preserved_by_transaction": true,
   "normal_upgrade_preserves_enable": true,
   "temporary_trial": false,
-  "deployment_executed": false,
-  "physical_restart_owner_confirmed": false,
-  "current_car_action": "Offline only. Next authorized session: logs first, exact baseline/loader checks, matched stabilization/minimal worker+supervisor and menu upgrade, permanent activation, one owner restart and brief settings/HUD acceptance.",
-  "current_report": "docs/MY-VEHICLE-MENU-2026-12-10.md",
+  "deployment_executed": true,
+  "physical_restart_owner_confirmed": true,
+  "current_car_action": "Session complete; owned SSH connections closed. Owner retained the new build after readings recovered and My Vehicle entry worked. Do not reinstall this kit. Offline diagnostic recovery requires a separately prepared matched worker/supervisor correction against this current installation.",
+  "current_report": "docs/MINIMAL-INSTALLED-2026-12-10.md",
   "qualification": "docs/evidence/my-vehicle-menu-20261210.json",
   "next_car_session": "docs/NEXT-MINIMAL-UPGRADE.md",
   "previous_selection": "d066777a5957fc5406442a558198dd7b88fea087:docs/NEXT-DEPLOYMENT.json",
@@ -49,5 +49,8 @@
     "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
     "SupraV22Settings.xml": "3aa252d3ec470030742ff541119e924fa073416a6b66b8149cba2d483333b27e"
   },
-  "menu_location": "My Vehicle \u2192 Performance HUD"
+  "menu_location": "My Vehicle \u2192 Performance HUD",
+  "recovery_followup": "docs/DIAGNOSTIC-RECOVERY-2026-12-10.md",
+  "original_rollback_public_version": "2.1.1",
+  "original_rollback_revision": "handoff-20261209"
 }
