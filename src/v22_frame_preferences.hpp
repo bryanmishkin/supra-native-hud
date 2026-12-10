@@ -9,6 +9,9 @@
 #ifdef SUPRA_V24
 #include "display_profile.hpp"
 #endif
+#ifdef SUPRA_MINIMAL_HUD
+#include "minimal_preferences.hpp"
+#endif
 namespace supra {
 // Extra source/flash wakes must not multiply preference filesystem reads.
 // Re-read bytes, including in-place changes, at least once per100ms of drawing.
@@ -21,6 +24,9 @@ public:
 #endif
 #ifdef SUPRA_V24
  DisplayProfile display;
+#ifdef SUPRA_MINIMAL_HUD
+ MinimalPreferences minimal;
+#endif
 #endif
  V22FramePreferences():readAt_(0),initialized_(false),rpm(6500),enabled(true),flash(false)
 #ifdef SUPRA_V23
@@ -35,7 +41,12 @@ public:
   readAt_=t;initialized_=true;
 #ifdef SUPRA_V23
 #ifdef SUPRA_V24
+#ifdef SUPRA_MINIMAL_HUD
+  readDashboardChoice(getenv("SUPRA_V23_STYLE_FILE"),Wave,MinimalSpeedFlash,style);
+  readMinimalPreferences(minimalPreferencePath(),minimal);
+#else
   readDashboardChoice(getenv("SUPRA_V23_STYLE_FILE"),Wave,Ramp,style);
+#endif
 #else
   readDashboardChoice(getenv("SUPRA_V23_STYLE_FILE"),Wave,Orbit,style);
 #endif
@@ -59,6 +70,10 @@ public:
  DisplayProfile acquisitionProfile() const {
   DisplayProfile result=display;
   if(style==Ramp)for(unsigned i=0;i<5;++i)result.slots[i]=MetricGear;
+#ifdef SUPRA_MINIMAL_HUD
+  if(style==MinimalShift||style==MinimalRamp)for(unsigned i=0;i<5;++i)result.slots[i]=MetricRpm;
+  if(style==MinimalSpeed||style==MinimalSpeedFlash)for(unsigned i=0;i<5;++i)result.slots[i]=MetricSpeed;
+#endif
   return result;
  }
 private: bool initializedProfile_;

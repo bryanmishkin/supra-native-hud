@@ -13,8 +13,10 @@ p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--workspace', type=Path, required=True)
 p.add_argument('--evidence', type=Path, required=True)
 p.add_argument('--hmi-run', default='combined-a')
+p.add_argument('--minimal',action='store_true')
 p.add_argument('--v24',action='store_true');p.add_argument('--v23',action='store_true');p.add_argument('--worker',type=Path);p.add_argument('--supervisor',type=Path)
 a = p.parse_args()
+if a.minimal:a.v24=True
 if a.v24:a.v23=True
 if a.v23 and (not a.worker or not a.supervisor):p.error("V2.3 requires explicit worker and supervisor binaries")
 root = a.workspace.resolve(); out = a.evidence.resolve()
@@ -87,11 +89,17 @@ def factory_idle():
             assert command(b'TESTREQ1',struct.pack('>I',len(q))+q)==b'OK\n'
             ack=q[:4]+struct.pack('>I',8)+q[8:14]+b'\x80\0'
             assert command(b'TESTACK1',struct.pack('>I',len(ack))+ack)==b'OK\n'
+def speed_kph(value):
+    assert a.minimal and 0<=value<=255
+    p=short/'speed.new';p.write_text(str(value)+'\n');p.replace(short/'speed-kph')
+    with (resultdir/'simulated-speed.jsonl').open('a') as f:f.write(json.dumps(dict(kph=value,monotonic_ns=time.monotonic_ns(),source='host factory diagnostic fixture'))+'\n')
+if a.minimal:speed_kph(80)
 def start_resident(number):
     global state,resident
     state=short/f'state-{number}'
     resident_env=dict(os.environ)
     if a.v24:resident_env.update(SUPRA_V24_DISPLAY_FILE=str(persistent/'display-profile-v21'),SUPRA_V21_METRIC_TIMING='1')
+    if a.minimal:resident_env.update(SUPRA_MINIMAL_FILE=str(persistent/'minimal-display'),SUPRA_TEST_SPEED_FILE=str(short/'speed-kph'))
     resident=subprocess.Popen([str(supervisor),str(persistent),str(state),'test-only'],env=resident_env,stdout=opened(f'resident-{number}.stdout'),stderr=opened(f'resident-{number}.stderr'))
     wait(lambda:(state/'ready').exists(),10); factory_idle()
 def stop_resident():
@@ -133,7 +141,7 @@ try:
     threaded(feed)
     if a.v24:
         from profile_bridge import ProfileObserver
-        bridge=ProfileObserver(persistent,opened('preference-bridge.jsonl'))
+        bridge=ProfileObserver(persistent,opened('preference-bridge.jsonl'),a.minimal)
     else:bridge=Observer(persistent,opened('preference-bridge.jsonl'),{'dashboard-style':('1','2','3'),'tach-color':tuple('012345')} if a.v23 else None)
     def mirror():
         wait(lambda:(run/'serial.log').exists(),300)
@@ -218,7 +226,10 @@ try:
     threaded(capture)
     wait(lambda:bridge.latest,360)
     wait(lambda:'focused=1 rpmFocused=0' in (run/'serial.log').read_text(errors='replace'),180)
-    if a.v24:
+    if a.minimal:
+        from minimal_steps import exercise
+        exercise(globals())
+    elif a.v24:
         from v24_steps import exercise
         exercise(globals())
     elif a.v23:
@@ -248,10 +259,10 @@ try:
         key('select'); key('ccw'); key('ccw'); prefs(rpm=6500); snapshot('15-restored-flashing',5)
         key('select'); key('back'); key('ccw'); key('ccw'); key('ccw'); key('select'); prefs(dashboard='off'); wait(lambda:not resources,20); time.sleep(15); snapshot('16-final-withdrawal')
         stop_resident()
-    for d in ('hud','cluster'): assert pixels(resultdir/f'baseline-{d}.png')==pixels(resultdir/f"{'v24-final-withdrawal' if a.v24 else 'v23-final-withdrawal' if a.v23 else '16-final-withdrawal'}-{d}.png")
+    for d in ('hud','cluster'): assert pixels(resultdir/f'baseline-{d}.png')==pixels(resultdir/f"{'minimal-final-withdrawal' if a.minimal else 'v24-final-withdrawal' if a.v24 else 'v23-final-withdrawal' if a.v23 else '16-final-withdrawal'}-{d}.png")
     assert not pressure.errors and not errors
     if a.v24:dump(resultdir/'diagnostic-requests.json',pressure.raw)
-    dump(resultdir/'completed.json',dict(passed=True,stages=len(stages),transactions=len(tx),uploads=len(uploads),observer_rounds=bridge.count,observer_rejected=bridge.rejected,receiver_inputs_unchanged=all(digest(runtime/n)==h for n,h in before.items()),scope='Native instrumented menu callbacks; observed saved bytes mirrored to real host supervisor/worker; simulated 6500 RPM/gear6/14.503774 PSI; factory lease fixture; unchanged paired008 renderer. Two application environments, no physical head-unit reboot.'))
+    dump(resultdir/'completed.json',dict(passed=True,stages=len(stages),transactions=len(tx),uploads=len(uploads),observer_rounds=bridge.count,observer_rejected=bridge.rejected,receiver_inputs_unchanged=all(digest(runtime/n)==h for n,h in before.items()),scope='Native instrumented menu callbacks; observed preference bytes bridged to host supervisor/worker; simulated RPM and factory diagnostics; factory lease fixture; stock paired008 renderer. No physical reboot.'))
 finally:
     if resident is not None and resident.poll() is None:
         try: stop_resident()

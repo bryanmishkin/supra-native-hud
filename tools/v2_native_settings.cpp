@@ -11,6 +11,9 @@
 #include "dashboard_style_preference.hpp"
 #ifdef SUPRA_V24_SETTINGS
 #include "display_profile.hpp"
+#ifdef SUPRA_MINIMAL_SETTINGS
+#include "minimal_preferences.hpp"
+#endif
 #endif
 #endif
 #endif
@@ -128,9 +131,13 @@ const char* choicePath(bool isStyle){
  return isStyle?"/var/opt/supra-hud/v1/dashboard-style":"/var/opt/supra-hud/v1/tach-color";
 #endif
 }
-const char* styleNames[]={"Wave","Converge","Orbit","Ramp"};
+const char* styleNames[]={"Wave","Converge","Orbit","Ramp","Shift cue","Shift cue + Ramp","Speed only (MPH)","Speed alert (MPH)"};
 #ifdef SUPRA_V24_SETTINGS
+#ifdef SUPRA_MINIMAL_SETTINGS
+const unsigned lastStyle=supra::MinimalSpeedFlash;
+#else
 const unsigned lastStyle=supra::Ramp;
+#endif
 #else
 const unsigned lastStyle=supra::Orbit;
 #endif
@@ -146,6 +153,9 @@ const char* profilePath(){
 void readProfile(){struct stat s;if(profilePath()&&lstat(profilePath(),&s)&&errno==ENOENT)supra::readDashboardChoice(choicePath(false),0,5,displayProfile.color);supra::readDisplayProfile(profilePath(),displayProfile);color=displayProfile.color;}
 void fieldModels(bmw::PluginApp* p);
 void warningModels(bmw::PluginApp* p);
+#ifdef SUPRA_MINIMAL_SETTINGS
+void minimalModels(bmw::PluginApp* p);
+#endif
 #else
 const char* colorNames[]={"Cyan","White","Blue","Green","Amber","Violet"};
 #endif
@@ -154,7 +164,11 @@ void choiceModels(bmw::PluginApp* p){
  supra::readDashboardChoice(choicePath(false),supra::Cyan,supra::Violet,color);
  char label[64];snprintf(label,sizeof(label),"Dashboard style: %s",styleNames[style-1]);p->updateModel(150,bmw::BasicString<char>(label));
 #ifdef SUPRA_V24_SETTINGS
- readProfile();fieldModels(p);warningModels(p);snprintf(label,sizeof(label),"Tach color: %s",supra::displayColorName(color));
+ readProfile();fieldModels(p);warningModels(p);
+#ifdef SUPRA_MINIMAL_SETTINGS
+ minimalModels(p);
+#endif
+snprintf(label,sizeof(label),"Tach color: %s",supra::displayColorName(color));
 #else
  snprintf(label,sizeof(label),"Tach color: %s",colorNames[color]);
 #endif
@@ -189,6 +203,9 @@ template<unsigned Value,bool IsStyle>bool choose(void* p,const bmw::Parcel&){
 #ifdef SUPRA_V24_SETTINGS
 #include "v24_settings_fields.inc"
 #include "v24_settings_warnings.inc"
+#ifdef SUPRA_MINIMAL_SETTINGS
+#include "minimal_settings.inc"
+#endif
 #endif
 void initChoices(bmw::PluginApp* app){
  styleFocused=colorFocused=false;style=supra::Wave;color=supra::Cyan;
@@ -201,6 +218,10 @@ void initChoices(bmw::PluginApp* app){
 #ifdef SUPRA_V24_SETTINGS
  bmw::ActionDelegate ramp={app,choose<4,true>};app->addHandler(113,ramp);
  displayProfile=supra::DisplayProfile();initFields(app);initWarnings(app);
+#ifdef SUPRA_MINIMAL_SETTINGS
+ bmw::ActionDelegate minimalStyles[]={{app,choose<5,true>},{app,choose<6,true>},{app,choose<7,true>},{app,choose<8,true>}};
+ for(unsigned i=0;i<4;++i)app->addHandler(114+i,minimalStyles[i]);initMinimal(app);
+#endif
  bmw::ActionDelegate extraColors[]={{app,choose<6,false>},{app,choose<7,false>},{app,choose<8,false>},{app,choose<9,false>},{app,choose<10,false>},{app,choose<11,false>},{app,choose<12,false>}};
  for(unsigned i=0;i<7;++i)app->addHandler(126+i,extraColors[i]);
 #endif

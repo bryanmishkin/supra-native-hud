@@ -1,3 +1,6 @@
+#ifdef SUPRA_MINIMAL_HUD
+#include "minimal_hud.hpp"
+#endif
 // Direct QNX parked runtime. Continuous mode requires explicit admission; no auto-resume.
 #include "standalone_wire.hpp"
 #include "tach_bitmap.hpp"
@@ -295,7 +298,15 @@ if(wide){
  #ifdef SUPRA_V24
  metricSnapshot(log,u.frame,options,boost);
 #endif
- static Bytes previousPixels,previousEncoded;Bytes pixels=tachBitmapV2Wide(u.frame,options);
+ static Bytes previousPixels,previousEncoded;Bytes pixels;
+#ifdef SUPRA_MINIMAL_HUD
+ static MinimalSpeedAlert speedAlert;MinimalOptions minimal=minimalOptions(preferences.style,preferences.minimal);
+ Sample speed=options.extra.samples[MetricSpeed-MetricOil];minimal.speedQualified=speed.factoryDiagnostics;
+ pixels=minimalHudBitmap(u.frame,options,speed,minimal,speedAlert);
+ if(log)fprintf(log,"{\"minimal_mode\":%u,\"speed_valid\":%s,\"speed_source_ms\":%llu,\"speed_mph\":%.3f,\"speed_limit_mph\":%u}\n",minimal.mode,minimalSpeedFresh(speed,minimal,options.nowMs)?"true":"false",(unsigned long long)speed.at,speed.value,minimal.thresholdMph);
+#else
+ pixels=tachBitmapV2Wide(u.frame,options);
+#endif
  if(pixels!=previousPixels){previousEncoded=encodeRle(pixels,true);previousPixels.swap(pixels);}
  return previousEncoded;
 }

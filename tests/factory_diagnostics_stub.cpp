@@ -5,6 +5,7 @@
 #include <unistd.h>
 #include <cstdlib>
 #include <cstring>
+#include <cstdio>
 namespace supra {
 static uint64_t clockMs(){timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return uint64_t(t.tv_sec)*1000+t.tv_nsec/1000000;}
 static unsigned requests=0;
@@ -34,6 +35,9 @@ bool factoryDiagnosticRead(const unsigned char*p,size_t n,uint64_t deadline,std:
  }else{value.push_back(0x41);value.push_back(p[1]);
   if(p[1]==0||p[1]==0x20||p[1]==0x40){unsigned char masks[][4]={{0xbe,0x3e,0xa8,0x13},{0xa0,7,0xb0,0x11},{0xfe,0xd0,0x84,0x11}};value.insert(value.end(),masks[p[1]/32],masks[p[1]/32]+4);}
   else if(p[1]==0x42){value.push_back(0x39);value.push_back(0xf8);}
+  else if(p[1]==0xd&&getenv("SUPRA_TEST_SPEED_FILE")){
+   FILE* f=fopen(getenv("SUPRA_TEST_SPEED_FILE"),"r");unsigned kph=0;bool valid=f&&fscanf(f,"%u",&kph)==1&&kph<=255;if(f)fclose(f);if(!valid)return false;value.push_back(kph);
+  }
   else value.push_back(p[1]==5?(measured?0x81:0x88):p[1]==0x5c?(measured?0x88:0x8f):p[1]==0xd?(measured?0:0x50):0x63);
  }
  m.varTag=2;m.src=0x1002;m.dst=0x205e;m.opType=12;

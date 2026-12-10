@@ -1,0 +1,182 @@
+{
+  "passed": true,
+  "installed": false,
+  "public_candidate": "2.2.0-candidate",
+  "internal_candidate": "2.4.4-minimal",
+  "baseline_revision": "handoff-20261209",
+  "candidate_binaries": {
+    "supra-resident-qnx": "0bbd0f4fbb6ec73f21abbdea448586189ebc5fc31ac383d57c3073fc81c82866",
+    "supra-standalone-parked-qnx": "ee4a73f59c00929302328cbf8c32a6835b78d23ebcdc69e86fd05b73e01b1d1a"
+  },
+  "preserved_components": {
+    "libsupra-navigation-handoff-experimental.so": "e8190abebb0beed9d03281494bcab19beca419ded262b4f64b2cc65b12da7676"
+  },
+  "production_menu": {
+    "libSupraV22Settings.so": "a34c2b89183b28bec432581f32c105576974e2b10e6e24ac3ebb518fb972e321",
+    "SupraV22Settings_ALL_Texts.zip": "4fc3c9e4944e2ad11bfcf0d0edcdaae866da2bea1db263b7831a49f5dd1c8f6d",
+    "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+    "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+    "SupraV22Settings.xml": "6c6ed557d11f175f1ae8dc5c6373b0655d92e1f962a2801e970eb3cca830bb4d"
+  },
+  "target": {
+    "worker_sha256": "ee4a73f59c00929302328cbf8c32a6835b78d23ebcdc69e86fd05b73e01b1d1a",
+    "architecture": "ARMv7 32-bit little endian",
+    "abi": "QNX6.5 GCC4.4.2",
+    "interpreter": "/usr/lib/ldqnx.so.2",
+    "static_imports_passed": true,
+    "target_worker_execution": false
+  },
+  "native_production": {
+    "passed": true,
+    "direct_callbacks": false,
+    "physical_head_unit": false,
+    "identity": {
+      "libSupraV22Settings.so": "a34c2b89183b28bec432581f32c105576974e2b10e6e24ac3ebb518fb972e321",
+      "SupraV22Settings_ALL_Texts.zip": "4fc3c9e4944e2ad11bfcf0d0edcdaae866da2bea1db263b7831a49f5dd1c8f6d",
+      "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+      "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+      "SupraV22Settings.xml": "6c6ed557d11f175f1ae8dc5c6373b0655d92e1f962a2801e970eb3cca830bb4d"
+    },
+    "native_menu_selection": true,
+    "back_and_reopen_retained": true,
+    "screenshots": {
+      "minimal-main-before.png": "725b64dc89515e78a48a3e10654ddcabcb64ed991e056df55c754b18524ca04a",
+      "minimal-layouts-original.png": "0cbf441fd8436b75057b573eb36914de09c8122428516fb3364bee0051a4b1ca",
+      "minimal-production-brightness.png": "1570f3a533e19a12c236ac383a10a24ea0dbbff3c6bad33636e0bbeaec7164bc",
+      "minimal-production-style-8.png": "26e7caecaecae3ff0a7bed02024acba489e13e7b41fdf93b80ac13d37b5eb74e",
+      "minimal-production-settings-retained.png": "b1f4a452fc6ec0dbe8b1f4393f97a8e41d167a3555002566b41d9b15a9f9df3f",
+      "minimal-production-style-7.png": "2cdcb6d7febe37539f466ea7baf810f79913b2c1c5a2fade4e2cd748245763e8",
+      "minimal-production-style-6.png": "e8829b4ea29388b4106a885f28834988ae5c37d15e6d7d3c248be08bb9ff8f29",
+      "minimal-production-settings.png": "df2af02cc835e1df7a470a19d8e4f6c19996fda70bb26ddc5602ec43ac61a79c",
+      "minimal-production-style-5.png": "dc902689e4972590323db73b7c621113b206004074a64cc11dda69d4d1c3ee7f",
+      "minimal-production-reopened.png": "1d838b2afd2a758790d794df68f346953310c4c051dacfdcc7ba2e3d4d661091",
+      "minimal-production-factory-return.png": "6ca758081df290af5b0f55e7dd7541f5b3b3bbd66b40cc1f9f763f5f9d5f97c2",
+      "minimal-production-speed-threshold.png": "23c3b2422a53a7fe5908707dc9da4b458d47cb9d9e37b09e4d17874dbe2d9fbf"
+    },
+    "scope": "Exact production menu in the existing native HMI graphics/input/platform emulator; no added menu observer or focus event. Combined native/receiver test separately covers recreation and persistence.",
+    "qmp_quit_accepted": true
+  },
+  "combined": {
+    "passed": true,
+    "geometry": [
+      230,
+      36
+    ],
+    "destination": [
+      207,
+      55
+    ],
+    "full_frame_matches": 2083,
+    "complete_display_cleanup_changed_pixels": {
+      "minimal-off-before-restart-hud": 0,
+      "minimal-off-before-restart-cluster": 0,
+      "minimal-restored-off-hud": 0,
+      "minimal-restored-off-cluster": 0,
+      "minimal-final-withdrawal-hud": 0,
+      "minimal-final-withdrawal-cluster": 0
+    },
+    "native_hmi_process_restart": true,
+    "hud_supervisor_restart": true,
+    "all_eight_saved_files_retained": true,
+    "minimal_settings": {
+      "brightness": 75,
+      "cueColor": 6,
+      "speedColor": 12,
+      "alertColor": 6,
+      "limitMph": 75,
+      "halfMs": 1000,
+      "pulses": 3
+    },
+    "full_dashboard_profile_unchanged": true,
+    "receiver_inputs_unchanged": true,
+    "scope": "Native instrumented menu callbacks; eight observed saved files bridged unchanged into real host worker/supervisor; simulated RPM/speed/factory diagnostics and lease; unchanged stock paired008 receiver. No physical reboot, target worker execution or latency claim."
+  },
+  "host_recovery": [
+    {
+      "case": "lost-reply",
+      "minimal": false,
+      "passed": true
+    },
+    {
+      "case": "blocked-send",
+      "minimal": false,
+      "passed": true
+    },
+    {
+      "case": "frame-age",
+      "minimal": false,
+      "passed": true
+    },
+    {
+      "case": "factory-during-retry",
+      "minimal": false,
+      "passed": true
+    },
+    {
+      "case": "stop-during-retry",
+      "minimal": false,
+      "passed": true
+    },
+    {
+      "case": "persistent-loss",
+      "minimal": false,
+      "passed": true
+    },
+    {
+      "case": "uncertain-cleanup",
+      "minimal": false,
+      "passed": true
+    },
+    {
+      "case": "lost-reply",
+      "minimal": true,
+      "passed": true
+    },
+    {
+      "case": "factory-during-retry",
+      "minimal": true,
+      "passed": true
+    },
+    {
+      "case": "uncertain-cleanup",
+      "minimal": true,
+      "passed": true
+    }
+  ],
+  "upgrade": {
+    "passed": true,
+    "interruption_cases": 82,
+    "retained_owner_preferences": true,
+    "protected_original_paths": 14,
+    "old_baseline_refusals": [
+      {
+        "component": "libsupra-navigation-handoff-experimental.so",
+        "rejected_before_writes": true
+      },
+      {
+        "component": "supra-resident-qnx",
+        "rejected_before_writes": true
+      }
+    ]
+  },
+  "upgrade_regression_tests": 462,
+  "focused_tests": 23,
+  "sanitizers_passed": [
+    "minimal renderer",
+    "native callbacks"
+  ],
+  "package": {
+    "workspace_relative": "outputs/minimal-integration-20261210/upgrade-kit.zip",
+    "sha256": "5ff550732bc9b084581d0fbe6107412946ae8a96d3ecf6bb4d572a8fe2e513c9",
+    "bytes": 872707,
+    "readback_verified": true
+  },
+  "failed_controls": [
+    "Style enum/class naming collision corrected before successful build.",
+    "New upgrade test originally used stale version labels, then shared mutable expected-hash fixture; corrected fixture and all462 tests passed.",
+    "First native restart Menu key preceded controller readiness; one extra ordinary Menu key completed same run; harness now waits for readiness.",
+    "Cleanup helper initially matched its own invoking shell text; executable-qualified check confirmed no owned emulators remained."
+  ],
+  "evidence_scope": "Offline native menus, modeled telemetry/lease, real host worker/supervisor, stock paired receiver and actual-file transactions; no car contact, physical reboot, firmware alteration or target worker execution.",
+  "source_identities_sha256": "a1e42de34fa457e7e7195955a133acc00e2499d15839a24ff350cd92d4bdcb97"
+}

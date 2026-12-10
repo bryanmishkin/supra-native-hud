@@ -1,8 +1,9 @@
 #ifndef SUPRA_MINIMAL_HUD_HPP
 #define SUPRA_MINIMAL_HUD_HPP
 #include "tach_bitmap.hpp"
+#include "minimal_preferences.hpp"
 namespace supra {
-// Experimental presentation only. Not read by the released worker or menus.
+// Optional presentation; the released/installed worker remains unchanged.
 // Explicit activation and validated original input are required by the caller.
 enum MinimalMode { FullDashboard=0, ShiftCueOnly=1, ShiftCueTach=2, SpeedOnly=3, SpeedAlert=4 };
 struct MinimalOptions {
@@ -13,6 +14,10 @@ struct MinimalOptions {
  bool alertValid()const{return thresholdMph>=20&&thresholdMph<=150&&hysteresisMph>=1&&hysteresisMph<=10&&hysteresisMph<thresholdMph&&flashHalfMs>=500&&flashHalfMs<=1000&&flashPulses>=1&&flashPulses<=3&&alertColor<13;}
  bool sameAlert(const MinimalOptions& o)const{return thresholdMph==o.thresholdMph&&hysteresisMph==o.hysteresisMph&&flashHalfMs==o.flashHalfMs&&flashPulses==o.flashPulses&&alertColor==o.alertColor;}
 };
+inline MinimalOptions minimalOptions(unsigned style,const MinimalPreferences& p){
+ MinimalOptions m;if(style>=MinimalShift&&style<=MinimalSpeedFlash)m.mode=style-MinimalShift+1;
+ m.brightness=p.brightness;m.shiftColor=p.cueColor;m.speedColor=p.speedColor;m.alertColor=p.alertColor;m.thresholdMph=p.limitMph;m.flashHalfMs=p.halfMs;m.flashPulses=p.pulses;m.speedAlertEnabled=style==MinimalSpeedFlash;return m;
+}
 inline bool minimalSpeedFresh(const Sample& s,const MinimalOptions& o,uint64_t now){
  return o.speedQualified&&s.valid&&now>=s.at&&now-s.at<=metricFreshnessMs(MetricSpeed,s.factoryDiagnostics)&&s.value>=0&&s.value<=159;
 }

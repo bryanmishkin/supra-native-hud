@@ -15,17 +15,33 @@ def decode_profile(data):
  return dict(color=color,slots=slots,warnings=warnings)
 
 class ProfileObserver(Observer):
- def __init__(self,root,journal):
-  super().__init__(root,journal,{'dashboard-style':('1','2','3','4'),'tach-color':tuple('012345'),NAME:()})
+ def __init__(self,root,journal,minimal=False):
+  choices={'dashboard-style':tuple('12345678' if minimal else '1234'),'tach-color':tuple('012345'),NAME:()}
+  if minimal:choices['minimal-display']=()
+  super().__init__(root,journal,choices)
  def line(self,line,offset):
+  if line.startswith('SUPRA_NATIVE_MINIMAL_HEX '):
+   return self.hex_record(line[len('SUPRA_NATIVE_MINIMAL_HEX '):],'minimal-display',decode_minimal,offset)
   if not line.startswith(PREFIX):return super().line(line,offset)
-  if self.pending or self.round is None or NAME in self.round:
+  return self.hex_record(line[len(PREFIX):],NAME,decode_profile,offset)
+ def hex_record(self,value,name,decode,offset):
+  if self.pending or self.round is None or name in self.round or name not in self.names:
    self.pending=None;self.round=None;self.rejected+=1;return
-  value=line[len(PREFIX):].strip()
+  value=value.strip()
   try:
    if value=='absent':data=None
    else:
-    if not re.fullmatch('[0-9a-f]{2,318}',value) or len(value)%2:raise ValueError('Invalid hex')
-    data=bytes.fromhex(value);decode_profile(data)
+    if not re.fullmatch('[0-9a-f]{2,382}',value) or len(value)%2:raise ValueError('Invalid hex')
+    data=bytes.fromhex(value);decode(data)
   except ValueError:self.round=None;self.rejected+=1;return
-  self.add(NAME,data,offset)
+  self.add(name,data,offset)
+
+
+def decode_minimal(data):
+ match=re.fullmatch(rb'SUPRA-MINIMAL-1\nbrightness=([0-9]+)\ncolors=([0-9]+),([0-9]+),([0-9]+)\nlimit_mph=([0-9]+)\nhalf_ms=([0-9]+)\npulses=([0-9]+)\n',data)
+ if not match:raise ValueError('Incomplete minimal preferences')
+ v=list(map(int,match.groups()));brightness,cue,speed,alert,limit,half,pulses=v
+ if not(25<=brightness<=100 and brightness%5==0 and all(c<13 for c in (cue,speed,alert)) and 20<=limit<=150 and half in (500,1000) and 1<=pulses<=3):raise ValueError('Invalid minimal preference')
+ expected=('SUPRA-MINIMAL-1\nbrightness=%d\ncolors=%d,%d,%d\nlimit_mph=%d\nhalf_ms=%d\npulses=%d\n'%tuple(v)).encode()
+ if expected!=data:raise ValueError('Noncanonical minimal preference')
+ return dict(brightness=brightness,cueColor=cue,speedColor=speed,alertColor=alert,limitMph=limit,halfMs=half,pulses=pulses)

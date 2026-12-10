@@ -2,7 +2,7 @@
 #define SUPRA_DASHBOARD_STYLE_PREFERENCE_HPP
 #include "dashboard_preference.hpp"
 namespace supra {
-enum DashboardStyle { Wave=1, Converge=2, Orbit=3, Ramp=4 };
+enum DashboardStyle { Wave=1, Converge=2, Orbit=3, Ramp=4, MinimalShift=5, MinimalRamp=6, MinimalSpeed=7, MinimalSpeedFlash=8 };
 enum TachColor { Cyan=0, White=1, Blue=2, Green=3, Amber=4, Violet=5 };
 // Small enumerated preferences, with the same ownership and atomic-replace
 // contract as the existing settings. Unknown input never becomes a file path.
