@@ -28,3 +28,5 @@ The [qualified correction](RPM-DISPLAY-RECOVERY-2026-12-11.md) fixes fresh-cache
 The owner was told to disconnect immediately after final verification and connection closure. Any future vehicle access requires a new owner-authorized session. Continue analysis offline from the original collection at `outputs/rpm-display-car-20261211T162609Z`, relative to the workspace root. The retained records include failed attempts, original outputs, self-checks, exact transaction steps, settings comparisons and post-restart verification.
 
 [Sanitized installation evidence](evidence/rpm-display-installed-20261211.json). Public 2.1.1 and the separate V4/factory-feed research remain unchanged.
+
+Private recovery is complete. The owner-only Drive archive contains the original logs, all failed controls, native checks, transaction/readback records, exact upgrade/rollback package and verified incremental Git bundle. The downloaded archive and all 1,220 manifested members matched their hashes. [Recovery receipt](evidence/rpm-display-install-private-recovery-20261211.json). The owner subsequently confirmed they were back inside; no new vehicle connection was made.

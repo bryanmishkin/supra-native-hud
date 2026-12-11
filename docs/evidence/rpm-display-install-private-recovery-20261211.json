@@ -1,0 +1,18 @@
+{
+  "format": "supra-private-install-recovery-1",
+  "date": "2026-12-11",
+  "installation_commit": "b9c78b0ce9d86f5f7687c485e1e87cefd7f21eff",
+  "drive_file_id": "11gFeLJV1zm935H24D2TPSh_LW7ehb6qY",
+  "archive_sha256": "bf63aef40d8c6c52c3c95517fae58a91bc63fe79f90f5623f0823645134f1fbb",
+  "archive_bytes": 66384227,
+  "manifest_sha256": "c27a505507fbc0c82c82bd21497733c39a067e7eb3a92ac902a79949206149b8",
+  "verified_members": 1220,
+  "downloaded_readback_verified": true,
+  "provider_sha256_verified": true,
+  "shared": false,
+  "sole_owner_permission_verified": true,
+  "includes_original_car_logs": true,
+  "includes_exact_upgrade_and_rollback": true,
+  "includes_failed_attempts": true,
+  "car_work_complete_access_closed": true
+}
