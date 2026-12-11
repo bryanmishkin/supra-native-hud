@@ -32,7 +32,7 @@ def hook(uc, address, size, unused):
     if address == 0x2191910: # Native property-validity result is an explicit fixture.
         uc.reg_write(UC_ARM_REG_R0,int(state['valid']))
         uc.reg_write(UC_ARM_REG_PC,uc.reg_read(UC_ARM_REG_LR))
-    elif address == 0x21915c4: # Unavailable-property request helper; no external I/O.
+    elif address == 0x21915c4: # Property error-report helper; not an established GET.
         uc.reg_write(UC_ARM_REG_R0,0)
         uc.reg_write(UC_ARM_REG_PC,uc.reg_read(UC_ARM_REG_LR))
     elif address in (0x2472d5c,0x2472d98):

@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-11",
+  "baseline_commit": "126935dd1c75e755bab3139567d464f91f2bb49d",
+  "scope": "Offline original ARM function execution and actual host feed with modeled boundaries; no vehicle or firmware changes",
+  "inputs": {
+    "hmi": {
+      "sha256": "fe770d1957fdfcd250d1f8cf7fba0e9a7c25e8c053e59f04f3274055fedda935",
+      "bytes": 59792948
+    },
+    "hmibase": {
+      "sha256": "14d7681c9aa012d91c6ae5192c1dbbdb0b2c1f293f38382383d9ebe485503bfa",
+      "bytes": 395400
+    },
+    "dsi": {
+      "sha256": "adec5e17c4f4f4826de2eeee2aa2f3c5bf27de7e8edc3e107b79fa2ca6a88c10",
+      "bytes": 299684
+    },
+    "receiver": {
+      "sha256": "4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e",
+      "bytes": 12870136
+    },
+    "jacinto": {
+      "sha256": "7771e818482a39b3a3207b99230af8fbdcf3d0cb972ea6dbcb1fc3e827f94d4e",
+      "bytes": 5332992
+    },
+    "original_log": {
+      "sha256": "4d198d1b5724146896c2fe3fede7f24d81bbcedf8d81f739a84085acdb630b9a",
+      "bytes": 39150
+    }
+  },
+  "native_property_lifecycle_cases": 28,
+  "native_wire_cases": 3618,
+  "native_dsi_send_cases": 12,
+  "native_sport_value_cases": {
+    "percentages": 1024,
+    "scales": 16,
+    "labels": 512
+  },
+  "source_age": {
+    "native_cases": 527,
+    "original_log": {
+      "sha256": "4d198d1b5724146896c2fe3fede7f24d81bbcedf8d81f739a84085acdb630b9a",
+      "samples": 1196,
+      "own_gets": 12,
+      "window_ms": [
+        954817,
+        1074783
+      ],
+      "receipt_gaps_ms": {
+        "n": 1195,
+        "minimum": 1,
+        "median": 101,
+        "p95": 102,
+        "maximum": 145
+      },
+      "after_last_own_get_plus_1s": {
+        "samples": 1065,
+        "receipt_gaps_ms": {
+          "n": 1064,
+          "minimum": 96,
+          "median": 101.0,
+          "p95": 102,
+          "maximum": 142
+        }
+      },
+      "equal_adjacent_values": 250,
+      "scope": "Original local receipt timestamps; no ECU clock, acquisition timestamp, other-client requests or physical display clock"
+    },
+    "producer_age_established": false
+  },
+  "host_patterns": [
+    {
+      "case": "combined_global_sport_polling",
+      "rpm_gets": 45,
+      "sport_gets": 5,
+      "unit_gets": 1,
+      "scale_gets": 1,
+      "pending_rpm": false,
+      "rpm_max_gap_ms": 11,
+      "blocked_cache_age_ms": 0,
+      "comm_state_subscribed": false
+    },
+    {
+      "case": "missing_rpm_reply_with_sport_alive",
+      "rpm_gets": 1,
+      "sport_gets": 5,
+      "unit_gets": 1,
+      "scale_gets": 1,
+      "pending_rpm": true,
+      "rpm_max_gap_ms": 0,
+      "blocked_cache_age_ms": 0,
+      "comm_state_subscribed": false
+    },
+    {
+      "case": "unanswered_sport_gets_keep_accumulating",
+      "rpm_gets": 44,
+      "sport_gets": 5,
+      "unit_gets": 1,
+      "scale_gets": 1,
+      "pending_rpm": false,
+      "rpm_max_gap_ms": 11,
+      "blocked_cache_age_ms": 0,
+      "comm_state_subscribed": false
+    },
+    {
+      "case": "optional_native_send_blocks_rpm_polling",
+      "rpm_gets": 30,
+      "sport_gets": 4,
+      "unit_gets": 1,
+      "scale_gets": 1,
+      "pending_rpm": false,
+      "rpm_max_gap_ms": 662,
+      "blocked_cache_age_ms": 660,
+      "comm_state_subscribed": false
+    },
+    {
+      "case": "explicit_comm_not_ok_ignored",
+      "rpm_gets": 7,
+      "sport_gets": 0,
+      "unit_gets": 0,
+      "scale_gets": 0,
+      "pending_rpm": false,
+      "rpm_max_gap_ms": 11,
+      "blocked_cache_age_ms": 0,
+      "comm_state_subscribed": false
+    },
+    {
+      "case": "same_cached_wire_value_renews_receipt_timestamp",
+      "rpm_gets": 0,
+      "sport_gets": 0,
+      "unit_gets": 0,
+      "scale_gets": 0,
+      "pending_rpm": false,
+      "rpm_max_gap_ms": 0,
+      "blocked_cache_age_ms": 0,
+      "comm_state_subscribed": false
+    }
+  ],
+  "existing_fast_rpm_controls_passed": true,
+  "receiver_speed_sign": {
+    "passed": true,
+    "nine_byte_cases": 6,
+    "float_cases": 1,
+    "road_speed_producer_proven": false
+  },
+  "source_sha256": {
+    "tools/run_factory_telemetry_patterns.py": "e0c8b2dc3428417fad462888a737080a148b67f63e594adb27d098a111ff4fbc",
+    "tools/verify_factory_property_lifecycle.py": "902c8c6b079f650b2fdcc0f0e908363ead38880aa48a8e8b1ecb895a512bea64",
+    "tools/verify_factory_dsi_send_argument.py": "88b1fa34861594dcc6534c5a1b9e6bbf3f4c58bddb63bcf0adf82a04f0754651",
+    "tools/emulate_factory_sport_wire.py": "26187dd561001bf263f803cd932066c7819321b39f8615a51b100ed838ec495f",
+    "tools/emulate_factory_sport_values.py": "60e72d70d3635d1f81009e015e653ddf9c8dba6af091873cbf63c5ebcd837618",
+    "tools/audit_rpm_source_age.py": "d2ae308d1c57829a92e2b2d1bc2a2e15010880dc66dc284346f491824e95858e",
+    "tools/verify_hud_speed_sign_inputs_008.py": "fb11d46fc4ca4f1687e514c75f5fbd7bfc46b0aca57cdcf9079e07d0ac1aaab0",
+    "tests/test_factory_telemetry_patterns.cpp": "07e62f1d76290264389ba663c43e6f1bc13ece6505de06ce3e3a9d559621f213",
+    "tests/test_fast_factory_rpm.cpp": "ed1236ccab81dd7906ae6b17e9148e5214cbde8819795b3c71e996f1e5dc1df1",
+    "tests/test_factory_sport_feed.cpp": "62353800e7c4c05b5ac4fadb6c0d0aae8167a775ec40a89c8044bfa33cec92df",
+    "src/factory_rpm.cpp": "c6cea11e9b08d1ce5fb0d98c1466f70f35c26312fba3f3f0310855befaba34eb",
+    "src/factory_rpm.hpp": "7a3841d791fe1a36ec5f5064355fb1e01ecd0633f52dc16bca91c492fafe4401",
+    "src/factory_sport_readings.hpp": "fcddae9bc9812bdca2c6ecccd4f7735cf0c1e0a51187dfed6d790d302231440e",
+    "src/factory_diagnostics.hpp": "f42ae884d496339dd2a9cf18ab0b9e96ba95fd278c50697ae960e0ff362a7071",
+    "vendor/nbt/src/dsi_client.cpp": "ed38d3bccb44fb684e9935be6d7fd788816808ae503f515f118ede41fcd8d895",
+    "vendor/nbt/src/most/ids.hpp": "7baee11b129adf0c8de56053d043659d0e71b98fcdb6912712dde19023bddb84"
+  },
+  "private_verified_manifest": {
+    "files": 33,
+    "sha256": "11d872adc5caa86c46fadbb90c6642a980f6846a3043e5e3313a275b5cdd1c00"
+  },
+  "limitations": [
+    "No full HMI or MOST provider boot",
+    "No actual native transport latency or cancellation measurement",
+    "Provider readiness field is not traced one-to-one to DSI communication state",
+    "No source acquisition timestamp",
+    "No attribution of December10 pickup freeze",
+    "No deployment or prepared-package change"
+  ],
+  "sport_active_control": {
+    "native_executed": true,
+    "active_value": "0x16",
+    "inactive_value": "0x17",
+    "producer_enablement_proven": false,
+    "send_boundary_modeled": true
+  }
+}

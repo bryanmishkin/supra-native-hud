@@ -28,7 +28,7 @@ def load(path,ranges,base=0):
     if seg['p_vaddr']<=address and address+size<=seg['p_vaddr']+seg['p_filesz']:
      f.seek(seg['p_offset']+address-seg['p_vaddr']);u.mem_map(base+address,size);u.mem_write(base+address,f.read(size));break
    else:raise ValueError(hex(address))
-load(a.hmi,[(0x2463000,0x1000),(0x2482000,0x2000),(0x2191000,0x2000),(0x2195000,0x2000),(0x2182000,0x1000),(0x25b000,0x1000),(0x210000,0x1000)])
+load(a.hmi,[(0x2462000,0x2000),(0x2482000,0x2000),(0x2191000,0x2000),(0x2195000,0x2000),(0x2182000,0x1000),(0x25b000,0x1000),(0x210000,0x1000)])
 load(a.hmibase,[(0x3a000,0x1000)],0x50000000)
 # Pin the native scalar implementation as well as its exported symbol.
 assert hashlib.sha256(a.hmibase.read_bytes()).hexdigest()=='14d7681c9aa012d91c6ae5192c1dbbdb0b2c1f293f38382383d9ebe485503bfa'
@@ -62,6 +62,17 @@ def run(entry,payload):
  u.emu_start(entry,END,count=2000);assert u.reg_read(UC_ARM_REG_PC)==END
  return u.reg_read(UC_ARM_REG_R0),bytes(u.mem_read(OBJ+0x78,20))
 checks=0
+# The EngineSpeed2 decoder accepts the full wire scalar range. This is not
+# proof that all raw values represent meaningful RPM; our7700RPM ceiling is
+# a separate application validity policy and is deliberately unchanged.
+rpm_cases=0
+for raw in (0,1,30800,30801,65535):
+ result,data=run(0x24625d4,struct.pack('>H',raw))
+ assert result==1 and struct.unpack('<H',data[:2])[0]==raw and state['valid'] and state['notifications']==2
+ rpm_cases+=1
+for n in (0,1):
+ result,data=run(0x24625d4,b'\x60\xe0'[:n]);assert result==0 and not state['valid'] and state['notifications']==0;rpm_cases+=1
+checks+=rpm_cases
 for raw in range(256):
  for payload in (bytes([raw,31]),bytes([47,raw])):
   result,data=run(0x2463518,payload)
@@ -95,5 +106,5 @@ for length in range(12):
  assert result==0 and not state['valid'] and state['notifications']==0
  unit_cases+=1
 checks+=unit_cases
-report=dict(hmi_sha256=sha,hmibase_sha256=hashlib.sha256(a.hmibase.read_bytes()).hexdigest(),native_cases_passed=checks,c1f_cases=unit_cases,c1f_field_maxima=unit_maxima,c1f_power_unit_byte=9,c1f_torque_unit_byte=10,c7b=['torque_percent_u8','power_percent_u8'],c7a=['scale_code_a_u8_0_to_15','scale_code_b_u8_0_to_15','metadata_a_u8','metadata_b_u8','metadata_c_u16_big_endian','metadata_d_u16_big_endian'],fixtures=['in-memory IHmiStream read callback','validity setter and observer notifications','error recording'],limits='Native property parsing and native UInt16 conversion executed; outer DSI transport, physical units, metadata semantics and live availability are not established.')
+report=dict(hmi_sha256=sha,hmibase_sha256=hashlib.sha256(a.hmibase.read_bytes()).hexdigest(),native_cases_passed=checks,engine_speed2_cases=rpm_cases,engine_speed2_wire_range=[0,65535],c1f_cases=unit_cases,c1f_field_maxima=unit_maxima,c1f_power_unit_byte=9,c1f_torque_unit_byte=10,c7b=['torque_percent_u8','power_percent_u8'],c7a=['scale_code_a_u8_0_to_15','scale_code_b_u8_0_to_15','metadata_a_u8','metadata_b_u8','metadata_c_u16_big_endian','metadata_d_u16_big_endian'],fixtures=['in-memory IHmiStream read callback','validity setter and observer notifications','error recording'],limits='Native property parsing and native UInt16 conversion executed; outer DSI transport, physical units, metadata semantics and live availability are not established.')
 a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
