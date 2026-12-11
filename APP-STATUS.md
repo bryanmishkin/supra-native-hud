@@ -1,5 +1,7 @@
 # Current HUD status — 10 December 2026
 
+**Offline menu organization and Ramp gear are implemented on top of the diagnostic recovery correction.** The main page has four entries, with controls grouped by their actual view scope. Shift cue + Ramp now retains the verified gear and original Ramp geometry. Settings formats/style numbers and the installed car remain unchanged. See [menu organization](docs/MENU-ORGANIZATION-2026-12-10.md) for validation, native test scope and artifact identities. This is engineering work, not a newly installed or released package; a correction kit against the current baseline is still required.
+
 **Public2.1.1 remains the latest release: the prior installed handoff-repaired build, with no binary rebuild.** The owner reports two completed drives; intermittent row and boost dropouts remain documented. The prior2.1.0 compiled release is withdrawn, with source and private rollback preserved. That publication performed no reinstall; the reference car has since received the private candidate described below. [Publication and readback](docs/RELEASE-2.1.1-PUBLICATION-2026-12-10.md).
 
 [Download2.1.1](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.1.1) · [Release notes](docs/RELEASE-2.1.1.md) · [Install](docs/INSTALL-2.1.1.md) · [Upgrade](docs/UPGRADE-2.1.1.md)

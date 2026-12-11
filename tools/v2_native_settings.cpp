@@ -48,6 +48,12 @@ public:
 namespace {
 bmw::PluginApp* current=0;void* table[43]; // Captured PluginApp vtable is172 bytes:2 ABI words +41 slots.
 bool focused=false,flash=false,active=false;
+#ifdef SUPRA_MINIMAL_SETTINGS
+bool shiftFocused=false;
+bool shiftPageFocused(){return shiftFocused;}
+#else
+bool shiftPageFocused(){return focused;}
+#endif
 const char* preferencePath(){
 #ifdef SUPRA_TEST
  return getenv("SUPRA_TEST_SETTINGS_PATH");
@@ -69,7 +75,7 @@ const char* enablePath(){
 #endif
 }
 void enabledModel(bmw::PluginApp* p){lightEnabled=supra::dashboardPreference(enablePath())==1;p->updateModel(42,lightEnabled);}
-bool toggleEnabled(void* p,const bmw::Parcel&){if(!active||!focused||p!=current)return false;bool ok=supra::writeDashboardPreference(enablePath(),!lightEnabled);enabledModel((bmw::PluginApp*)p);return ok;}
+bool toggleEnabled(void* p,const bmw::Parcel&){if(!active||!shiftPageFocused()||p!=current)return false;bool ok=supra::writeDashboardPreference(enablePath(),!lightEnabled);enabledModel((bmw::PluginApp*)p);return ok;}
 const char* rpmPath(){
 #ifdef SUPRA_TEST
  return getenv("SUPRA_TEST_SHIFT_RPM_PATH");
@@ -162,7 +168,13 @@ const char* colorNames[]={"Cyan","White","Blue","Green","Amber","Violet"};
 void choiceModels(bmw::PluginApp* p){
  supra::readDashboardChoice(choicePath(true),supra::Wave,lastStyle,style);
  supra::readDashboardChoice(choicePath(false),supra::Cyan,supra::Violet,color);
- char label[64];snprintf(label,sizeof(label),"Dashboard style: %s",styleNames[style-1]);p->updateModel(150,bmw::BasicString<char>(label));
+ char label[64];snprintf(label,sizeof(label),
+#ifdef SUPRA_MINIMAL_SETTINGS
+ "View: %s",
+#else
+ "Dashboard style: %s",
+#endif
+ styleNames[style-1]);p->updateModel(150,bmw::BasicString<char>(label));
 #ifdef SUPRA_V24_SETTINGS
  readProfile();fieldModels(p);warningModels(p);
 #ifdef SUPRA_MINIMAL_SETTINGS
@@ -247,7 +259,7 @@ bool focus(void* p,const bmw::Parcel& args){
  }return true;
 }
 bool toggle(void* p,const bmw::Parcel&){
- if(!active||!focused||p!=current)return false;
+ if(!active||!shiftPageFocused()||p!=current)return false;
  bool next=!flash;if(!supra::writeShiftPreference(preferencePath(),next)){((bmw::PluginApp*)p)->updateModel(34,flash);return false;}
  flash=next;((bmw::PluginApp*)p)->updateModel(34,flash);return true;
 }

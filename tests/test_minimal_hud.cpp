@@ -33,7 +33,7 @@ int main(int argc,char** argv){
   for(unsigned rpm=0;rpm<=7000;rpm+=500){f.rpm=rpm;
    V2WideOptions base=o;base.dashboardStyle=style;base.shiftEnabled=false;
    Pixels native=tachBitmapV2Wide(f,base);o.shiftEnabled=false;Pixels minimal=render(f,o,speed,m);
-   int x0=style==4?40:0,x1=style==4?230:210,y0=style==4?10:0,y1=style==4?36:10,dx=style==4?-20:10,dy=style==4?0:26;
+   int x0=0,x1=style==4?230:210,y0=style==4?10:0,y1=style==4?36:10,dx=style==4?0:10,dy=style==4?0:26;
    Pixels expected(230*36*4,0);for(unsigned n=3;n<expected.size();n+=4)expected[n]=255;
    for(int y=y0;y<y1;++y)for(int x=x0;x<x1;++x)for(unsigned k=0;k<4;++k)expected[4*((y+dy)*230+x+dx)+k]=native[4*(y*230+x)+k];
    if(style==1)assert(minimal==expected);
@@ -58,7 +58,22 @@ int main(int argc,char** argv){
   f.rpm=6500;Pixels p=render(f,o,speed,m);layouts.insert(p);save(out,style==4?"shift-tach-ramp":"shift-tach-wave",p);
   f.shiftLights=0;save(out,style==4?"tach-ramp-no-cue":"tach-wave-no-cue",render(f,o,speed,m));f.shiftLights=5;
  }
- assert(layouts.size()==2);m.mode=SpeedOnly;
+ assert(layouts.size()==2);
+ // Use the exact validated Ramp gear artwork, without moving/scaling the tach.
+ // Neutral, reverse and all six gears differ; expired/unqualified/invalid
+ // values return the ordinary Ramp dash, never a retained old gear.
+ m.mode=ShiftCueTach;m.tachStyle=4;o.gearValidated=true;o.gear.valid=true;o.gear.at=1000;o.gear.factoryDiagnostics=true;
+ std::set<Pixels> gears;
+ for(int gear=-1;gear<=6;++gear){o.gear.value=gear;Pixels p=render(f,o,speed,m);gears.insert(p);
+  V2WideOptions reference=o;reference.dashboardStyle=Ramp;Pixels full=tachBitmapV2Wide(f,reference);
+  for(unsigned y=10;y<36;++y)for(unsigned x=0;x<35;++x)for(unsigned k=0;k<4;++k)assert(p[4*(y*230+x)+k]==full[4*(y*230+x)+k]);
+  if(gear==3)save(out,"shift-tach-ramp-gear-3",p);
+ }
+ assert(gears.size()==8);o.gear.valid=false;Pixels unavailable=render(f,o,speed,m);o.gear.valid=true;
+ o.gear.at=599;assert(render(f,o,speed,m)==unavailable);o.gear.at=1001;assert(render(f,o,speed,m)==unavailable);o.gear.at=1000;
+ o.gear.value=7;assert(render(f,o,speed,m)==unavailable);o.gear.value=3.5;assert(render(f,o,speed,m)==unavailable);o.gear.value=3;
+ o.gearValidated=false;assert(render(f,o,speed,m)==unavailable);o.gearValidated=true;
+ m.mode=ShiftCueOnly;assert(render(f,o,speed,m)==cue);m.mode=SpeedOnly;
  assert(black(render(f,o,speed,m)));m.speedQualified=true;
  Pixels number=render(f,o,speed,m);assert(!black(number));save(out,"speed-only",number);
  std::set<Pixels> speeds;

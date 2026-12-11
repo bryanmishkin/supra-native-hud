@@ -39,8 +39,17 @@ int main(){
  bmw::PluginApp* app=pluginAppInfo.create(d,"fixture",b,b);void** vt=*(void***)app;assert(((bool(*)(bmw::PluginApp*))vt[22])(app));
  assert(!actions[114].stub(app,p));parcelBool=true;assert(focusActions[12].stub(app,p));
  for(unsigned v=1;v<=8;++v){assert(actions[109+v].stub(app,p));assert(style==v);supra::V22FramePreferences f;f.refresh(1000);assert(f.style==v&&f.display==saved);
-  for(unsigned i=0;i<5;++i)assert(f.acquisitionProfile().slots[i]==(v==4?supra::MetricGear:v==5||v==6?supra::MetricRpm:v>=7?supra::MetricSpeed:saved.slots[i]));}
+  for(unsigned i=0;i<5;++i)assert(f.acquisitionProfile().slots[i]==(v==4||v==6?supra::MetricGear:v==5?supra::MetricRpm:v>=7?supra::MetricSpeed:saved.slots[i]));}
  parcelBool=false;assert(focusActions[12].stub(app,p));assert(!actions[110].stub(app,p));
+ for(unsigned page=51;page<57;++page){parcelBool=true;assert(focusActions.count(page)&&focusActions[page].stub(app,p));assert(style==8);parcelBool=false;assert(focusActions[page].stub(app,p));}
+ // Root owns dashboard visibility; the separate Shift light page alone owns
+ // enable/flash. Neither an unfocused page nor another app may write them.
+ parcelBool=true;assert(focusActions[10].stub(app,p));assert(actions[25].stub(app,p));
+ assert(!actions[24].stub(app,p)&&!actions[29].stub(app,p));
+ parcelBool=false;assert(focusActions[10].stub(app,p));parcelBool=true;assert(focusActions[50].stub(app,p));
+ assert(!actions[25].stub(app,p));assert(actions[24].stub(app,p)&&actions[29].stub(app,p));
+ assert(!actions[24].stub(0,p)&&!actions[29].stub(0,p));
+ parcelBool=false;assert(focusActions[50].stub(app,p));assert(!actions[24].stub(app,p)&&!actions[29].stub(app,p));
  for(unsigned kind=0;kind<7;++kind){
   unsigned id=9000+100*kind+((kind==0||kind==4)?98:0);assert(!actions[id].stub(app,p));
   parcelBool=true;assert(focusActions[41+kind].stub(app,p));

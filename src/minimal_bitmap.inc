@@ -29,7 +29,8 @@ struct MinimalDigits {
  }
 };
 // Included inside wide_v2. Uses existing glyphs, palette and tach rasterization.
-// No decorative frame, caption, gear, RPM number or secondary telemetry.
+// No decorative frame, caption or secondary telemetry. Ramp keeps its
+// dedicated gear, including the same freshness/validation and unavailable dash.
 std::vector<unsigned char> renderMinimal(const Frame& f,const V2WideOptions& o,const Sample& speed,const MinimalOptions& m,MinimalSpeedAlert& alert){
  if(m.mode==FullDashboard){MinimalOptions off=m;off.mode=FullDashboard;alert.update(speed,off,o.nowMs);return render(f,o);}
  std::vector<unsigned char> p(W*H*4,0);for(unsigned n=3;n<p.size();n+=4)p[n]=255;
@@ -55,12 +56,11 @@ std::vector<unsigned char> renderMinimal(const Frame& f,const V2WideOptions& o,c
     unsigned count=(unsigned)(f.rpm*24/o.tachMaxRpm);if(count>24)count=24;
     static const RampShape smooth(8);smooth.draw(original,tach,count);
    }else original=renderV23(f,tach);
-   // Translation without scaling; Ramp retains the exact contour with denser
-   // edge coverage. Its accepted bar footprint
-   // is kept; installed Wave is also available for explicit design comparison.
-   const int x0=m.tachStyle==4?40:0,x1=m.tachStyle==4?230:210;
+   // Ramp retains its complete gear/bar geometry, without translation/scaling,
+   // and denser bar-edge coverage. Wave remains a design-comparison control.
+   const int x0=0,x1=m.tachStyle==4?230:210;
    const int y0=m.tachStyle==4?10:0,y1=m.tachStyle==4?36:10;
-   const int dx=m.tachStyle==4?-20:10,dy=m.tachStyle==4?0:26;
+   const int dx=m.tachStyle==4?0:10,dy=m.tachStyle==4?0:26;
    for(int y=y0;y<y1;++y)for(int x=x0;x<x1;++x)
     memcpy(&p[4*((y+dy)*W+x+dx)],&original[4*(y*W+x)],4);
   }

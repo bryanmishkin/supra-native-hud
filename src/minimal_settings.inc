@@ -42,7 +42,15 @@ template<unsigned Kind>void initMinimalPage(bmw::PluginApp* p){
  bmw::ActionDelegate choices[]={{p,selectMinimal<Kind,0>},{p,selectMinimal<Kind,1>},{p,selectMinimal<Kind,2>},{p,selectMinimal<Kind,3>},{p,selectMinimal<Kind,4>},{p,selectMinimal<Kind,5>},{p,selectMinimal<Kind,6>},{p,selectMinimal<Kind,7>},{p,selectMinimal<Kind,8>},{p,selectMinimal<Kind,9>},{p,selectMinimal<Kind,10>},{p,selectMinimal<Kind,11>},{p,selectMinimal<Kind,12>}};
  for(unsigned i=0;i<(Kind==5?2:Kind==6?3:13);++i)p->addHandler(9000+100*Kind+i,choices[i]);
 }
+bool shiftControlsFocus(void* p,const bmw::Parcel& a){
+ if(!active||p!=current)return false;bool v=false;a.readBool(v);shiftFocused=v;
+ if(v){bool saved=false;if(supra::readShiftPreference(preferencePath(),saved))flash=saved;
+  ((bmw::PluginApp*)p)->updateModel(34,flash);enabledModel((bmw::PluginApp*)p);rpmModel((bmw::PluginApp*)p);}
+ return true;
+}
 void initMinimal(bmw::PluginApp* p){
- minimalPrefs=supra::MinimalPreferences();bmw::ActionDelegate f={p,fieldsFocus};p->addHandler(40,1,f);
+ minimalPrefs=supra::MinimalPreferences();shiftFocused=false;
+ bmw::ActionDelegate f={p,fieldsFocus},sf={p,shiftControlsFocus};p->addHandler(40,1,f);p->addHandler(50,1,sf);
+ for(unsigned i=51;i<57;++i)p->addHandler(i,1,f);
  initMinimalPage<0>(p);initMinimalPage<1>(p);initMinimalPage<2>(p);initMinimalPage<3>(p);initMinimalPage<4>(p);initMinimalPage<5>(p);initMinimalPage<6>(p);
 }

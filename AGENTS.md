@@ -4,6 +4,8 @@ Read [current status](APP-STATUS.md), the [HUD development guide](docs/HUD-DEVEL
 
 ## Current identity and branches
 
+- Latest offline menu/renderer work is in `docs/MENU-ORGANIZATION-2026-12-10.md`, on top of diagnostic recovery. Preserve the four-entry root, view-scoped settings, state50 ownership for shift toggles, and gear acquisition for style6. Preference formats and style numbers are unchanged. Installed2.4.4/public release2.1.1 remain distinct; no matched new install kit is implied.
+
 - **Current reference-car installation is internal2.4.4-minimal / public2.2.0-candidate with My Vehicle menus**, installed10December. Read `docs/MINIMAL-INSTALLED-2026-12-10.md` before using earlier baseline statements below. One restart, exact binaries, all eight settings and permanent enable passed. Optional readings stalled after a lost diagnostic reply, then returned after normal factory handoff/new worker; owner chose to keep the candidate and fix recovery offline. SSH is closed. Public release remains2.1.1. The new offline recovery pair in `docs/DIAGNOSTIC-RECOVERY-2026-12-10.md` is NOT installed and needs a new matched correction transaction against2.4.4; do not reuse the prior2.1.1-baseline kit. Preserve raw car evidence and exact rollback.
 
 - Current public **2.1.1 is internal2.4.1 plus handoff-20261209**, the exact installed corrected worker/menu and repaired supervisor/hook. Use `docs/RELEASE-2.1.1-PUBLICATION-2026-12-10.md` and tag `v2.1.1` with its per-component source identities. Prior2.1.0 compiled assets are withdrawn; preserve its source tag and private rollback.

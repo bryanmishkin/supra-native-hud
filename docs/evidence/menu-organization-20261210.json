@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "base_commit": "18ddd4c6e9e3ac611c3e3e03bdb4312c2e489f85",
+  "installed_unchanged": true,
+  "artifacts": {
+    "supra-standalone-parked-qnx": {
+      "sha256": "757be76a0e3806a83a0627e2fb9c36391ef2e1d4ab6bb533bd2d0fd40a19d9a0",
+      "bytes": 378550
+    },
+    "libSupraV22Settings.so": {
+      "sha256": "fecc51805e22c4e63b4977ca2439115ecec823371d546f0357f22ff8ab7d4d99",
+      "bytes": 100591
+    },
+    "supra-resident-qnx": {
+      "sha256": "12249170fc4dee37683d01040fccb6ea4011fdf5df4e5e71354ca594b9d8849c",
+      "bytes": 388423
+    }
+  },
+  "menu": {
+    "libSupraV22Settings.so": "fecc51805e22c4e63b4977ca2439115ecec823371d546f0357f22ff8ab7d4d99",
+    "SupraV22Settings_ALL_Texts.zip": "ab2cc741258e1e50640513f6caa7e3a52e227898c112b3a8016011f31f0c44f3",
+    "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+    "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+    "SupraV22Settings.xml": "575e4ee8fb75f1f7a9ead6202399e1423b5532a86cf8c57694c938066b8636b3"
+  },
+  "host_validation": {
+    "renderer": true,
+    "native_callback_optimized": true,
+    "native_callback_sanitized": true,
+    "legacy_settings": {
+      "passed": true,
+      "earlier_v21_missing_flags_failure_retained": true,
+      "tests": [
+        {
+          "test": "v2",
+          "binary_sha256": "45805b85473da04cd81f5ea084c196d607514053353e768d548b0411b94407b1",
+          "passed": true
+        },
+        {
+          "test": "v22",
+          "binary_sha256": "9d1f58ae32c267f5dd207f42f601bf4c9b82dfd963505a68dc55b7acdb690b7a",
+          "passed": true
+        },
+        {
+          "test": "v23",
+          "binary_sha256": "ddc2d40e68e78ee4dc0447bf215f488c38e768a930a8630dce4f649708425912",
+          "passed": true
+        },
+        {
+          "test": "v21",
+          "binary_sha256": "f77cfb76ac134be075ce79336a75312d125bfc4b1d67c131ec6bb61de7372033",
+          "passed": true
+        }
+      ]
+    },
+    "descriptor_tests": 3,
+    "bridge_tests": 4,
+    "target_static": {
+      "worker": true,
+      "menu": true
+    },
+    "installed_unchanged": true
+  },
+  "native_hmi": {
+    "passed": true,
+    "direct_callbacks": false,
+    "physical_head_unit": false,
+    "resumed_after_static_handle_assertion": true,
+    "identity": {
+      "libSupraV22Settings.so": "fecc51805e22c4e63b4977ca2439115ecec823371d546f0357f22ff8ab7d4d99",
+      "SupraV22Settings_ALL_Texts.zip": "ab2cc741258e1e50640513f6caa7e3a52e227898c112b3a8016011f31f0c44f3",
+      "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+      "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+      "SupraV22Settings.xml": "575e4ee8fb75f1f7a9ead6202399e1423b5532a86cf8c57694c938066b8636b3"
+    },
+    "ordinary_knob": true,
+    "all_eight_views": true,
+    "six_scoped_pages": true,
+    "shift_controls": true,
+    "shared_minimal_settings": true,
+    "back_and_reopen": true,
+    "application_restart": false,
+    "screenshots": {
+      "organized-scope-5.png": "922ad9c524604bd372091c4c6606381c4643dfe87a3f1c3ad39912270b51185e",
+      "organized-scope-4.png": "aec4c254c6f6029b11b1ef5b43915e3a24044645876705a5b38d4f4c93ae528c",
+      "organized-view-8.png": "df0f49265f801c28be151401a2e7a85d3c1c266234f3f888c3256e848c57534a",
+      "organized-scope-3.png": "22e4557bfd8b76fe9fb8e5679deda54153360214d2a753f3bce87c0b0ed4e56c",
+      "organized-scope-2.png": "889bf57aedd9e224e60431c56d98028953971a8cfbfa68d3b5f7f1e4ad974a7b",
+      "organized-speed-threshold.png": "23c3b2422a53a7fe5908707dc9da4b458d47cb9d9e37b09e4d17874dbe2d9fbf",
+      "organized-scope-0.png": "aefee701323ece1c401f96c52195d6f3d5c6bfa1a1774207c1a1b89be8a6e253",
+      "organized-scope-1.png": "4a2fb5236ee5da165178052e92ad9fef9bb8a06bc634183414d64ee456cce4e7",
+      "organized-factory-return.png": "3710f7ae21e161218fc72aac821379996600a4d184ebf8ba68a3c11e5ec9a7f6",
+      "organized-view-settings.png": "f2fa8ad6c7158a97118c98b547d9091583a67968ad2816bec6703b5f5211359f",
+      "organized-shift-light.png": "73ce743a62840ace6854de275329ffffdad28b18b81abef3bc348da42a27ae96",
+      "organized-cue-color.png": "2d177439341152ba1502443d27a7fdff814c595fdf9c56719153228a58402700",
+      "organized-brightness.png": "501dae266633ef6dd4bb6b4812f40509f15387c3f2fd407550473cca62e2f540",
+      "organized-shift-rpm.png": "8103b40a3c2b07e2e279c95234d68603651f276d3e8232ae94c3d97d6a8ae36e",
+      "organized-main.png": "03e37123505e158261912e5a237d78eb1024b7e783244806e747d512f7bb09d0",
+      "organized-shared-cue-retained.png": "e5e699ad88d197ac561df3e46a16a334e4171445cbef41bfc17e075ea64a672c",
+      "organized-reopened.png": "6e4fe718e51d5d689dfc0f3cade4151b27150a99d614804fc087129b78b1f4aa",
+      "organized-view-1.png": "17d8dc4868a2cc02b839999717e337ebc88bf41bddb9c844ae09232f9d2875ba",
+      "organized-view-3.png": "ae1e9cea08a282230ca65dd8343bd3e47392d027c4f58499e25c706e0ed9b48b",
+      "organized-view-2.png": "7e4f2cb0e17de3c0d22bf6255091fdfa9b8c6ce0d92cb69b1419c7fc30755736",
+      "organized-view-6.png": "68b93806d2f796d4cc9832b4b6514ed76a54f1594ce367d555f3dd9730adf064",
+      "organized-view-7.png": "7cc7d92cbe625e7bfa1c6d886d809253565ecabe7abcacc73671cdba2a78a223",
+      "organized-view-5.png": "0be09a7e7584196366234092873d720dbdaf0ac3cfaf4c664bd9195a74e5e244",
+      "organized-view-4.png": "7f825afb01626b2252cfc1fe250b3e43f405ec403409be36691ceaf67c945d0c"
+    },
+    "scope": "Native QNX HMI production plugin with retained graphics/input/platform accommodations; no vehicle execution. App recreation is covered separately by the callback/worker-reader test."
+  },
+  "new_receiver_run": false,
+  "fresh_vehicle_validation": false,
+  "deployment_package": false,
+  "prior_diagnostic_recovery_preserved": true,
+  "native_issues_retained": [
+    "Home/input stall before menu admission",
+    "Clipped explanatory text",
+    "Settings states64/65 did not enter; reassigned unused51..56",
+    "Guest root extraction failed before HMI startup; identical final package retried"
+  ],
+  "screenshots": {
+    "view-settings.png": "f2fa8ad6c7158a97118c98b547d9091583a67968ad2816bec6703b5f5211359f",
+    "main.png": "03e37123505e158261912e5a237d78eb1024b7e783244806e747d512f7bb09d0",
+    "shift-light.png": "73ce743a62840ace6854de275329ffffdad28b18b81abef3bc348da42a27ae96",
+    "reopened.png": "6e4fe718e51d5d689dfc0f3cade4151b27150a99d614804fc087129b78b1f4aa",
+    "scope-4.png": "aec4c254c6f6029b11b1ef5b43915e3a24044645876705a5b38d4f4c93ae528c",
+    "scope-5.png": "922ad9c524604bd372091c4c6606381c4643dfe87a3f1c3ad39912270b51185e",
+    "brightness.png": "501dae266633ef6dd4bb6b4812f40509f15387c3f2fd407550473cca62e2f540",
+    "ramp-gear-preview.png": "c75c354e37e1911b347064d589854d1d163071260f2737e81539c428d9b4b570",
+    "scope-3.png": "22e4557bfd8b76fe9fb8e5679deda54153360214d2a753f3bce87c0b0ed4e56c",
+    "scope-0.png": "aefee701323ece1c401f96c52195d6f3d5c6bfa1a1774207c1a1b89be8a6e253",
+    "speed-threshold.png": "23c3b2422a53a7fe5908707dc9da4b458d47cb9d9e37b09e4d17874dbe2d9fbf"
+  }
+}
