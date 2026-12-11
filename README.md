@@ -1,95 +1,82 @@
-# Supra Performance HUD 2.1.1
+# Supra Performance HUD 2.2
 
-A configurable performance dashboard on the Supra's **factory windshield HUD**, with native iDrive menus. Choose the readings, layout and colors that matter to you. The app yields to navigation and the radio selector, then returns automatically.
+A configurable performance display on the Supra's **factory windshield HUD**, with native iDrive menus. Public **2.2.0** packages the exact installed **internal 2.4.6-rpm-display** build: eight layouts, organized My Vehicle settings, and the latest recovery fixes. No receiver firmware flash is required.
 
-**[Download 2.1.1](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.1.1)** · **[Install](docs/INSTALL-2.1.1.md)** · **[Upgrade](docs/UPGRADE-2.1.1.md)** · **[Release notes](docs/RELEASE-2.1.1.md)**
+**[Download 2.2](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.2.0)** · **[Release notes](docs/RELEASE-2.2.md)** · **[Install](docs/INSTALL-2.2.md)** · **[Upgrade](docs/UPGRADE-2.2.md)**
 
-**2.1.1 packages the installed handoff recovery repair.** The owner reports two completed drives, with intermittent row/boost dropouts still under investigation. It retains cable-free metrics and the existing worker/menu. Original2.1.0 compiled downloads are withdrawn because a handoff fault could leave the row inhibited; earlier2.0.x downloads remain withdrawn.
+The reference installation passed target checks and one normal restart with settings and permanent startup preserved. Longer road testing of this exact build remains pending; this is not a claim that every dropout has been eliminated.
 
-Public **2.1.1 = internal2.4.1 + handoff-20261209**. This release packages the exact installed worker without rebuilding it. Reference vehicle: **2026 Toyota GR Supra 3.0 Premium six-speed manual**, NBTevo_T24081I / QNX 6.5 ARM32 little-endian. Other configurations require their own compatibility verification.
+## Eight views
 
-## Three layouts
+| View | Content |
+| --- | --- |
+| Wave, Converge, Orbit | Tach, shift light and five selectable numeric readings |
+| Ramp | Rising tach with a large fixed gear indicator and shift light |
+| Shift cue | One standalone square, normally hidden below the shift threshold |
+| Shift cue + Ramp | Detached square above the smoothed Ramp tach, with gear |
+| Speed only | Large MPH digits |
+| Speed alert | MPH digits with an optional threshold-triggered color pulse |
 
 | Wave | Converge | Orbit |
 | --- | --- | --- |
-| ![Wave](docs/design/v21/wave-default.png) | ![Converge](docs/design/v21/converge.png) | ![Orbit](docs/design/v21/orbit.png) |
+| ![Wave receiver capture](docs/design/v21/wave-default.png) | ![Converge receiver capture](docs/design/v21/converge.png) | ![Orbit receiver capture](docs/design/v21/orbit.png) |
 
-The performance row uses the proven **230 × 36** area. These are actual receiver-emulator captures with simulated telemetry, not windshield photographs. Factory speed is outside the custom row. [Screenshot provenance](docs/SCREENSHOTS-2.1.md).
+These are actual receiver-emulator captures with simulated telemetry. All views use the established **230 × 36** custom area, not the full 408 × 132 projection. Factory speed remains separate.
+
+![Shift cue + Ramp with gear](docs/design/organized-native/ramp-gear-preview.png)
+
+*Shift cue + Ramp above is an enlarged output of the production renderer with simulated RPM/gear, not a windshield photograph or receiver screenshot.* [More captures and provenance](docs/SCREENSHOTS-2.2.md).
+
+## Controls in My Vehicle
+
+Open **My Vehicle → Performance HUD**. The root has four entries: **Performance HUD On/Off**, **View**, **Shift light**, and **View settings**.
+
+![Actual native Performance HUD menu](docs/design/organized-native/main.png)
+
+Settings pages explicitly identify which views they affect. Opening a settings page does not switch the view; choose it through **View**. Your full-dashboard field choices remain saved when using a minimal layout.
+
+- **Shift light:** enable/off, steady/flash, and a rotary 1,000–7,000 RPM slider in 100-RPM steps. Applies to the six shift-capable views, not the two speed views.
+- **Tach and warning colors:** shared by the tach views, with 13 color choices. Tach fill still ends at 7,000 RPM independently of the shift threshold.
+- **Minimal brightness:** 25–100%, shared only by the four minimal views. Cue color affects the two cue views; speed digit color affects the two speed views.
+- **Speed alert:** enabled only by selecting that view. Separate 20–150 MPH threshold, 3 MPH hysteresis, 0.5/1 Hz cadence and 1–3 pulses. It changes digit color rather than blanking the speed. This is distinct from the RPM-based shift cue.
+
+Menu images are actual native head-unit emulator output; visible graphics artifacts are retained. Physical My Vehicle entry and saved settings were also verified separately on the reference car. [Controls and scope](docs/SCREENSHOTS-2.2.md).
 
 ## Choose your readings
 
-Each of five numeric positions can show any of these ten readings:
+Wave, Converge and Orbit each use five shared configurable numeric positions. Choose **RPM, Boost PSI, HP, Torque lb-ft, Manual gear N/R/1–6, Oil °F, Coolant °F, System voltage V, Road speed MPH, or Atmospheric pressure kPa**. Ramp views have a fixed gear indicator; minimal views do not display the five-field profile.
 
-| Reading | Units |
-| --- | --- |
-| RPM | RPM |
-| Boost | PSI |
-| Horsepower | HP |
-| Torque | lb-ft |
-| Manual gear | N, R, 1–6 on the reference car |
-| Oil temperature | °F |
-| Coolant temperature | °F |
-| System voltage | V |
-| Road speed | MPH |
-| Atmospheric pressure | kPa |
+The tach and shift cue always use RPM independently of the chosen numeric fields. HP/TQ come from the factory sport display feed, not measured wheel output. Stale or unavailable data is withheld. Cable-free boost/gear operation was confirmed on the reference car in the retained factory-route build; this release preserves that route. Each added metric returned valid original vehicle responses, but individual extra-field behavior over extended driving is not fully qualified.
 
-The tach and shift light continue to use RPM regardless of the numeric fields you select. Stale or unavailable readings are withheld rather than shown as current data. HP/torque come from the factory sport feed; they are not measured wheel output.
+Color choices: Cyan, White, Blue, Green, Amber, Violet, Red, Orange, Yellow, Pink, Magenta, Teal and Ice Blue.
 
-## Controls in iDrive
+## Stability and response
 
-Open **Media/Radio → Performance HUD**. Settings save immediately and survive restart.
+2.2 fixes rejection of an already-fresh RPM cache, improves recovery from missing telemetry replies, and allows a narrowly qualified late display response to drain before clean withdrawal and a new worker. It adds more useful fault timing and receive-progress records while retaining factory priority, freshness checks and the earlier handoff repair.
 
-![Native Performance HUD settings](docs/design/v21/native-main.png)
+Fast RPM acquisition retains **10 ms minimum request spacing**, callback wakeups and immediate first-on flash behavior. The latest offline production-worker test covered 44 threshold crossings with a **20.501 ms maximum** modeled source-to-peer-selection delay and no missed crossings. This is **not measured engine-to-windshield latency**, nor a guarantee about fault recovery time. Shared optional native-send blocking remains a separate engineering limitation.
 
-| Control | Behavior |
-| --- | --- |
-| Performance dashboard | Row on/off |
-| Data fields | Select the metric for each numeric position |
-| Dashboard style | Wave, Converge or Orbit |
-| Tach color | 13 choices |
-| Tach warning colors | Independent colors for three high-RPM bands |
-| Enable shift light | Disable the light independently |
-| Flash shift light | Flash or steady |
-| Shift light RPM | Rotary slider, 1,000–7,000 RPM in 100-RPM steps |
-
-![Native metric selector](docs/design/v21/native-metrics.png)
-
-Color choices: Cyan, White, Blue, Green, Amber, Violet, Red, Orange, Yellow, Pink, Magenta, Teal and Ice Blue. Tach fill ends at the 7,000 RPM scale maximum, independently of the shift-light threshold. That threshold controls an indicator, not the engine limit.
-
-*Menu images are real captured head-unit runtime from the native tests, with visible emulator graphics artifacts. [Capture details](docs/SCREENSHOTS-2.1.md).*
-
-## What changed
-
-- Factory connection for boost, gear and added diagnostic metrics, with deadlines matched to measured car responses.
-- Five configurable numeric fields, 13 colors and restored configurable tach warning bands.
-- Independent fast RPM requests with a 10 ms minimum spacing and callback-driven rendering.
-- Shared diagnostic ownership, bounded recovery/freshness, and multi-trip error retention.
-- Permanent upgrades preserve settings and startup, with exact worker/menu rollback.
-
-After installation, a bounded journal contained **110 valid pressure pairs and 110 gear replies** through the factory connection. A separate rendering snapshot measured **13 ms median / 25 ms maximum RPM receipt-to-selection ACK**. This is not engine-to-windshield latency or a guarantee against all spikes. [Installation evidence](docs/FACTORY-METRICS-INSTALLED-2026-12-09.md).
+A permanently lost or invalid display reply can still leave ownership uncertain and the custom row inhibited. These cases are not relabeled as recovered. [Recovery tests and limits](https://github.com/bryanmishkin/supra-native-hud/blob/v2.2.0/docs/RPM-DISPLAY-RECOVERY-2026-12-11.md).
 
 ## Install or upgrade
 
-| Starting point | Action |
+Reference: **2026 Toyota GR Supra 3.0 Premium six-speed manual, NBTevo_T24081I, QNX 6.5 ARM32 little-endian**. Other targets require their own compatibility verification.
+
+The [runtime ZIP](https://github.com/bryanmishkin/supra-native-hud/releases/download/v2.2.0/Supra-HUD-2.2.0-Runtime.zip) contains application components, menus, checksums and source provenance. It is **not a universal installer**; a verified private drawing profile, matching original configuration/runtime and exact rollback are required. Firmware, profiles, raw logs, credentials and SDKs are excluded.
+
+| Starting point | Next step |
 | --- | --- |
-| No HUD installed | [Fresh-install requirements](docs/INSTALL-2.1.1.md) |
-| Original public2.1.0 | [Matched two-file repair](docs/UPGRADE-2.1.1.md) |
-| Unreleased internal 2.4 candidate | Use its matched worker-only correction kit |
-| Internal2.4.1 with repaired supervisor/handoff | Already2.1.1; no reinstall |
-| Another version or unknown files | Prepare a matched private kit; do not bypass identity checks |
+| Exact internal 2.4.6-rpm-display already installed | Already public 2.2. No reinstall or rearm for the release label. |
+| Exact internal 2.4.5 with organized My Vehicle menus | Qualified pair-only correction; preserve menus, all eight settings and permanent enable. |
+| Public 2.1.1 or another older build | Matched combined worker/supervisor/menu upgrade, with a compatible rollback. Do not use the 2.4.5-only kit. |
+| No HUD or unknown files | [Fresh-install requirements](docs/INSTALL-2.2.md) and [compatibility review](COMPATIBILITY.md). |
 
-The [compiled runtime](https://github.com/bryanmishkin/supra-native-hud/releases/download/v2.1.1/Supra-HUD-2.1.1-Runtime.zip) includes application binaries, the production menu and checksums. It is **not a universal installer**. A verified private drawing profile, target runtime audit, original configuration and exact rollback remain required. Firmware, vehicle data, credentials and SDKs are excluded.
+[Upgrade and recovery requirements](docs/UPGRADE-2.2.md). Public 2.1.1 remains historical; withdrawn 2.1.0/2.0.x binaries are not an installation prerequisite.
 
-Use the [v2.1.1 source tag](https://github.com/bryanmishkin/supra-native-hud/tree/v2.1.1) and the package’s separate original worker and handoff source identities; no binaries were rebuilt for publication. Active engineering is on `v2-ux`; the default branch's documentation does not mean its historical source tree builds 2.1.1.
-
-## Verification and scope
-
-The exact worker passed physical QNX checks, permanent activation and one normal restart. The owner confirmed boost/gear operation and then a cold start without ENET. All five extra readings returned valid original car responses and passed corrected offline timing tests; individual field behavior during longer driving remains pending. Native-menu and paired-receiver tests cover selection, persistence, layouts and complete-display cleanup. [Current status](APP-STATUS.md).
-
-Extended road reliability and elimination of every intermittent dropout are not yet established. The release uses the existing custom HUD area; it does not expose the full 408 × 132 surface or modify receiver firmware. V3 remains separate research.
+Use the [v2.2.0 source tag](https://github.com/bryanmishkin/supra-native-hud/tree/v2.2.0) and manifest's per-component compiled-source identities. No binary was rebuilt for publication. Active engineering is on `v2-ux`; `main` carries landing documentation, not a promise that its historical source builds this release.
 
 ## Documentation
 
-[Documentation index](docs/INDEX.md) · [HUD development guide](docs/HUD-DEVELOPMENT-GUIDE.md) · [Agent instructions](AGENTS.md) · [Compatibility](COMPATIBILITY.md) · [Operations](docs/OPERATIONS.md)
+[Documentation index](docs/INDEX.md) · [Screenshots](docs/SCREENSHOTS-2.2.md) · [Operation and logs](docs/OPERATIONS.md) · [Current status](APP-STATUS.md) · [Development guide](docs/HUD-DEVELOPMENT-GUIDE.md) · [Agent guide](AGENTS.md)
 
-Thanks to [ryseek](https://github.com/ryseek) for G30 PiP/native pixel-path research and [Sq00ky / nanaisu and the Supra Android Auto contributors](https://github.com/Sq00ky/Supra-iDrive6-Android-Auto) for upstream work. Preserve [third-party notices](THIRD_PARTY_NOTICES.md) and bundled licenses. Original project files have no additional blanket license grant. V1 and private recovery history are retained.
+Thanks to [ryseek](https://github.com/ryseek) for G30 PiP/native pixel-path research and [Sq00ky / nanaisu and the Supra Android Auto contributors](https://github.com/Sq00ky/Supra-iDrive6-Android-Auto) for upstream work. Preserve [third-party notices](THIRD_PARTY_NOTICES.md) and bundled licenses. Original project files have no additional blanket license grant. V1 and private recovery history remain preserved.

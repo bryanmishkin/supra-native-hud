@@ -1,38 +1,48 @@
-# Current HUD status — 9 December 2026
+# Current HUD status — 11 December 2026
 
-**Public 2.1.0 is the exact installed internal 2.4.1 correction. The owner confirmed a cold start without ENET.** Boost/gear use the factory MOST connection, and the five added diagnostic sources have valid original car replies. Road testing during normal trips is next; it is not yet counted as passed.
+**Public 2.2.0 is the exact installed internal 2.4.6-rpm-display build.** No binary is rebuilt for publication, and no vehicle file or setting changes for the public version label. [Release](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.2.0) · [Release notes](docs/RELEASE-2.2.md) · [Upgrade requirements](docs/UPGRADE-2.2.md).
 
-[Download 2.1.0](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.1.0) · [Release notes](docs/RELEASE-2.1.md) · [Install](docs/INSTALL-2.1.md) · [Upgrade](docs/UPGRADE-2.1.md)
+## Installed and released identity
 
 | Item | Current evidence |
 | --- | --- |
-| Installed/released worker | `bd2fa99f857aa9d0481dc88326843a6875de8929b829d3d2fa9293602fab9488`; no release rebuild |
-| Supervisor/menu | Existing supervisor and production 2.1 menu; exact identities verified |
-| Startup/settings | Permanent enable and all saved preferences preserved through one normal restart |
-| Owner observation | HUD, boost and gear returned; later reported successful cold start without ENET |
-| Machine evidence | Post-restart health/RPM/heartbeat; 110 valid pressure pairs and 110 gear replies |
-| Remaining qualification | Longer road operation; individual extra-field moving behavior; every intermittent dropout/failure mode |
-| Vehicle state | Session closed; owner back inside; no new car action |
-| Previous releases | 2.0.0 and 2.0.1 compiled downloads withdrawn for cable-dependent metric faults; private rollback and source history retained |
+| Supervisor | `6f7b5ee088ba77a5099eb0115a6b1f69abeabdafdd30549d7a73289bc5046b0b` |
+| Worker | `ba0eb7a7d5331a8a81a9f2f59ac6c7dcf520dfc04b2662a326b677fc3a8add0a` |
+| Organized My Vehicle menu library | `fecc51805e22c4e63b4977ca2439115ecec823371d546f0357f22ff8ab7d4d99` |
+| Menu registration XML | `575e4ee8fb75f1f7a9ead6202399e1423b5532a86cf8c57694c938066b8636b3` |
+| Preserved handoff hook | `e8190abebb0beed9d03281494bcab19beca419ded262b4f64b2cc65b12da7676` |
+| Compiled pair source | `e04b746409422de748e760219607b7271c5044c9` |
+| Compiled organized menu source | `95d0267a17299fc936ae07e3e0569d4c76bd9d0a` |
+| Activation/settings | Permanent enable and all eight preference files/absences preserved |
+| Reference car | 2026 GR Supra 3.0 Premium 6MT, NBTevo_T24081I, QNX 6.5 ARM32 LE |
+| Exact immediate rollback | Internal 2.4.5-recovery-menu; private original package retained |
 
-[Publication and withdrawal checks](docs/RELEASE-2.1-PUBLICATION-2026-12-09.md) · [Installed correction](docs/FACTORY-METRICS-INSTALLED-2026-12-09.md) · [Owner cold-start record](docs/evidence/factory-metrics-cold-start-20261209.json) · [Verified private recovery](https://github.com/bryanmishkin/supra-native-hud/blob/v2.1.0/docs/evidence/factory-metrics-install-recovery-20261209.json)
+The latest car session saved logs first: 173 planned reads, 133 present and 40 absent, 8,692,987 bytes, with originals and hashes retained. Native loader/worker/supervisor checks passed. The pair-only upgrade preserved menus, firmware, startup files, all eight settings and permanent enable. After one normal iDrive restart, machine RPM/heartbeat advanced and the owner confirmed the HUD updating with both factory displays normal. The final state recorded **worker 2 running without quarantine**, not uninterrupted worker 1. SSH is closed; further work is offline.
 
-## Current functionality
+[Installation and exact evidence](https://github.com/bryanmishkin/supra-native-hud/blob/v2.2.0/docs/RPM-DISPLAY-INSTALLED-2026-12-11.md). The retained 2.4.5→2.4.6 kit is the transaction/rollback record, not a command to rerun against the upgraded car. Historical kit contracts keep their original candidate labels.
 
-Three 230 × 36 layouts; five selectable numeric positions with ten readings; 13 base colors; independently configurable warning bands; dashboard and shift-light on/off; flash/steady mode; 1,000–7,000 RPM slider. The tach scale ends at 7,000 RPM independently of the shift threshold. Native menus live under Media/Radio → Performance HUD and retain settings on restart.
+## Included behavior
 
-RPM uses its existing factory feed and 10 ms minimum request spacing. Boost, verified manual gear and selected extra readings use the factory diagnostic route with measured reply budgets and bounded freshness. RPM/shift timing remains independent of slower diagnostics. The installed idle rendering snapshot measured 13 ms median / 25 ms maximum receipt-to-selection ACK across 107 selections. This is not ECU acquisition age or physical display latency.
+Eight views: Wave, Converge, Orbit, Ramp, Shift cue, Shift cue + Ramp with gear, Speed only and Speed alert. The custom footprint remains **230 × 36**. My Vehicle → Performance HUD has dashboard On/Off, View, Shift light and View settings. Settings pages state their actual scope; minimal brightness is not a global dashboard setting. Five selectable fields and ten metrics remain available in the three full dashboards. [Controls and screenshots](docs/SCREENSHOTS-2.2.md).
 
-All five added readings—oil/coolant temperature, voltage, road speed and atmospheric pressure—returned valid values in the [original factory probe](https://github.com/bryanmishkin/supra-native-hud/blob/v2.1.0/docs/FACTORY-METRICS-CAR-2026-12-09.md). The [corrected worker tests](https://github.com/bryanmishkin/supra-native-hud/blob/v2.1.0/docs/FACTORY-METRICS-FIX-2026-12-09.md) cover captured timings, selected fields, freshness, recovery and cleanup. The final installation retained default field choices; cold-start success does not enumerate all five extras individually.
+The installed correction checks a fresh RPM cache before expiring the prior sample's deadline. It retains original timestamps, freshness, STOP and factory-priority checks. A fully sent, owned read-only display query may drain its exact valid late reply on the same stream for an additional 250 ms after the original 500 ms deadline, then cleanly withdraw and restart the worker. Missing/malformed replies and ambiguous writes still cannot establish cleanup and retain quarantine. Diagnostic and RPM recovery retain pending ownership until a final reply or clean process shutdown.
 
-## Development and recovery
+[Correction and offline results](https://github.com/bryanmishkin/supra-native-hud/blob/v2.2.0/docs/RPM-DISPLAY-RECOVERY-2026-12-11.md): 11 cache, 14 transport, 6 worker-interleaving, 10 matched supervisor and 3 diagnostic cases passed; four native receiver runs restored both complete displays; 54 interrupted actual-package upgrade/rollback cases preserved 26 protected paths. The fast RPM feed remains at 10 ms minimum request spacing with callback wakeups and first-on flash. Across 44 offline crossings, maximum modeled source-to-host-selection delay was 20.501 ms with no missed crossing. This is not ECU acquisition age or optical windshield latency.
 
-`v2-ux` is active engineering. The release tag is the source baseline; `main` carries landing documentation without merging unrelated research. Preserve `tools/v22_settings_ux/`, the separate V4 work and private input originals. The direct 2.0.1 → 2.1.0 transaction uses the released worker and exact new/old menu pair. Earlier candidate installation records are historical, not instructions to redeploy a faulty intermediate.
+## Remaining limits and next evidence
 
-Keep logs before restart when investigating faults. Bounded trip retention does not guarantee all records from every drive. The [fresh incident review](https://github.com/bryanmishkin/supra-native-hud/blob/v2.1.0/docs/INCIDENT-LOG-REVIEW-2026-12-09.md) and [initial failed candidate installation](https://github.com/bryanmishkin/supra-native-hud/blob/v2.1.0/docs/PUBLIC-2.1-INSTALLED-2026-12-09.md) preserve the original failures. The complete prior status narrative is retained at [the pre-release checkpoint](https://github.com/bryanmishkin/supra-native-hud/blob/b9efadb0bf5e0616cab0df096af1b2848c4fb53b/APP-STATUS.md).
+- Longer road reliability of this exact build is unproven. One restart does not close the reported dropout problem.
+- A genuinely lost display reply or uncertain write still leaves a bounded recovery limit. Preserve the new phase/byte-progress evidence before resetting after another incident.
+- Shared optional native sends can delay RPM progress. Factory notification/send-isolation research remains separate and is not merged into 2.2.
+- Cable-free boost/gear operation was confirmed on the earlier factory-route worker; this release preserves that route. Each extra metric has valid original replies, but every extra field over extended driving is not qualified.
+- Numeric freshness is receipt/request provenance, not a measured upstream ECU clock. Factory HP/TQ are sport-display values, not wheel measurements.
 
-## Research boundaries
+The pickup incident at 17:13:47 Chicago on 10 December was a display I/O deadline with RPM still fresh. The retained logs cannot establish whether that reply eventually arrived; the new late-reply fix does not prove the exact historical failure would have recovered. Six RPM-age exits and a prolonged diagnostic episode are separately analyzed in the [incident report](https://github.com/bryanmishkin/supra-native-hud/blob/v2.2.0/docs/PICKUP-INCIDENT-ANALYSIS-2026-12-11.md).
 
-V3 remains paused. Externally supplied 408 × 132 graphics work in an explicitly modified emulator receiver application. No stock full-area Supra route, supported physical activation method or deployable V3 package has been established.
+## History and preservation
 
-MOST startup capture remains unqualified; do not deploy the rejected startup draft. Midstream captures do not establish startup registrations. V4's video work is separate and concerns the cluster, not an established HUD destination. [Development guide](docs/HUD-DEVELOPMENT-GUIDE.md) · [V3 path register](https://github.com/bryanmishkin/supra-native-hud/blob/v2.1.0/docs/V3-PATH-REGISTER.md).
+Public 2.1.1 remains an archived prior release. Its owner-reported two completed drives do not transfer as endurance proof for 2.2. Faulty 2.1.0 and 2.0.x compiled downloads remain withdrawn; source tags and private rollback remain preserved.
+
+`v2-ux` is active engineering; `main` carries current documentation without merging unrelated source. Preserve unpublished `tools/v22_settings_ux/`, separate factory-feed/V4 work, original inputs and private recovery. [Pre-publication status](https://github.com/bryanmishkin/supra-native-hud/blob/1a7707fa36b90d7a52a532339833eb4f9ad8e7ad/APP-STATUS.md) retains the full chronological narrative.
+
+V3's externally fed 408 × 132 adapter works only in an explicitly modified emulator receiver application. No stock full-area physical activation or supported loader is established. MOST startup capture remains unqualified; a midstream capture cannot establish startup registrations. V4's cluster consumer is a separate surface. These investigations remain separate from this release. [Development guide](docs/HUD-DEVELOPMENT-GUIDE.md).

@@ -1,17 +1,22 @@
 # Agent entry point
 
-Read [current status](APP-STATUS.md), the [HUD development guide](docs/HUD-DEVELOPMENT-GUIDE.md), and the relevant dated evidence before changing anything. This file contains current rules; the old chronological entry-point history is linked in [documentation history](docs/DOCUMENTATION-HISTORY.md).
+**Current public 2.2.0 = installed internal 2.4.6-rpm-display.** Read [APP-STATUS](APP-STATUS.md), [the development guide](docs/HUD-DEVELOPMENT-GUIDE.md), and the relevant dated evidence before acting. The exact current pair passed native head-unit checks and one normal restart, with all eight settings and permanent startup preserved. SSH is closed; work offline unless the current request authorizes a new car session.
 
-## Current identity and branches
+## Current identities and scope
 
-- Current public **2.1.0 is internal2.4.1**, the exact installed corrected worker and production2.1 menu. Use tag `v2.1.0` for source and the new install/upgrade guides.
-- Public2.0.0/internal2.3 and2.0.1/internal2.3.1 compiled downloads are withdrawn at the owner's request because their boost/gear path depends on diagnostic availability associated with ENET. Preserve their source history and exact private rollback; do not republish those assets or suggest installing a faulty intermediate.
-- The reference car has permanent2.1.0 startup, verified after restart with unchanged settings. The owner subsequently confirmed cold start without ENET. This is an owner report, not a captured cold-start trace or a completed road-endurance test. See `docs/FACTORY-METRICS-INSTALLED-2026-12-09.md` and `docs/evidence/factory-metrics-cold-start-20261209.json`. The car is disconnected.
-- `v2-ux` holds active HUD engineering. Default `main` has current landing documentation but is not the 2.0 source baseline; use the release tag for reproducible builds. V4 has its own `v4-live-navigation` branch and owner.
-- Public2.1 development uses internal `SUPRA_V24`/`SUPRA_V24_SETTINGS`, separate `display-profile-v21` preferences and selected-only standard diagnostics. The initial candidate failed extra-metric vehicle acceptance; the later factory-route worker correction is now installed and released as described above. Read `docs/PUBLIC-2.1-PACKAGE-2026-12-08.md` and its remaining qualification gates; preserve the installed correction, exact private rollback and immutable source tags. See `docs/PUBLIC-2.1-METRIC-SCHEDULING-2026-12-09.md` before further metric work.
-- Inspect current HEAD, status and worktrees before editing. Preserve newer work, `tools/v22_settings_ux/`, menu-placement research, V4, private rollback and original inputs. Never merge unrelated research to update the landing page.
+- The installed pair is supervisor `6f7b5ee…`, worker `ba0eb7a…`; organized My Vehicle menu `fecc518…` / XML `575e4ee…`; handoff hook `e8190ab…`. Full hashes are in current status and the release manifest. Compiled pair source is `e04b746409422de748e760219607b7271c5044c9`; menu source is `95d0267a17299fc936ae07e3e0569d4c76bd9d0a`. No publication rebuild or reinstall.
+- Use tag `v2.2.0` and its per-component provenance for the release. `v2-ux` is active engineering; `main` is maintained landing documentation over historical source. Do not merge unrelated research to update the page. V4 has its own branch and owner.
+- Preserve newer commits, unpublished `tools/v22_settings_ux/`, menu research, separate factory-feed/V4 work, originals and private rollback. Inspect HEAD, status and worktrees first.
+- The 2.4.5→2.4.6 kit is now a completed transaction and exact rollback record. Do not redeploy it against 2.4.6 or feed public 2.1.1 into its exact-baseline checks. Existing candidate labels in historical contracts are intentional. [Upgrade requirements](docs/UPGRADE-2.2.md).
+- Keep the four-entry My Vehicle root, explicit view scopes, page-focus ownership and style6 gear scheduler. Brightness applies only to four minimal modes. Full-dashboard field preferences survive view changes. Shift cue alone is intentionally dark below threshold.
+- Fresh-cache and late-read recovery are installed; a lost/malformed reply or ambiguous write is not proven recoverable. Retain original timestamps, stale shift suppression, factory priority and exact owned-resource cleanup. The latest check saw worker 2 healthy; do not claim uninterrupted or proven road endurance.
+- Keep the fast RPM path and first-on flash behavior. Separate schedules do not prove optional send isolation. Factory notification research is not in the released binaries. Do not merge an unqualified replacement feed as a documentation change.
+- Public 2.1.1 is historical. Faulty 2.1.0/2.0.x compiled releases remain withdrawn; retain immutable source and private recovery. Do not require installing a withdrawn intermediate.
+- V3, early-start capture and runtime-loader investigations remain separate/paused. The modified full-area emulator is not a deployable stock interface.
 
-The9December probe and subsequent worker-only correction installation are complete. Read `docs/FACTORY-METRICS-INSTALLED-2026-12-09.md`: installed worker is `bd2fa99...`; previous `0e2cf7d...` remains exact rollback. Do not use the pre-upgrade baseline check against the corrected installation or repeat service discovery. The pinned kit in `docs/NEXT-FACTORY-METRICS-UPGRADE.md` remains the transaction/recovery record, not a pending installation.
+[Installed evidence](https://github.com/bryanmishkin/supra-native-hud/blob/v2.2.0/docs/RPM-DISPLAY-INSTALLED-2026-12-11.md) · [Fixes and limits](https://github.com/bryanmishkin/supra-native-hud/blob/v2.2.0/docs/RPM-DISPLAY-RECOVERY-2026-12-11.md) · [Prior chronological entry point](https://github.com/bryanmishkin/supra-native-hud/blob/1a7707fa36b90d7a52a532339833eb4f9ad8e7ad/AGENTS.md).
+
+For authorized connection work, use the documented current Ethernet/route checks and distinguish the diagnostic gateway from the SSH endpoint. Navigation guidance is not SSH enablement. Save logs before restarting; a healthy HUD is not a prerequisite to preserving its fault evidence.
 
 ## Scope and authority
 
@@ -21,7 +26,7 @@ Keep factory firmware, profiles, configuration originals, libraries, SDK/license
 
 ## Preserve the installed system
 
-Use exact baseline/candidate/menu/runtime checks and the established transaction controllers. [Normal upgrades](docs/UPGRADE-2.0.md) preserve permanent `enabled` throughout the swap and use an owned `disabled` marker for incomplete work. Normal completion is `activate`, not a one-boot `arm` followed by a forgotten commit. Trials require explicit selection.
+Use exact baseline/candidate/menu/runtime checks and the established transaction controllers. [Normal upgrades](docs/UPGRADE-2.2.md) preserve permanent `enabled` throughout the swap and use an owned `disabled` marker for incomplete work. Normal completion is `activate`, not a one-boot `arm` followed by a forgotten commit. Trials require explicit selection.
 
 Do not bypass unknown hashes, pending faults or uncertain cleanup. Restore the exact menu before the HUD pair on combined rollback. Do not delete unrelated files, kill supervised factory processes, reset Docker, prune SDK storage or disrupt V4 jobs as an implicit repair. Copy surviving logs before a restart or new diagnostic work when collection is authorized.
 
