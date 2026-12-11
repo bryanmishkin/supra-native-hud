@@ -1,0 +1,11 @@
+{
+  "source_checkpoint": "45b233075c0846e5ea38175d15996b356f229b2f",
+  "archive_sha256": "bcdd93e0f433d4443caa0aca78f18742638f43d05c138a73760d347b81cd91ca",
+  "archive_bytes": 47880290,
+  "manifest_members": 1360,
+  "private_owner_only_verified": true,
+  "downloaded_archive_verified": true,
+  "downloaded_all_members_verified": true,
+  "original_platform_inputs": "Referenced prior verified private recovery; original firmware and SDK not duplicated or published",
+  "installed_system_changed": false
+}
