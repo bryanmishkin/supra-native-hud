@@ -11,9 +11,13 @@ from v2_upgrade import Upgrade,load,ROOT,STATE,TOKENS,NAMES,MARK
 from v241_menu_verify import UnchangedMenu
 from v24_menu_upgrade import DEST,FILES
 from stability_upgrade_contract import FORMAT
+from rpm_display_upgrade_contract import FORMAT as RPM_DISPLAY_FORMAT
 
 def run(kit,out,preferences):
-    m=load(kit);assert m['format']==FORMAT
+    m=load(kit);assert m['format'] in (FORMAT,RPM_DISPLAY_FORMAT)
+    if m['format']==RPM_DISPLAY_FORMAT:
+        from recovery_menu_verify import UnchangedMenu as Companion
+    else:Companion=UnchangedMenu
     out.mkdir(parents=True,exist_ok=False);base=out/'baseline';b=Disk(base)
     for n,p in m['paths'].items():b.p(p).parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(kit/'v1'/n,b.p(p))
     b.p(ROOT+'/enabled').write_bytes(TOKENS['enabled']);b.p(STATE).mkdir(parents=True)
@@ -25,7 +29,7 @@ def run(kit,out,preferences):
     b.p(DEST).mkdir(parents=True)
     for n in FILES:shutil.copyfile(kit/'unchanged-menu'/n,b.p(DEST+'/'+n))
     def pair(d):
-        u=Upgrade(d,kit);menu=UnchangedMenu(d,kit/'unchanged-menu',u);menu.runtime=lambda:None
+        u=Upgrade(d,kit);menu=Companion(d,kit/'unchanged-menu',u);menu.runtime=lambda:None
         return u,menu
     protected=[p for n,p in m['paths'].items() if n not in NAMES]+[ROOT+'/enabled']+[ROOT+'/'+n for n,v in prefs.items() if v is not None]+[DEST+'/'+n for n in FILES]
     b.protect(protected);u,menu=pair(b);u.stage_files();u.freeze()

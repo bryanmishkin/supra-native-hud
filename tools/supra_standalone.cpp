@@ -129,45 +129,88 @@ static void connectTo(Fd& s,const char* address,unsigned port,const char* local,
  a.sin_port=htons(port);if(inet_pton(AF_INET,address,&a.sin_addr)!=1)fail("IPv4 address");
  if(connect(s.fd,(sockaddr*)&a,sizeof(a))<0){if(errno!=EINPROGRESS)fail("connect");ready(s.fd,true,deadline,0);int e=0;socklen_t n=sizeof(e);if(getsockopt(s.fd,SOL_SOCKET,SO_ERROR,&e,&n))fail("connect completion");if(e){errno=e;fail("connect completion");}}
 }
-static void sendBytes(int fd,const Bytes& b,uint64_t deadline,Monitor* m){unsigned at=0;while(at<b.size()){ready(fd,true,deadline,m);if(m)m->guard();ssize_t n=send(fd,&b[at],b.size()-at,0);if(n>0)at+=n;else if(n==0||(errno!=EINTR&&errno!=EAGAIN&&errno!=EWOULDBLOCK)){if(n==0)errno=0;fail("send");}}}
+static void sendBytes(int fd,const Bytes& b,uint64_t deadline,Monitor* m,unsigned* sent=0){unsigned at=0;if(sent)*sent=0;while(at<b.size()){ready(fd,true,deadline,m);if(m)m->guard();ssize_t n=send(fd,&b[at],b.size()-at,0);if(n>0){at+=n;if(sent)*sent=at;}else if(n==0||(errno!=EINTR&&errno!=EAGAIN&&errno!=EWOULDBLOCK)){if(n==0)errno=0;fail("send");}}}
 static Bytes receive(int fd,unsigned count,uint64_t deadline,Monitor* m){if(count>65552)fail("read bound");Bytes b(count);unsigned at=0;while(at<count){ready(fd,false,deadline,m);ssize_t n=recv(fd,&b[at],count-at,0);if(n>0)at+=n;else if(n==0||(errno!=EINTR&&errno!=EAGAIN&&errno!=EWOULDBLOCK)){if(n==0)errno=0;fail("receive");}}return b;}
+// Only a fully validated late reply raises this outcome. It is not permission
+// to reconnect, resend, discard bytes, or treat an unknown mutation as complete.
+struct ReadReplyRecovered:std::runtime_error {
+ ReadReplyRecovered():std::runtime_error("display_transport:read reply recovered"){}
+};
 struct Ric {
  Fd connection;Monitor monitor;unsigned sequence;bool uncertain,cleaning;FILE* log;
+ unsigned method,seq,txSize,txSent,rxHeader,rxBody,rxExpected,cookies;
+ uint64_t callStarted,callDeadline;const char* phase;bool drain,allowDrain;
 #ifdef SUPRA_V22
  BoundedRamJournal journal;
 #endif
- Ric():sequence(0),uncertain(false),cleaning(false),log(0){
+ Ric():sequence(0),uncertain(false),cleaning(false),log(0),method(0),seq(0),txSize(0),txSent(0),rxHeader(0),rxBody(0),rxExpected(0),cookies(0),callStarted(0),callDeadline(0),phase("idle"),drain(false),allowDrain(false){
 #ifdef SUPRA_TEST
  const char* start=getenv("SUPRA_TEST_SEQUENCE_START");if(start)sequence=(unsigned)strtoul(start,0,10);
 #endif
  }
  ~Ric(){if(log)fclose(log);}
- Bytes call(unsigned method,const Bytes& body,unsigned timeout){
-  if(uncertain)fail("transport uncertain; no reconnect");monitor.guard();if(sequence==65535)sequence=0;unsigned seq=++sequence;uint64_t deadline=now()+timeout;
+ void note(const char* event,const char* error,int savedErrno){
+  std::string fields="\"display_io\":"+jsonString(event)+",\"method\":"+boostUnsigned(method)+",\"request\":"+boostUnsigned(seq)+
+   ",\"phase\":"+jsonString(phase)+",\"started_ms\":"+boostUnsigned(callStarted)+",\"deadline_ms\":"+boostUnsigned(callDeadline)+
+   ",\"observed_ms\":"+boostUnsigned(now())+",\"tx_expected\":"+boostUnsigned(txSize)+",\"tx_sent\":"+boostUnsigned(txSent)+
+   ",\"rx_header\":"+boostUnsigned(rxHeader)+",\"rx_body\":"+boostUnsigned(rxBody)+",\"rx_expected\":"+boostUnsigned(rxExpected)+
+   ",\"cookies\":"+boostUnsigned(cookies)+",\"read_only_drain\":"+(drain?"true":"false")+",\"errno\":"+boostSigned(savedErrno)+",\"error\":"+jsonString(error);
+  if(log)fprintf(log,"{%s}\n",fields.c_str());
+#ifdef SUPRA_V22
+  TripJournal trip;trip.critical(fields,now());
+#endif
+ }
+ Bytes readPart(unsigned count,unsigned& at){
+  if(count>65552)fail("read bound");Bytes b(count);at=0;
+  while(at<count){
+   try{ready(connection.fd,false,callDeadline+(drain?250:0),&monitor);}
+   catch(const std::exception& e){
+    // One bounded drain on the SAME stream, preserving every partial byte.
+    // Only the already fully sent presence query qualifies. Never retry writes.
+    if(!allowDrain||drain||strcmp(e.what(),"I/O deadline"))throw;
+    note("read_query_timeout",e.what(),0);drain=true;continue;
+   }
+   ssize_t n=recv(connection.fd,&b[at],count-at,0);
+   if(n>0)at+=n;
+   else if(n==0||(errno!=EINTR&&errno!=EAGAIN&&errno!=EWOULDBLOCK)){if(n==0)errno=0;fail("receive");}
+  }return b;
+ }
+ Bytes call(unsigned operation,const Bytes& body,unsigned timeout){
+  if(uncertain)fail("transport uncertain; no reconnect");monitor.guard();if(sequence==65535)sequence=0;seq=++sequence;method=operation;
+  callStarted=now();callDeadline=callStarted+timeout;txSize=txSent=rxHeader=rxBody=rxExpected=cookies=0;phase="serialize";drain=false;allowDrain=false;
 #ifdef SUPRA_V22
   journal.service(log,now());
 #endif
-  try{Bytes tx=request(method,seq,body);
+  try{Bytes tx=request(method,seq,body);txSize=tx.size();
 #ifndef SUPRA_V22
   if(log && ftell(log)>1048576){if(fflush(log)||ftruncate(fileno(log),0))fail("journal rotation");rewind(log);}
 #endif
-  if(log){fprintf(log,"{\"request\":%u,\"method\":%u,\"bytes\":%lu}\n",seq,method,(unsigned long)tx.size());
+  if(log){fprintf(log,"{\"request\":%u,\"method\":%u,\"bytes\":%lu,\"started_ms\":%llu}\n",seq,method,(unsigned long)tx.size(),(unsigned long long)callStarted);
 #ifndef SUPRA_V22
 fflush(log);
 #endif
-}sendBytes(connection.fd,tx,deadline,&monitor);
-   for(unsigned i=0;i<9;++i){Bytes h=receive(connection.fd,16,deadline,&monitor);unsigned n=read32(h,4);if(n<8||n>65544)fail("SOME/IP length");
-    if(read32(h,0)==0xffff8000&&n==8&&read32(h,8)==0xdeadbeef&&h[12]==1&&h[13]==1&&(h[14]==2||h[14]==128)&&h[15]==0)continue;
-    Bytes tail=receive(connection.fd,n-8,deadline,&monitor);h.insert(h.end(),tail.begin(),tail.end());Bytes result=response(method,seq,h);if(log){fprintf(log,"{\"ack\":%u}\n",seq);
+  }phase="send";sendBytes(connection.fd,tx,callDeadline,&monitor,&txSent);
+#ifdef SUPRA_V22
+  allowDrain=!cleaning&&timeout==DRAW_ACK_MS&&method==2&&body.size()==9&&read32(body,0)==200&&body[8]==1&&read32(body,4)>=0x01000008&&read32(body,4)<=0x01000009;
+#endif
+  for(unsigned i=0;i<9;++i){phase="reply_header";rxBody=rxExpected=0;Bytes h=readPart(16,rxHeader);unsigned n=read32(h,4);if(n<8||n>65544)fail("SOME/IP length");
+   if(read32(h,0)==0xffff8000&&n==8&&read32(h,8)==0xdeadbeef&&h[12]==1&&h[13]==1&&(h[14]==2||h[14]==128)&&h[15]==0){++cookies;continue;}
+   phase="reply_body";rxExpected=n-8;Bytes tail=readPart(rxExpected,rxBody);h.insert(h.end(),tail.begin(),tail.end());phase="validate";Bytes result=response(method,seq,h);
+   if(method==2&&(result.size()!=1||result[0]>1))fail("invalid presence");
+   if(log){fprintf(log,"{\"ack\":%u,\"at_ms\":%llu}\n",seq,(unsigned long long)now());
 #ifndef SUPRA_V22
 fflush(log);
 #endif
-}return result;
-   }fail("cookie bound");
-  }catch(...){uncertain=true;throw;}return Bytes();
+   }
+   if(drain){note("read_query_resynchronized","",0);throw ReadReplyRecovered();}
+   return result;
+  }fail("cookie bound");
+  }catch(const ReadReplyRecovered&){throw;}
+  catch(const std::exception& e){int saved=errno;uncertain=true;note("failure",e.what(),saved);throw;}
+  catch(...){uncertain=true;throw;}return Bytes();
  }
  void empty(unsigned m,const Bytes& b,unsigned timeout){if(!call(m,b,timeout).empty()){uncertain=true;fail("nonempty ack");}}
- bool check(unsigned id,unsigned timeout){Bytes b=call(2,checkBody(id),timeout);if(b.size()!=1||b[0]>1){uncertain=true;fail("invalid presence");}return b[0]!=0;}
+ bool check(unsigned id,unsigned timeout){Bytes b=call(2,checkBody(id),timeout);return b[0]!=0;}
 };
 static double rpmSampleRaw(const char* local,const char* gateway,uint64_t& stamp,Monitor& monitor){
  stamp=now();uint64_t deadline=stamp+200;Fd socket;connectTo(socket,gateway,6801,local,deadline);Bytes q;put32(q,4);q.push_back(0);q.push_back(1);q.push_back(0xf4);q.push_back(0x12);q.push_back(1);q.push_back(0x0c);sendBytes(socket.fd,q,deadline,&monitor);
@@ -187,7 +230,9 @@ static double rpmSample(const char* local,const char* gateway,uint64_t& stamp,Mo
   if(previous)deadline=previous+300;
 #endif
   if(!started){started=true;if(!startFactoryRpm())fail("rpm_transport:factory feed unavailable");}
-  while(now()<deadline){monitor.guard();if(monitor.yield)fail("factory_navigation_request");if(stopped)fail("signal");
+  for(;;){monitor.guard();if(monitor.yield)fail("factory_navigation_request");if(stopped)fail("signal");
+   // Inspect the current cache even when the PREVIOUS sample deadline expired.
+   // Preserve its receipt time, ordering and age; never refresh stale data.
    Sample s=latestFactoryRpm();uint64_t t=now();
    if(s.valid&&
 #ifdef SUPRA_V22
@@ -195,7 +240,7 @@ static double rpmSample(const char* local,const char* gateway,uint64_t& stamp,Mo
 #else
       s.at>previous&&
 #endif
-      t>=s.at&&t-s.at<=200){previous=s.at;stamp=s.at;return s.value;}usleep(1000);
+      t>=s.at&&t-s.at<=200){previous=s.at;stamp=s.at;return s.value;}if(t>=deadline)break;usleep(1000);
   }fail("rpm_transport:factory feed stale");return 0;
 #else
   return rpmSampleRaw(local,gateway,stamp,monitor);
@@ -458,7 +503,8 @@ fflush(ric.log);
    }
   }
   if(disabled())reason="disabled";else if(stopped)reason="signal";else if(ric.monitor.yield)reason="factory_navigation_request";
- }catch(const std::exception& e){reason=e.what();}
+ }catch(const ReadReplyRecovered& e){reason=disabled()?"disabled":stopped?"signal":ric.monitor.yield?"factory_navigation_request":e.what();}
+ catch(const std::exception& e){reason=e.what();}
 #if defined(SUPRA_V22) && defined(SUPRA_FACTORY_RPM)
  // Snapshot before flushing journals or joining telemetry: neither may move
  // the observation away from the actual failing stage.

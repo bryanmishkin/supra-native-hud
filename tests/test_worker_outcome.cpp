@@ -27,6 +27,10 @@ int main(){
  o=workerOutcome(result("monitor_unknown_quiesced"));assert(!inputRecovery(o));
  assert(std::string(unexpectedExit(o,false))=="worker terminated by signal");
  assert(!inputRecovery(workerOutcome(result("I/O deadline"))));
+ o=workerOutcome(result("display_transport:read reply recovered"));assert(displayReadRecovery(o)&&inputRecoveryDelay(o,1)==250);
+ assert(inputRecoveryDelay(o,2)==2000&&inputRecoveryDelay(o,4)==30000);
+ o.clean=false;assert(!displayReadRecovery(o));o.clean=true;o.foreign=true;assert(!displayReadRecovery(o));o.foreign=false;o.unknown=true;assert(!displayReadRecovery(o));o.unknown=false;o.frames=0;assert(!displayReadRecovery(o));
+ assert(!displayReadRecovery(workerOutcome(result("I/O deadline"))));
  o=workerOutcome(result("bitmap pool in use"));assert(!poolRecovery(o));o.frames=0;assert(poolRecovery(o));o.clean=false;assert(!poolRecovery(o));o.clean=true;o.unknown=true;assert(!poolRecovery(o));o.unknown=false;o.foreign=true;assert(!poolRecovery(o));
  o=workerOutcome("{\"reason\":\"factory_activity_quiesced\",\"frames\":0,\"cleanup_verified\":true,\"factory_activity\":true,\"monitor_unknown\":false,\"automatic_resume\":false,\"shared_instance_preserved\":true}\n");
  assert(factoryAdmissionRecovery(o));

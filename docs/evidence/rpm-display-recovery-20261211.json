@@ -1,0 +1,203 @@
+{
+  "format": "supra-rpm-display-recovery-1",
+  "date": "2026-12-11",
+  "engineering_baseline": "22e1142d27b39b8f74f9dd3af083e6c5db275cf6",
+  "version": "2.4.6-rpm-display",
+  "public_version": "2.2.0-candidate",
+  "installed_unchanged": "2.4.5-recovery-menu",
+  "vehicle_connected": false,
+  "firmware_modified": false,
+  "deployment_executed": false,
+  "released": false,
+  "fixes": {
+    "fresh_cache": "Read and validate the current cached receipt before rejecting the prior receipt deadline; original age/order/future-time validity retained.",
+    "display_read": "A fully sent owned bitmap-presence query may drain its exact matching reply on the same stream for at most 250 ms beyond the original 500 ms deadline. Full correlation and clean ownership release are prerequisites for process restart.",
+    "unknown_transport": "Missing or malformed reply, incomplete send, ambiguous write and uncertain cleanup retain quarantine; no resend/reconnect.",
+    "logging": "Critical byte progress, phase, sequence, timing and errno-at-catch snapshot; semantic errors need not have a meaningful errno."
+  },
+  "validation": {
+    "cache_cases": 11,
+    "transport_cases": 14,
+    "worker_interleavings": 6,
+    "matched_process_cases": 10,
+    "matched_diagnostic_cases": 3,
+    "native_receiver": {
+      "cases": [
+        {
+          "mode": "read-header",
+          "worker": {
+            "reason": "display_transport:read reply recovered",
+            "frames": 133,
+            "cleanup_verified": true,
+            "factory_activity": false,
+            "monitor_unknown": false,
+            "automatic_resume": false,
+            "shared_instance_preserved": true
+          },
+          "matched_complete_frame_observations": 141,
+          "distinct_matched_frames": 11,
+          "both_displays_exactly_restored": true
+        },
+        {
+          "mode": "read-body",
+          "worker": {
+            "reason": "display_transport:read reply recovered",
+            "frames": 140,
+            "cleanup_verified": true,
+            "factory_activity": false,
+            "monitor_unknown": false,
+            "automatic_resume": false,
+            "shared_instance_preserved": true
+          },
+          "matched_complete_frame_observations": 177,
+          "distinct_matched_frames": 18,
+          "both_displays_exactly_restored": true
+        },
+        {
+          "mode": "steady",
+          "worker": {
+            "reason": "duration_complete",
+            "frames": 425,
+            "cleanup_verified": true,
+            "factory_activity": false,
+            "monitor_unknown": false,
+            "automatic_resume": false,
+            "shared_instance_preserved": true
+          },
+          "matched_complete_frame_observations": 467,
+          "distinct_matched_frames": 40,
+          "both_displays_exactly_restored": true
+        },
+        {
+          "mode": "flash",
+          "worker": {
+            "reason": "duration_complete",
+            "frames": 436,
+            "cleanup_verified": true,
+            "factory_activity": false,
+            "monitor_unknown": false,
+            "automatic_resume": false,
+            "shared_instance_preserved": true
+          },
+          "matched_complete_frame_observations": 463,
+          "distinct_matched_frames": 44,
+          "both_displays_exactly_restored": true
+        }
+      ],
+      "unchanged_receiver_inputs": true,
+      "physical_timing_proven": false,
+      "scope": "Native paired008 frame matches under fast host worker; modeled source/ignition/diagnostics/admission; PNG observations are not scanout timing"
+    },
+    "timing": {
+      "scope": "Actual host production feed/worker, modeled source/service and loopback selected pixels; no physical acquisition/scanout guarantee",
+      "cases": [
+        {
+          "mode": "steady",
+          "source_crossing_to_peer_selection_ms": {
+            "n": 22,
+            "median_ms": 12.256999999284744,
+            "p95_ms": 17.038000002503395,
+            "max_ms": 17.180999994277954
+          },
+          "crossings_missed": 0,
+          "first_frame_off": 0,
+          "complete_rpm_pixel_matches": 1128,
+          "all_cleanup": true,
+          "target_passed": true
+        },
+        {
+          "mode": "flash",
+          "source_crossing_to_peer_selection_ms": {
+            "n": 22,
+            "median_ms": 10.526000000536442,
+            "p95_ms": 19.041999995708466,
+            "max_ms": 20.501000002026558
+          },
+          "crossings_missed": 0,
+          "first_frame_off": 0,
+          "complete_rpm_pixel_matches": 1161,
+          "all_cleanup": true,
+          "target_passed": true
+        }
+      ]
+    },
+    "package_interruption_cases": 54,
+    "protected_files": 26,
+    "upgrade_regression_tests": 472
+  },
+  "process_restart_from_exit_snapshot_ms": {
+    "display-header": 286,
+    "display-fragment": 292,
+    "display-body": 285,
+    "display-factory-during-retry": 1164,
+    "lost-reply": 290,
+    "blocked-send": 311,
+    "factory-during-retry": 1160
+  },
+  "target": {
+    "supra-resident-qnx": {
+      "sha256": "6f7b5ee088ba77a5099eb0115a6b1f69abeabdafdd30549d7a73289bc5046b0b",
+      "bytes": 397797,
+      "machine": "EM_ARM",
+      "bits": 32,
+      "little_endian": true,
+      "static_gate_passed": true,
+      "missing_libraries": [],
+      "unresolved_strong_symbols": [],
+      "executed_on_target": false
+    },
+    "supra-standalone-parked-qnx": {
+      "sha256": "ba0eb7a7d5331a8a81a9f2f59ac6c7dcf520dfc04b2662a326b677fc3a8add0a",
+      "bytes": 388199,
+      "machine": "EM_ARM",
+      "bits": 32,
+      "little_endian": true,
+      "static_gate_passed": true,
+      "missing_libraries": [],
+      "unresolved_strong_symbols": [],
+      "executed_on_target": false
+    }
+  },
+  "package": {
+    "archive_sha256": "edafd25e17cfa59e4f072b0ad3406ca3ac4d9221a9a66f78adcf9531ca7337b3",
+    "bytes": 909914,
+    "manifest_sha256": "886fb4ced588b082e3376ab3b213c5a30fb3bfa12a23fd0dff77feffbaa18a14",
+    "menus_unchanged": true,
+    "eight_preferences_preserved": true,
+    "permanent_enable_preserved": true,
+    "rollback_version": "2.4.5-recovery-menu",
+    "rollback_binaries": {
+      "supra-resident-qnx": "12249170fc4dee37683d01040fccb6ea4011fdf5df4e5e71354ca594b9d8849c",
+      "supra-standalone-parked-qnx": "757be76a0e3806a83a0627e2fb9c36391ef2e1d4ab6bb533bd2d0fd40a19d9a0"
+    }
+  },
+  "private_evidence_identities": {
+    "cache-regression/result.json": "8cfc430e9b12b79395429b1706d92b4d661aa8cff06cc8eb1eff2c58bd09dee5",
+    "transport-tests.jsonl": "bce09e695402dd488653d95dcde941f92db6768f8d970715cd04598ccf996bc4",
+    "worker-controls/summary.json": "9563b4ea1ea91d59c8add3b1accd9d98ba0404eb632c3ef9dc9b5a12918be748",
+    "matched-process-recovery/summary.json": "ad03abccc740a10b6563dcbc9f9ce70c8b6f8cd9ad0dde362965d45c8ae37b6b",
+    "matched-diagnostic-regressions/summary.json": "4d51026f48b6bf75661e29ee9ab3d1691aabdbfc4bc6a3c244af09bcceb13475",
+    "native-receiver-r2/summary.json": "9d71eace59d9e2384f7e98fb6bd29d1a7fca0356935eff1667e2137c9eb92406",
+    "timing-qualification.json": "8b6028e1af0fba97a553d1acbad6ca049d43cb74e8e0b8120a50a1d1fd021e7c",
+    "package-rehearsal-r2/verification.json": "cb1f725af80a8b505e7a226e52225465e509d7170f7ea3bd97e4dc9ef0d21afa",
+    "upgrade-kit/audits.json": "4b2b67ab81040c75a9902cced146b9b8c4a76d897ce21d183d699e25ad634686",
+    "upgrade-regressions.log": "7208ac4cf5211d860249e38acbd60c4fa911aeada7d6971c1b41661fa6f1ee3d",
+    "failed-controls.json": "29844d4f0c91f7fc9a9d08fc11ff180a812c27ee44689f723d357327ded6c78d",
+    "source-identities.json": "c8f08790084650d11540478bac779f3d5b7512d40be9e256ab4ca7a5f00eded1",
+    "target-build-command.json": "7cab2314f8cec83cb3985476c7196d262c83dc1e12d99d7c1ceb6aaf7d54a8fa"
+  },
+  "failed_controls": {
+    "native_first_run": "The Ramp view has fewer distinct pixel states than the numerical timing view. The generic five-distinct-frames assertion failed after the short fault run. Worker cleanup passed; the revised native test uses the original numerical view and waits two seconds before the fault, retaining the five-frame assertion. No production guard changed.",
+    "first_uncertain_cleanup_fixture": "Mixed Python monotonic clock and CLOCK_MONOTONIC in one absolute timestamp comparison. Corrected comparison uses CLOCK_MONOTONIC, matching the production C++ source.",
+    "first_rehearsal": "Missing preferences input; no package/vehicle mutation. Recovered all eight exact 11 December settings/absence from original final readback.",
+    "first_host_resident": "Initial host supervisor omitted MINIMAL/V23/V24 build flags. Unselected diagnostics test exposed the missing settings forwarding. Target build always had all flags. Old host binary and failed cases retained; rebuilt matched host supervisor and reran affected process/diagnostic tests.",
+    "hardware_touched": false
+  },
+  "limits": [
+    "No physical ECU-to-windshield timing claim.",
+    "The incident log does not distinguish late from permanently lost display reply.",
+    "Native receiver restoration and host supervisor restart are separate executed layers.",
+    "Factory notification-first and shared optional-send isolation research were not merged.",
+    "New target loader and one normal restart remain for the next authorized car connection."
+  ]
+}

@@ -14,6 +14,8 @@ def pixels(path):return Image.open(path).convert('RGB').tobytes()
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for key in ('workspace','worker','out'):p.add_argument('--'+key,type=Path,required=True)
+    p.add_argument('--display-recovery',action='store_true',help='Delay exact native read replies across the worker deadline; prove cleanup without reconnect/replay')
+    p.add_argument('--display-style',type=int,choices=range(1,9))
     p.add_argument('--ramp',action='store_true',help='Use Ramp with disclosed file-fed RPM and modeled factory diagnostics')
     a=p.parse_args();root=a.workspace.resolve();out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
     repo=Path(__file__).resolve().parents[1]
@@ -39,7 +41,7 @@ def main():
     env=dict(os.environ,PYTHONPATH=str(root/'work/hmiemu-reference'),HMIEMU_QEMU=str(upgrade/'emulator-work/tools/qemu-11.1.3/build-x86/qemu-system-arm'),HMIEMU_PYTHON=sys.executable,HMIEMU_RUN_LIMIT='420',HMIEMU_DEV_BOARDLOG='0')
     for k in ('HMIEMU_DEV_KPATCH','HMIEMU_DEV_GPATCH','HMIEMU_DEV_NAVI_BOTH','HMIEMU_DEV_GDB','HMIEMU_DEV_KGDB'):env.pop(k,None)
     stop=threading.Event();errors=[];threads=[];sockets=[];streams=[];boot=None;worker=None;pressure=None
-    tx=[];samples=[];resources=set();uploads={};selections=[]
+    tx=[];samples=[];resources=set();uploads={};selections=[];fault={'mode':None,'injected':False,'uploads':0}
     def opened(name):f=(out/name).open('w');streams.append(f);return f
     def threaded(fn):
         def guarded():
@@ -57,6 +59,8 @@ def main():
         raise TimeoutError(str(fn))
     short=Path(tempfile.mkdtemp(prefix='rpm-native-'))
     ramp_env={}
+    if a.display_style:
+        (short/'style').write_text(str(a.display_style)+'\n');ramp_env['SUPRA_V23_STYLE_FILE']=str(short/'style')
     if a.ramp:
         (short/'style').write_text('4\n');(short/'style').chmod(0o600)
         (short/'display').write_text('SUPRA-DISPLAY-21\ncolor=1\nslots=5,6,7,8,9\nwarnings=4,7,6\n');(short/'display').chmod(0o600)
@@ -115,12 +119,17 @@ def main():
                         except EOFError:break
                         arrival=time.monotonic_ns();remote.sendall(q)
                         while True:
-                            reply=packet(remote);c.sendall(reply)
+                            reply=packet(remote)
+                            if reply[:2]!=b'\xff\xff' and fault['mode'] and not fault['injected'] and fault['uploads']>=8 and time.monotonic()>=fault['not_before'] and int.from_bytes(q[2:4],'big')==2:
+                                fault['injected']=True
+                                split=16 if fault['mode']=='read-body' else 7
+                                c.sendall(reply[:split]);time.sleep(.55);c.sendall(reply[split:])
+                            else:c.sendall(reply)
                             if reply[:2]==b'\xff\xff':continue
                             assert reply[:4]==q[:4] and reply[8:12]==q[8:12] and reply[15]==0;break
                         method=int.from_bytes(q[2:4],'big');row=dict(index=len(tx),method=method,arrival_ns=arrival,ack_ns=time.monotonic_ns(),request_hex=q.hex(),reply_hex=reply.hex())
                         if method==3:
-                            rid=int.from_bytes(q[20:24],'big');assert rid not in resources;resources.add(rid)
+                            rid=int.from_bytes(q[20:24],'big');assert rid not in resources;resources.add(rid);fault['uploads']+=1
                             raw=decode_bgra(q[46:],230*36);rgb=bytes(v for i,v in enumerate(raw) if i%4<3);uploads[rid]=hashlib.sha256(rgb).hexdigest();row['pixels_sha256']=uploads[rid]
                         elif method==14:
                             rid=int.from_bytes(q[48:52],'big')
@@ -141,11 +150,15 @@ def main():
                 except (OSError,ValueError):pass
                 stop.wait(.01)
         threaded(capture);results=[]
-        for mode in ('steady','flash'):
+        for mode in (('read-header','read-body','steady','flash') if a.display_recovery else ('steady','flash')):
+            fault.update(mode=mode if mode.startswith('read-') else None,injected=False,uploads=0,not_before=time.monotonic()+2)
             case=short/mode;case.mkdir();begin=time.monotonic_ns()
-            worker=subprocess.Popen([str(a.worker.resolve()),'--parked-v2-wide-combined-candidate',str(profile),*(['127.0.0.1']*3),'test-only','6',str(case/'journal')],env=dict(os.environ,SUPRA_TEST_DSI_LOG=str(case/'dsi.jsonl'),SUPRA_TEST_SOURCE_PERIOD_MS='0',SUPRA_TEST_SERVICE_MS='3',SUPRA_V2_SHIFT_MODE=mode,**ramp_env),stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+            worker=subprocess.Popen([str(a.worker.resolve()),'--parked-v2-wide-combined-candidate',str(profile),*(['127.0.0.1']*3),'test-only','6',str(case/'journal')],env=dict(os.environ,SUPRA_TEST_DSI_LOG=str(case/'dsi.jsonl'),SUPRA_TEST_SOURCE_PERIOD_MS='0',SUPRA_TEST_SERVICE_MS='3',SUPRA_V2_SHIFT_MODE='steady' if mode.startswith('read-') else mode,**ramp_env),stdout=subprocess.PIPE,stderr=subprocess.PIPE)
             stdout,stderr=worker.communicate(timeout=20);(case/'stdout').write_bytes(stdout);(case/'stderr').write_bytes(stderr);result=json.loads(stdout)
-            assert worker.returncode==0 and result['cleanup_verified'] and not resources and not errors,(result,stderr,errors)
+            assert worker.returncode==(2 if mode.startswith('read-') else 0) and result['cleanup_verified'] and not resources and not errors,(result,stderr,errors)
+            if mode.startswith('read-'):
+                assert fault['injected'] and result['reason']=='display_transport:read reply recovered'
+                assert any(json.loads(s).get('display_io')=='read_query_resynchronized' for s in (case/'journal').read_text().splitlines())
             if a.ramp:
                 rows=[json.loads(s) for s in (case/'journal').read_text().splitlines()]
                 assert all(r['dashboard_style']==4 for r in rows if 'dashboard_style' in r)

@@ -19,11 +19,12 @@ inline WorkerOutcome workerOutcome(std::string text){
  o.valid=true;o.clean=a=="true";o.foreign=b=="true";o.unknown=c=="true";return o;
 }
 inline bool inputRecovery(const WorkerOutcome& o){return o.valid&&o.clean&&!o.foreign&&!o.unknown&&(o.reason.compare(0,14,"rpm_transport:")==0||o.reason=="RPM stale"||o.reason=="invalid/stale RPM");}
+inline bool displayReadRecovery(const WorkerOutcome& o){return o.valid&&o.clean&&!o.foreign&&!o.unknown&&o.frames>0&&o.reason=="display_transport:read reply recovered";}
 inline bool diagnosticRecovery(const WorkerOutcome& o){return o.valid&&o.clean&&!o.foreign&&!o.unknown&&o.frames>0&&o.reason=="diagnostic_transport:reply stuck";}
 // Only a previously drawing, cleanly exited factory-feed stall gets the
 // shorter first cooldown. No retry is queued inside the ambiguous RPM stream.
 inline unsigned inputRecoveryDelay(const WorkerOutcome& o,unsigned attempt){
- if(attempt==1&&inputRecovery(o)&&o.frames>0&&o.reason=="rpm_transport:factory feed stale")return 250;
+ if(attempt==1&&o.frames>0&&((inputRecovery(o)&&o.reason=="rpm_transport:factory feed stale")||displayReadRecovery(o)))return 250;
  return attempt>=1&&attempt<=3?1000U*(1U<<(attempt-1)):30000U;
 }
 inline bool poolRecovery(const WorkerOutcome& o){return o.valid&&o.clean&&!o.foreign&&!o.unknown&&o.frames==0&&o.reason=="bitmap pool in use";}

@@ -22,7 +22,10 @@ def run(a,case):
     shutil.copyfile(a.profile,root/'supra-profile.bin');shutil.copy2(a.worker,root/'supra-standalone-parked-qnx')
     if getattr(a,'style',None) is not None:(root/'dashboard-style').write_text(str(a.style)+'\n')
     control=tmp/'source';control.write_text('normal\n')
-    server=V22Server('gears',tmp)
+    if case.startswith('display-'):
+        from display_recovery_server import DisplayServer
+        server=DisplayServer(case,tmp)
+    else:server=V22Server('gears',tmp)
     if case=='frame-age':server.mode='delayed-stale'
     server.start()
     env=dict(os.environ,SUPRA_TEST_DSI_DIR=str(tmp/'dsi'),SUPRA_TEST_DSI_CONTROL=str(control))
@@ -52,17 +55,17 @@ def run(a,case):
         return [r for p in root.rglob('*.jsonl') if 'critical' in p.name for r in rows(p)]
     try:
         wait(lambda:(state/'ready').exists());event(0,True);event(1,True)
-        if case!='frame-age':
+        if case!='frame-age' and not case.startswith('display-'):
             wait(lambda:server.uploads>=5)
             control.write_text('block-sport\n' if case=='blocked-send' else 'drop-rpm\n')
             if case=='uncertain-cleanup':
                 wait(lambda:any(r['event']=='dropped_rpm' for p in (tmp/'dsi').glob('*.jsonl') for r in rows(p)))
                 last=max(r['sample_ms'] for p in (tmp/'dsi').glob('*.jsonl') for r in rows(p) if r['event']=='reply' and r['function']==0xcd0)
-                wait(lambda:time.monotonic()*1000-last>=250)
+                wait(lambda:time.clock_gettime_ns(time.CLOCK_MONOTONIC)//1000000-last>=250)
                 server.mode='lost-remove-ack'
         wait(lambda:(state/'last-result').exists(),7)
         outcome=json.loads((state/'last-result').read_text())
-        expected='RPM stale' if case=='frame-age' else 'rpm_transport:factory feed stale'
+        expected=('display_transport:read reply recovered' if case.startswith('display-') else 'RPM stale' if case=='frame-age' else 'rpm_transport:factory feed stale')
         assert outcome['reason']==expected,outcome
         if case=='uncertain-cleanup':
             proc.wait(timeout=8);assert proc.returncode==2 and (root/'disabled').exists()
@@ -71,9 +74,15 @@ def run(a,case):
         assert outcome['cleanup_verified'] and not server.resources
         wait(lambda:any(r.get('rpm_exit_state') for r in critical()))
         snap=next(r for r in critical() if r.get('rpm_exit_state'))
-        scheduled=next(r for r in critical() if r.get('input_recovery_scheduled'))
+        scheduled=next(r for r in critical() if r.get('input_recovery_scheduled') or r.get('display_read_recovery_scheduled'))
         assert snap['reason']==expected
-        if case=='frame-age':
+        if case.startswith('display-'):
+            assert scheduled['delay_ms']==250,scheduled
+            assert snap['latest_sample_valid'] and snap['snapshot_ms']-snap['latest_sample_ms']<50,snap
+            assert server.injected and server.reply_at>=server.fault_at+.5
+            notes=[r for r in critical() if r.get('display_io')]
+            assert any(r['display_io']=='read_query_resynchronized' for r in notes),notes
+        elif case=='frame-age':
             assert snap['stage']=='inactive_upload',snap
             assert snap['snapshot_ms']-snap['frame_sample_ms']>300
             assert snap['latest_sample_valid'] and snap['snapshot_ms']-snap['latest_sample_ms']<50,snap
@@ -93,11 +102,11 @@ def run(a,case):
                 dropped=[r for r in d if r['event']=='dropped_rpm'];assert len(dropped)==1,dropped
                 assert not [r for r in d if r['event']=='request' and r['function']==0xcd0 and r['at_ms']>dropped[0]['request_ms']],d
         before=server.uploads
-        if case=='factory-during-retry':
+        if case.endswith('factory-during-retry'):
             event(0,False);control.write_text('normal\n');time.sleep(.65)
             assert int((state/'worker.starts').read_text())==1 and server.uploads==before
             event(0,True)
-        elif case=='stop-during-retry':
+        elif case.endswith('stop-during-retry'):
             assert command(b'STOPAPP1')==b'CLEAN\n';proc.wait(timeout=5)
             assert proc.returncode==0 and int((state/'worker.starts').read_text())==1 and not server.resources
             return dict(case=case,starts=1,stopped=True,snapshot=snap)

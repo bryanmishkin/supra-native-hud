@@ -80,7 +80,7 @@ struct Resident {
   bool expected=outcome.valid&&(outcome.reason=="factory_navigation_request"||outcome.reason=="admission_denied"||outcome.reason=="disabled"||((quit||stopped)&&outcome.reason=="signal"));
   bool busy=exited&&poolRecovery(outcome);
   bool admissionRace=exited&&factoryAdmissionRecovery(outcome);
-  bool retryable=exited&&inputRecovery(outcome);
+  bool retryable=exited&&(inputRecovery(outcome)||displayReadRecovery(outcome));
   bool diagnostic=exited&&diagnosticRecovery(outcome);
   if(diagnostic){
 #ifdef SUPRA_V22
@@ -97,7 +97,7 @@ struct Resident {
   }
   else if(retryable){if(now()-started>=30000)ioRetries=0;if(ioRetries<4)++ioRetries;unsigned delay=inputRecoveryDelay(outcome,ioRetries);retryAfter=now()+delay;
 #ifdef SUPRA_V22
-   trip.critical("\"input_recovery_scheduled\":true,\"reason\":"+jsonString(outcome.reason)+",\"attempt\":"+boostUnsigned(ioRetries)+",\"delay_ms\":"+boostUnsigned(delay)+",\"not_before_ms\":"+boostUnsigned(retryAfter)+",\"requires_factory_admission\":true",now());
+   trip.critical(std::string(displayReadRecovery(outcome)?"\"display_read_recovery_scheduled\":true,":"\"input_recovery_scheduled\":true,")+"\"reason\":"+jsonString(outcome.reason)+",\"attempt\":"+boostUnsigned(ioRetries)+",\"delay_ms\":"+boostUnsigned(delay)+",\"not_before_ms\":"+boostUnsigned(retryAfter)+",\"requires_factory_admission\":true",now());
 #endif
   }
   else if(busy||admissionRace){if(++busyRetries>4)busyRetries=4;retryAfter=now()+(busyRetries<4?1000*(1U<<(busyRetries-1)):30000);}
