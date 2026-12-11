@@ -35,7 +35,9 @@ def lines(data, source):
 
 def rpm_exit_class(reason):
     if reason == "rpm_transport:factory feed stale":
-        return "factory_cache_unavailable_or_expired"
+        # The source reader can expire its previous-sample deadline before
+        # inspecting a newer cache entry. The label alone does not prove loss.
+        return "source_reader_deadline_rejected"
     if reason == "RPM stale":
         return "display_frame_sample_age_rejected"
     return "other"
@@ -114,6 +116,37 @@ def main():
                                 "term_signal": e.get("term_signal"), **p} for e, p in selected],
             "canonical_event_bytes_by_category": dict(sizes),
         })
+        # Critical journals retain exits independently of high-volume detail.
+        # Report them separately: overlapping events must never be summed.
+        critical_rows, critical_parse = [], []
+        for suffix in (".critical.previous.jsonl", ".critical.jsonl"):
+            rec = sources.get(base + suffix)
+            if rec is None:
+                continue
+            batch, quality = lines(raw(rec), rec["stdout"])
+            critical_rows.extend(batch)
+            critical_parse.append({"file": rec["stdout"], "sha256": rec["sha256"], **quality})
+        critical_exits = [(e, p) for e, p in critical_rows if e.get("worker_exit")]
+        snapshots = []
+        for e, provenance in critical_rows:
+            if not e.get("rpm_exit_state"):
+                continue
+            snapshots.append({
+                "time": wall(e.get("wall_epoch")), "reason": e.get("reason"),
+                "stage": e.get("stage"), "snapshot_ms": e.get("snapshot_ms"),
+                "frame_sample_ms": e.get("frame_sample_ms"),
+                "latest_sample_ms": e.get("latest_sample_ms"),
+                "latest_sample_valid": e.get("latest_sample_valid"), **provenance})
+        trips[-1]["critical"] = {
+            "available": bool(critical_parse), "parse": critical_parse,
+            "records": len(critical_rows),
+            "reported_drops_sum": sum(e.get("dropped_records", 0) for e, _ in critical_rows),
+            "rotation_markers": sum(bool(e.get("segment_rotated")) for e, _ in critical_rows),
+            "worker_exit_sequence": [e.get("starts") for e, _ in critical_exits],
+            "exit_reasons_whole_retained_session": dict(collections.Counter(e["reason"] for e, _ in critical_exits)),
+            "exit_reasons_selected_window": dict(collections.Counter(e["reason"] for e, _ in critical_exits if inside(e))),
+            "rpm_exit_snapshots": snapshots,
+            "scope": "Separate critical stream; do not add its overlapping exits to detail counts."}
 
     persistent, persistent_parse = [], []
     for path, rec in sources.items():
@@ -168,7 +201,7 @@ def main():
                   "late_validation": [{"time": wall(e["wall_epoch"]), "elapsed_ms": e["elapsed_ms"], **p} for e, p in chosen if e.get("reason") == "response_late"],
                   "recovered_episodes": episodes, "unclosed_selected_episodes": len(first)},
               "recent_fault_snapshots": faults,
-              "limits": ["Factory-cache expiry does not identify which upstream packet or callback was lost. Display-frame age failure does not establish missing RPM replies.",
+              "limits": ["Source-reader expiry can precede checking a newer cache; it does not establish missing RPM replies. Display-frame age failure does not establish missing RPM replies.",
                          "Files were read sequentially, not as an atomic system snapshot.",
                          "Rotation/coalescing may omit events even when dropped_records is zero.",
                          "Boost and trip events overlap and must not be summed.",

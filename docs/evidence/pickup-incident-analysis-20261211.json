@@ -1,0 +1,213 @@
+{
+  "format": "pickup-critical-analysis-1",
+  "critical_source": {
+    "stdout": "00101.stdout",
+    "sha256": "e774f13507e49272daab90b2b1056332467607c05032d8d05efe343b6417ed53"
+  },
+  "critical_parse": {
+    "malformed_complete_lines": 0,
+    "partial_lines": 0
+  },
+  "critical_records": 426,
+  "critical_window": {
+    "start": "2026-12-10T16:28:18-06:00",
+    "end": "2026-12-10T17:13:47-06:00"
+  },
+  "worker_exit_sequence_contiguous_1_through_31": true,
+  "exit_reasons": {
+    "factory_navigation_request": 22,
+    "admission_denied": 2,
+    "RPM stale": 5,
+    "rpm_transport:factory feed stale": 1,
+    "I/O deadline": 1
+  },
+  "all_exits_normal_exit_codes_0_or_2": true,
+  "clean_exits": 30,
+  "rpm_exit_snapshots": [
+    {
+      "time": "2026-12-10T16:47:33-06:00",
+      "reason": "RPM stale",
+      "stage": "render",
+      "frame_age_ms": 360,
+      "latest_receipt_age_ms": 10,
+      "latest_valid": true,
+      "pending": false,
+      "poll_send_in_flight": false,
+      "poll_send_function": 3195,
+      "provenance": {
+        "file": "00101.stdout",
+        "line": 76
+      }
+    },
+    {
+      "time": "2026-12-10T16:47:35-06:00",
+      "reason": "RPM stale",
+      "stage": "render",
+      "frame_age_ms": 364,
+      "latest_receipt_age_ms": 5,
+      "latest_valid": true,
+      "pending": false,
+      "poll_send_in_flight": false,
+      "poll_send_function": 3280,
+      "provenance": {
+        "file": "00101.stdout",
+        "line": 81
+      }
+    },
+    {
+      "time": "2026-12-10T16:48:21-06:00",
+      "reason": "RPM stale",
+      "stage": "render",
+      "frame_age_ms": 407,
+      "latest_receipt_age_ms": 2,
+      "latest_valid": true,
+      "pending": false,
+      "poll_send_in_flight": false,
+      "poll_send_function": 3280,
+      "provenance": {
+        "file": "00101.stdout",
+        "line": 93
+      }
+    },
+    {
+      "time": "2026-12-10T16:56:23-06:00",
+      "reason": "RPM stale",
+      "stage": "inactive_upload",
+      "frame_age_ms": 508,
+      "latest_receipt_age_ms": 3,
+      "latest_valid": true,
+      "pending": false,
+      "poll_send_in_flight": false,
+      "poll_send_function": 3280,
+      "provenance": {
+        "file": "00101.stdout",
+        "line": 265
+      }
+    },
+    {
+      "time": "2026-12-10T16:56:37-06:00",
+      "reason": "RPM stale",
+      "stage": "selection_ack",
+      "frame_age_ms": 318,
+      "latest_receipt_age_ms": 9,
+      "latest_valid": true,
+      "pending": false,
+      "poll_send_in_flight": false,
+      "poll_send_function": 3280,
+      "provenance": {
+        "file": "00101.stdout",
+        "line": 270
+      }
+    },
+    {
+      "time": "2026-12-10T17:11:33-06:00",
+      "reason": "rpm_transport:factory feed stale",
+      "stage": "source_read",
+      "frame_age_ms": 357,
+      "latest_receipt_age_ms": 4,
+      "latest_valid": true,
+      "pending": false,
+      "poll_send_in_flight": false,
+      "poll_send_function": 3280,
+      "provenance": {
+        "file": "00101.stdout",
+        "line": 403
+      }
+    },
+    {
+      "time": "2026-12-10T17:13:47-06:00",
+      "reason": "I/O deadline",
+      "stage": "inactive_upload",
+      "frame_age_ms": 502,
+      "latest_receipt_age_ms": 6,
+      "latest_valid": true,
+      "pending": false,
+      "poll_send_in_flight": false,
+      "poll_send_function": 3280,
+      "provenance": {
+        "file": "00101.stdout",
+        "line": 424
+      }
+    }
+  ],
+  "gear_change_or_periodic_events": 222,
+  "gear_valid_events": 159,
+  "gear_transport_failed_events": 1,
+  "gear_received_but_unqualified_raw_counts": {
+    "0x3": 22,
+    "0x2": 19,
+    "0x1": 12,
+    "0x4": 8,
+    "0x8": 1
+  },
+  "final_request": {
+    "request": 21621,
+    "method": 2,
+    "bytes": 25
+  },
+  "final_request_provenance": {
+    "file": "00009.stdout:active.jsonl",
+    "line": 1092
+  },
+  "final_request_no_completed_ack_in_retained_tail": true,
+  "final_tail_parse": {
+    "malformed_complete_lines": 0,
+    "partial_lines": 0
+  },
+  "factory_withdrawal_event_count": 296,
+  "last_factory_withdrawal": "2026-12-10T17:11:48-06:00",
+  "reported_critical_drops": 0,
+  "limits": [
+    "Critical exit sequence is complete within this resident generation; per-frame and diagnostic detail before16:51:21 rotated out.",
+    "No exact send-byte progress or reply-header/body progress is logged for the final call. No incident TCP capture survives.",
+    "Receipt age is not ECU acquisition age.",
+    "Changed/periodic gear events do not represent every poll or pixel selection.",
+    "The six RPM-related exits do not establish six lost-provider replies."
+  ],
+  "characterization": {
+    "source_sha256": "d2cb3cbbe41c1d087d7d57641458a120475271de3f92d587cf7f518056733647",
+    "function_sha256": "a694e4d157984d9ce882d318f5ae436fc42324fdada6820a060575b083eb6206",
+    "scope": "Literal current production rpmSample function; synthetic clock, cached samples and inert monitor. No vehicle, socket or provider. Establishes a decision defect, not incident timing provenance.",
+    "cases": [
+      {
+        "accepted": true,
+        "gap_ms": 299,
+        "fresh_cache": true,
+        "cache_reads": 1
+      },
+      {
+        "accepted": false,
+        "gap_ms": 300,
+        "fresh_cache": true,
+        "cache_reads": 0,
+        "reason": "rpm_transport:factory feed stale"
+      },
+      {
+        "accepted": false,
+        "gap_ms": 357,
+        "fresh_cache": true,
+        "cache_reads": 0,
+        "reason": "rpm_transport:factory feed stale"
+      },
+      {
+        "accepted": false,
+        "gap_ms": 250,
+        "fresh_cache": false,
+        "cache_reads": 50,
+        "reason": "rpm_transport:factory feed stale"
+      }
+    ]
+  },
+  "production_changed": false,
+  "vehicle_connected": false,
+  "offline_analyzer_tests_passed": 4,
+  "final_tail_timing": {
+    "count": 40,
+    "median_ms": 12,
+    "p95_ms": 16,
+    "max_ms": 26,
+    "scope": "receipt to selection ACK only"
+  },
+  "persistent_diagnostic_outage_ms": 233424,
+  "factory_refusal_recovery_ms": 10754
+}

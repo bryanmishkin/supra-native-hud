@@ -69,6 +69,47 @@ class Fidelity(unittest.TestCase):
             self.assertIn("raw hash mismatch", run.stderr)
             self.assertFalse(output.exists())
 
+    def test_critical_coverage_stays_separate_from_rotated_detail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); self.fixture(root)
+            manifest_path = root / "logs/manifest.json"
+            manifest = json.loads(manifest_path.read_text())
+            epoch = 1796909510
+            first = dict(worker_exit=True, starts=1, wall_epoch=epoch,
+                         reason="RPM stale", frames=10, cleanup_proven=True)
+            second = dict(first, starts=2, reason="rpm_transport:factory feed stale")
+            snapshot = dict(rpm_exit_state=True, wall_epoch=epoch,
+                            reason=second["reason"], stage="source_read",
+                            snapshot_ms=1357, frame_sample_ms=1000,
+                            latest_sample_ms=1353, latest_sample_valid=True)
+            contents = {
+                ".start.json": [dict(generation=26, wall_epoch=epoch)],
+                ".previous.jsonl": [], ".jsonl": [second],
+                ".critical.previous.jsonl": [],
+                ".critical.jsonl": [first, snapshot, second]}
+            for suffix, values in contents.items():
+                n = len(manifest["files"])
+                data = b"".join((json.dumps(v)+"\n").encode() for v in values)
+                out, err = f"{n}.stdout", f"{n}.stderr"
+                (root / "logs/raw" / out).write_bytes(data)
+                (root / "logs/raw" / err).write_bytes(b"")
+                manifest["files"].append(dict(
+                    source_path="/private/trips-v22/trip-10"+suffix,
+                    stdout=out, stderr=err, sha256=analysis.digest(data),
+                    stderr_sha256=analysis.digest(b""), read_status="ok"))
+            manifest_path.write_text(json.dumps(manifest))
+            output = root / "result.json"
+            run = self.run_tool(root, output)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            trip = json.loads(output.read_text())["trips"][0]
+            self.assertEqual(sum(trip["exit_reasons_selected_window"].values()), 1)
+            critical = trip["critical"]
+            self.assertEqual(critical["worker_exit_sequence"], [1, 2])
+            self.assertEqual(sum(critical["exit_reasons_selected_window"].values()), 2)
+            self.assertEqual(critical["rpm_exit_snapshots"][0]["latest_sample_ms"], 1353)
+            self.assertEqual(trip["selected_exits"][0]["rpm_exit_class"],
+                             "source_reader_deadline_rejected")
+
 
 if __name__ == "__main__":
     unittest.main()
