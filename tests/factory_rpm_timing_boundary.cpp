@@ -3,6 +3,9 @@
 // All factory registrations/replies here are modeled, never vehicle evidence.
 #include "dsi_client.hpp"
 #include "factory_rpm.hpp"
+#ifdef SUPRA_FACTORY_NOTIFICATION_RESEARCH
+#include "factory_notification_research.hpp"
+#endif
 #include "most/ids.hpp"
 #include "most/msg.hpp"
 #include <pthread.h>
@@ -21,7 +24,14 @@ struct Boundary {
  pthread_mutex_t mutex;std::deque<Pending> queue;
  nbt::DsiClient* client;nbt::DsiClient::DataCb callback;void* user;
  uint64_t started,cutoff;unsigned sourcePeriod,serviceMs;FILE* log;
- Boundary():client(0),callback(0),user(0),started(ms()),cutoff(0),sourcePeriod(0),serviceMs(3),log(0){pthread_mutex_init(&mutex,0);}
+#ifdef SUPRA_FACTORY_NOTIFICATION_RESEARCH
+ bool notificationRpm;unsigned notificationPeriod;uint64_t nextNotification;bool blockedOnce;
+#endif
+ Boundary():client(0),callback(0),user(0),started(ms()),cutoff(0),sourcePeriod(0),serviceMs(3),log(0){pthread_mutex_init(&mutex,0);
+#ifdef SUPRA_FACTORY_NOTIFICATION_RESEARCH
+ notificationRpm=false;notificationPeriod=10;nextNotification=0;blockedOnce=false;
+#endif
+ }
 };
 Boundary* state=0;
 std::string control(){const char* p=getenv("SUPRA_TEST_DSI_CONTROL");if(!p)return "";FILE* f=fopen(p,"r");if(!f)return "";char b[64]={0};if(!fgets(b,sizeof(b),f))b[0]=0;fclose(f);return b;}
@@ -65,6 +75,13 @@ void diagnosticReply(const Pending& p){
 #endif
 void* responder(void*){
  for(;;){
+#ifdef SUPRA_FACTORY_NOTIFICATION_RESEARCH
+  pthread_mutex_lock(&state->mutex);const bool notifyRpm=state->notificationRpm;pthread_mutex_unlock(&state->mutex);
+  if(notifyRpm&&ms()>=state->nextNotification){
+   state->nextNotification=ms()+state->notificationPeriod;
+   if((!state->cutoff||ms()-state->started<state->cutoff)&&control()!="drop-rpm\n")reply(0xcd0,0,ms());
+  }
+#endif
   pthread_mutex_lock(&state->mutex);bool have=!state->queue.empty();Pending p;
   if(have){p=state->queue.front();state->queue.pop_front();if(ms()<p.due){state->queue.push_back(p);have=false;}}
   pthread_mutex_unlock(&state->mutex);
@@ -74,8 +91,8 @@ void* responder(void*){
 #endif
   uint64_t sampled=ms();if(state->sourcePeriod)sampled=state->started+(sampled-state->started)/state->sourcePeriod*state->sourcePeriod;
   usleep(state->serviceMs*1000);
-  if(p.function==0xcd0&&control()=="drop-rpm\n"){
-   pthread_mutex_lock(&state->mutex);fprintf(state->log,"{\"event\":\"dropped_rpm\",\"request_ms\":%llu,\"at_ms\":%llu}\n",(unsigned long long)p.requested,(unsigned long long)ms());fflush(state->log);pthread_mutex_unlock(&state->mutex);
+  if((p.function==0xcd0&&control()=="drop-rpm\n")||(p.function==0xc7b&&control()=="drop-sport\n")){
+   pthread_mutex_lock(&state->mutex);fprintf(state->log,"{\"event\":\"%s\",\"request_ms\":%llu,\"at_ms\":%llu}\n",p.function==0xcd0?"dropped_rpm":"dropped_sport",(unsigned long long)p.requested,(unsigned long long)ms());fflush(state->log);pthread_mutex_unlock(&state->mutex);
   }else if(!state->cutoff||ms()-state->started<state->cutoff)reply(p.function,p.requested,sampled);
  }
  return 0;
@@ -94,8 +111,14 @@ bool DsiClient::open(const char*,const char*,int,int){
  const char* period=getenv("SUPRA_TEST_SOURCE_PERIOD_MS");if(period)state->sourcePeriod=atoi(period);
  const char* delay=getenv("SUPRA_TEST_SERVICE_MS");if(delay)state->serviceMs=atoi(delay);
  const char* cutoff=getenv("SUPRA_TEST_SOURCE_STOP_MS");if(cutoff)state->cutoff=atoi(cutoff);
+#ifdef SUPRA_FACTORY_NOTIFICATION_RESEARCH
+ const char* cadence=getenv("SUPRA_TEST_NOTIFICATION_PERIOD_MS");if(cadence)state->notificationPeriod=atoi(cadence);assert(state->notificationPeriod>=5);
+#endif
  fprintf(state->log,"{\"event\":\"start\",\"at_ms\":%llu,\"source_period_ms\":%u,\"service_ms\":%u}\n",(unsigned long long)state->started,state->sourcePeriod,state->serviceMs);fflush(state->log);
  attached_=true;attachedCb_(this,user_);
+#ifdef SUPRA_FACTORY_NOTIFICATION_RESEARCH
+ const unsigned char comm[]={2,0,0,0};event(most::kAttrCommState,comm,sizeof(comm));
+#endif
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
  const unsigned char registry[]={2,0,0,0,0,0x50,0,5,2,0x10,0xf0,6};event(most::kAttrRegistry,registry,sizeof(registry));
  const unsigned char connected[]={1,0,0,0,2,0x10,0xf0,6};event(most::kInfoConnect,connected,sizeof(connected));
@@ -128,3 +151,22 @@ bool DsiClient::sendRequest(uint32_t request,const std::vector<uint8_t>& payload
  fprintf(state->log,"{\"event\":\"request\",\"function\":%u,\"at_ms\":%llu,\"queued\":%u}\n",p.function,(unsigned long long)p.requested,(unsigned)state->queue.size());fflush(state->log);pthread_mutex_unlock(&state->mutex);return true;
 }
 }
+#ifdef SUPRA_FACTORY_NOTIFICATION_RESEARCH
+namespace supra {
+bool researchNativePropertyOwnerReady(){return true;} // Modeled, not inferred from commState.
+bool researchRequestPropertyNotification(unsigned client,unsigned self,unsigned function,unsigned control,uint64_t generation){
+ assert(client==1&&self==0x205e&&control==1);
+ pthread_mutex_lock(&state->mutex);
+ fprintf(state->log,"{\"event\":\"modeled_notification_request\",\"function\":%u,\"generation\":%llu,\"at_ms\":%llu}\n",function,(unsigned long long)generation,(unsigned long long)ms());fflush(state->log);
+ if(function==0xcd0)state->notificationRpm=true;
+ const char* delay=getenv("SUPRA_TEST_NOTIFICATION_BLOCK_MS");bool block=delay&&function==0xc7b&&!state->blockedOnce;
+ if(block){state->blockedOnce=true;fprintf(state->log,"{\"event\":\"optional_send_block_start\",\"at_ms\":%llu}\n",(unsigned long long)ms());fflush(state->log);}
+ pthread_mutex_unlock(&state->mutex);
+ if(block)usleep(atoi(delay)*1000);
+ pthread_mutex_lock(&state->mutex);
+ if(block){fprintf(state->log,"{\"event\":\"optional_send_block_end\",\"at_ms\":%llu}\n",(unsigned long long)ms());fflush(state->log);}
+ if(function!=0xcd0){Pending p;p.function=function;p.requested=ms();p.due=0;state->queue.push_back(p);}
+ pthread_mutex_unlock(&state->mutex);return true;
+}
+}
+#endif

@@ -23,6 +23,12 @@ class FactorySportReadout {
 public:
  FactorySportReadout():last_(0),haveLast_(false){}
  void reset(){values_=FactorySportValues();scale_=FactorySportScaling();units_=FactorySportUnits();last_=0;haveLast_=false;}
+ bool propertyFresh(unsigned function,uint64_t now)const{
+  if(function==0xc1f)return units_.valid&&fresh(units_.at,now,5000);
+  if(function==0xc7a)return units_.valid&&scale_.valid&&fresh(scale_.at,now,5000);
+  return function==0xc7b&&units_.valid&&scale_.valid&&
+    (values_.powerValid||values_.torqueValid)&&fresh(values_.at,now,300);
+ }
  bool consume(const nbt::most::View& m,unsigned self,uint64_t at){
   if(!sportMessage(m,self,0xc1f)&&!sportMessage(m,self,0xc7a)&&!sportMessage(m,self,0xc7b))return false;
   // Arrival times must come from one monotonic clock. A reversal loses all state.

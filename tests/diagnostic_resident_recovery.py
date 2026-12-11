@@ -9,6 +9,9 @@ from v22_integration import V22Server
 from rpm_resident_recovery import rows,wait
 
 def run(a,case):
+    sport=getattr(a,'sport',False)
+    dropped_event='dropped_sport' if sport else 'dropped_diagnostic'
+    expected_reason='sport_transport:reply stuck' if sport else 'diagnostic_transport:reply stuck'
     dest=a.out/case;dest.mkdir();tmp=Path(tempfile.mkdtemp(prefix='diag-r-'))
     root=tmp/'app';state=tmp/'state';root.mkdir(mode=0o700);(tmp/'dsi').mkdir()
     shutil.copyfile(a.profile,root/'supra-profile.bin');shutil.copy2(a.worker,root/'supra-standalone-parked-qnx')
@@ -44,6 +47,7 @@ def run(a,case):
     def dsi():return [r for p in (tmp/'dsi').glob('*.jsonl') for r in rows(p)]
     def fresh():
         data=rows(state/'active.jsonl')
+        if sport:return any(r.get('factory_sport') and r.get('power_valid') for r in data)
         if case=='extra-only':return any(r.get('metric_frame') and all(s['valid'] for s in r['sources']) for r in data)
         return any(r.get('boost_visible') for r in data)
     try:
@@ -51,14 +55,14 @@ def run(a,case):
         wait(lambda:len([r for r in dsi() if r['event']=='diagnostic_reply'])>=6)
         wait(fresh)
         before=server.uploads
-        control.write_text('late-diagnostic\n' if case=='late-reply' else 'drop-diagnostic\n')
+        control.write_text('drop-sport\n' if sport else 'late-diagnostic\n' if case=='late-reply' else 'drop-diagnostic\n')
         if case=='late-reply':
             time.sleep(3.6);assert int((state/'worker.starts').read_text())==1
             assert not any(r.get('diagnostic_recovery_scheduled') for r in critical())
             control.write_text('normal\n');wait(lambda:server.uploads>before+20)
         else:
-            wait(lambda:any(r['event']=='dropped_diagnostic' for r in dsi()))
-            dropped=next(r for r in dsi() if r['event']=='dropped_diagnostic')
+            wait(lambda:any(r['event']==dropped_event for r in dsi()))
+            dropped=next(r for r in dsi() if r['event']==dropped_event)
             if case=='unselected':
                 (root/'dashboard-style').write_text('5\n');time.sleep(3.6)
                 assert int((state/'worker.starts').read_text())==1 and server.uploads>before
@@ -67,11 +71,11 @@ def run(a,case):
                 if case=='uncertain-cleanup':server.mode='lost-cleanup-remove-ack'
                 if case!='persistent-loss':control.write_text('normal\n')
                 wait(lambda:(state/'last-result').exists(),8)
-                outcome=json.loads((state/'last-result').read_text());assert outcome['reason']=='diagnostic_transport:reply stuck',outcome
+                outcome=json.loads((state/'last-result').read_text());assert outcome['reason']==expected_reason,outcome
                 first=sorted((tmp/'dsi').glob('*.jsonl'),key=lambda p:rows(p)[0]['at_ms'])[0]
                 observed=rows(first)
-                assert len([r for r in observed if r['event']=='dropped_diagnostic'])==1
-                assert not [r for r in observed if r['event']=='diagnostic_request' and r['request_ms']>dropped['request_ms']]
+                assert len([r for r in observed if r['event']==dropped_event])==1
+                assert not [r for r in observed if ((sport and r['event']=='request' and r['function']==0xc7b and r['at_ms']>dropped['request_ms']) or (not sport and r['event']=='diagnostic_request' and r['request_ms']>dropped['request_ms']))]
                 assert any(r['event']=='reply' and r['function']==0xcd0 and r['at_ms']>dropped['request_ms'] for r in [dict(x,at_ms=x.get('received_ms',x.get('at_ms',0))) for x in observed])
                 if case=='uncertain-cleanup':
                     proc.wait(timeout=8);assert proc.returncode==2 and (root/'disabled').exists()
@@ -80,8 +84,12 @@ def run(a,case):
                 assert outcome['cleanup_verified'] and not server.resources
                 wait(lambda:any(r.get('diagnostic_recovery_scheduled') for r in critical()))
                 plan=next(r for r in critical() if r.get('diagnostic_recovery_scheduled'))
-                snap=next(r for r in critical() if r.get('diagnostic_exit_state') and r.get('reason')==outcome['reason'])
-                assert snap['abandoned'] and snap['snapshot_ms']-snap['dispatch_ms']>=3000
+                if sport:
+                    snap=next(r for r in critical() if r.get('sport_request_stalled'))
+                    assert snap['function']==0xc7b and snap['wait_ms']==3000 and snap['monotonic_ms']-dropped['request_ms']>=3000
+                else:
+                    snap=next(r for r in critical() if r.get('diagnostic_exit_state') and r.get('reason')==outcome['reason'])
+                    assert snap['abandoned'] and snap['snapshot_ms']-snap['dispatch_ms']>=3000
                 assert plan['delay_ms']==250
                 if case=='stop-during-retry':
                     assert command(b'STOPAPP1')==b'CLEAN\n';proc.wait(timeout=5)
@@ -95,8 +103,8 @@ def run(a,case):
                 if case=='persistent-loss':
                     # The second worker keeps valid RPM displayed during the
                     # longer diagnostic wait, rather than a blank cooldown.
-                    wait(lambda:len([r for r in dsi() if r['event']=='dropped_diagnostic'])>=2)
-                    secondDrop=max(r['request_ms'] for r in dsi() if r['event']=='dropped_diagnostic')
+                    wait(lambda:len([r for r in dsi() if r['event']==dropped_event])>=2)
+                    secondDrop=max(r['request_ms'] for r in dsi() if r['event']==dropped_event)
                     time.sleep(4);n=server.uploads;time.sleep(.3)
                     assert server.uploads>n and int((state/'worker.starts').read_text())==2
                     control.write_text('normal\n')
@@ -119,6 +127,6 @@ def run(a,case):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('resident','worker','profile','out'):p.add_argument('--'+k,type=lambda s:Path(s).resolve(),required=True)
-    p.add_argument('--cases',nargs='+');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=False);result=[]
+    p.add_argument('--sport',action='store_true');p.add_argument('--cases',nargs='+');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=False);result=[]
     for case in a.cases or ('lost-reply','extra-only','late-reply','unselected','factory-during-retry','stop-during-retry','persistent-loss','uncertain-cleanup'):
         r=run(a,case);result.append(r);(a.out/'summary.json').write_text(json.dumps(result,indent=2)+'\n');print(case,'passed',flush=True)

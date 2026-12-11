@@ -39,12 +39,12 @@ int main(){
  supra::Feed f;f.registered=f.registry=f.subscribed=true;f.id=1;f.self=0x205e;
  run(f,350000);assert(counts[0xcd0]>=3&&counts[0xcd0]<=4);assert(!counts[0xc7b]&&!counts[0xc1f]&&!counts[0xc7a]&&!counts[0x228]);
  counts.clear();f.sport=true;run(f,1150000);
- assert(counts[0xcd0]>=10&&counts[0xcd0]<=12);assert(counts[0xc7b]>=10&&counts[0xc7b]<=12);
- assert(counts[0xc1f]==2&&counts[0xc7a]==2);
+ assert(counts[0xcd0]>=10&&counts[0xcd0]<=12);assert(counts[0xc7b]==1);
+ assert(counts[0xc1f]==1&&counts[0xc7a]==1);
 #ifdef SUPRA_V22
  assert(counts[0x228]==0);
 #else
- assert(counts[0x228]>=10&&counts[0x228]<=12);
+ assert(counts[0x228]==1);
 #endif
  counts.clear();f.registry=false;run(f,150000);assert(counts.empty());
  f.registry=true;f.subscribed=false;run(f,150000);assert(counts.empty());

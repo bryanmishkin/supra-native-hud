@@ -239,6 +239,9 @@ static void metricOutcome(FILE* log,const char* stage){if(log&&metricTiming())fp
 static Bytes frame(double rpm,uint64_t stamp,bool v2=false,const BoostCandidate* boost=0,FILE* log=0,bool wide=false,bool sport=false){Config c;c.maxRpm=7000;c.shiftRpm=6500;
 #ifdef SUPRA_V22
 static V22FramePreferences preferences;if(wide){preferences.refresh(now());c.shiftRpm=preferences.rpm;}
+#if defined(SUPRA_V24) && defined(SUPRA_FACTORY_RPM)
+if(wide&&sport)setFactorySportDemand(preferences.needsFactorySport());
+#endif
 bool shiftEnabled=!wide||preferences.enabled;
 #endif
 c.thresholdsValidated=true;c.boostValidated=boost!=0;if(boost&&boost->factoryDiagnostics)c.boostStaleMs=400;Input in;in.connected=in.ownershipConfirmed=in.overlayStateKnown=true;in.rpm.valid=true;in.rpm.value=rpm;in.rpm.at=stamp;if(boost)boost->apply(in);HudCore core(c);Update u=core.update(in,now());if(u.action!=Present)fail("invalid/stale RPM");
@@ -402,7 +405,11 @@ static int workerMain(int argc,char** argv){
   // Factory images in slots 0..7 do not grant or revoke model ownership.
   for(unsigned id=0x01000008;id<=0x01000009;++id)if(ric.check(id,2000)){fprintf(stderr,"occupied tach bitmap: 0x%08x; no images created\n",id);fail("bitmap pool in use");}
 #ifdef SUPRA_FACTORY_RPM
-  if(sport&&!startFactorySport())fail("sport_transport:factory feed unavailable");
+  bool sportDemand=true;
+#ifdef SUPRA_V24
+  if(wide){V22FramePreferences selected;selected.refresh(now());sportDemand=selected.needsFactorySport();}
+#endif
+  if(sport&&!startFactorySport(sportDemand))fail("sport_transport:factory feed unavailable");
 #endif
   BoostReader boostReader;BoostCandidate boost;if(combined)asyncBoost.start(argv[3],argv[4],argv[8]);if(boostMode)boost=boostReader.sample(argv[3],argv[4],ric.monitor,ric.log);
   rpmStage="initial_source_read";double rpm=rpmSample(argv[3],argv[4],stamp,ric.monitor);rpmStage="initial_render";if(combined)boost=asyncBoost.snapshot();Bytes image=frame(rpm,stamp,v2,(boostMode||combined)?&boost:0,ric.log,wide,sport);rpmStage="initial_upload";checkpoint(ric);owned[1]=true;ric.empty(3,bitmapBody(visible,image,wide?230:150),DRAW_ACK_MS);if(!ric.check(visible,DRAW_ACK_MS))fail("upload absent");fresh(stamp);
@@ -412,8 +419,23 @@ static int workerMain(int argc,char** argv){
 #endif
   Bytes lastImage=image;uint64_t lastUpload=now();
   uint64_t deadline=continuous?~uint64_t(0):now()+seconds*1000;
+#if defined(SUPRA_FACTORY_DIAGNOSTICS) && defined(SUPRA_FACTORY_RPM)
+  const char* recoveryAttempt=getenv("SUPRA_DIAGNOSTIC_RECOVERY_ATTEMPT");
+  const unsigned sportWait=diagnosticStallWait(recoveryAttempt?(unsigned)strtoul(recoveryAttempt,0,10):0);
+#endif
   while(!stopped&&!disabled()&&!ric.monitor.yield&&now()<deadline){
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
+#ifdef SUPRA_FACTORY_RPM
+   if(sport&&factorySportStalled(sportWait)){
+    checkpoint(ric);if(ric.monitor.yield||stopped||disabled())break;
+    const unsigned function=factorySportStalled(sportWait);
+    if(function){
+     std::string fields="\"sport_request_stalled\":true,\"function\":"+boostUnsigned(function)+",\"wait_ms\":"+boostUnsigned(sportWait);
+     TripJournal trip;trip.critical(fields,now());if(ric.log)fprintf(ric.log,"{%s}\n",fields.c_str());
+     fail("sport_transport:reply stuck");
+    }
+   }
+#endif
    if(combined&&asyncBoost.recoveryNeeded()){
     // Honor a concurrent factory/STOP request before initiating self-recovery.
     checkpoint(ric);if(ric.monitor.yield||stopped||disabled())break;

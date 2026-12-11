@@ -30,7 +30,11 @@ Sample latestFactoryRpm();
 bool waitFactoryRpm(uint64_t previous,unsigned timeoutMs);
 #endif
 // Explicit candidate opt-in; default RPM acquisition is unchanged.
-bool startFactorySport();
+bool startFactorySport(bool demanded=true);
+void setFactorySportDemand(bool demanded);
+// Nonzero property means an owned logical Get is still unanswered. Caller
+// must use clean process recovery; this never cancels or retimes that request.
+unsigned factorySportStalled(unsigned waitMs);
 FactorySportReadings latestFactorySport();
 Sample latestFactoryGear();
 }

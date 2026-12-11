@@ -49,6 +49,8 @@ These bounded negatives do not prove mathematical impossibility. Firmware modifi
 
 ## Telemetry and display contract
 
+The [factory-alignment investigation](FACTORY-FEED-ALIGNMENT-2026-12-11.md) implements selected-only sport demand, bounded logical requests and matched clean recovery on an isolated branch. Its notification-first prototype uses modeled admission/delivery and is excluded from the QNX candidate. Preserve the10 ms RPM path and300 ms freshness; a100 ms factory notification stream is not a qualified fast-shift replacement. Shared native sending remains a coupling risk despite separate polling schedules. The prepared2.4.5 kit and installed2.4.4 remain unchanged.
+
 The current offline stabilization candidate and recovery limits are in [RPM recovery](RPM-RECOVERY-2026-12-10.md). Distinguish factory-cache expiry from display-frame age failure. Never clear an unanswered RPM request on a timer or retimestamp old pixels. A clean process restart is now qualified with a250ms first warm-feed-stale cooldown; unknown cleanup/factory ownership still blocks it. The private matched worker/supervisor package includes critical journals and earlier diagnostic fixes; installed/public2.1.1 is unchanged. [Next session](NEXT-STABILITY-UPGRADE.md).
 
 **Current correction:** boost, gear and selected extra diagnostics now use the factory MOST route. The installed worker has actual factory replies and an owner-confirmed cable-free cold start. The old ENET-dependent failures described below are retained history. See the [current installation](FACTORY-METRICS-INSTALLED-2026-12-09.md).

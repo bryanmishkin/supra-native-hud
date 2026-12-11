@@ -9,6 +9,9 @@
 using namespace supra;
 static std::string result(const char* why,bool clean=true){return std::string("{\"reason\":\"")+why+"\",\"frames\":17,\"cleanup_verified\":"+(clean?"true":"false")+",\"factory_activity\":false,\"monitor_unknown\":false,\"automatic_resume\":false,\"shared_instance_preserved\":true}\n";}
 int main(){
+ WorkerOutcome sport=workerOutcome(result("sport_transport:reply stuck"));assert(diagnosticRecovery(sport));
+ sport.clean=false;assert(!diagnosticRecovery(sport));sport.clean=true;sport.frames=0;assert(!diagnosticRecovery(sport));
+ sport.frames=17;sport.unknown=true;assert(!diagnosticRecovery(sport));sport.unknown=false;sport.foreign=true;assert(!diagnosticRecovery(sport));
  WorkerOutcome o=workerOutcome(result("RPM stale"));assert(o.valid&&inputRecovery(o));
  assert(inputRecovery(workerOutcome(result("invalid/stale RPM"))));
  assert(inputRecovery(workerOutcome(result("rpm_transport:factory feed stale"))));

@@ -9,7 +9,9 @@ static uint64_t initial=0;
 static uint64_t ms(){timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return uint64_t(t.tv_sec)*1000+t.tv_nsec/1000000;}
 FactoryRpmStatus factoryRpmStatus(){return FactoryRpmStatus();}
 bool startFactoryRpm(){initial=ms();return !getenv("SUPRA_TEST_FEED_UNAVAILABLE");}
-bool startFactorySport(){return startFactoryRpm();}
+bool startFactorySport(bool){return startFactoryRpm();}
+void setFactorySportDemand(bool){}
+unsigned factorySportStalled(unsigned){return 0;}
 FactorySportReadings latestFactorySport(){
  static FactorySportReadout feed;const uint64_t t=ms();
  nbt::most::View m;std::memset(&m,0,sizeof(m));m.varTag=2;m.src=0x5000;m.dst=0x205e;m.fblock=5;m.op=12;

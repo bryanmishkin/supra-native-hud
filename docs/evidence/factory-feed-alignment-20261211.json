@@ -1,0 +1,395 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "base_commit": "bc66364",
+  "scope": "Offline actual application feed, worker and supervisor with modeled DSI/provider and loopback renderer; target compilation/static audit only. No vehicle connection.",
+  "installed_unchanged": true,
+  "prepared_kit_unchanged": true,
+  "notification_target_implementation": false,
+  "native_send_isolation_proven": false,
+  "pickup_incident_cause_proven": false,
+  "fast_rpm_poll_ms": 10,
+  "rpm_freshness_ms": 300,
+  "notification_renewal_fixture_ms": 250,
+  "characterization": [
+    {
+      "case": "explicit_sport_demand_polling",
+      "rpm_gets": 45,
+      "sport_gets": 5,
+      "unit_gets": 1,
+      "scale_gets": 1,
+      "pending_rpm": false,
+      "rpm_max_gap_ms": 11,
+      "blocked_cache_age_ms": 0,
+      "comm_state_subscribed": false
+    },
+    {
+      "case": "missing_rpm_reply_with_sport_alive",
+      "rpm_gets": 1,
+      "sport_gets": 5,
+      "unit_gets": 1,
+      "scale_gets": 1,
+      "pending_rpm": true,
+      "rpm_max_gap_ms": 0,
+      "blocked_cache_age_ms": 0,
+      "comm_state_subscribed": false
+    },
+    {
+      "case": "unanswered_sport_gets_bounded",
+      "rpm_gets": 46,
+      "sport_gets": 1,
+      "unit_gets": 1,
+      "scale_gets": 1,
+      "pending_rpm": false,
+      "rpm_max_gap_ms": 11,
+      "blocked_cache_age_ms": 0,
+      "comm_state_subscribed": false
+    },
+    {
+      "case": "optional_native_send_blocks_rpm_polling",
+      "rpm_gets": 31,
+      "sport_gets": 4,
+      "unit_gets": 1,
+      "scale_gets": 1,
+      "pending_rpm": false,
+      "rpm_max_gap_ms": 658,
+      "blocked_cache_age_ms": 657,
+      "comm_state_subscribed": false
+    },
+    {
+      "case": "explicit_comm_not_ok_ignored",
+      "rpm_gets": 7,
+      "sport_gets": 0,
+      "unit_gets": 0,
+      "scale_gets": 0,
+      "pending_rpm": false,
+      "rpm_max_gap_ms": 10,
+      "blocked_cache_age_ms": 0,
+      "comm_state_subscribed": false
+    },
+    {
+      "case": "same_cached_wire_value_renews_receipt_timestamp",
+      "rpm_gets": 0,
+      "sport_gets": 0,
+      "unit_gets": 0,
+      "scale_gets": 0,
+      "pending_rpm": false,
+      "rpm_max_gap_ms": 0,
+      "blocked_cache_age_ms": 0,
+      "comm_state_subscribed": false
+    }
+  ],
+  "notification_cases": [
+    {
+      "case": "bursts_equal_values_cached_reads",
+      "rpm_gets": 0,
+      "rpm_notification_requests": 1,
+      "sport_notification_requests": 0,
+      "max_receipt_age_ms": 0,
+      "max_receipt_gap_ms": 0
+    },
+    {
+      "case": "silence_withdraws_stale_shift_cue",
+      "rpm_gets": 0,
+      "rpm_notification_requests": 3,
+      "sport_notification_requests": 0,
+      "max_receipt_age_ms": 0,
+      "max_receipt_gap_ms": 0
+    },
+    {
+      "case": "malformed_wrong_source_and_recovery",
+      "rpm_gets": 0,
+      "rpm_notification_requests": 3,
+      "sport_notification_requests": 0,
+      "max_receipt_age_ms": 0,
+      "max_receipt_gap_ms": 0
+    },
+    {
+      "case": "provider_loss_return_late_status_ambiguity",
+      "rpm_gets": 0,
+      "rpm_notification_requests": 5,
+      "sport_notification_requests": 0,
+      "max_receipt_age_ms": 0,
+      "max_receipt_gap_ms": 0
+    },
+    {
+      "case": "detach_and_cooperative_stop",
+      "rpm_gets": 0,
+      "rpm_notification_requests": 5,
+      "sport_notification_requests": 0,
+      "max_receipt_age_ms": 0,
+      "max_receipt_gap_ms": 0
+    },
+    {
+      "case": "missing_owner_and_rejected_logical_subscription",
+      "rpm_gets": 0,
+      "rpm_notification_requests": 3,
+      "sport_notification_requests": 0,
+      "max_receipt_age_ms": 0,
+      "max_receipt_gap_ms": 0
+    },
+    {
+      "case": "independent_10ms_callbacks_during_650ms_send",
+      "rpm_gets": 0,
+      "rpm_notification_requests": 1,
+      "sport_notification_requests": 3,
+      "max_receipt_age_ms": 9,
+      "max_receipt_gap_ms": 11
+    },
+    {
+      "case": "independent_100ms_callbacks_during_650ms_send",
+      "rpm_gets": 0,
+      "rpm_notification_requests": 1,
+      "sport_notification_requests": 3,
+      "max_receipt_age_ms": 99,
+      "max_receipt_gap_ms": 101
+    }
+  ],
+  "host_workers": [
+    {
+      "case": "notifications-10ms-blocked-send",
+      "result": {
+        "reason": "duration_complete",
+        "frames": 158,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "max_consumed_receipt_gap_ms": 12,
+      "rpm_gets": 0,
+      "sport_gets": 0,
+      "exit_receipt_ages_ms": [
+        3
+      ],
+      "view_switch_ms": []
+    },
+    {
+      "case": "notifications-100ms-blocked-send",
+      "result": {
+        "reason": "duration_complete",
+        "frames": 21,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "max_consumed_receipt_gap_ms": 100,
+      "rpm_gets": 0,
+      "sport_gets": 0,
+      "exit_receipt_ages_ms": [
+        8
+      ],
+      "view_switch_ms": []
+    },
+    {
+      "case": "notifications-silence",
+      "result": {
+        "reason": "rpm_transport:factory feed stale",
+        "frames": 51,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "max_consumed_receipt_gap_ms": 12,
+      "rpm_gets": 0,
+      "sport_gets": 0,
+      "exit_receipt_ages_ms": [
+        300
+      ],
+      "view_switch_ms": []
+    },
+    {
+      "case": "notifications-fresh-process",
+      "result": {
+        "reason": "duration_complete",
+        "frames": 158,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "max_consumed_receipt_gap_ms": 12,
+      "rpm_gets": 0,
+      "sport_gets": 0,
+      "exit_receipt_ages_ms": [
+        2
+      ],
+      "view_switch_ms": []
+    },
+    {
+      "case": "polling-hidden-sport",
+      "result": {
+        "reason": "duration_complete",
+        "frames": 7,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "max_consumed_receipt_gap_ms": 15,
+      "rpm_gets": 144,
+      "sport_gets": 0,
+      "exit_receipt_ages_ms": [
+        11
+      ],
+      "view_switch_ms": []
+    },
+    {
+      "case": "polling-view-switch",
+      "result": {
+        "reason": "duration_complete",
+        "frames": 98,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "max_consumed_receipt_gap_ms": 17,
+      "rpm_gets": 143,
+      "sport_gets": 14,
+      "exit_receipt_ages_ms": [
+        14
+      ],
+      "view_switch_ms": [
+        94613018.52,
+        94613772.96800001
+      ]
+    }
+  ],
+  "handoff": [
+    {
+      "mode": "factory-yield",
+      "cleanup_ms": 7.888041000114754,
+      "result": {
+        "reason": "factory_navigation_request",
+        "frames": 4,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      }
+    },
+    {
+      "mode": "signal-stop",
+      "cleanup_ms": 2.322499996807892,
+      "result": {
+        "reason": "signal",
+        "frames": 5,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      }
+    }
+  ],
+  "sport_recovery": [
+    {
+      "case": "lost-reply",
+      "passed": true,
+      "starts": 2,
+      "cleanup": true,
+      "uploads": 229
+    },
+    {
+      "case": "unselected",
+      "passed": true,
+      "starts": 1,
+      "cleanup": true,
+      "uploads": 28
+    },
+    {
+      "case": "factory-during-retry",
+      "passed": true,
+      "starts": 2,
+      "cleanup": true,
+      "uploads": 230
+    },
+    {
+      "case": "stop-during-retry",
+      "stopped": true,
+      "starts": 1
+    },
+    {
+      "case": "uncertain-cleanup",
+      "quarantine": true,
+      "starts": 1
+    },
+    {
+      "case": "persistent-loss",
+      "passed": true,
+      "starts": 3,
+      "cleanup": true,
+      "uploads": 938
+    }
+  ],
+  "diagnostic_regression": [
+    {
+      "case": "lost-reply",
+      "passed": true,
+      "starts": 2,
+      "cleanup": true,
+      "uploads": 242
+    },
+    {
+      "case": "late-reply",
+      "passed": true,
+      "starts": 1,
+      "cleanup": true,
+      "uploads": 258
+    }
+  ],
+  "rpm_recovery_cases": [
+    "lost-reply",
+    "blocked-send",
+    "stop-during-retry",
+    "uncertain-cleanup"
+  ],
+  "target_artifacts": {
+    "supra-standalone-parked-qnx": {
+      "sha256": "b6222fc74e20f421af38a6c1db3a67c546e20a32627198fb9a6b91ad58b3f504",
+      "machine": "EM_ARM",
+      "bits": 32,
+      "little_endian": true,
+      "type": "ET_EXEC",
+      "needed": [
+        "libsocket.so.3",
+        "libstdc++.so.6",
+        "libm.so.2",
+        "libc.so.3"
+      ],
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "static_gate_passed": true,
+      "unresolved_strong_symbols": []
+    },
+    "supra-resident-qnx": {
+      "sha256": "ced9008521bb78cacb997c5b2db2c88ad8009ec49d49fc772e46dd10d0f65a11",
+      "machine": "EM_ARM",
+      "bits": 32,
+      "little_endian": true,
+      "type": "ET_EXEC",
+      "needed": [
+        "libsocket.so.3",
+        "libstdc++.so.6",
+        "libm.so.2",
+        "libc.so.3"
+      ],
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "static_gate_passed": true,
+      "unresolved_strong_symbols": []
+    }
+  },
+  "prepared_kit_manifest_checks": 128,
+  "passed_command_count": 25,
+  "eight_test_executables_passed": true,
+  "real_process_cases_passed": 20
+}

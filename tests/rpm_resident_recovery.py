@@ -58,7 +58,7 @@ def run(a,case):
             if case=='uncertain-cleanup':
                 wait(lambda:any(r['event']=='dropped_rpm' for p in (tmp/'dsi').glob('*.jsonl') for r in rows(p)))
                 last=max(r['sample_ms'] for p in (tmp/'dsi').glob('*.jsonl') for r in rows(p) if r['event']=='reply' and r['function']==0xcd0)
-                wait(lambda:time.monotonic()*1000-last>=250)
+                wait(lambda:time.clock_gettime(time.CLOCK_MONOTONIC)*1000-last>=250)
                 server.mode='lost-remove-ack'
         wait(lambda:(state/'last-result').exists(),7)
         outcome=json.loads((state/'last-result').read_text())

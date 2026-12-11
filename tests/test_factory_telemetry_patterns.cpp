@@ -66,18 +66,18 @@ bool DsiClient::sendRequest(uint32_t kind,const std::vector<uint8_t>& payload){
 }
 }
 int main(){
- // No display selection is passed to Feed: combined startup opts in globally.
+ // Explicit sport demand retains cadence when matching replies keep arriving.
  supra::Feed baseline;registerFeed(baseline);baseline.sport=true;run(baseline,450000);
  assert(requests[0xcd0]>20&&requests[0xc7b]>=4);
- assert(!notifications.count(nbt::most::kAttrCommState));row("combined_global_sport_polling",baseline);
+ assert(!notifications.count(nbt::most::kAttrCommState));row("explicit_sport_demand_polling",baseline);
 
  supra::Feed lost;registerFeed(lost);lost.sport=true;dropRpm=true;run(lost,450000);
  assert(requests[0xcd0]==1&&lost.pendingRpm&&requests[0xc7b]>=4);
  row("missing_rpm_reply_with_sport_alive",lost);
 
  supra::Feed optional;registerFeed(optional);optional.sport=true;dropSport=true;run(optional,450000);
- assert(requests[0xc7b]>=4&&requests[0xcd0]>20);
- row("unanswered_sport_gets_keep_accumulating",optional);
+ assert(requests[0xc7b]==1&&requests[0xc1f]==1&&requests[0xc7a]==1&&requests[0xcd0]>20);
+ row("unanswered_sport_gets_bounded",optional);
 
  supra::Feed blocked;registerFeed(blocked);blocked.sport=true;blockSport=true;run(blocked,950000);
  assert(!blockSport&&maximumRpmGap>=650&&blockedCacheAge>=650&&!blocked.pendingRpm);
