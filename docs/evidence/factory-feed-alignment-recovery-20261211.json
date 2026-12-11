@@ -1,0 +1,10 @@
+{
+  "sha256": "2792173136d95b205644936ed8bc595d854f0e477d6cc65f5fdfeaa07d8f8cd8",
+  "bytes": 8467201,
+  "verified_manifest_files": 1116,
+  "owner_only": true,
+  "engineering_commit": "c6be5185e60e4008e3cfa937bd5f3fc9de8c2a2e",
+  "downloaded_readback": true,
+  "archive": "Supra-factory-feed-alignment-20261211.zip",
+  "scope": "Owner-only Drive archive of source bundle, measurements, target artifacts, failed attempts and hash manifests; no vehicle action."
+}

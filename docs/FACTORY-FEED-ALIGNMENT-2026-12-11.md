@@ -149,3 +149,5 @@ is offline engineering, not a release, deployment approval or diagnosis of the
 
 [Sanitized measurements](evidence/factory-feed-alignment-20261211.json) ·
 [Original factory comparison](FACTORY-TELEMETRY-PATTERNS-2026-12-11.md)
+
+Private recovery is verified: the8,467,201-byte owner-only Drive archive was downloaded, its SHA-256 matched, and all1,116 manifest members passed readback. The archive preserves engineering commit `c6be5185e60e4008e3cfa937bd5f3fc9de8c2a2e`, failed attempts and exact artifacts. [Recovery receipt](evidence/factory-feed-alignment-recovery-20261211.json).
