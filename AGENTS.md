@@ -1,10 +1,12 @@
 # Agent entry point
 
+**11 December: the next visit is logs first for the 10 December 5:05–5:25 p.m. Chicago pickup incident.** The owner reports the performance display froze, disappeared and never returned; factory speed was normal. No logs of this new incident are available yet. The matched offline2.4.5 recovery/organized-menu package now targets installed2.4.4, preserves all eight settings and permanent enable, and keeps exact2.4.4 rollback. Read [the next-session plan](docs/NEXT-INCIDENT-UPGRADE-2026-12-11.md) and current NEXT-DEPLOYMENT.json. Capture remains possible with an unhealthy HUD; installation retains its health/cleanup/fault checks. Do not assume the earlier diagnostic timeout explains this freeze or redeploy an old-baseline kit. Installed/public builds and separate V4 remain unchanged.
+
 Read [current status](APP-STATUS.md), the [HUD development guide](docs/HUD-DEVELOPMENT-GUIDE.md), and the relevant dated evidence before changing anything. This file contains current rules; the old chronological entry-point history is linked in [documentation history](docs/DOCUMENTATION-HISTORY.md).
 
 ## Current identity and branches
 
-- Latest offline menu/renderer work is in `docs/MENU-ORGANIZATION-2026-12-10.md`, on top of diagnostic recovery. Preserve the four-entry root, view-scoped settings, state50 ownership for shift toggles, and gear acquisition for style6. Preference formats and style numbers are unchanged. Installed2.4.4/public release2.1.1 remain distinct; no matched new install kit is implied.
+- Latest offline menu/renderer work is in `docs/MENU-ORGANIZATION-2026-12-10.md`, on top of diagnostic recovery. Preserve the four-entry root, view-scoped settings, state50 ownership for shift toggles, and gear acquisition for style6. Preference formats and style numbers are unchanged. Installed2.4.4/public release2.1.1 remain distinct; use the11December matched correction kit and logs-first plan above.
 
 - **Current reference-car installation is internal2.4.4-minimal / public2.2.0-candidate with My Vehicle menus**, installed10December. Read `docs/MINIMAL-INSTALLED-2026-12-10.md` before using earlier baseline statements below. One restart, exact binaries, all eight settings and permanent enable passed. Optional readings stalled after a lost diagnostic reply, then returned after normal factory handoff/new worker; owner chose to keep the candidate and fix recovery offline. SSH is closed. Public release remains2.1.1. The new offline recovery pair in `docs/DIAGNOSTIC-RECOVERY-2026-12-10.md` is NOT installed and needs a new matched correction transaction against2.4.4; do not reuse the prior2.1.1-baseline kit. Preserve raw car evidence and exact rollback.
 

@@ -51,6 +51,31 @@ class Tests(unittest.TestCase):
             c.collect(lambda: self.fail('Session must not open'), self.out)
         self.assertEqual((self.out / 'original').read_bytes(), b'keep')
 
+    def test_current_minimal_baseline_and_all_settings(self):
+        from verify_installed_minimal_baseline import contract
+        from minimal_menu_upgrade import CANDIDATE
+        p = c.plan('my-vehicle-20261210')
+        hashes, paths = contract()
+        self.assertEqual({r['source_path']: r['expected_sha256'] for r in p if r['group'] == 'installed-identity'},
+                         {paths[n]: h for n, h in hashes.items()})
+        self.assertEqual({r['source_path']: r['expected_sha256'] for r in p if r['group'] == 'menu-identity'},
+                         {c.DEST + '/' + n: h for n, h in CANDIDATE.items()})
+        self.assertEqual(sum(r['source_path'] == c.ROOT + '/minimal-display' for r in p), 2)
+
+    def test_current_faulted_state_is_preserved_without_health_gate(self):
+        cmd = c.read_command(c.ROOT + '/fault-first.json')
+        remote = FakeRemote({cmd: (0, b'{"fault":"fixture quarantine"}\n', b'')})
+        m = c.collect(lambda: remote, self.out, baseline='my-vehicle-20261210')
+        self.assertTrue(m['collection_finished'])
+        self.assertEqual(m['baseline_revision'], 'my-vehicle-20261210')
+        self.assertFalse(m['target_writes'])
+        self.assertTrue(any(r['source_path'] == c.ROOT + '/trips-v22/trip-15.critical.previous.jsonl' for r in m['files']))
+
+    def test_unknown_baseline_refused_before_open_or_output(self):
+        with self.assertRaises(ValueError):
+            c.collect(lambda: self.fail('must stay offline'), self.out, baseline='unknown')
+        self.assertFalse(self.out.exists())
+
     def test_faulted_and_missing_worker_do_not_block_logs(self):
         remote = FakeRemote({c.read_command(c.ROOT + '/disabled'): (0, b'fault\n', b'')})
         m = c.collect(lambda: remote, self.out)

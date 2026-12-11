@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "base_commit": "19600679aa3aa5c29e66b7a51642fcf12568809b",
+  "incident": {
+    "reported_on": "2026-12-11",
+    "incident_date": "2026-12-10",
+    "timezone": "America/Chicago",
+    "local_window": [
+      "17:05",
+      "17:25"
+    ],
+    "utc_window": [
+      "2026-12-10T23:05:00Z",
+      "2026-12-10T23:25:00Z"
+    ],
+    "performance_dash": "Froze, disappeared, did not return",
+    "factory_speed": "Continued normally",
+    "source": "Owner report",
+    "new_incident_logs_collected": false,
+    "cause": "Not established"
+  },
+  "candidate_version": "2.4.5-recovery-menu",
+  "installed_baseline": "2.4.4-minimal",
+  "candidate_binaries": {
+    "supra-resident-qnx": "12249170fc4dee37683d01040fccb6ea4011fdf5df4e5e71354ca594b9d8849c",
+    "supra-standalone-parked-qnx": "757be76a0e3806a83a0627e2fb9c36391ef2e1d4ab6bb533bd2d0fd40a19d9a0"
+  },
+  "rollback_binaries": {
+    "supra-resident-qnx": "0bbd0f4fbb6ec73f21abbdea448586189ebc5fc31ac383d57c3073fc81c82866",
+    "supra-standalone-parked-qnx": "ee4a73f59c00929302328cbf8c32a6835b78d23ebcdc69e86fd05b73e01b1d1a"
+  },
+  "preserved_components": {
+    "libsupra-navigation-handoff-experimental.so": "e8190abebb0beed9d03281494bcab19beca419ded262b4f64b2cc65b12da7676"
+  },
+  "package": {
+    "archive_sha256": "375d31df1e1c3d2c2a10e13824f84f8a24d3dc3420b4f4999d125e751cf02114",
+    "bytes": 928723,
+    "local_readback": true,
+    "manifest_sha256": "38bf5b4324c136599929af69e0c563f78ee29ba330bf5b9a7bde0bda3065e73a",
+    "menu_manifest_sha256": "54c9fdcc4410345e4fe66a885f8fc04163299afd92aad1a5b822d3cbc352f7ee",
+    "sha256sums": "e81d48102d57584dfce4241658670e0be2c10eacdc7809a116934e4990d7a5ac"
+  },
+  "offline_validation": {
+    "focused_tests": 49,
+    "upgrade_regressions": 421,
+    "interruption_cases": 70,
+    "retained_owner_preferences": true,
+    "permanent_enable_inode_unchanged": true,
+    "settings_preserved_in_both_directions": true,
+    "unknown_baseline_refusals": [
+      {
+        "component": "supra-resident-qnx",
+        "rejected_before_writes": true
+      },
+      {
+        "component": "supra-standalone-parked-qnx",
+        "rejected_before_writes": true
+      }
+    ],
+    "collector_plan_records": 173,
+    "historical_records_verified": 171,
+    "new_preference_absence_modeled": 2,
+    "candidate_source_hashes_verified": 73
+  },
+  "target_static_audits_passed": true,
+  "new_target_compilation": false,
+  "new_native_rendering_run": false,
+  "new_incident_logs_collected": false,
+  "vehicle_connected": false,
+  "installed_unchanged": true,
+  "physical_acceptance_pending": true
+}

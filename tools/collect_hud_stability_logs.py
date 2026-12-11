@@ -20,7 +20,19 @@ from v24_menu_upgrade import CANDIDATE, DEST
 ROOT = '/var/opt/supra-hud/v1'
 STATE = '/tmp/supra-hud-v1'
 PREFERENCES = ('dashboard-mode', 'shift-mode', 'shift-rpm', 'shift-light-enabled',
-               'dashboard-style', 'tach-color', 'display-profile-v21')
+               'dashboard-style', 'tach-color', 'display-profile-v21', 'minimal-display')
+
+
+def identity_contract(baseline):
+    if baseline == REVISION:
+        hashes, paths = contract()
+        return hashes, paths, CANDIDATE
+    if baseline == 'my-vehicle-20261210':
+        from verify_installed_minimal_baseline import contract as installed
+        from minimal_menu_upgrade import CANDIDATE as menu
+        hashes, paths = installed()
+        return hashes, paths, menu
+    raise ValueError('Unknown pinned collection baseline')
 
 
 def read_command(path):
@@ -29,7 +41,8 @@ def read_command(path):
             '[ -f ' + p + ' ] && [ ! -L ' + p + ' ] || exit 4; cat ' + p)
 
 
-def plan():
+def plan(baseline=REVISION):
+    hashes, paths, menu = identity_contract(baseline)
     rows = []
 
     def command(group, cmd):
@@ -61,11 +74,10 @@ def plan():
                 'ifconfig -a', 'netstat -rn', 'netstat -an', 'df -k ' + ROOT + ' /tmp',
                 'df -g /fs/sda0'):
         command('context', cmd)
-    hashes, paths = contract()
     for name, expected in hashes.items():
         rows.append(dict(group='installed-identity', command=read_command(paths[name]),
                          source_path=paths[name], expected_sha256=expected))
-    for name, expected in CANDIDATE.items():
+    for name, expected in menu.items():
         path = DEST + '/' + name
         rows.append(dict(group='menu-identity', command=read_command(path),
                          source_path=path, expected_sha256=expected))
@@ -87,14 +99,14 @@ def utc():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
 
-def collect(remote_factory, output, command_timeout=20, deadline_seconds=120):
+def collect(remote_factory, output, command_timeout=20, deadline_seconds=120, baseline=REVISION):
     if not 1 <= command_timeout <= 50 or not 1 <= deadline_seconds <= 300:
         raise ValueError('Invalid bounded collection timeouts')
+    requests = plan(baseline)
     # Refuse existing evidence before opening even the verified session.
     output.mkdir(parents=True, mode=0o700, exist_ok=False)
     raw = output / 'raw'
     raw.mkdir(mode=0o700)
-    requests = plan()
     (output / 'plan.json').write_text(json.dumps(requests, indent=2) + '\n')
     rows, failure = [], None
     started = time.monotonic()
@@ -138,7 +150,7 @@ def collect(remote_factory, output, command_timeout=20, deadline_seconds=120):
     finally:
         checked = [r for r in rows if 'identity_matches' in r]
         expected_count = sum('expected_sha256' in r for r in requests)
-        manifest = dict(format='supra-stability-logs-1', baseline_revision=REVISION,
+        manifest = dict(format='supra-stability-logs-1', baseline_revision=baseline,
             read_only=True, target_writes=False, restart=False, diagnostic_requests=False,
             collection_finished=failure is None and len(rows) == len(requests), failure=failure,
             planned_records=len(requests), files=rows, remaining_records=requests[len(rows):],
@@ -162,15 +174,16 @@ def main():
     p.add_argument('--ssh-socket', type=Path)
     p.add_argument('--head')
     p.add_argument('--output', type=Path)
+    p.add_argument('--baseline', choices=(REVISION, 'my-vehicle-20261210'), default=REVISION)
     a = p.parse_args()
     if not a.execute:
-        print(json.dumps(dict(offline=True, target_writes=False, baseline_revision=REVISION,
-                              command_timeout_seconds=20, total_deadline_seconds=120, records=plan()), indent=2))
+        print(json.dumps(dict(offline=True, target_writes=False, baseline_revision=a.baseline,
+                              command_timeout_seconds=20, total_deadline_seconds=120, records=plan(a.baseline)), indent=2))
         return
     if not (a.ssh_socket and a.head and a.output):
         p.error('Execution requires existing --ssh-socket, --head and a fresh --output')
     from run_v1_validation import Remote
-    m = collect(lambda: Remote(a.ssh_socket, a.head), a.output)
+    m = collect(lambda: Remote(a.ssh_socket, a.head), a.output, baseline=a.baseline)
     print(json.dumps({k: m[k] for k in ('collection_finished', 'failure', 'total_stdout_bytes',
           'identity_matches', 'incomplete_or_unavailable_reads', 'elapsed_seconds')}))
     if not m['collection_finished']:

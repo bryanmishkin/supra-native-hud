@@ -8,6 +8,7 @@ from v2_upgrade import ROOT,TOKENS,need,sha
 NAMES=('dashboard-mode','shift-mode','shift-rpm','shift-light-enabled',
        'dashboard-style','tach-color','display-profile-v21','minimal-display')
 class Settings:
+    STYLES=(None,'310a','320a','330a')
     def __init__(self,u):self.u=u;self.b=u.b;self.path=u.stage+'/settings-before.json'
     def read(self,p):
         # Real target uses regular-file checks; test backends disclose file models.
@@ -21,7 +22,7 @@ class Settings:
         need(m.get('enabled')==TOKENS['enabled'].hex() and set(m.get('preferences',{}))==set(NAMES),'Incomplete settings snapshot')
         for v in m['preferences'].values():
             need(v is None or (isinstance(v,str) and len(v)<=2048 and bytes.fromhex(v).hex()==v),'Invalid settings snapshot')
-        need(m['preferences']['dashboard-style'] in (None,'310a','320a','330a'),'Rollback layout is not supported by 2.1')
+        need(m['preferences']['dashboard-style'] in self.STYLES,'Rollback layout is not supported by the pinned baseline')
         return m
     def capture(self):
         self.u.disabled()
@@ -29,7 +30,7 @@ class Settings:
         self.u.verify('v1')
         need(self.read(ROOT+'/enabled')==TOKENS['enabled'],'Permanent startup missing')
         m=dict(format='supra-minimal-settings-1',kit_sha256=sha((self.u.kit/'manifest.json').read_bytes()),enabled=TOKENS['enabled'].hex(),preferences=self.current())
-        need(m['preferences']['dashboard-style'] in (None,'310a','320a','330a'),'Unknown installed 2.1 layout')
+        need(m['preferences']['dashboard-style'] in self.STYLES,'Unknown installed baseline layout')
         raw=(json.dumps(m,sort_keys=True)+'\n').encode();need(len(raw)<=4096,'Settings snapshot exceeds bound')
         self.b.put(self.path,raw,0o600);self.b.sync();self.verify()
     def verify(self):
@@ -40,7 +41,7 @@ class Settings:
         self.u.disabled();m=self.load();p=ROOT+'/dashboard-style'
         current=self.read(p) if self.b.exists(p) else None
         need(current in (None,b'1\n',b'2\n',b'3\n',b'4\n',b'5\n',b'6\n',b'7\n',b'8\n'),'Unknown style; preserve it')
-        if current in (None,b'1\n',b'2\n',b'3\n'):return
+        if (current.hex() if current is not None else None) in self.STYLES:return
         # Preserve the unsupported owner's choice as evidence before replacement.
         saved=self.u.stage+'/selected-new-style'
         if not self.b.exists(saved):self.b.put(saved,current,0o600)
