@@ -257,6 +257,12 @@ static double rpmSample(const char* local,const char* gateway,uint64_t& stamp,Mo
 #include "standard_metric_reader.inc"
 #endif
 #include "async_boost.inc"
+#ifdef SUPRA_DIAGNOSTIC_ISOLATION
+#include "isolated_boost.inc"
+typedef IsolatedBoost WorkerBoost;
+#else
+typedef AsyncBoost WorkerBoost;
+#endif
 #ifdef SUPRA_V22
 static uint64_t nextFlashWake=0;
 #ifdef SUPRA_V24
@@ -319,7 +325,12 @@ if(sport){
 #ifndef SUPRA_V22
 const Sample rawGear=latestFactoryGear();options.gearValidated=false;options.gear=factoryGearDisplay(rawGear);if(log)fprintf(log,"{\"factory_gear\":true,\"raw\":%.0f,\"raw_valid\":%s,\"mapping_validated\":false,\"mapped\":%s,\"gear_sample_ms\":%llu}\n",rawGear.value,rawGear.valid?"true":"false",options.gear.valid?"true":"false",(unsigned long long)rawGear.at);
 #endif
-const FactorySportReadings r=latestFactorySport();options.performanceValidated=true;options.horsepower.valid=r.powerValid&&r.powerUnit==2;options.horsepower.value=r.power;options.horsepower.at=r.at;options.torqueLbFt.valid=r.torqueValid&&r.torqueUnit==2;options.torqueLbFt.value=r.torque;options.torqueLbFt.at=r.at;if(log){fprintf(log,"{\"factory_sport\":true,\"power_valid\":%s,\"torque_valid\":%s,\"power\":%.3f,\"torque\":%.3f}\n",options.horsepower.valid?"true":"false",options.torqueLbFt.valid?"true":"false",r.power,r.torque);
+#ifdef SUPRA_DIAGNOSTIC_ISOLATION
+const FactorySportReadings r=boost?boost->sport:FactorySportReadings();
+#else
+const FactorySportReadings r=latestFactorySport();
+#endif
+options.performanceValidated=true;options.horsepower.valid=r.powerValid&&r.powerUnit==2;options.horsepower.value=r.power;options.horsepower.at=r.at;options.torqueLbFt.valid=r.torqueValid&&r.torqueUnit==2;options.torqueLbFt.value=r.torque;options.torqueLbFt.at=r.at;if(log){fprintf(log,"{\"factory_sport\":true,\"power_valid\":%s,\"torque_valid\":%s,\"power\":%.3f,\"torque\":%.3f}\n",options.horsepower.valid?"true":"false",options.torqueLbFt.valid?"true":"false",r.power,r.torque);
 #ifndef SUPRA_V22
 fflush(log);
 #endif
@@ -391,6 +402,9 @@ static int workerMain(int argc,char** argv){
   execv(argv[0],argv);return 2;
  }
 #endif
+#ifdef SUPRA_DIAGNOSTIC_ISOLATION
+ if(argc>1&&!strcmp(argv[1],"--diagnostic-helper"))return diagnosticHelperMain(argc,argv);
+#endif
  if(argc==2 && !strcmp(argv[1],"--self-check-boost-diagnostics")){
   PressureTrace trace;trace.did=0x4205;trace.requested=4294967296ULL;trace.error=-5;trace.stage="offline_self_check";trace.reason="no vehicle I/O";
   std::string body="{\"unsigned_max\":"+boostUnsigned(~uint64_t(0))+",\"signed_min\":"+boostSigned(-int64_t(9223372036854775807LL)-1)+","+trace.fields(4294967303ULL)+"}";
@@ -434,7 +448,7 @@ static int workerMain(int argc,char** argv){
  bool continuous=v2Continuous||(argc==9&&!strcmp(argv[1],"--continuous-parked-guidance-stopped"));
  if(argc!=9 || (!continuous && !v2 && strcmp(argv[1],"--parked-guidance-stopped"))){fprintf(stderr,"No connections made. Parked candidate only:\n%s --parked-guidance-stopped PROFILE LOCAL_IP GATEWAY_IP CLUSTER_IP MONITOR_INTERFACE SECONDS NEW_JOURNAL\nV2 layout: 1..120 seconds; explicit boost candidate: 1..30 seconds.\nNo autostart; navigation activity stops writes without canceling factory state.\n",argv[0]);return 64;}
  char* end=0;long seconds=strtol(argv[7],&end,10);if(!end||*end||(continuous?seconds!=0:(seconds<1||seconds>((v2&&!boostMode&&!sport)?120:30))))return 64;
- signal(SIGINT,stop);signal(SIGTERM,stop);signal(SIGPIPE,SIG_IGN);Ric ric;AsyncBoost asyncBoost;Profile profile;bool graph=false,owned[2]={false,false},clean=true;unsigned visible=0x01000009,frames=0;std::string reason="duration_complete";uint64_t stamp=0;const char* rpmStage="initialization";
+ signal(SIGINT,stop);signal(SIGTERM,stop);signal(SIGPIPE,SIG_IGN);Ric ric;WorkerBoost asyncBoost;Profile profile;bool graph=false,owned[2]={false,false},clean=true;unsigned visible=0x01000009,frames=0;std::string reason="duration_complete";uint64_t stamp=0;const char* rpmStage="initialization";
  try{
   if(disabled())fail("disabled");profile=readProfile(argv[2]);int logfd=::open(argv[8],O_WRONLY|O_CREAT|O_EXCL,0600);if(logfd<0)fail("new journal required");ric.log=fdopen(logfd,"w");if(!ric.log){close(logfd);fail("journal");}
   #ifdef SUPRA_TEST
@@ -446,11 +460,23 @@ static int workerMain(int argc,char** argv){
   // Only the two resources this worker may create/remove must be free.
   // Factory images in slots 0..7 do not grant or revoke model ownership.
   for(unsigned id=0x01000008;id<=0x01000009;++id)if(ric.check(id,2000)){fprintf(stderr,"occupied tach bitmap: 0x%08x; no images created\n",id);fail("bitmap pool in use");}
+  BoostReader boostReader;BoostCandidate boost;bool collectOptional=combined;
+#ifdef SUPRA_DIAGNOSTIC_ISOLATION
+  collectOptional=sport||combined;
+#endif
+#ifdef SUPRA_DIAGNOSTIC_ISOLATION
+  if(collectOptional)asyncBoost.start(argv[3],argv[4],argv[8],argv[0],combined);
+#endif
 #ifdef SUPRA_FACTORY_RPM
+  #ifndef SUPRA_DIAGNOSTIC_ISOLATION
   if(sport&&!startFactorySport())fail("sport_transport:factory feed unavailable");
 #endif
-  BoostReader boostReader;BoostCandidate boost;if(combined)asyncBoost.start(argv[3],argv[4],argv[8]);if(boostMode)boost=boostReader.sample(argv[3],argv[4],ric.monitor,ric.log);
-  rpmStage="initial_source_read";double rpm=rpmSample(argv[3],argv[4],stamp,ric.monitor);rpmStage="initial_render";if(combined)boost=asyncBoost.snapshot();Bytes image=frame(rpm,stamp,v2,(boostMode||combined)?&boost:0,ric.log,wide,sport);rpmStage="initial_upload";checkpoint(ric);owned[1]=true;ric.empty(3,bitmapBody(visible,image,wide?230:150),DRAW_ACK_MS);if(!ric.check(visible,DRAW_ACK_MS))fail("upload absent");fresh(stamp);
+#endif
+#ifndef SUPRA_DIAGNOSTIC_ISOLATION
+  if(combined)asyncBoost.start(argv[3],argv[4],argv[8],argv[0]);
+#endif
+  if(boostMode)boost=boostReader.sample(argv[3],argv[4],ric.monitor,ric.log);
+  rpmStage="initial_source_read";double rpm=rpmSample(argv[3],argv[4],stamp,ric.monitor);rpmStage="initial_render";if(collectOptional)boost=asyncBoost.snapshot();Bytes image=frame(rpm,stamp,v2,(boostMode||collectOptional)?&boost:0,ric.log,wide,sport);rpmStage="initial_upload";checkpoint(ric);owned[1]=true;ric.empty(3,bitmapBody(visible,image,wide?230:150),DRAW_ACK_MS);if(!ric.check(visible,DRAW_ACK_MS))fail("upload absent");fresh(stamp);
   for(unsigned i=0;i<profile.setup.size();++i){rpmStage="setup_sample_check";fresh(stamp);checkpoint(ric);graph=true;ric.empty(profile.setup[i].method,profile.setup[i].body,DRAW_ACK_MS);}++frames;
   #ifdef SUPRA_V24
   metricOutcome(ric.log,"setup_ack");
@@ -458,14 +484,14 @@ static int workerMain(int argc,char** argv){
   Bytes lastImage=image;uint64_t lastUpload=now();
   uint64_t deadline=continuous?~uint64_t(0):now()+seconds*1000;
   while(!stopped&&!disabled()&&!ric.monitor.yield&&now()<deadline){
-#ifdef SUPRA_FACTORY_DIAGNOSTICS
+#if defined(SUPRA_FACTORY_DIAGNOSTICS) && !defined(SUPRA_DIAGNOSTIC_ISOLATION)
    if(combined&&asyncBoost.recoveryNeeded()){
     // Honor a concurrent factory/STOP request before initiating self-recovery.
     checkpoint(ric);if(ric.monitor.yield||stopped||disabled())break;
     if(asyncBoost.recoveryNeeded())fail("diagnostic_transport:reply stuck");
    }
 #endif
-   uint64_t cycleStart=now();unsigned next=visible==0x01000009?0x01000008:0x01000009;if(boostMode)boost=boostReader.sample(argv[3],argv[4],ric.monitor,ric.log);rpmStage="source_read";rpm=rpmSample(argv[3],argv[4],stamp,ric.monitor);rpmStage="render";if(combined)boost=asyncBoost.snapshot();image=frame(rpm,stamp,v2,(boostMode||combined)?&boost:0,ric.log,wide,sport);fresh(stamp);checkpoint(ric);
+   uint64_t cycleStart=now();unsigned next=visible==0x01000009?0x01000008:0x01000009;if(boostMode)boost=boostReader.sample(argv[3],argv[4],ric.monitor,ric.log);rpmStage="source_read";rpm=rpmSample(argv[3],argv[4],stamp,ric.monitor);rpmStage="render";if(collectOptional)boost=asyncBoost.snapshot();image=frame(rpm,stamp,v2,(boostMode||collectOptional)?&boost:0,ric.log,wide,sport);fresh(stamp);checkpoint(ric);
    // Wide V2 checks fresh inputs every cycle. Suppress identical uploads only;
    // changed pixels (including expiry/flash) bypass the500ms refresh limit.
    // V1 and narrow V2 retain their original upload behavior.
@@ -510,7 +536,12 @@ fflush(ric.log);
  // the observation away from the actual failing stage.
  FactoryRpmStatus exitRpm=factoryRpmStatus();
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
+#ifdef SUPRA_DIAGNOSTIC_ISOLATION
+ FactoryDiagnosticStatus exitDiagnostic=asyncBoost.status();
+ unsigned exitDiagnosticHealth=asyncBoost.health(),exitDiagnosticRejected=asyncBoost.rejected();
+#else
  FactoryDiagnosticStatus exitDiagnostic=factoryDiagnosticStatus();
+#endif
 #endif
 #else
  (void)rpmStage;
@@ -518,7 +549,7 @@ fflush(ric.log);
 #ifdef SUPRA_V22
  ric.journal.service(ric.log,now(),true);
 #endif
- asyncBoost.shutdown();
+ bool diagnosticClean=asyncBoost.shutdown();
  // Passive detection is revocation, not permission to cancel shared factory models.
  // Never send state5/state0 after foreign activity, capture loss or uncertain I/O.
  try{ric.monitor.pump();}catch(...){ric.monitor.unhealthy=true;}
@@ -528,7 +559,7 @@ fflush(ric.log);
   if(graph){for(unsigned i=0;i<profile.cleanup.size();++i){try{ric.empty(profile.cleanup[i].method,profile.cleanup[i].body,2000);}catch(...){clean=false;break;}}}
   if(clean)for(unsigned i=0;i<2;++i)if(owned[i]){try{unsigned id=0x01000008+i;ric.empty(8,removeBody(id),2000);if(ric.check(id,2000))fail("cleanup image retained");owned[i]=false;}catch(...){clean=false;break;}}
  }
- if(owned[0]||owned[1])clean=false;
+ if(owned[0]||owned[1]||!diagnosticClean)clean=false;
  ric.monitor.finishControl(clean);
 #ifdef SUPRA_TEST
  const char* exitDelay=getenv("SUPRA_TEST_EXIT_DELAY_US");if(exitDelay&&clean){unlink(ric.monitor.controlPath.c_str());usleep((unsigned)strtoul(exitDelay,0,10));}
@@ -549,7 +580,10 @@ fflush(ric.log);
  std::string diagnosticFields="\"diagnostic_exit_state\":true,\"reason\":"+jsonString(reason)+",\"snapshot_ms\":"+boostUnsigned(exitRpm.observedMs)+
   ",\"generation\":"+boostUnsigned(exitDiagnostic.generation)+",\"dispatch_ms\":"+boostUnsigned(exitDiagnostic.dispatchMs)+
   ",\"state\":"+boostUnsigned(exitDiagnostic.state)+",\"abandoned\":"+(exitDiagnostic.abandoned?"true":"false")+
-  ",\"poisoned\":"+(exitDiagnostic.poisoned?"true":"false");
+  ",\"poisoned\":"+(exitDiagnostic.poisoned?"true":"false")+",\"helper_cleanup_verified\":"+(diagnosticClean?"true":"false");
+#ifdef SUPRA_DIAGNOSTIC_ISOLATION
+ diagnosticFields+=",\"helper_health\":"+boostUnsigned(exitDiagnosticHealth)+",\"rejected_snapshots\":"+boostUnsigned(exitDiagnosticRejected);
+#endif
  exitTrip.critical(diagnosticFields,now());if(ric.log)fprintf(ric.log,"{%s}\n",diagnosticFields.c_str());
 #endif
 #endif

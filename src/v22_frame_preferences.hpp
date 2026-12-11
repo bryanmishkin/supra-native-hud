@@ -77,6 +77,11 @@ public:
 #endif
   return result;
  }
+bool needsFactorySport() const {
+  const DisplayProfile selected=acquisitionProfile();
+  for(unsigned i=0;i<5;++i)if(selected.slots[i]==MetricPower||selected.slots[i]==MetricTorque)return true;
+  return false;
+ }
 private: bool initializedProfile_;
 #endif
 };

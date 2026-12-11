@@ -1,0 +1,1189 @@
+{
+  "scope": "Isolated optional sender on released 2.4.6 source; offline only. Native DSI service and source are modeled; target executable not run.",
+  "base": "987c80b9877aba09aa59ff6a677f354fee5a7c84",
+  "reused_diagnostic_branch": "6732812",
+  "reused_sport_demand_branch": "c6be5185e60e4008e3cfa937bd5f3fc9de8c2a2e",
+  "target_sha256": "aaebb74520324b37d2e915d42d0a8bc0e87f53d3ca9ae636f4aa0247524ae250",
+  "profile_sha256": "f621e800338a3225f9fecf20f98b6938034aafb4f6bebb208e1ea156b89f4791",
+  "reference_sha256": "b612c3285bb0ab961f6661879423d8bc00dc7bd566d9da994bb2ab6a9ba1cec1",
+  "target_architecture": {
+    "bits": 32,
+    "machine": "EM_ARM",
+    "little_endian": true,
+    "interpreter": "/usr/lib/ldqnx.so.2",
+    "needed": [
+      "libsocket.so.3",
+      "libstdc++.so.6",
+      "libm.so.2",
+      "libc.so.3"
+    ]
+  },
+  "static_checks": [
+    {
+      "check": "ARM32 little endian",
+      "pass": true
+    },
+    {
+      "check": "dynamic executable with interpreter",
+      "pass": true
+    },
+    {
+      "check": "captured dependency names",
+      "pass": true
+    },
+    {
+      "check": "strong imported symbol names",
+      "pass": true
+    }
+  ],
+  "optional_cases": [
+    {
+      "case": "block-units",
+      "baseline": true,
+      "stale_exit_reproduced": true,
+      "cleanup": true
+    },
+    {
+      "case": "block-units",
+      "flash": false,
+      "baseline": false,
+      "frames": 297,
+      "crossings": 6,
+      "shift_crossing_ms": {
+        "n": 6,
+        "min": 8.136000007390976,
+        "median": 13.533499993383884,
+        "p95": 15.42000000178814,
+        "max": 15.42000000178814
+      },
+      "source_age_at_selection_ms": {
+        "n": 297,
+        "min": 4.491999998688698,
+        "median": 5.729000002145767,
+        "p95": 7.005999997258186,
+        "max": 11.976999998092651
+      },
+      "receipt_to_selection_ms": {
+        "n": 297,
+        "min": 1.4919999986886978,
+        "median": 2.336999997496605,
+        "p95": 3.413000002503395,
+        "max": 7.976999998092651
+      },
+      "rpm_receipt_gaps_ms": {
+        "n": 298,
+        "min": 13,
+        "median": 14.0,
+        "p95": 15,
+        "max": 15
+      },
+      "cleanup": true,
+      "missed_cues": 0,
+      "first_frame_off": 0,
+      "target_pass": true
+    },
+    {
+      "case": "block-units",
+      "flash": true,
+      "baseline": false,
+      "frames": 303,
+      "crossings": 6,
+      "shift_crossing_ms": {
+        "n": 6,
+        "min": 6.893999993801117,
+        "median": 8.731499999761581,
+        "p95": 19.39300000667572,
+        "max": 19.39300000667572
+      },
+      "source_age_at_selection_ms": {
+        "n": 303,
+        "min": 4.834000006318092,
+        "median": 6.063999995589256,
+        "p95": 7.055000007152557,
+        "max": 20.136000007390976
+      },
+      "receipt_to_selection_ms": {
+        "n": 303,
+        "min": 1.4960000067949295,
+        "median": 2.4379999935626984,
+        "p95": 3.5450000017881393,
+        "max": 16.136000007390976
+      },
+      "rpm_receipt_gaps_ms": {
+        "n": 296,
+        "min": 13,
+        "median": 14.0,
+        "p95": 15,
+        "max": 15
+      },
+      "cleanup": true,
+      "missed_cues": 0,
+      "first_frame_off": 0,
+      "target_pass": true
+    },
+    {
+      "case": "block-scales",
+      "baseline": true,
+      "stale_exit_reproduced": true,
+      "cleanup": true
+    },
+    {
+      "case": "block-scales",
+      "flash": false,
+      "baseline": false,
+      "frames": 296,
+      "crossings": 6,
+      "shift_crossing_ms": {
+        "n": 6,
+        "min": 6.777999997138977,
+        "median": 8.994000002741814,
+        "p95": 20.87100000679493,
+        "max": 20.87100000679493
+      },
+      "source_age_at_selection_ms": {
+        "n": 296,
+        "min": 4.8219999969005585,
+        "median": 6.175999999046326,
+        "p95": 6.922000005841255,
+        "max": 10.777999997138977
+      },
+      "receipt_to_selection_ms": {
+        "n": 296,
+        "min": 1.5590000003576279,
+        "median": 2.5769999995827675,
+        "p95": 3.306999996304512,
+        "max": 6.777999997138977
+      },
+      "rpm_receipt_gaps_ms": {
+        "n": 296,
+        "min": 13,
+        "median": 14.0,
+        "p95": 15,
+        "max": 15
+      },
+      "cleanup": true,
+      "missed_cues": 0,
+      "first_frame_off": 0,
+      "target_pass": true
+    },
+    {
+      "case": "block-scales",
+      "flash": true,
+      "baseline": false,
+      "frames": 305,
+      "crossings": 6,
+      "shift_crossing_ms": {
+        "n": 6,
+        "min": 7.0139999985694885,
+        "median": 10.638999998569489,
+        "p95": 19.185000002384186,
+        "max": 19.185000002384186
+      },
+      "source_age_at_selection_ms": {
+        "n": 305,
+        "min": 4.700000002980232,
+        "median": 6.145999997854233,
+        "p95": 7.723000004887581,
+        "max": 21.16099999845028
+      },
+      "receipt_to_selection_ms": {
+        "n": 305,
+        "min": 1.4749999940395355,
+        "median": 2.6009999960660934,
+        "p95": 3.723000004887581,
+        "max": 17.16099999845028
+      },
+      "rpm_receipt_gaps_ms": {
+        "n": 298,
+        "min": 13,
+        "median": 14.0,
+        "p95": 15,
+        "max": 15
+      },
+      "cleanup": true,
+      "missed_cues": 0,
+      "first_frame_off": 0,
+      "target_pass": true
+    },
+    {
+      "case": "block-values",
+      "baseline": true,
+      "stale_exit_reproduced": true,
+      "cleanup": true
+    },
+    {
+      "case": "block-values",
+      "flash": false,
+      "baseline": false,
+      "frames": 230,
+      "crossings": 4,
+      "shift_crossing_ms": {
+        "n": 4,
+        "min": 7.034999996423721,
+        "median": 9.472499996423721,
+        "p95": 18.91899999976158,
+        "max": 18.91899999976158
+      },
+      "source_age_at_selection_ms": {
+        "n": 230,
+        "min": 4.730000004172325,
+        "median": 6.043999999761581,
+        "p95": 6.74099999666214,
+        "max": 12.335999995470047
+      },
+      "receipt_to_selection_ms": {
+        "n": 230,
+        "min": 1.6210000067949295,
+        "median": 2.466499999165535,
+        "p95": 3.047000005841255,
+        "max": 9.335999995470047
+      },
+      "rpm_receipt_gaps_ms": {
+        "n": 230,
+        "min": 13,
+        "median": 14.0,
+        "p95": 15,
+        "max": 17
+      },
+      "cleanup": true,
+      "missed_cues": 0,
+      "first_frame_off": 0,
+      "target_pass": true
+    },
+    {
+      "case": "block-values",
+      "flash": true,
+      "baseline": false,
+      "frames": 238,
+      "crossings": 4,
+      "shift_crossing_ms": {
+        "n": 4,
+        "min": 6.012999996542931,
+        "median": 14.051999993622303,
+        "p95": 18.797000005841255,
+        "max": 18.797000005841255
+      },
+      "source_age_at_selection_ms": {
+        "n": 238,
+        "min": 4.7070000022649765,
+        "median": 6.118999995291233,
+        "p95": 7.064999997615814,
+        "max": 20.376000002026558
+      },
+      "receipt_to_selection_ms": {
+        "n": 238,
+        "min": 1.501000002026558,
+        "median": 2.4469999969005585,
+        "p95": 3.305999994277954,
+        "max": 16.519999995827675
+      },
+      "rpm_receipt_gaps_ms": {
+        "n": 233,
+        "min": 13,
+        "median": 14,
+        "p95": 15,
+        "max": 15
+      },
+      "cleanup": true,
+      "missed_cues": 0,
+      "first_frame_off": 0,
+      "target_pass": true
+    },
+    {
+      "case": "drop-sport",
+      "flash": false,
+      "baseline": false,
+      "frames": 268,
+      "crossings": 5,
+      "shift_crossing_ms": {
+        "n": 5,
+        "min": 6.5240000039339066,
+        "median": 7.271999999880791,
+        "p95": 18.296000003814697,
+        "max": 18.296000003814697
+      },
+      "source_age_at_selection_ms": {
+        "n": 268,
+        "min": 4.914000004529953,
+        "median": 6.0709999948740005,
+        "p95": 6.702999994158745,
+        "max": 6.998999997973442
+      },
+      "receipt_to_selection_ms": {
+        "n": 268,
+        "min": 1.7129999995231628,
+        "median": 2.549499996006489,
+        "p95": 3.0929999947547913,
+        "max": 3.3710000067949295
+      },
+      "rpm_receipt_gaps_ms": {
+        "n": 269,
+        "min": 13,
+        "median": 14,
+        "p95": 15,
+        "max": 15
+      },
+      "cleanup": true,
+      "missed_cues": 0,
+      "first_frame_off": 0,
+      "target_pass": true
+    },
+    {
+      "case": "demand",
+      "coverage": [
+        {
+          "view": 1,
+          "sport_requests": 3
+        },
+        {
+          "view": 2,
+          "sport_requests": 5
+        },
+        {
+          "view": 3,
+          "sport_requests": 3
+        },
+        {
+          "view": 4,
+          "sport_requests": 0
+        },
+        {
+          "view": 5,
+          "sport_requests": 0
+        },
+        {
+          "view": 6,
+          "sport_requests": 0
+        },
+        {
+          "view": 7,
+          "sport_requests": 0
+        },
+        {
+          "view": 8,
+          "sport_requests": 0
+        }
+      ],
+      "hidden_fields_zero_gets": true,
+      "resume": true,
+      "cleanup": true
+    },
+    {
+      "case": "normal",
+      "flash": false,
+      "baseline": true,
+      "frames": 213,
+      "crossings": 4,
+      "shift_crossing_ms": {
+        "n": 4,
+        "min": 9.89699999988079,
+        "median": 11.096500001847744,
+        "p95": 19.58499999344349,
+        "max": 19.58499999344349
+      },
+      "source_age_at_selection_ms": {
+        "n": 213,
+        "min": 5.306999996304512,
+        "median": 6.797999992966652,
+        "p95": 7.613000005483627,
+        "max": 8.562999993562698
+      },
+      "receipt_to_selection_ms": {
+        "n": 213,
+        "min": 1.69200000166893,
+        "median": 2.9950000047683716,
+        "p95": 3.8680000007152557,
+        "max": 4.562999993562698
+      },
+      "rpm_receipt_gaps_ms": {
+        "n": 214,
+        "min": 13,
+        "median": 14.0,
+        "p95": 15,
+        "max": 21
+      },
+      "cleanup": true,
+      "missed_cues": 0,
+      "first_frame_off": 0,
+      "target_pass": true
+    },
+    {
+      "case": "normal",
+      "flash": true,
+      "baseline": true,
+      "frames": 220,
+      "crossings": 4,
+      "shift_crossing_ms": {
+        "n": 4,
+        "min": 11.159999996423721,
+        "median": 15.344499997794628,
+        "p95": 20.533999994397163,
+        "max": 20.533999994397163
+      },
+      "source_age_at_selection_ms": {
+        "n": 220,
+        "min": 5.0820000022649765,
+        "median": 6.685500003397465,
+        "p95": 7.453999996185303,
+        "max": 21.89699999988079
+      },
+      "receipt_to_selection_ms": {
+        "n": 220,
+        "min": 1.635000005364418,
+        "median": 2.881000004708767,
+        "p95": 3.8680000007152557,
+        "max": 17.89699999988079
+      },
+      "rpm_receipt_gaps_ms": {
+        "n": 215,
+        "min": 13,
+        "median": 14,
+        "p95": 15,
+        "max": 15
+      },
+      "cleanup": true,
+      "missed_cues": 0,
+      "first_frame_off": 0,
+      "target_pass": true
+    },
+    {
+      "case": "normal",
+      "flash": false,
+      "baseline": false,
+      "frames": 228,
+      "crossings": 4,
+      "shift_crossing_ms": {
+        "n": 4,
+        "min": 9.178000003099442,
+        "median": 11.342000000178814,
+        "p95": 18.136999994516373,
+        "max": 18.136999994516373
+      },
+      "source_age_at_selection_ms": {
+        "n": 228,
+        "min": 4.893999993801117,
+        "median": 6.295000001788139,
+        "p95": 6.935000002384186,
+        "max": 7.2650000005960464
+      },
+      "receipt_to_selection_ms": {
+        "n": 228,
+        "min": 1.6069999933242798,
+        "median": 2.6934999972581863,
+        "p95": 3.2430000007152557,
+        "max": 3.4089999943971634
+      },
+      "rpm_receipt_gaps_ms": {
+        "n": 228,
+        "min": 13,
+        "median": 14.0,
+        "p95": 15,
+        "max": 15
+      },
+      "cleanup": true,
+      "missed_cues": 0,
+      "first_frame_off": 0,
+      "target_pass": true
+    },
+    {
+      "case": "normal",
+      "flash": true,
+      "baseline": false,
+      "frames": 235,
+      "crossings": 4,
+      "shift_crossing_ms": {
+        "n": 4,
+        "min": 8.443000003695488,
+        "median": 12.560000002384186,
+        "p95": 12.97300000488758,
+        "max": 12.97300000488758
+      },
+      "source_age_at_selection_ms": {
+        "n": 235,
+        "min": 5.121999993920326,
+        "median": 6.328999996185303,
+        "p95": 7.462999999523163,
+        "max": 21.050999999046326
+      },
+      "receipt_to_selection_ms": {
+        "n": 235,
+        "min": 1.4379999935626984,
+        "median": 2.76800000667572,
+        "p95": 3.462999999523163,
+        "max": 17.11200000345707
+      },
+      "rpm_receipt_gaps_ms": {
+        "n": 230,
+        "min": 13,
+        "median": 14.0,
+        "p95": 15,
+        "max": 16
+      },
+      "cleanup": true,
+      "missed_cues": 0,
+      "first_frame_off": 0,
+      "target_pass": true
+    },
+    {
+      "case": "block-diagnostic",
+      "baseline": true,
+      "stale_exit_reproduced": true,
+      "cleanup": true
+    },
+    {
+      "case": "block-diagnostic",
+      "flash": false,
+      "baseline": false,
+      "frames": 232,
+      "crossings": 4,
+      "shift_crossing_ms": {
+        "n": 4,
+        "min": 8.248999997973442,
+        "median": 12.077500000596046,
+        "p95": 16.222000002861023,
+        "max": 16.222000002861023
+      },
+      "source_age_at_selection_ms": {
+        "n": 232,
+        "min": 5.247999995946884,
+        "median": 6.268500000238419,
+        "p95": 6.922000005841255,
+        "max": 9.046000003814697
+      },
+      "receipt_to_selection_ms": {
+        "n": 232,
+        "min": 1.5269999951124191,
+        "median": 2.6094999983906746,
+        "p95": 3.2280000001192093,
+        "max": 6.046000003814697
+      },
+      "rpm_receipt_gaps_ms": {
+        "n": 232,
+        "min": 13,
+        "median": 14.0,
+        "p95": 15,
+        "max": 15
+      },
+      "cleanup": true,
+      "missed_cues": 0,
+      "first_frame_off": 0,
+      "target_pass": true
+    },
+    {
+      "case": "block-diagnostic",
+      "flash": true,
+      "baseline": false,
+      "frames": 238,
+      "crossings": 4,
+      "shift_crossing_ms": {
+        "n": 4,
+        "min": 8.29899999499321,
+        "median": 10.936999998986721,
+        "p95": 15.224999994039536,
+        "max": 15.224999994039536
+      },
+      "source_age_at_selection_ms": {
+        "n": 238,
+        "min": 4.895999997854233,
+        "median": 6.2924999967217445,
+        "p95": 7.233999997377396,
+        "max": 20.530000001192093
+      },
+      "receipt_to_selection_ms": {
+        "n": 238,
+        "min": 1.663000002503395,
+        "median": 2.616999998688698,
+        "p95": 3.4070000052452087,
+        "max": 16.530000001192093
+      },
+      "rpm_receipt_gaps_ms": {
+        "n": 230,
+        "min": 13,
+        "median": 14.0,
+        "p95": 15,
+        "max": 15
+      },
+      "cleanup": true,
+      "missed_cues": 0,
+      "first_frame_off": 0,
+      "target_pass": true
+    }
+  ],
+  "diagnostic_cases": [
+    {
+      "case": "lost-reply",
+      "passed": true,
+      "uploads": 284,
+      "rpm_max_consumed_gap_ms": 15,
+      "rpm_max_receipt_to_ack_ms": 5,
+      "cleanup_ms": 8.82104199990863,
+      "hud_restarts": 0,
+      "helper_restarts": 0,
+      "diagnostic_ethernet_connections": 0,
+      "cleanup": true
+    },
+    {
+      "case": "persistent-loss",
+      "passed": true,
+      "uploads": 284,
+      "rpm_max_consumed_gap_ms": 15,
+      "rpm_max_receipt_to_ack_ms": 3,
+      "cleanup_ms": 8.834917003696319,
+      "hud_restarts": 0,
+      "helper_restarts": 0,
+      "diagnostic_ethernet_connections": 0,
+      "cleanup": true
+    },
+    {
+      "case": "late-drain",
+      "passed": true,
+      "uploads": 528,
+      "rpm_max_consumed_gap_ms": 15,
+      "rpm_max_receipt_to_ack_ms": 6,
+      "cleanup_ms": 3.8287499992293306,
+      "hud_restarts": 0,
+      "helper_restarts": 0,
+      "diagnostic_ethernet_connections": 0,
+      "cleanup": true
+    },
+    {
+      "case": "blocked-send",
+      "passed": true,
+      "uploads": 289,
+      "rpm_max_consumed_gap_ms": 15,
+      "rpm_max_receipt_to_ack_ms": 6,
+      "cleanup_ms": 8.830917002342176,
+      "hud_restarts": 0,
+      "helper_restarts": 0,
+      "diagnostic_ethernet_connections": 0,
+      "cleanup": true
+    },
+    {
+      "case": "uncertain-send",
+      "passed": true,
+      "uploads": 106,
+      "rpm_max_consumed_gap_ms": 15,
+      "rpm_max_receipt_to_ack_ms": 3,
+      "cleanup_ms": 8.815542001684662,
+      "hud_restarts": 0,
+      "helper_restarts": 0,
+      "diagnostic_ethernet_connections": 0,
+      "cleanup": true
+    },
+    {
+      "case": "malformed-reply",
+      "passed": true,
+      "uploads": 67,
+      "rpm_max_consumed_gap_ms": 15,
+      "rpm_max_receipt_to_ack_ms": 3,
+      "cleanup_ms": 3.8250830039032735,
+      "hud_restarts": 0,
+      "helper_restarts": 0,
+      "diagnostic_ethernet_connections": 0,
+      "cleanup": true
+    },
+    {
+      "case": "provider-loss",
+      "passed": true,
+      "uploads": 68,
+      "rpm_max_consumed_gap_ms": 15,
+      "rpm_max_receipt_to_ack_ms": 3,
+      "cleanup_ms": 8.302000002004206,
+      "hud_restarts": 0,
+      "helper_restarts": 0,
+      "diagnostic_ethernet_connections": 0,
+      "cleanup": true
+    },
+    {
+      "case": "helper-crash",
+      "passed": true,
+      "uploads": 67,
+      "rpm_max_consumed_gap_ms": 15,
+      "rpm_max_receipt_to_ack_ms": 3,
+      "cleanup_ms": 3.8221249997150153,
+      "hud_restarts": 0,
+      "helper_restarts": 0,
+      "diagnostic_ethernet_connections": 0,
+      "cleanup": true
+    },
+    {
+      "case": "frozen-helper",
+      "passed": true,
+      "uploads": 67,
+      "rpm_max_consumed_gap_ms": 15,
+      "rpm_max_receipt_to_ack_ms": 3,
+      "cleanup_ms": 124.7446659981506,
+      "hud_restarts": 0,
+      "helper_restarts": 0,
+      "diagnostic_ethernet_connections": 0,
+      "cleanup": true
+    },
+    {
+      "case": "view-switch",
+      "passed": true,
+      "uploads": 314,
+      "rpm_max_consumed_gap_ms": 15,
+      "rpm_max_receipt_to_ack_ms": 8,
+      "cleanup_ms": 8.639125000627246,
+      "hud_restarts": 0,
+      "helper_restarts": 0,
+      "diagnostic_ethernet_connections": 0,
+      "cleanup": true
+    },
+    {
+      "case": "factory-yield",
+      "passed": true,
+      "uploads": 67,
+      "rpm_max_consumed_gap_ms": 15,
+      "rpm_max_receipt_to_ack_ms": 3,
+      "cleanup_ms": 16.956375002337154,
+      "hud_restarts": 0,
+      "helper_restarts": 0,
+      "diagnostic_ethernet_connections": 0,
+      "cleanup": true
+    },
+    {
+      "case": "signal-stop",
+      "passed": true,
+      "uploads": 67,
+      "rpm_max_consumed_gap_ms": 16,
+      "rpm_max_receipt_to_ack_ms": 3,
+      "cleanup_ms": 8.43650000024354,
+      "hud_restarts": 0,
+      "helper_restarts": 0,
+      "diagnostic_ethernet_connections": 0,
+      "cleanup": true
+    },
+    {
+      "case": "parent-death",
+      "passed": true,
+      "orphan_helper": false,
+      "display_cleanup": "Not claimed after intentional SIGKILL; fixture disposes its own state."
+    },
+    {
+      "case": "rpm-loss",
+      "passed": true,
+      "rpm_freshness_guard_preserved": true,
+      "cleanup": true
+    },
+    {
+      "case": "uncertain-cleanup",
+      "passed": true,
+      "uploads": 67,
+      "rpm_max_consumed_gap_ms": 15,
+      "rpm_max_receipt_to_ack_ms": 2,
+      "cleanup_ms": 8.251957995526027,
+      "hud_restarts": 0,
+      "helper_restarts": 0,
+      "diagnostic_ethernet_connections": 0,
+      "cleanup": false
+    }
+  ],
+  "display_cases": [
+    {
+      "case": "yield",
+      "worker": {
+        "reason": "factory_navigation_request",
+        "frames": 4,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "display_io": [
+        {
+          "display_io": "read_query_timeout",
+          "method": 2,
+          "request": 35,
+          "phase": "reply_header",
+          "started_ms": 107669509,
+          "deadline_ms": 107670009,
+          "observed_ms": 107670009,
+          "tx_expected": 25,
+          "tx_sent": 25,
+          "rx_header": 0,
+          "rx_body": 0,
+          "rx_expected": 0,
+          "cookies": 0,
+          "read_only_drain": false,
+          "errno": 0,
+          "error": "I/O deadline"
+        },
+        {
+          "display_io": "read_query_resynchronized",
+          "method": 2,
+          "request": 35,
+          "phase": "validate",
+          "started_ms": 107669509,
+          "deadline_ms": 107670009,
+          "observed_ms": 107670064,
+          "tx_expected": 25,
+          "tx_sent": 25,
+          "rx_header": 16,
+          "rx_body": 1,
+          "rx_expected": 1,
+          "cookies": 0,
+          "read_only_drain": true,
+          "errno": 0,
+          "error": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "stop",
+      "worker": {
+        "reason": "signal",
+        "frames": 4,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "display_io": [
+        {
+          "display_io": "read_query_timeout",
+          "method": 2,
+          "request": 35,
+          "phase": "reply_header",
+          "started_ms": 107671212,
+          "deadline_ms": 107671712,
+          "observed_ms": 107671713,
+          "tx_expected": 25,
+          "tx_sent": 25,
+          "rx_header": 0,
+          "rx_body": 0,
+          "rx_expected": 0,
+          "cookies": 0,
+          "read_only_drain": false,
+          "errno": 0,
+          "error": "I/O deadline"
+        },
+        {
+          "display_io": "read_query_resynchronized",
+          "method": 2,
+          "request": 35,
+          "phase": "validate",
+          "started_ms": 107671212,
+          "deadline_ms": 107671712,
+          "observed_ms": 107671766,
+          "tx_expected": 25,
+          "tx_sent": 25,
+          "rx_header": 16,
+          "rx_body": 1,
+          "rx_expected": 1,
+          "cookies": 0,
+          "read_only_drain": true,
+          "errno": 0,
+          "error": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "display-lost",
+      "worker": {
+        "reason": "I/O deadline",
+        "frames": 4,
+        "cleanup_verified": false,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "display_io": [
+        {
+          "display_io": "read_query_timeout",
+          "method": 2,
+          "request": 35,
+          "phase": "reply_header",
+          "started_ms": 107672912,
+          "deadline_ms": 107673412,
+          "observed_ms": 107673414,
+          "tx_expected": 25,
+          "tx_sent": 25,
+          "rx_header": 0,
+          "rx_body": 0,
+          "rx_expected": 0,
+          "cookies": 0,
+          "read_only_drain": false,
+          "errno": 0,
+          "error": "I/O deadline"
+        },
+        {
+          "display_io": "failure",
+          "method": 2,
+          "request": 35,
+          "phase": "reply_header",
+          "started_ms": 107672912,
+          "deadline_ms": 107673412,
+          "observed_ms": 107673662,
+          "tx_expected": 25,
+          "tx_sent": 25,
+          "rx_header": 0,
+          "rx_body": 0,
+          "rx_expected": 0,
+          "cookies": 0,
+          "read_only_drain": true,
+          "errno": 2,
+          "error": "I/O deadline"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "display-bad",
+      "worker": {
+        "reason": "Invalid bounded wire/profile data",
+        "frames": 4,
+        "cleanup_verified": false,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "display_io": [
+        {
+          "display_io": "read_query_timeout",
+          "method": 2,
+          "request": 35,
+          "phase": "reply_header",
+          "started_ms": 107674812,
+          "deadline_ms": 107675312,
+          "observed_ms": 107675312,
+          "tx_expected": 25,
+          "tx_sent": 25,
+          "rx_header": 0,
+          "rx_body": 0,
+          "rx_expected": 0,
+          "cookies": 0,
+          "read_only_drain": false,
+          "errno": 0,
+          "error": "I/O deadline"
+        },
+        {
+          "display_io": "failure",
+          "method": 2,
+          "request": 35,
+          "phase": "validate",
+          "started_ms": 107674812,
+          "deadline_ms": 107675312,
+          "observed_ms": 107675366,
+          "tx_expected": 25,
+          "tx_sent": 25,
+          "rx_header": 16,
+          "rx_body": 1,
+          "rx_expected": 1,
+          "cookies": 0,
+          "read_only_drain": true,
+          "errno": 2,
+          "error": "Invalid bounded wire/profile data"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "display-write",
+      "worker": {
+        "reason": "I/O deadline",
+        "frames": 4,
+        "cleanup_verified": false,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "display_io": [
+        {
+          "display_io": "failure",
+          "method": 3,
+          "request": 34,
+          "phase": "reply_header",
+          "started_ms": 107676501,
+          "deadline_ms": 107677001,
+          "observed_ms": 107677001,
+          "tx_expected": 7262,
+          "tx_sent": 7262,
+          "rx_header": 0,
+          "rx_body": 0,
+          "rx_expected": 0,
+          "cookies": 0,
+          "read_only_drain": false,
+          "errno": 2,
+          "error": "I/O deadline"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "display-factory",
+      "worker": {
+        "reason": "factory_activity_quiesced",
+        "frames": 4,
+        "cleanup_verified": false,
+        "factory_activity": true,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "display_io": [
+        {
+          "display_io": "failure",
+          "method": 2,
+          "request": 35,
+          "phase": "reply_header",
+          "started_ms": 107678130,
+          "deadline_ms": 107678630,
+          "observed_ms": 107678143,
+          "tx_expected": 25,
+          "tx_sent": 25,
+          "rx_header": 0,
+          "rx_body": 0,
+          "rx_expected": 0,
+          "cookies": 0,
+          "read_only_drain": false,
+          "errno": 35,
+          "error": "factory_activity_quiesced"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "aggregate": {
+    "candidate_pixel_frames": 2870,
+    "candidate_crossings": 53,
+    "max_crossing_ms": 20.87100000679493,
+    "max_rpm_receipt_gap_ms": 17,
+    "max_source_age_at_selection_ms": 21.16099999845028
+  },
+  "failures_retained": [
+    "regression-r1: unisolated control compile rejected accidental fifth start argument; corrected without relaxing warnings",
+    "optional-r1/drop-sport: pixel oracle expected Wave after test changed to Shift-only; test now toggles selected fields while retaining Wave geometry",
+    "target-audit first attempt: system Python lacked pyelftools; retained analysis virtualenv used successfully"
+  ],
+  "limitations": [
+    "Both native clients and overlapping Vehicle05 registration must be admitted and routed by the real factory service. Fixtures assign distinct addresses; not proof of native admission.",
+    "A shared OEM service or upstream provider can still stall both clients. This demonstrates application process/mutex isolation only.",
+    "No automatic helper respawn after crash, freeze or permanently lost diagnostic reply. Optional values stay unavailable; late valid final replies may drain ownership.",
+    "RPM remains receipt-based 10ms minimum polling; not ECU acquisition latency or optical scanout.",
+    "Retained target dependencies/static ABI checks are not target execution."
+  ],
+  "runtime_sources": {
+    "src/async_boost.inc": "f600873baab66cd87df290cc946f7dd74b72f74efefd6eee802a6e0cfc267f16",
+    "src/background_traffic.hpp": "4257623e0757145761e57194f1e3e834bb29057a8a68a014ab3eaa5d7d9250ea",
+    "src/boost_diagnostics.hpp": "8a2b51229823a8e57ac212a49cd795abefc629d09eda1c258986f72934013cde",
+    "src/boost_input.hpp": "5f1a3a58bbfcd2bf72b1abcb1f8cceaee1402e8dd39e85ed5ef045651b669609",
+    "src/bounded_ram_journal.hpp": "c09879fd53046d966a859ad03c89dd1885df8818d945fe558c003a7bf0bf213b",
+    "src/dashboard_preference.hpp": "f2c54ee464f4fa90fc5342ec456bd2880c99e43e1345d717c384d9a81a7b9122",
+    "src/dashboard_style_preference.hpp": "a3b86d6cf12f206a281520d363b146cf76de4eed4ebfcaaa184cb74148d841f8",
+    "src/diagnostic_recovery.hpp": "ac9a2a3342691e2987bf610051a5e069cc7737c9bb80361f942aca5fc7fd8f83",
+    "src/diagnostic_session.inc": "3d2ee2cd87478bbd39b06bae90c7c124c7cc41d00fc9c1ab8d7a60a4cff29f70",
+    "src/diagnostic_stall_recovery.hpp": "6c00cbb2b3fc1681256be1461f6c1e0e92122f396822b6130ac30f1c3224d58c",
+    "src/display_metrics.hpp": "9502df818f5cd5ea992c14f4d338c56ee44698cefcb06200236b9004779a55fb",
+    "src/display_profile.hpp": "60419e7e0532e063de59cf902e2d4daca9347ae036a1bd5557a3829ffbdd31c4",
+    "src/factory_background.hpp": "a5c6f091c34d7a45542f59900a77e908b05698ec94e2ad2ca74ac7b9931574d2",
+    "src/factory_diagnostic_probe.inc": "60a74b22287156bb163d9a8b938c03fae61158db504062682cd35526e8e225da",
+    "src/factory_diagnostics.hpp": "07fa648ca9947154413ed269e0f9ec16326572fc8020473aecd8b0156ff716f4",
+    "src/factory_gear.hpp": "82c35e70cea7f2233fb393a49e9b9131e7e7629a0d5c0d815307d7a199a44f7e",
+    "src/factory_lease.cpp": "4709e3de4ef835ef3e1b5d75e8ec2145bc72cc67b97d10c8bb7f17d5af468fe5",
+    "src/factory_lease.hpp": "bc753f15fccfed679526922f6e4fb8c614588bd1d784bd9fc1d2e609838e1aff",
+    "src/factory_rpm.cpp": "f96a88ee128cc410201404a94cc5e78486f986a2c552f30485ef05c677ecd8f0",
+    "src/factory_rpm.hpp": "895819a96f158e06d1193b66e09e42351272825414984c5220c7d034c158dcc7",
+    "src/factory_sport_readings.hpp": "fcddae9bc9812bdca2c6ecccd4f7735cf0c1e0a51187dfed6d790d302231440e",
+    "src/factory_sport_requests.hpp": "06827d9ed5d3d173006fa054cfccc66e5268cfc4fd276654664908cb65b5f03a",
+    "src/factory_sport_values.hpp": "b95c0a124183977564d1508b203e7f587e27e95270e2eb941344cc5550131ceb",
+    "src/factory_stream.cpp": "a192006cb7ec51b0e142ed23acc7c8a1e078031ab1b266c1132055bb51e02135",
+    "src/factory_stream.hpp": "7f21f881b93a24db74bea5b369d369184ede07d6245b9a73ee0c6d2c54a43565",
+    "src/factory_torque_raw.hpp": "dfee3a860085c760f837c96b18efe676af241ebf910344b52909ac86108d9570",
+    "src/fault_record.hpp": "f943bcb059b65340d27320189418199e764676d09717e2f79e82037474069855",
+    "src/gear_program_observation.hpp": "8bde6eb37b921dce6e0c7802a08fc8a55d6f4185e6e0534717d425e72dccf053",
+    "src/hud_app.cpp": "26ba908db1ec3ebf0e396ea0a519112d0921ff3b08c2c0b3f5a6d685890308f5",
+    "src/hud_app.hpp": "af9152f6e39642036ea0a47122b8364b609ce2ea6ac5360d6198611dd547b22c",
+    "src/hud_core.cpp": "78faeead491fe8a66ed58c6a8241dcb7d7aaf554d136234e1c54721ab452ab49",
+    "src/hud_core.hpp": "9f72036fa79c3177a038ce9c535d63719efcd9b33dea844ae99f39d908a304f3",
+    "src/isolated_boost.inc": "05a5e4464caa3bef4063337559c078dabdcf3b98fdc4a9a86745ffba1172eae3",
+    "src/manual_gear_candidate.hpp": "24689b531c968cb15e2480bdf065c2d207ac06fd162cc0f62f3c40530e8a45c1",
+    "src/minimal_bitmap.inc": "24a41dbe4d5ef930368d5a2ffc1adcf0840b46d54a648273e2a225955021f4c9",
+    "src/minimal_hud.hpp": "8dbe50b75c436089707664a344724f6cd93f7b44b4056bd3a5171d4222342226",
+    "src/minimal_preferences.hpp": "0669094a4118dddd7a73b93d81d11eaf51a892eb010a5cccd35abcf911f7a640",
+    "src/minimal_settings.inc": "2bad6c4eabf1c32622af085b509f9223af6044f0851119bf7e36ca96ae243482",
+    "src/native_backend.cpp": "da1c3530ea2dbe5daaa95f4305ceca1c6a540df462c81a0494b2a6ceac45d5e3",
+    "src/native_backend.hpp": "1aae411ec8f1c6b920690f54963054d7a3914b34a899dbea4d4686a697e2581f",
+    "src/native_session.cpp": "e30840f84d9b14bfdd418f844c9ade7fc6960463276692e73769fb4e803fb3ab",
+    "src/native_session.hpp": "265ef465e75601c9abc3a74cb6d55e89b549bc67c4ab3a580e055d17c2828f5d",
+    "src/navigation_guard.cpp": "93c61a44dd3911e0d2a1807effecfa05adf0fd86e5c587f6699cda2ca9b8fb64",
+    "src/navigation_guard.hpp": "c0abbce1b1a8ccf49f2008d59da6739aa4da194e83c7fedadbe42aef5a725334",
+    "src/pressure_reader.inc": "0ba96809d7fd7336071b410f01ad3a5e5db6fc087ec4d266aa5a3bd31b66cb58",
+    "src/ramp_bitmap.inc": "0abe798e750fe6c590d6c3bbfe399394170cb731240a92f3aca632c415ae240a",
+    "src/registry_observer.cpp": "9d9ac5905fa690a4cbb128cedf6c91510cf8bc52c482f2a69076cbc8abe2efca",
+    "src/registry_observer.hpp": "ece168eaf7e570542cf36b7317ccceb1dae7a0a0229799151526bd37a6a8ed50",
+    "src/rpm_input.cpp": "07f537eccf0ad959533d83f55a167a079fa13afd8c464c14c7ee316e27587246",
+    "src/rpm_input.hpp": "37b1a35559b8e44d0e53ca95477de469b20b178f9c0891dea41520625acdd73c",
+    "src/shift_rpm_preference.hpp": "b5ea1c21a3e8c5d0d4903a899a394977da1bab86577c487cb126cfb903a6d057",
+    "src/someip_model.cpp": "7d65e4f6251cf3c9a2e1d5b965a3ea89291bd2dfc28de506a503f39308da058a",
+    "src/someip_model.hpp": "d8e145e2d4f054ea681f0c08c2afe1140ae492717aff24d913359e8b86f27737",
+    "src/standalone_wire.cpp": "c2fc9b1f95190f5bc5e91a769db4214f2d51ae14ebb13a868e0eb1ecb9e3cdae",
+    "src/standalone_wire.hpp": "9309d5a69db5561f56f2a6b37866318eb562b36b705099987147d56bc19b68de",
+    "src/standard_metric_reader.inc": "bd227358f9fc6da8ee900d33b3086c9ccf02e93007992add1de04ad8865640bd",
+    "src/tach_bitmap.cpp": "e8a4eeda521d7dfe954fd716df39ac8ef13df4c09a14326f23526ee929c56b34",
+    "src/tach_bitmap.hpp": "cd905ffca990190bdbdf7947dda8e166a8527c112162c494f4a7e3ad372734f4",
+    "src/trip_journal.hpp": "880d106e894a6023520470884dc2dcb33c106d85c65fe9d69d85629f0928a7a2",
+    "src/v22_frame_preferences.hpp": "bda044ac32fe9835b739bff9223905e7ceb5fdc34e870a477838391892b46d66",
+    "src/v22_shift_trigger.hpp": "91e9ded3f19615490e700cd91dfcd7d2b883aef8739645bcdcfe72b258c7d6c9",
+    "src/v23_bitmap.inc": "500f8e2fa972e7032015df00f28206e9a734c72631a1de8d909cb7a513364b3d",
+    "src/v24_settings_fields.inc": "52eeeaa5887b54d1166bcaec3fb8758b9afa3ed836077413f08894dc5ac2de0b",
+    "src/v24_settings_warnings.inc": "6615f9c4ded4ea095a7d973eb54e72c56198e0e10dc2257178dc3d08206d49c3",
+    "src/v2_controller_menu.hpp": "ea3f41a84d06ee2724f170de14699622869b46d748bb78b07e6bcd5b06f1bd68",
+    "src/v2_input_observer.hpp": "72ec7cf15c0d77f46a4abedd45611460f90c10205d082cebdcf0db36e431742e",
+    "src/v2_shift_menu.hpp": "d0a1a785218bba3906bb235627bab31638d40f9bb1d4ede5bfbb5c2a6c935057",
+    "src/v2_shift_preference.hpp": "3a35b6e2206a41b8188eda0e4b5adbd3021e057c2d51d0e6a809907831f11013",
+    "src/worker_exit_record.hpp": "837b3aec63be5cfc2793f6cb216091a923768d5f0471fb9ad1473bda720832ff",
+    "src/worker_outcome.hpp": "856d922cd587cc08a0d053605a57c3334f8314f6169820f540e90bb6c2bb7e8e",
+    "tools/supra_standalone.cpp": "d161c31c7e0e4872c35eeb1a90904ac0b2d1c58ee08d31cbc042bf44038be3b0",
+    "vendor/nbt/src/cluster/hudterm.hpp": "0de7f1beb2778d4a7f70290fccdc1adc2c65857b9d0441981d7c79c15efb5593",
+    "vendor/nbt/src/dsi_client.cpp": "ed38d3bccb44fb684e9935be6d7fd788816808ae503f515f118ede41fcd8d895",
+    "vendor/nbt/src/dsi_client.hpp": "4afa05c5e0342e038ecc3e358ee9f7944377c0bdde123bc4046e1823b210c22e",
+    "vendor/nbt/src/dsi_payload.hpp": "a532acda2f5dbbf3881faebddb2fc49aafc570b5c1159d32162cbbc13a6dd370",
+    "vendor/nbt/src/most/client.cpp": "ea2e6c893be370fa7a2327fe54d275751f41ba845c968dc0486186b679b4fc96",
+    "vendor/nbt/src/most/client.hpp": "5a511ec490e6663c755f4196e9ab6e394b0c1c1dfb8ab58f9833266c3554f180",
+    "vendor/nbt/src/most/ids.hpp": "7baee11b129adf0c8de56053d043659d0e71b98fcdb6912712dde19023bddb84",
+    "vendor/nbt/src/most/msg.hpp": "96feff573ae378b10f2079a970310d3b47643d899ff81187e3d671f5130a7156",
+    "vendor/nbt/src/most/reassembler.hpp": "5bea1b26ca34978c89089dc8560fdaee4ff13a8ad278edd6e7cc6a8a4dc1379c",
+    "vendor/nbt/src/most/registry.hpp": "83e961aef808fc41f5f35405470215a035f8acd27b46c1cd53a941919ae5acd1",
+    "vendor/nbt/src/most/router.hpp": "6817ec86b58713536fcb889708cf4cab001b52270e3525cdceb4bc7b231ce021",
+    "vendor/nbt/src/most/trace.hpp": "871c1bfca53124c80b9836c72154949e6ffb1f8abd409e532ff0ce89a76581fb",
+    "environment/build-cablefree-candidate.sh": "35dcc20a0f7873f09a28cc785805acb97fb178b0a13817e3baeb9827e8f10010",
+    "environment/build-diagnostic-isolation-candidate.sh": "1bafb56dac245acd8d062a74b670d759168c391cc55802556c0ab7b0804d13c0",
+    "environment/build-factory-torque-probe.sh": "579c9e2ddb48adbfe2a04cfb73b27663120c84e40caa8679a5c1a514998f8e99",
+    "environment/build-gear-program-probe.sh": "116d95b447ceecea1631a5d4c3114cac9f3fb1703f1f2bd63ab38bc67b00531a",
+    "environment/build-guidance-codec-check.sh": "a3c5a2025c598a3eb81219f9ee503fcba45b988762f3d1ca6966f4fbc9ec479d",
+    "environment/build-handoff-recovery.sh": "4eaf39e895e536fe9624f4c8ce138a9cd6f8e7a4d7859d133f2c0cd3c9b8b4bd",
+    "environment/build-minimal-candidate.sh": "b934e6c67e9046cbc7aabc99658ca5cc5906a2de300f5917d1e45ad0936ea0c6",
+    "environment/build-pip-experiment.sh": "640e67a9cd0efae04d0dee7fa968e978d787c96922618121a6aa42853ceb7df6",
+    "environment/build-pip-handshake-check.sh": "7f8b3683f6c5661381af2b517d05dd5cec179c689e3e797746d779ae3fb23d4b",
+    "environment/build-pip-metadata-check.sh": "c4fcaf72a7fdb6fd7d4514b57fb748f80c17e046bf03deb42a16a74fc5878c32",
+    "environment/build-public-v21.sh": "4a9a9c9a0d1d7ae07f3268992963ab83ca8c512c8397760e3d2b27861e72af50",
+    "environment/build-ramp-candidate.sh": "0592bde6d096719e7956ac5dc5fef3576ee42604d740a79ca3eacc1a9fc4931e",
+    "environment/build-rpm-timing-candidates.sh": "5bce157d0124854925dc2bb3e517e65d09c2365d915cbb21134d3463feb5da28",
+    "environment/build-v2-input-observer.sh": "5c7ef4bc9ae7ee4bf5ca6a315d173f3bda05666f9d8791ed597168721ee45ff7",
+    "environment/build-v2-native-settings.sh": "3fe242f55bf480754e5574fd905131d0c7abee2720731b74d5647248443c579c",
+    "environment/build-v2-sport-worker.sh": "2a27f0f629f493b05b3e0f6a3fbc3abebe881004042260bba4f7b883cd13a807",
+    "environment/build-v2-upgrade.sh": "222ce19e83c7845f8ef77261aaf51db3d84d87b10d3148e50c951e92eb1020a8",
+    "environment/build-v22-native-settings.sh": "83f3410e3c29c231f591f7ccca234c2634f6a989176f9b45ab43b163704f51d3",
+    "environment/build-v22-upgrade.sh": "7dcd197e9ca439ccdadebb39260fe4cc926916c0835a897d7b53e5c6ef757e1a",
+    "environment/build-v23-native-settings.sh": "0f4193706a2d529df12884dd86adf4c00a488a96dae8441c25cbdf429c5d7046",
+    "environment/build-v23-upgrade.sh": "9c43a3eca8d5f85c52d34d418c6c539511ce3287e2737cee2b9b736bf95a964b",
+    "environment/build-v231-timing.sh": "d89c4800c0fdfbf768d086db8d89a194b2caa35ad9176a6ab5f71f1c800cbf37",
+    "environment/run-build.sh": "0eed2146ade40dab66ed05615ace6207cc2e307772fa721edf307608d3ecfb18",
+    "environment/run-local-sdk-build.sh": "928301b8a8754ade21de4b41878ec15aef7b2a103edd2df842efe9f19041dce4",
+    "environment/test-broker-recovery.sh": "de9c8fb1cbaa4c21bd1abe371f1bea70a17981028b681fac61d0fb44db22c5fb",
+    "environment/test-handoff-abis.sh": "3fd0ef72019e698fac467d341b461b5dad254b133cb69bef65130e2c04af457d",
+    "environment/test-host.sh": "d534e67279b49291da8da4058594f8c93ae029eb70d3c03f7faf46f21b50f6b6",
+    "environment/test-resident-offline.sh": "74c1f366911d79bbe901a580be2f7bc5a5744cf13640c254268d268f490f5541",
+    "environment/test-standalone-offline.sh": "52aa53d6ccde2532bb7f8a97ebcd24ccfdb2488e141c7327a62054a3dc1c5451",
+    "environment/test-v2-offline.sh": "8fd3b129ee90e4c5313fbe68b26514682e64de47757a57a6345177f843378804",
+    "environment/test-v2-resident-offline.sh": "a4a0aaeba9225f2c9899be28e9d60e1e4cb17d36ded03c3181b2d7ef43afd2dd"
+  }
+}

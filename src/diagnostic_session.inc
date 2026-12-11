@@ -93,9 +93,15 @@ public:
  // The reference-car9December probe qualified this existing service for all
  // selected reads. Prefer it without first depending on diagnostic Ethernet.
  bool useFactory()const{
+#ifdef SUPRA_DIAGNOSTIC_ISOLATION
+  // The helper owns the existing factory route exclusively. Missing admission
+  // is unavailable data, never permission to open an alternative tester.
+  return true;
+#else
   FactoryDiagnosticStatus s=factoryDiagnosticStatus();
   if(s.provider||s.poisoned||factoryDiagnosticAvailable())factorySelected_=true;
   return factoryPreferred_&&factorySelected_;
+#endif
  }
  void observeFactory(uint64_t at,FILE* log){
   if(!useFactory())return;

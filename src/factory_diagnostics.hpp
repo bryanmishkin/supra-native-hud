@@ -85,6 +85,9 @@ struct FactoryDiagnosticState {
 };
 // Uses the existing factory client/poll thread. Caller waits only to its own
 // deadline; no callback retains a caller-owned buffer.
+#ifdef SUPRA_DIAGNOSTIC_ISOLATION
+bool startFactoryDiagnosticOwner();
+#endif
 bool factoryDiagnosticAvailable();
 bool factoryDiagnosticRead(const unsigned char*,size_t,uint64_t,std::vector<unsigned char>&,FactoryDiagnosticObservation* =0);
 struct FactoryDiagnosticStatus {

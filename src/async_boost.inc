@@ -94,7 +94,8 @@ class AsyncBoost {
 public:
  AsyncBoost():active_(false),stop_(false),log_(0){pthread_mutex_init(&lock_,0);}
  ~AsyncBoost(){shutdown();pthread_mutex_destroy(&lock_);}
- void start(const char* local,const char* gateway,const char* journal){
+ void start(const char* local,const char* gateway,const char* journal,const char* executable=0){
+  (void)executable;
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
   // Private supervisor policy only; malformed inherited values keep the
   // default. These are outage-recovery delays, not sample freshness limits.
@@ -114,9 +115,10 @@ public:
   return value.applies(factoryDiagnosticStatus());
  }
 #endif
- void shutdown(){
+ bool shutdown(){
   if(active_){pthread_mutex_lock(&lock_);stop_=true;pthread_mutex_unlock(&lock_);pthread_join(thread_,0);active_=false;}
   if(log_){fclose(log_);log_=0;}
+  return true;
  }
 private:AsyncBoost(const AsyncBoost&);AsyncBoost& operator=(const AsyncBoost&);
 };

@@ -29,6 +29,12 @@ The installed correction checks a fresh RPM cache before expiring the prior samp
 
 [Correction and offline results](https://github.com/bryanmishkin/supra-native-hud/blob/v2.2.0/docs/RPM-DISPLAY-RECOVERY-2026-12-11.md): 11 cache, 14 transport, 6 worker-interleaving, 10 matched supervisor and 3 diagnostic cases passed; four native receiver runs restored both complete displays; 54 interrupted actual-package upgrade/rollback cases preserved 26 protected paths. The fast RPM feed remains at 10 ms minimum request spacing with callback wakeups and first-on flash. Across 44 offline crossings, maximum modeled source-to-host-selection delay was 20.501 ms with no missed crossing. This is not ECU acquisition age or optical windshield latency.
 
+## Offline optional-sender candidate — not installed
+
+[Optional-send isolation](docs/OPTIONAL-SEND-ISOLATION-2026-12-11.md) now keeps RPM alone on its native client and moves HP/TQ plus the single diagnostic owner into a separate helper. Selected-field demand and pending ownership are bounded. In host process/loopback tests, all four optional-send blocking controls withdrew the unisolated HUD; the isolated worker continued, with 53 pixel-correlated shift crossings, maximum 20.871 ms and no missed cue. The current fresh-cache/display recovery controls also passed. The QNX candidate compiled and passed static dependency/import checks.
+
+This remains a separate feature branch and compile-time candidate. Real native two-client/controller admission and shared-service behavior are unqualified; there is no automatic helper respawn after an unresolvable owned request. No release, car, settings, menus, permanent startup or installation kit changed. Public 2.2 retains the installed shared-sender behavior below.
+
 ## Remaining limits and next evidence
 
 - Longer road reliability of this exact build is unproven. One restart does not close the reported dropout problem.

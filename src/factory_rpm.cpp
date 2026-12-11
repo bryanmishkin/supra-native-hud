@@ -1,4 +1,7 @@
 #include "factory_rpm.hpp"
+#ifdef SUPRA_DIAGNOSTIC_ISOLATION
+#include "factory_sport_requests.hpp"
+#endif
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
 #include "factory_diagnostics.hpp"
 #endif
@@ -20,14 +23,21 @@ using namespace nbt;using namespace nbt::most;
 namespace {
 uint64_t clockMs(){timespec t;if(clock_gettime(CLOCK_MONOTONIC,&t))return 0;return uint64_t(t.tv_sec)*1000+t.tv_nsec/1000000;}
 struct Feed {
- pthread_mutex_t lock,sendLock;DsiClient client;uint32_t id;uint16_t self;bool registered,registry,subscribed;uint64_t lastRequest;Sample sample,gear;bool sport;uint64_t lastSport,lastUnits;FactorySportReadout readout;FactoryRpmStatus timing;
+ pthread_mutex_t lock,sendLock;DsiClient client;uint32_t id;uint16_t self;bool registered,registry,subscribed;uint64_t lastRequest;Sample sample,gear;bool sport;uint64_t lastSport,lastUnits;FactorySportReadout readout;FactoryRpmStatus timing;bool optionalOnly,diagnosticEnabled;
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
  FactoryDiagnosticState diagnostics;
+#ifdef SUPRA_DIAGNOSTIC_ISOLATION
+ FactorySportRequests sportRequests;
+#endif
 #endif
 #ifdef SUPRA_FACTORY_RPM_FAST
  pthread_cond_t updated;bool wakeReady,pendingRpm;uint64_t retryAfter;
 #endif
- Feed():id(0),self(0),registered(false),registry(false),subscribed(false),lastRequest(0),sport(false),lastSport(0),lastUnits(0){pthread_mutex_init(&lock,0);pthread_mutexattr_t a;pthread_mutexattr_init(&a);pthread_mutexattr_settype(&a,PTHREAD_MUTEX_RECURSIVE);pthread_mutex_init(&sendLock,&a);pthread_mutexattr_destroy(&a);
+ Feed(bool only=false):id(0),self(0),registered(false),registry(false),subscribed(false),lastRequest(0),sport(false),lastSport(0),lastUnits(0),optionalOnly(only),diagnosticEnabled(true){
+#ifdef SUPRA_DIAGNOSTIC_ISOLATION
+  diagnosticEnabled=only;
+#endif
+  pthread_mutex_init(&lock,0);pthread_mutexattr_t a;pthread_mutexattr_init(&a);pthread_mutexattr_settype(&a,PTHREAD_MUTEX_RECURSIVE);pthread_mutex_init(&sendLock,&a);pthread_mutexattr_destroy(&a);
 #ifdef SUPRA_FACTORY_RPM_FAST
   pendingRpm=false;retryAfter=0;wakeReady=false;
 #ifdef __APPLE__
@@ -43,10 +53,13 @@ struct Feed {
 #ifdef SUPRA_FACTORY_RPM_FAST
  void resetRpmWait(){pendingRpm=false;retryAfter=0;if(wakeReady)pthread_cond_broadcast(&updated);}
 #endif
- static void attached(DsiClient*c,void*ctx){Feed& f=*(Feed*)ctx;pthread_mutex_lock(&f.sendLock);std::vector<uint8_t> p;DsiClient::putString(p,"SupraFactoryRpm");c->sendRequest(kReqRegisterClient,p);for(unsigned i=0;i<kClientSubscriptionCount;++i)c->setNotification(kClientSubscriptions[i]);pthread_mutex_unlock(&f.sendLock);}
+ static void attached(DsiClient*c,void*ctx){Feed& f=*(Feed*)ctx;pthread_mutex_lock(&f.sendLock);std::vector<uint8_t> p;DsiClient::putString(p,f.optionalOnly?"SupraFactoryDiagnostics":"SupraFactoryRpm");c->sendRequest(kReqRegisterClient,p);for(unsigned i=0;i<kClientSubscriptionCount;++i)c->setNotification(kClientSubscriptions[i]);pthread_mutex_unlock(&f.sendLock);}
  static void detached(DsiClient*,void* ctx){Feed& f=*(Feed*)ctx;pthread_mutex_lock(&f.lock);++f.timing.resets;f.sample=Sample();f.registered=f.registry=f.subscribed=false;f.lastRequest=0;f.lastSport=f.lastUnits=0;f.readout.reset();f.gear=Sample();
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
  f.diagnostics.reset();
+#ifdef SUPRA_DIAGNOSTIC_ISOLATION
+ f.sportRequests.reset();
+#endif
 #endif
 #ifdef SUPRA_FACTORY_RPM_FAST
  f.resetRpmWait();
@@ -58,6 +71,9 @@ struct Feed {
   if(attr==kInfoClientResponse&&n>=6){f.id=rdLe32(p);f.self=rdLe16(p+4);f.registered=f.id!=kClientRefused&&f.self!=0;f.sample=Sample();f.readout.reset();f.gear=Sample();f.lastSport=f.lastUnits=0;f.subscribed=false;subscribe=f.registered;
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
  f.diagnostics.reset();
+#ifdef SUPRA_DIAGNOSTIC_ISOLATION
+ f.sportRequests.reset();
+#endif
 #endif
 #ifdef SUPRA_FACTORY_RPM_FAST
  f.resetRpmWait();
@@ -70,25 +86,30 @@ struct Feed {
  }}
   if(attr==kInfoMessage&&f.registered&&f.registry){View m;if(parseView(p,n,m)){const uint64_t at=clockMs();f.timing.lastCallbackMs=at;
 #ifdef SUPRA_FACTORY_RPM_FAST
-   if(decodeFactoryRpm(m,f.self,at,f.sample)){
+   if(!f.optionalOnly&&decodeFactoryRpm(m,f.self,at,f.sample)){
     // A validated Status supplies the latest available RPM. The protocol has
     // no request ID here; do not claim to distinguish an unsolicited Status.
     ++f.timing.replies;if(f.sample.valid)f.timing.lastValidMs=at;else ++f.timing.rejected;f.pendingRpm=false;f.retryAfter=f.sample.valid?0:at+100;
     if(f.wakeReady)pthread_cond_broadcast(&f.updated);
    }
 #else
-   decodeFactoryRpm(m,f.self,at,f.sample);
+   if(!f.optionalOnly)decodeFactoryRpm(m,f.self,at,f.sample);
+#endif
+   #ifdef SUPRA_DIAGNOSTIC_ISOLATION
+   // Drain late property replies even when the field has become hidden.
+   if(f.optionalOnly&&f.subscribed)f.sportRequests.consume(m,f.self);
 #endif
    if(f.sport&&f.subscribed){f.readout.consume(m,f.self,at);decodeFactoryGear(m,f.self,at,f.gear);}}}
   clientId=f.id;pthread_mutex_unlock(&f.lock);
   // No DSI calls under our mutex: a callback may be reentrant.
-  if(subscribe){std::vector<uint16_t> keys(1,0x0500);
+  if(subscribe){std::vector<uint16_t> keys;keys.push_back(0x0500);
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
-   keys.push_back(0x06f0);
+   if(f.diagnosticEnabled)keys.push_back(0x06f0);
 #endif
    pthread_mutex_lock(&f.sendLock);bool ok=c->sendRequest(kReqRegisterDevCtrls,buildRegisterDevCtrls(clientId,keys));pthread_mutex_unlock(&f.sendLock);pthread_mutex_lock(&f.lock);f.subscribed=ok&&f.registered&&f.id==clientId;pthread_mutex_unlock(&f.lock);}
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
   pthread_mutex_lock(&f.lock);
+  if(!f.diagnosticEnabled){pthread_mutex_unlock(&f.lock);return;}
   FactoryDiagnosticState& d=f.diagnostics;
   if(attr==kAttrRegistry){std::vector<RegistryEntry> rows;unsigned address=0,count=0;
    if(decodeRegistry(p,n,rows)&&n==4+rows.size()*4)for(size_t i=0;i<rows.size();++i)if(rows[i].key==0x06f0){address=rows[i].address;++count;}
@@ -117,7 +138,7 @@ struct Feed {
  static void* poll(void* ctx){
   Feed& f=*(Feed*)ctx;
   for(;;){
-   pthread_mutex_lock(&f.lock);uint64_t t=clockMs();f.timing.pollMs=t;bool ready=f.registered&&f.registry&&f.subscribed&&t>=f.lastRequest&&t-f.lastRequest>=SUPRA_FACTORY_RPM_POLL_MS;
+   pthread_mutex_lock(&f.lock);uint64_t t=clockMs();f.timing.pollMs=t;bool ready=!f.optionalOnly&&f.registered&&f.registry&&f.subscribed&&t>=f.lastRequest&&t-f.lastRequest>=SUPRA_FACTORY_RPM_POLL_MS;
 #ifdef SUPRA_FACTORY_RPM_FAST
    // Await source progress before another fast request. Do not enqueue timed
    // retries behind a slow reply: the existing stale-source exit bounds silence.
@@ -132,6 +153,19 @@ struct Feed {
    f.pendingRpm=false;f.retryAfter=clockMs()+100;if(f.wakeReady)pthread_cond_broadcast(&f.updated);
 #endif
    pthread_mutex_unlock(&f.lock);}}
+#ifdef SUPRA_DIAGNOSTIC_ISOLATION
+   // Optional properties never use the RPM process's native client or locks.
+   // One tracked logical request per property. Hiding the field or a timeout
+   // does not cancel it. Matching Status/error may drain it without a nonce.
+   pthread_mutex_lock(&f.lock);t=clockMs();
+   unsigned function=f.sportRequests.take(t,f.optionalOnly&&f.sport&&f.registered&&f.registry&&f.subscribed,3);
+   clientId=f.id;own=f.self;pthread_mutex_unlock(&f.lock);
+   if(function){
+    Msg m;m.txType=0;m.varTag=1;m.varVal=0;m.dst=0x5000;m.src=own;m.fblock=5;m.inst=0;m.fkt=function;m.opType=kOpGet;m.hdrTag=0;
+    std::vector<uint8_t> q;putLe32(q,clientId);std::vector<uint8_t>b=buildMessage(m);q.insert(q.end(),b.begin(),b.end());
+    if(!f.pollSend(q,m.fblock,m.fkt)){pthread_mutex_lock(&f.lock);f.readout.reset();pthread_mutex_unlock(&f.lock);}
+   }
+#else
    // Additional GETs exist only after explicit sport opt-in. One percent pair
    // per100 ms and unit/scale refresh per second; no SET or diagnostic service.
    pthread_mutex_lock(&f.lock);
@@ -151,11 +185,12 @@ struct Feed {
     bool ok=f.pollSend(q,m.fblock,m.fkt);
     if(!ok){pthread_mutex_lock(&f.lock);f.readout.reset();f.gear=Sample();pthread_mutex_unlock(&f.lock);break;}
    }
+#endif
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
-   // Same registered client and serialized sender as RPM. Diagnostic waits
-   // happen on the existing telemetry reader, never on this callback/poll path.
+   // The isolation candidate enables this owner only in the helper process.
+   // Its native sender cannot hold the HUD process's RPM send lock.
    Msg diagnostic;pthread_mutex_lock(&f.lock);uint64_t diagnosticGeneration=f.diagnostics.generation;
-   bool diagnosticDue=f.diagnostics.take(clockMs(),diagnostic);clientId=f.id;pthread_mutex_unlock(&f.lock);
+   bool diagnosticDue=f.diagnosticEnabled&&f.diagnostics.take(clockMs(),diagnostic);clientId=f.id;pthread_mutex_unlock(&f.lock);
    if(diagnosticDue){std::vector<uint8_t> q;putLe32(q,clientId);std::vector<uint8_t>b=buildMessage(diagnostic);q.insert(q.end(),b.begin(),b.end());
     bool ok=f.pollSend(q,diagnostic.fblock,diagnostic.fkt);
     if(!ok){pthread_mutex_lock(&f.lock);if(f.diagnostics.generation==diagnosticGeneration){f.diagnostics.sendUncertain=true;f.diagnostics.expire();}pthread_mutex_unlock(&f.lock);}
@@ -181,12 +216,29 @@ FactoryRpmStatus factoryRpmStatus(){
 #endif
  pthread_mutex_unlock(&feed->lock);return s;
 }
-bool startFactoryRpm(){if(feed)return true;feed=new Feed;
+static bool startFeed(bool optionalOnly){if(feed)return feed->optionalOnly==optionalOnly;feed=new Feed(optionalOnly);
 #ifdef SUPRA_FACTORY_RPM_FAST
  if(!feed->wakeReady)return false;
 #endif
  feed->client.setQuiet(true);feed->client.setQuietTx(true);feed->client.setCallbacks(Feed::attached,Feed::data,feed);feed->client.setDetachCallback(Feed::detached);if(!feed->client.open(kServerInterface,kServerRole,kInterfaceMajor,kInterfaceMinor))return false;pthread_t t;if(pthread_create(&t,0,Feed::poll,feed))return false;pthread_detach(t);return true;}
-bool startFactorySport(){if(!startFactoryRpm())return false;pthread_mutex_lock(&feed->lock);feed->sport=true;feed->readout.reset();feed->gear=Sample();feed->lastSport=feed->lastUnits=0;pthread_mutex_unlock(&feed->lock);return true;}
+bool startFactoryRpm(){return startFeed(false);}
+#ifdef SUPRA_DIAGNOSTIC_ISOLATION
+bool startFactoryDiagnosticOwner(){return startFeed(true);}
+#endif
+#ifdef SUPRA_DIAGNOSTIC_ISOLATION
+void setFactorySportDemand(bool demanded){
+ if(!feed)return;pthread_mutex_lock(&feed->lock);
+ if(feed->optionalOnly&&feed->sport!=demanded){feed->sport=demanded;feed->readout.reset();}
+ pthread_mutex_unlock(&feed->lock);
+}
+#endif
+bool startFactorySport(){
+#ifdef SUPRA_DIAGNOSTIC_ISOLATION
+ if(!feed||!feed->optionalOnly)return false;setFactorySportDemand(true);return true;
+#else
+ if(!startFactoryRpm())return false;pthread_mutex_lock(&feed->lock);feed->sport=true;feed->readout.reset();feed->gear=Sample();feed->lastSport=feed->lastUnits=0;pthread_mutex_unlock(&feed->lock);return true;
+#endif
+}
 FactorySportReadings latestFactorySport(){if(!feed)return FactorySportReadings();pthread_mutex_lock(&feed->lock);FactorySportReadings r=feed->readout.readings(clockMs());pthread_mutex_unlock(&feed->lock);return r;}
 Sample latestFactoryGear(){if(!feed)return Sample();pthread_mutex_lock(&feed->lock);Sample s=feed->gear;pthread_mutex_unlock(&feed->lock);return s;}
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
@@ -194,9 +246,9 @@ FactoryDiagnosticStatus factoryDiagnosticStatus(){
  FactoryDiagnosticStatus s;if(!feed)return s;pthread_mutex_lock(&feed->lock);const FactoryDiagnosticState& d=feed->diagnostics;
  s.provider=d.provider;s.connected=d.connected;s.self=d.self;s.admitted=d.admitted;s.poisoned=d.poisoned;s.abandoned=d.abandoned;s.state=d.result;s.generation=d.generation;s.dispatchMs=d.dispatchMs;pthread_mutex_unlock(&feed->lock);return s;
 }
-bool factoryDiagnosticAvailable(){if(!feed)return false;pthread_mutex_lock(&feed->lock);bool ok=feed->diagnostics.ready()&&feed->diagnostics.result!=FactoryDiagnosticState::Waiting&&feed->diagnostics.result!=FactoryDiagnosticState::Queued;pthread_mutex_unlock(&feed->lock);return ok;}
+bool factoryDiagnosticAvailable(){if(!feed)return false;pthread_mutex_lock(&feed->lock);bool ok=feed->diagnosticEnabled&&feed->diagnostics.ready()&&feed->diagnostics.result!=FactoryDiagnosticState::Waiting&&feed->diagnostics.result!=FactoryDiagnosticState::Queued;pthread_mutex_unlock(&feed->lock);return ok;}
 bool factoryDiagnosticRead(const unsigned char*p,size_t n,uint64_t deadline,std::vector<unsigned char>& out,FactoryDiagnosticObservation* observation){
- out.clear();if(observation)*observation=FactoryDiagnosticObservation();if(!feed||clockMs()>=deadline)return false;
+ out.clear();if(observation)*observation=FactoryDiagnosticObservation();if(!feed||!feed->diagnosticEnabled||clockMs()>=deadline)return false;
  pthread_mutex_lock(&feed->lock);bool started=feed->diagnostics.begin(p,n,deadline,clockMs());uint64_t generation=feed->diagnostics.generation;
  if(observation)*observation=feed->diagnostics.observation(clockMs());pthread_mutex_unlock(&feed->lock);if(!started)return false;
  for(;;){pthread_mutex_lock(&feed->lock);FactoryDiagnosticState& d=feed->diagnostics;

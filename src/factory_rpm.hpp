@@ -31,6 +31,9 @@ bool waitFactoryRpm(uint64_t previous,unsigned timeoutMs);
 #endif
 // Explicit candidate opt-in; default RPM acquisition is unchanged.
 bool startFactorySport();
+#ifdef SUPRA_DIAGNOSTIC_ISOLATION
+void setFactorySportDemand(bool demanded);
+#endif
 FactorySportReadings latestFactorySport();
 Sample latestFactoryGear();
 }

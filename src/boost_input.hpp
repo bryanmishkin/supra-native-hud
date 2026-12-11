@@ -2,6 +2,9 @@
 #define SUPRA_BOOST_INPUT_HPP
 #include "hud_core.hpp"
 #include <stddef.h>
+#ifdef SUPRA_DIAGNOSTIC_ISOLATION
+#include "factory_sport_readings.hpp"
+#endif
 #ifdef SUPRA_V24
 #include "display_metrics.hpp"
 #endif
@@ -40,6 +43,9 @@ inline bool pressureCandidate(Sample& out,unsigned did,const unsigned char* p,
 }
 struct BoostCandidate {
     Sample absolute,ambient;
+#ifdef SUPRA_DIAGNOSTIC_ISOLATION
+    FactorySportReadings sport;
+#endif
     bool factoryDiagnostics;
     BoostCandidate():factoryDiagnostics(false){}
 #ifdef SUPRA_V24
