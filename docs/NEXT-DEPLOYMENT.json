@@ -66,5 +66,8 @@
   "last_observed_owner_selected_style": 6,
   "preferences_require_fresh_readback_at_install": true,
   "rollback_style_policy": "Upgrade preserves all eight preferences and absences. Rollback preserves supported selections 1 through 8; only style 9 maps to the captured original selection or absence. Other preferences stay as last saved.",
-  "public_release_created": false
+  "public_release_created": false,
+  "source_commit": "9aea580150180a625da7c13feb471bb84d67ba53",
+  "private_recovery_receipt": "docs/evidence/horizontal-private-recovery-20261211.json",
+  "private_recovery_verified": true
 }

@@ -1,0 +1,20 @@
+{
+  "format": "supra-horizontal-private-recovery-1",
+  "date": "2026-12-11",
+  "source_commit": "9aea580150180a625da7c13feb471bb84d67ba53",
+  "archive_sha256": "abd6cccee7119f619c320e62c2d51fa1deea0fbf2e0960e68468f3893ea8bbea",
+  "archive_bytes": 22177039,
+  "manifest_sha256": "daf0f779bb1113785894a75728c148d932fec96a886a4a23a29041380ad60b69",
+  "verified_members": 1835,
+  "local_readback_verified": true,
+  "source_bundle_verified": true,
+  "drive_file_id": "1-Y1m1w0orfNK3DeLTXEOFpFMV8IO5ef0",
+  "downloaded_readback_verified": true,
+  "provider_sha256_verified": true,
+  "shared": false,
+  "sole_owner_permission_verified": true,
+  "includes_exact_upgrade_and_rollback": true,
+  "includes_failed_attempts": true,
+  "includes_prior_native_evidence": true,
+  "car_connected": false
+}
