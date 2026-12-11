@@ -51,6 +51,6 @@ bool shiftControlsFocus(void* p,const bmw::Parcel& a){
 void initMinimal(bmw::PluginApp* p){
  minimalPrefs=supra::MinimalPreferences();shiftFocused=false;
  bmw::ActionDelegate f={p,fieldsFocus},sf={p,shiftControlsFocus};p->addHandler(40,1,f);p->addHandler(50,1,sf);
- for(unsigned i=51;i<57;++i)p->addHandler(i,1,f);
+ for(unsigned i=51;i<58;++i)p->addHandler(i,1,f);
  initMinimalPage<0>(p);initMinimalPage<1>(p);initMinimalPage<2>(p);initMinimalPage<3>(p);initMinimalPage<4>(p);initMinimalPage<5>(p);initMinimalPage<6>(p);
 }

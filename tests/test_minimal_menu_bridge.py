@@ -22,7 +22,8 @@ class Tests(unittest.TestCase):
   self.scalars();self.o.line('SUPRA_NATIVE_STATE seq=2',4);self.o.line('SUPRA_NATIVE_MINIMAL_HEX '+self.data.hex(),5);self.assertEqual(self.o.count,0)
   self.scalars();self.o.line('SUPRA_NATIVE_MINIMAL_HEX absent',5);self.assertEqual(self.o.count,1);self.assertIsNone(self.o.latest['minimal-display'])
  def test_all_styles_admitted_unknown_refused(self):
-  for style in range(1,9):
+  for style in range(1,10):
    self.scalars(str(style));self.o.line('SUPRA_NATIVE_MINIMAL_HEX '+self.data.hex(),4);self.assertEqual((self.root/'dashboard-style').read_bytes(),(str(style)+'\n').encode())
-  self.scalars('9');self.o.line('SUPRA_NATIVE_MINIMAL_HEX '+self.data.hex(),4);self.assertEqual(self.o.count,8)
+  for bad in ('0','10'):
+   self.scalars(bad);self.o.line('SUPRA_NATIVE_MINIMAL_HEX '+self.data.hex(),4);self.assertEqual(self.o.count,9)
 if __name__=='__main__':unittest.main()

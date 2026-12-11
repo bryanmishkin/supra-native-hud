@@ -6,6 +6,9 @@ A configurable performance display on the Supra's **factory windshield HUD**, wi
 
 The reference installation passed target checks and one normal restart with settings and permanent startup preserved. Longer road testing of this exact build remains pending; this is not a claim that every dropout has been eliminated.
 
+
+**Prepared next build:** [Horizontal bar + gear](docs/HORIZONTAL-BAR-RELEASE-2026-12-11.md) is available in the private 2.3.0 candidate package on top of the current stability fixes, with exact 2.2.0 rollback. It adds a ninth view; it has not been installed or publicly released.
+
 ## Eight views
 
 | View | Content |

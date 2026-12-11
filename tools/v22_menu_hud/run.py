@@ -14,14 +14,18 @@ p.add_argument('--workspace', type=Path, required=True)
 p.add_argument('--evidence', type=Path, required=True)
 p.add_argument('--hmi-run', default='combined-a')
 p.add_argument('--minimal',action='store_true')
+p.add_argument('--horizontal',action='store_true',help='Native horizontal-bar controls and explicit RPM/gear fixtures')
+p.add_argument('--horizontal-completion',action='store_true',help='Independent saved-state on/off and visible cleanup confirmation')
 p.add_argument('--v24',action='store_true');p.add_argument('--v23',action='store_true');p.add_argument('--worker',type=Path);p.add_argument('--supervisor',type=Path)
 a = p.parse_args()
+if a.horizontal_completion:a.horizontal=True
+if a.horizontal:a.minimal=True
 if a.minimal:a.v24=True
 if a.v24:a.v23=True
 if a.v23 and (not a.worker or not a.supervisor):p.error("V2.3 requires explicit worker and supervisor binaries")
 root = a.workspace.resolve(); out = a.evidence.resolve()
 repo = Path(__file__).resolve().parents[2]; upgrade = root/'outputs/v22-upgrade-20261207'
-run = out/'cache/runs'/a.hmi_run; resultdir = out/'combined'; resultdir.mkdir(exist_ok=False)
+run = out/'cache/runs'/a.hmi_run; resultdir = out/('combined-completion' if a.horizontal_completion else 'combined'); resultdir.mkdir(exist_ok=False)
 sys.path[:0] = [str(root/'work/hmiemu-reference'), str(repo/'tests'), str(repo/'tools')]
 from hmiemu.probe import load_controls, plan, Message
 from hmiemu.ports.endpoints import pack_can
@@ -94,12 +98,28 @@ def speed_kph(value):
     p=short/'speed.new';p.write_text(str(value)+'\n');p.replace(short/'speed-kph')
     with (resultdir/'simulated-speed.jsonl').open('a') as f:f.write(json.dumps(dict(kph=value,monotonic_ns=time.monotonic_ns(),source='host factory diagnostic fixture'))+'\n')
 if a.minimal:speed_kph(80)
+telemetry=dict(rpm=6500,gear_raw=0x84)
+def set_telemetry(**values):
+    assert a.horizontal and set(values)<=set(telemetry)
+    if 'rpm' in values:assert 0<=values['rpm']<=7700
+    if 'gear_raw' in values:assert 0<=values['gear_raw']<=255
+    telemetry.update(values)
+    p=short/'gear.new';p.write_text(str(telemetry['gear_raw'])+'\n');p.replace(short/'gear-raw')
+    with (resultdir/'simulated-rpm-gear.jsonl').open('a') as f:f.write(json.dumps(dict(telemetry,monotonic_ns=time.monotonic_ns()))+'\n')
+if a.horizontal:
+    set_telemetry()
+    def rpm_source():
+        while not stop.is_set():
+            p=short/'rpm.new';p.write_text('%s %s\n'%(telemetry['rpm'],time.clock_gettime_ns(time.CLOCK_MONOTONIC)//1000000));p.replace(short/'rpm')
+            stop.wait(.02)
+    threaded(rpm_source)
 def start_resident(number):
     global state,resident
     state=short/f'state-{number}'
     resident_env=dict(os.environ)
     if a.v24:resident_env.update(SUPRA_V24_DISPLAY_FILE=str(persistent/'display-profile-v21'),SUPRA_V21_METRIC_TIMING='1')
     if a.minimal:resident_env.update(SUPRA_MINIMAL_FILE=str(persistent/'minimal-display'),SUPRA_TEST_SPEED_FILE=str(short/'speed-kph'))
+    if a.horizontal:resident_env.update(SUPRA_TEST_RPM_FILE=str(short/'rpm'),SUPRA_TEST_GEAR_FILE=str(short/'gear-raw'))
     resident=subprocess.Popen([str(supervisor),str(persistent),str(state),'test-only'],env=resident_env,stdout=opened(f'resident-{number}.stdout'),stderr=opened(f'resident-{number}.stderr'))
     wait(lambda:(state/'ready').exists(),10); factory_idle()
 def stop_resident():
@@ -219,14 +239,24 @@ try:
             try:
                 im=Image.open(runtime/'out/hud.png').convert('RGB'); b=im.tobytes(); h=hashlib.sha256(b).hexdigest()
                 if h not in known: im.save(resultdir/f'frames/{h}.png'); known.add(h)
-                crop=im.crop((207,55,437,91)); row=dict(monotonic_ns=time.monotonic_ns(),frame=h,crop_sha256=hashlib.sha256(crop.tobytes()).hexdigest(),red=crop.getpixel((220,3))[0],latest_transaction=len(tx)-1,bridge_round=bridge.count)
+                crop=im.crop((207,55,437,91)); row=dict(monotonic_ns=time.monotonic_ns(),frame=h,crop_sha256=hashlib.sha256(crop.tobytes()).hexdigest(),red=crop.getpixel((220,3))[0],cue=list(crop.getpixel((114,7))),latest_transaction=len(tx)-1,bridge_round=bridge.count)
                 samples.append(row); samplelog.write(json.dumps(row)+'\n'); samplelog.flush()
             except (OSError,ValueError): pass  # Producer atomically replaces PNG; retry transient reads.
             stop.wait(.05)
     threaded(capture)
     wait(lambda:bridge.latest,360)
     wait(lambda:'focused=1 rpmFocused=0' in (run/'serial.log').read_text(errors='replace'),180)
-    if a.minimal:
+    if a.horizontal_completion:
+        set_telemetry(rpm=6800,gear_raw=0x84)
+        start_resident(1);prefs(dashboard='off',style=9,enabled='on',flash='flash',rpm=6700)
+        assert not resources;snapshot('horizontal-completion-off',3)
+        key('select');prefs(dashboard='on');wait(lambda:resources,20);snapshot('horizontal-completion-on',6)
+        key('select');prefs(dashboard='off');wait(lambda:not resources,20)
+        time.sleep(15);snapshot('horizontal-final-withdrawal',4);stop_resident()
+    elif a.horizontal:
+        from horizontal_steps import exercise
+        exercise(globals())
+    elif a.minimal:
         from minimal_steps import exercise
         exercise(globals())
     elif a.v24:
@@ -259,7 +289,7 @@ try:
         key('select'); key('ccw'); key('ccw'); prefs(rpm=6500); snapshot('15-restored-flashing',5)
         key('select'); key('back'); key('ccw'); key('ccw'); key('ccw'); key('select'); prefs(dashboard='off'); wait(lambda:not resources,20); time.sleep(15); snapshot('16-final-withdrawal')
         stop_resident()
-    for d in ('hud','cluster'): assert pixels(resultdir/f'baseline-{d}.png')==pixels(resultdir/f"{'minimal-final-withdrawal' if a.minimal else 'v24-final-withdrawal' if a.v24 else 'v23-final-withdrawal' if a.v23 else '16-final-withdrawal'}-{d}.png")
+    for d in ('hud','cluster'): assert pixels(resultdir/f'baseline-{d}.png')==pixels(resultdir/f"{'horizontal-final-withdrawal' if a.horizontal else 'minimal-final-withdrawal' if a.minimal else 'v24-final-withdrawal' if a.v24 else 'v23-final-withdrawal' if a.v23 else '16-final-withdrawal'}-{d}.png")
     assert not pressure.errors and not errors
     if a.v24:dump(resultdir/'diagnostic-requests.json',pressure.raw)
     dump(resultdir/'completed.json',dict(passed=True,stages=len(stages),transactions=len(tx),uploads=len(uploads),observer_rounds=bridge.count,observer_rejected=bridge.rejected,receiver_inputs_unchanged=all(digest(runtime/n)==h for n,h in before.items()),scope='Native instrumented menu callbacks; observed preference bytes bridged to host supervisor/worker; simulated RPM and factory diagnostics; factory lease fixture; stock paired008 renderer. No physical reboot.'))

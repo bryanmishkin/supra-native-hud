@@ -63,6 +63,9 @@ struct RampShape {
    unsigned n=4*(y*230+x);
    for(unsigned k=0;k<3;++k){unsigned value=c[2-k];if(segment[y][x]>=count)value/=7;p[n+k]=(value*hit+samples*samples/2)/(samples*samples);}
   }
+  drawGear(p,o);
+ }
+ void drawGear(std::vector<unsigned char>& p,const V2WideOptions& o)const{
   char text[2];bool valid=v23Gear(o,text);
   unsigned index=text[0]=='N'?1:text[0]=='R'?2:text[0]>='1'&&text[0]<='6'?3+text[0]-'1':0;
   for(unsigned y=0;y<26;++y)for(unsigned x=0;x<35;++x){

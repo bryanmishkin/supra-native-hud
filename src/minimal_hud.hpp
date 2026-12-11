@@ -16,6 +16,7 @@ struct MinimalOptions {
 };
 inline MinimalOptions minimalOptions(unsigned style,const MinimalPreferences& p){
  MinimalOptions m;if(style>=MinimalShift&&style<=MinimalSpeedFlash)m.mode=style-MinimalShift+1;
+ if(style==MinimalBar){m.mode=ShiftCueTach;m.tachStyle=MinimalBar;}
  m.brightness=p.brightness;m.shiftColor=p.cueColor;m.speedColor=p.speedColor;m.alertColor=p.alertColor;m.thresholdMph=p.limitMph;m.flashHalfMs=p.halfMs;m.flashPulses=p.pulses;m.speedAlertEnabled=style==MinimalSpeedFlash;return m;
 }
 inline bool minimalSpeedFresh(const Sample& s,const MinimalOptions& o,uint64_t now){

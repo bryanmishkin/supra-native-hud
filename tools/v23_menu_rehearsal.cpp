@@ -5,6 +5,9 @@
 #include "v2_native_settings.cpp"
 #undef pluginAppInfo
 #include <dlfcn.h>
+#ifndef SUPRA_REHEARSAL_RESTART_STYLE
+#define SUPRA_REHEARSAL_RESTART_STYLE 6
+#endif
 
 namespace {
 typedef void (*Post)(bmw::PluginApp*,void*,unsigned);
@@ -37,7 +40,7 @@ void runRehearsal(void*) {
  // This condition reads settings that only native menu actions can write.
  if(
 #ifdef SUPRA_MINIMAL_SETTINGS
-    style==6 &&
+    style==SUPRA_REHEARSAL_RESTART_STYLE &&
 #else
     style==3 && color==
 #ifdef SUPRA_V24_SETTINGS

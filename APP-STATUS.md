@@ -2,6 +2,9 @@
 
 **Public 2.2.0 is the exact installed internal 2.4.6-rpm-display build.** No binary is rebuilt for publication, and no vehicle file or setting changes for the public version label. [Release](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.2.0) · [Release notes](docs/RELEASE-2.2.md) · [Upgrade requirements](docs/UPGRADE-2.2.md).
 
+
+**Next prepared build: public 2.3.0-candidate / internal 2.4.7-horizontal.** Horizontal bar + gear is integrated on the installed 2.2.0 stability baseline, with the same supervisor, unchanged recovery sources, 406 identical approved previews, 128 interrupted transaction checks and exact 2.2.0 menu/worker rollback. It is prepared offline, **not installed or publicly released**. [Integration evidence](docs/HORIZONTAL-BAR-RELEASE-2026-12-11.md) · [Installation handoff](docs/NEXT-HORIZONTAL-UPGRADE-2026-12-11.md) · [Selected package](docs/NEXT-DEPLOYMENT.json).
+
 ## Installed and released identity
 
 | Item | Current evidence |

@@ -38,10 +38,10 @@ int main(){
  baseTable[3]=(void*)&deleting;bmw::IDispatcher d;bmw::Bundle b;bmw::Parcel p;
  bmw::PluginApp* app=pluginAppInfo.create(d,"fixture",b,b);void** vt=*(void***)app;assert(((bool(*)(bmw::PluginApp*))vt[22])(app));
  assert(!actions[114].stub(app,p));parcelBool=true;assert(focusActions[12].stub(app,p));
- for(unsigned v=1;v<=8;++v){assert(actions[109+v].stub(app,p));assert(style==v);supra::V22FramePreferences f;f.refresh(1000);assert(f.style==v&&f.display==saved);
-  for(unsigned i=0;i<5;++i)assert(f.acquisitionProfile().slots[i]==(v==4||v==6?supra::MetricGear:v==5?supra::MetricRpm:v>=7?supra::MetricSpeed:saved.slots[i]));}
+ for(unsigned v=1;v<=9;++v){assert(actions[109+v].stub(app,p));assert(style==v);supra::V22FramePreferences f;f.refresh(1000);assert(f.style==v&&f.display==saved);
+  for(unsigned i=0;i<5;++i)assert(f.acquisitionProfile().slots[i]==(v==4||v==6||v==9?supra::MetricGear:v==5?supra::MetricRpm:v>=7?supra::MetricSpeed:saved.slots[i]));}
  parcelBool=false;assert(focusActions[12].stub(app,p));assert(!actions[110].stub(app,p));
- for(unsigned page=51;page<57;++page){parcelBool=true;assert(focusActions.count(page)&&focusActions[page].stub(app,p));assert(style==8);parcelBool=false;assert(focusActions[page].stub(app,p));}
+ for(unsigned page=51;page<58;++page){parcelBool=true;assert(focusActions.count(page)&&focusActions[page].stub(app,p));assert(style==9);parcelBool=false;assert(focusActions[page].stub(app,p));}
  // Root owns dashboard visibility; the separate Shift light page alone owns
  // enable/flash. Neither an unfocused page nor another app may write them.
  parcelBool=true;assert(focusActions[10].stub(app,p));assert(actions[25].stub(app,p));
@@ -62,8 +62,8 @@ int main(){
  assert(currentPrefs.brightness==100&&currentPrefs.limitMph==150&&currentPrefs.halfMs==1000&&currentPrefs.pulses==3&&currentPrefs.cueColor==12&&currentPrefs.speedColor==12&&currentPrefs.alertColor==12);
  char suffix[40];snprintf(suffix,sizeof(suffix),".new.%ld",(long)getpid());std::string held=root+"/minimal"+suffix;int fd=open(held.c_str(),O_CREAT|O_EXCL|O_WRONLY,0600);assert(fd>=0);close(fd);
  parcelBool=true;assert(focusActions[42].stub(app,p));assert(!actions[9100].stub(app,p));assert(strings[10001].find("Not saved")!=std::string::npos);unlink(held.c_str());
- ((void(*)(bmw::PluginApp*))vt[23])(app);assert(!actions[9100].stub(app,p));pluginAppInfo.destroy(app);actions.clear();focusActions.clear();app=pluginAppInfo.create(d,"fixture",b,b);vt=*(void***)app;assert(((bool(*)(bmw::PluginApp*))vt[22])(app));assert(style==8&&supra::encodeMinimalPreferences(minimalPrefs)==supra::encodeMinimalPreferences(currentPrefs));
- supra::V22FramePreferences restarted;restarted.refresh(2000);assert(restarted.style==8&&supra::encodeMinimalPreferences(restarted.minimal)==supra::encodeMinimalPreferences(currentPrefs)&&restarted.display==saved);
+ ((void(*)(bmw::PluginApp*))vt[23])(app);assert(!actions[9100].stub(app,p));pluginAppInfo.destroy(app);actions.clear();focusActions.clear();app=pluginAppInfo.create(d,"fixture",b,b);vt=*(void***)app;assert(((bool(*)(bmw::PluginApp*))vt[22])(app));assert(style==9&&supra::encodeMinimalPreferences(minimalPrefs)==supra::encodeMinimalPreferences(currentPrefs));
+ supra::V22FramePreferences restarted;restarted.refresh(2000);assert(restarted.style==9&&supra::encodeMinimalPreferences(restarted.minimal)==supra::encodeMinimalPreferences(currentPrefs)&&restarted.display==saved);
  parcelBool=true;assert(focusActions[12].stub(app,p));assert(actions[110].stub(app,p));restarted.refresh(2100);assert(restarted.style==1&&restarted.acquisitionProfile()==saved);
- pluginAppInfo.destroy(app);for(unsigned i=0;i<8;++i)unlink((root+"/"+names[i]).c_str());assert(!rmdir(dir));puts("Minimal native callback fixture passed: eight layouts, seven settings, bounds, focus, failed atomic save, recreation, worker reader and preserved hidden metrics. Host framework boundary.");
+ pluginAppInfo.destroy(app);for(unsigned i=0;i<8;++i)unlink((root+"/"+names[i]).c_str());assert(!rmdir(dir));puts("Minimal native callback fixture passed: nine layouts, seven settings, bounds, focus, failed atomic save, recreation, worker reader and preserved hidden metrics. Host framework boundary.");
 }

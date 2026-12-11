@@ -7,12 +7,13 @@ from rpm_resident_recovery import wait,rows
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  for k in ('worker','profile','out'):p.add_argument('--'+k,type=lambda s:Path(s).resolve(),required=True)
+ p.add_argument('--style',type=int,choices=range(1,10),default=6)
  a=p.parse_args();a.out.mkdir(parents=True,exist_ok=False);result=[]
  for case in ('yield','stop','display-lost','display-bad','display-write','display-factory'):
   tmp=Path(tempfile.mkdtemp(prefix='display-r-'));server=DisplayServer('display-header' if case in ('yield','stop') else case,tmp);server.start();proc=None
   try:
    env={k:v for k,v in os.environ.items() if not k.startswith('SUPRA_')};env.update(SUPRA_TEST_DSI_LOG=str(tmp/'dsi.jsonl'),SUPRA_TEST_FACTORY_TRIGGER=str(server.trigger))
-   (tmp/'style').write_text('6\n');env['SUPRA_V23_STYLE_FILE']=str(tmp/'style')
+   (tmp/'style').write_text('%d\n'%a.style);env['SUPRA_V23_STYLE_FILE']=str(tmp/'style')
    proc=subprocess.Popen([str(a.worker),'--parked-v2-wide-combined-candidate',str(a.profile),*(['127.0.0.1']*3),'test-only','4',str(tmp/'journal')],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
    wait(lambda:server.injected,4);boundary=len(server.requests)
    if case=='yield':

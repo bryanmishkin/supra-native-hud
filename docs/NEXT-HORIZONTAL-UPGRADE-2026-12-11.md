@@ -1,0 +1,19 @@
+# Horizontal bar + gear — prepared 11 December 2026
+
+Public **2.3.0-candidate**, internal **2.4.7-horizontal**, adds Horizontal bar + gear to the exact installed public **2.2.0 / internal 2.4.6-rpm-display** application. This is an offline-qualified application/menu package, not a firmware flash or a completed installation.
+
+The candidate retains the installed supervisor byte for byte, RPM cache and display recovery, asynchronous diagnostic ownership, factory priority, and shift timing. It appends view 9; existing views 1–8 keep their meanings. The menu stays under **My Vehicle → Performance HUD**. The current selected view remains selected during the upgrade; choose **View → Horizontal bar + gear** afterward. Brightness, colors, gear and shift-cue controls use the existing settings.
+
+The private kit contains `hud-upgrade` and `menu-upgrade`, with the exact current worker, supervisor and five original menu files for rollback. No factory firmware, vehicle coding, startup behavior or handoff hook is changed. Permanent enable and all eight preferences, including absent files, are preserved during upgrade.
+
+On the next explicitly authorized parked-car installation:
+
+1. Save surviving logs before a restart. Use the established connection procedure; collect fresh identities, settings and runtime evidence. The expected baseline is `rpm-display-20261211`, worker `ba0eb7a…`, supervisor `6f7b5ee…`, menu `fecc518…` / XML `575e4ee…`. Stop on any mismatch or unexpected fault.
+2. Run packaged `tools/v2_upgrade.py` preflight/stage for `hud-upgrade`, and `tools/horizontal_menu_upgrade.py` preflight/stage for `menu-upgrade`. Inspect their `--help` for arguments. Without `--execute`, these are offline plans. Stage the exact rollback along with the candidate and run the established no-I/O target loader and boost-format self-checks before activation.
+3. Freeze through the existing clean-stop transaction and verify the performance row has withdrawn. Switch the HUD worker while inhibited, then activate the menu through its guarded directory transaction using the established controlled menu-filesystem procedure. Restore read-only protection before HUD activation. Do not clear a foreign disabled marker or uncertain cleanup fault.
+4. Activate using `v2_upgrade.py` with the matching menu companion. Verify exact candidate bytes, unchanged settings and permanent enable. Do not use one-boot arming for this normal upgrade.
+5. Request one normal iDrive restart. Verify the menu, current view, advancing RPM/heartbeat, settings and permanent enable. Select Horizontal bar + gear and check the saved selection and available gear while parked. Its shift cue is intentionally dark below the configured threshold; do not road-test or rev solely to demonstrate it. Close the owned access connection. No extended stability trial is required by this preparation.
+
+Rollback: freeze cleanly, restore the exact original menu **first**, return its filesystem to read-only, then run the matched HUD rollback. If view 9 is selected, save that choice as transaction evidence and restore the original pre-upgrade view (or its original absence). If a supported view 1–8 is selected, leave it unchanged. Preserve all other latest settings and permanent enable. The package refuses unknown files, settings snapshots and unsupported selections instead of guessing. Existing older private recovery remains retained separately.
+
+Offline evidence includes production target compilation/static ABI checks, identical approved renderer frames, prior native menu/paired receiver operation, new style-9 failure/recovery tests, and interrupted upgrade/rollback rehearsals. These do not establish execution of this target worker in the car, a physical restart, road endurance or optical latency. The remaining installation checks are the fresh baseline/preference readback, staged target loader checks and one normal restart.

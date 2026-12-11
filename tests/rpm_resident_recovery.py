@@ -142,6 +142,6 @@ def run(a,case):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('resident','worker','profile','out'):p.add_argument('--'+k,type=lambda s:Path(s).resolve(),required=True)
-    p.add_argument('--style',type=int,choices=range(1,9));p.add_argument('--cases',nargs='+');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=False);result=[]
+    p.add_argument('--style',type=int,choices=range(1,10));p.add_argument('--cases',nargs='+');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=False);result=[]
     for case in a.cases or ('lost-reply','blocked-send','frame-age','factory-during-retry','stop-during-retry','persistent-loss','uncertain-cleanup'):
         r=run(a,case);result.append(r);(a.out/'summary.json').write_text(json.dumps(result,indent=2)+'\n');print(case,'passed',flush=True)

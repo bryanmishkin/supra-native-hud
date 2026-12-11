@@ -2,6 +2,9 @@
 
 Current **public 2.2.0 = installed internal 2.4.6-rpm-display**. Start with [current status](../APP-STATUS.md), [agent rules](../AGENTS.md), [architecture](APP-ARCHITECTURE.md) and [release notes](RELEASE-2.2.md). Dated reports retain their original scope; their pending steps are not necessarily current instructions.
 
+
+Next prepared: **2.3.0-candidate / 2.4.7-horizontal**, adding Horizontal bar + gear as view 9 on the latest installed stability baseline. [Integration, tests and rollback](HORIZONTAL-BAR-RELEASE-2026-12-11.md); [install handoff](NEXT-HORIZONTAL-UPGRADE-2026-12-11.md). This candidate is offline-qualified and not installed. The existing released capabilities below remain the 2.2.0 baseline.
+
 ## Release and source map
 
 The [v2.2.0 tag](https://github.com/bryanmishkin/supra-native-hud/tree/v2.2.0) records the release snapshot. The compiled pair comes from `e04b746409422de748e760219607b7271c5044c9`, the organized menu from `95d0267a17299fc936ae07e3e0569d4c76bd9d0a`, and unchanged support retains the previous release's provenance. Publication does not rebuild binaries or rename internal paths/plugins. `v2-ux` holds active engineering; `main` carries current documentation over historical source. V4 and factory-feed research remain separate.

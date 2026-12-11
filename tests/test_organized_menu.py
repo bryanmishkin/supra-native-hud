@@ -26,25 +26,26 @@ class Tests(unittest.TestCase):
         self.assertEqual(self.root.get('applicationType'), 'VehicleInformation')
         self.assertEqual(self.buttons(10), [25, 100, 8050, 8000])
         self.assertEqual(self.buttons(50), [29, 24, 26])
-        self.assertEqual([int(x.get('action')) for x in self.states[12].find('components')], list(range(110, 118)))
+        self.assertEqual([int(x.get('action')) for x in self.states[12].find('components')], list(range(110, 119)))
 
     def test_view_specific_scope(self):
         expected = {51: [102, 101, 103], 52: [101, 103],
                     53: [8001, 8002], 54: [8001, 8002, 101, 103],
-                    55: [8001, 8003], 56: [8001, 8003, 8004, 8005, 8006, 8007]}
+                    55: [8001, 8003], 56: [8001, 8003, 8004, 8005, 8006, 8007],
+                    57: [8001, 8002, 101, 103]}
         for state, actions in expected.items():
             self.assertEqual(self.buttons(state), actions)
-        self.assertEqual(self.buttons(40), list(range(8060, 8066)))
+        self.assertEqual(self.buttons(40), list(range(8060, 8067)))
         self.assertTrue(all(state < 64 for state in self.states))
-        for i in range(6):
+        for i in range(7):
             self.assertEqual(int(self.actions[8060+i].get('target')), 51+i)
         texts = json.loads((self.output / 'texts.json').read_text())
         self.assertNotIn('Minimal view settings', texts.values())
-        self.assertIn('All four minimal views.', texts.values())
+        self.assertIn('All five minimal views.', texts.values())
         # Static scope notes must fit the native page's narrow text column.
         notes = [texts[str(int(x.get('textId')))] for x in self.root.find('models')
                  if x.tag == 'textIdModel' and (int(x.get('id')) in (10031, 10032, 10300)
-                                               or 10200 <= int(x.get('id')) <= 10205)]
+                                               or 10200 <= int(x.get('id')) <= 10206)]
         self.assertTrue(all(len(text) <= 33 for text in notes))
 
     def test_all_controls_reachable_and_ids_unique(self):

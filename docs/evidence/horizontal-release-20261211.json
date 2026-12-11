@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-11",
+  "artifacts": {
+    "supra-resident-qnx": {
+      "sha256": "6f7b5ee088ba77a5099eb0115a6b1f69abeabdafdd30549d7a73289bc5046b0b"
+    },
+    "supra-standalone-parked-qnx": {
+      "sha256": "2982e9fb110a8984c453f661d64c251dfcf37dd3d496c13e7779d1423a586ef8"
+    }
+  },
+  "menu": {
+    "libSupraV22Settings.so": "353f65b261784359f1b6e3d8c88c15f8913cbdeb1bd51e68fd67a7f016895152",
+    "SupraV22Settings_ALL_Texts.zip": "c58abe43c110c07dcf46eaa1bb21fd8204909d9c36b99dccc781b93bb152e711",
+    "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+    "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+    "SupraV22Settings.xml": "a2bd4eb822df1f1d1c624b7df70870b7ff7066410819ecaac4509f6f9ec2468a"
+  },
+  "prior_native_hmi_reused": true,
+  "native_production_menu_identity_equal": true,
+  "native_limits": "Instrumented native QNX menu callbacks and unchanged paired008 receiver; eight observed preference files bridged to real host worker/supervisor; simulated RPM, diagnostics and factory lease. No target worker execution, physical reboot, installation or latency claim.",
+  "native_xml_test_entry_removed": true,
+  "approved_images_equal": 406,
+  "critical_stability_sources_unchanged": true,
+  "checks": {
+    "renderer_menu": true,
+    "rpm_cache": true,
+    "display_worker": true,
+    "resident": true,
+    "diagnostic_original": true,
+    "diagnostic_horizontal": true,
+    "menu_resources": true,
+    "display_parser": true
+  },
+  "vehicle_connected": false,
+  "installed": false,
+  "retained_failures": [
+    "Optional renderer comparison first used a wrong reference directory; all 406 compared independently against correct directory.",
+    "Initial parser test omitted SUPRA_V22, which enables late-read recovery; qualified production-flag rebuild passes all 14 cases.",
+    "One diagnostic stop case reached supervisor startup deadline before any display or diagnostic request; fault remained quarantined, zero resources. Separate fresh run passed all 3 remaining cases without production changes.",
+    "Text ZIP has sorted IDs; byte-order assertion replaced with exact unique-key/value comparison for both languages.",
+    "Transaction suite invocation named a nonexistent RPM-display unit-test module; 23 existing tests passed and the module lookup failed. Correct focused suite rerun retained separately."
+  ],
+  "upgrade_rollback": {
+    "passed": true,
+    "selected_original_interruption_cases": 66,
+    "absent_original_interruption_cases": 62,
+    "transaction_unit_tests": 23,
+    "original_protected_files": 15,
+    "manifest_sha256": "2ba0fb2a1d440b68373ed0d2e316faa7301c75af5afe2251e1165e6d5f099e24",
+    "scope": "Actual pinned Horizontal bar + gear package on a real host filesystem; no target connection.\n\nProcess stop/health, runtime-library match and mount permissions are modeled.\nExact worker/menu hashes, preferences and production transactions execute.\n"
+  },
+  "format": "supra-horizontal-release-evidence-1",
+  "integration_base": "987c80b9877aba09aa59ff6a677f354fee5a7c84",
+  "feature_source": "fc446aabc78a4f9197b981a5a5f00522b4b58c29",
+  "native_evidence_source": "66fe3628428b3d5d09ab8e061ef4166d6c742832",
+  "archive_sha256": "70aa26061cb28de7c202ba93e118c55b56bd9464fa53634604dc4de13eeca4bc",
+  "archive_bytes": 969806,
+  "archive_readback_verified": true,
+  "final_rehearsed_files_equal": 69,
+  "final_manifest_sha256": "2ba0fb2a1d440b68373ed0d2e316faa7301c75af5afe2251e1165e6d5f099e24",
+  "checksums_verified": true,
+  "target_audits_passed": true,
+  "evidence_files": {
+    "integration-source-and-renderer.json": "34ba2f353310ab00c279e826aa98ff0687d50de4d9df81055bc2ec41a838d535",
+    "menu-resource-verification.json": "a5d67a2f55025c714c83c9eef28fb5c99ac077afac42b3a871f3c31682957b8a",
+    "cache-tests/result.json": "8cfc430e9b12b79395429b1706d92b4d661aa8cff06cc8eb1eff2c58bd09dee5",
+    "read-recovery-qualified.jsonl": "59925a3c62ed6bce96384a5614969b76a266c389dcdd54fc431bb48590af52c3",
+    "worker-controls/summary.json": "88730f0f35ecd9a3fd2d092dd9417fff771cc001dffe4b32ab8974974a75aedb",
+    "process-recovery/summary.json": "e075b55a09f133e3c83124bfffbd2b1aab0af47b83bc173077c75deff7b2744d",
+    "diagnostic-original/summary.json": "b57f9cd1efd19036581bdb1d8418112ff48b308094daf055f8fb7a23f2dafce7",
+    "diagnostic-horizontal/summary.json": "461696b780607cef21add1e64f1391c70c3d937722cff859450648a2cbe85a98",
+    "diagnostic-horizontal-remaining/summary.json": "0f0ca57b65026e44b7bb218ca464c349b01ff8d83c49ae34f43b0ff4adf310df",
+    "transaction-unit-qualified.stderr": "051c4adfc91d1ba616072198c622c48c91c5cdaf0f44f26bb534a48b2d4bcbf3",
+    "package-rehearsal/verification.json": "53ab9a89970d501fc3eabd7811c4f4c2c1c09ca025c93568c31883f4d7b3253c",
+    "package-rehearsal-absent-style/verification.json": "83076b2890c0df7196fb1de7674f7f560181989758a43e90185fe340f7858b3b"
+  }
+}

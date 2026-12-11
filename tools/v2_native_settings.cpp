@@ -137,10 +137,10 @@ const char* choicePath(bool isStyle){
  return isStyle?"/var/opt/supra-hud/v1/dashboard-style":"/var/opt/supra-hud/v1/tach-color";
 #endif
 }
-const char* styleNames[]={"Wave","Converge","Orbit","Ramp","Shift cue","Shift cue + Ramp","Speed only (MPH)","Speed alert (MPH)"};
+const char* styleNames[]={"Wave","Converge","Orbit","Ramp","Shift cue","Shift cue + Ramp","Speed only (MPH)","Speed alert (MPH)","Horizontal bar + gear"};
 #ifdef SUPRA_V24_SETTINGS
 #ifdef SUPRA_MINIMAL_SETTINGS
-const unsigned lastStyle=supra::MinimalSpeedFlash;
+const unsigned lastStyle=supra::MinimalBar;
 #else
 const unsigned lastStyle=supra::Ramp;
 #endif
@@ -231,8 +231,8 @@ void initChoices(bmw::PluginApp* app){
  bmw::ActionDelegate ramp={app,choose<4,true>};app->addHandler(113,ramp);
  displayProfile=supra::DisplayProfile();initFields(app);initWarnings(app);
 #ifdef SUPRA_MINIMAL_SETTINGS
- bmw::ActionDelegate minimalStyles[]={{app,choose<5,true>},{app,choose<6,true>},{app,choose<7,true>},{app,choose<8,true>}};
- for(unsigned i=0;i<4;++i)app->addHandler(114+i,minimalStyles[i]);initMinimal(app);
+ bmw::ActionDelegate minimalStyles[]={{app,choose<5,true>},{app,choose<6,true>},{app,choose<7,true>},{app,choose<8,true>},{app,choose<9,true>}};
+ for(unsigned i=0;i<5;++i)app->addHandler(114+i,minimalStyles[i]);initMinimal(app);
 #endif
  bmw::ActionDelegate extraColors[]={{app,choose<6,false>},{app,choose<7,false>},{app,choose<8,false>},{app,choose<9,false>},{app,choose<10,false>},{app,choose<11,false>},{app,choose<12,false>}};
  for(unsigned i=0;i<7;++i)app->addHandler(126+i,extraColors[i]);

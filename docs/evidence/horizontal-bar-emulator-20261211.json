@@ -1,0 +1,364 @@
+{
+  "passed": true,
+  "geometry": [
+    230,
+    36
+  ],
+  "destination": [
+    207,
+    55
+  ],
+  "full_frame_matches": 2534,
+  "complete_display_cleanup_changed_pixels": {
+    "horizontal-off-before-restart-hud": 0,
+    "horizontal-off-before-restart-cluster": 0,
+    "horizontal-restored-off-hud": 0,
+    "horizontal-restored-off-cluster": 0
+  },
+  "native_hmi_process_restart": true,
+  "hud_supervisor_restart": true,
+  "all_eight_preference_states_retained": true,
+  "saved_files_retained": 7,
+  "receiver_inputs_unchanged": true,
+  "hud_outside_custom_region_changed_pixels": 0,
+  "automated_sequence_completed": false,
+  "native_navigation_assisted": true,
+  "scope": "Instrumented native QNX menu callbacks and unchanged paired008 receiver; eight observed preference files bridged to real host worker/supervisor; simulated RPM, diagnostics and factory lease. No target worker execution, physical reboot, installation or latency claim.",
+  "stage_checks": [
+    {
+      "stage": "horizontal-selected",
+      "complete_native_frame_matches": 116,
+      "rpm": 6500,
+      "gear": 3,
+      "cue_phases": [
+        1
+      ]
+    },
+    {
+      "stage": "horizontal-gear-N",
+      "complete_native_frame_matches": 96,
+      "rpm": 6500,
+      "gear": 0,
+      "cue_phases": [
+        1
+      ]
+    },
+    {
+      "stage": "horizontal-gear-R",
+      "complete_native_frame_matches": 94,
+      "rpm": 6500,
+      "gear": -1,
+      "cue_phases": [
+        1
+      ]
+    },
+    {
+      "stage": "horizontal-gear-1",
+      "complete_native_frame_matches": 93,
+      "rpm": 6500,
+      "gear": 1,
+      "cue_phases": [
+        1
+      ]
+    },
+    {
+      "stage": "horizontal-gear-2",
+      "complete_native_frame_matches": 93,
+      "rpm": 6500,
+      "gear": 2,
+      "cue_phases": [
+        1
+      ]
+    },
+    {
+      "stage": "horizontal-gear-3",
+      "complete_native_frame_matches": 93,
+      "rpm": 6500,
+      "gear": 3,
+      "cue_phases": [
+        1
+      ]
+    },
+    {
+      "stage": "horizontal-gear-4",
+      "complete_native_frame_matches": 94,
+      "rpm": 6500,
+      "gear": 4,
+      "cue_phases": [
+        1
+      ]
+    },
+    {
+      "stage": "horizontal-gear-5",
+      "complete_native_frame_matches": 93,
+      "rpm": 6500,
+      "gear": 5,
+      "cue_phases": [
+        1
+      ]
+    },
+    {
+      "stage": "horizontal-gear-6",
+      "complete_native_frame_matches": 95,
+      "rpm": 6500,
+      "gear": 6,
+      "cue_phases": [
+        1
+      ]
+    },
+    {
+      "stage": "horizontal-gear-unavailable",
+      "complete_native_frame_matches": 94,
+      "rpm": 6500,
+      "gear": -999,
+      "cue_phases": [
+        1
+      ]
+    },
+    {
+      "stage": "horizontal-rpm-4250",
+      "complete_native_frame_matches": 93,
+      "rpm": 4250,
+      "gear": 3,
+      "cue_phases": [
+        0
+      ]
+    },
+    {
+      "stage": "horizontal-rpm-6000",
+      "complete_native_frame_matches": 94,
+      "rpm": 6000,
+      "gear": 3,
+      "cue_phases": [
+        0
+      ]
+    },
+    {
+      "stage": "horizontal-rpm-6500",
+      "complete_native_frame_matches": 96,
+      "rpm": 6500,
+      "gear": 3,
+      "cue_phases": [
+        1
+      ]
+    },
+    {
+      "stage": "horizontal-cue-disabled",
+      "complete_native_frame_matches": 94,
+      "rpm": 6500,
+      "gear": 3,
+      "cue_phases": [
+        0
+      ]
+    },
+    {
+      "stage": "horizontal-cue-enabled",
+      "complete_native_frame_matches": 89,
+      "rpm": 6500,
+      "gear": 3,
+      "cue_phases": [
+        1
+      ]
+    },
+    {
+      "stage": "horizontal-cue-flash",
+      "complete_native_frame_matches": 157,
+      "rpm": 6500,
+      "gear": 3,
+      "cue_phases": [
+        0,
+        1
+      ]
+    },
+    {
+      "stage": "horizontal-threshold-6700",
+      "complete_native_frame_matches": 95,
+      "rpm": 6500,
+      "gear": 3,
+      "cue_phases": [
+        0
+      ]
+    },
+    {
+      "stage": "horizontal-view-settings",
+      "complete_native_frame_matches": 84,
+      "rpm": 6500,
+      "gear": 3,
+      "cue_phases": [
+        0
+      ]
+    },
+    {
+      "stage": "horizontal-brightness-85",
+      "complete_native_frame_matches": 99,
+      "rpm": 6500,
+      "gear": 3,
+      "cue_phases": [
+        0
+      ]
+    },
+    {
+      "stage": "horizontal-red-cue",
+      "complete_native_frame_matches": 127,
+      "rpm": 6800,
+      "gear": 3,
+      "cue_phases": [
+        1
+      ]
+    },
+    {
+      "stage": "horizontal-white-tach",
+      "complete_native_frame_matches": 125,
+      "rpm": 6800,
+      "gear": 3,
+      "cue_phases": [
+        1
+      ]
+    },
+    {
+      "stage": "horizontal-saved-flash",
+      "complete_native_frame_matches": 148,
+      "rpm": 6800,
+      "gear": 3,
+      "cue_phases": [
+        0,
+        1
+      ]
+    },
+    {
+      "stage": "horizontal-restored-flash",
+      "complete_native_frame_matches": 140,
+      "rpm": 6800,
+      "gear": 3,
+      "cue_phases": [
+        0,
+        1
+      ]
+    },
+    {
+      "stage": "horizontal-factory-return",
+      "complete_native_frame_matches": 57,
+      "rpm": 6800,
+      "gear": 3,
+      "cue_phases": [
+        0,
+        1
+      ]
+    },
+    {
+      "stage": "horizontal-reopened",
+      "complete_native_frame_matches": 75,
+      "rpm": 6800,
+      "gear": 3,
+      "cue_phases": [
+        0,
+        1
+      ]
+    }
+  ],
+  "date": "2026-12-11",
+  "input_source_commit": "fc446aabc78a4f9197b981a5a5f00522b4b58c29",
+  "native_run": "horizontal-b",
+  "main_stage_count": 27,
+  "completion_stage_count": 3,
+  "receiver_firmware_baseline": "008.000.000",
+  "receiver_firmware_sha256": {
+    "5ffc.bin": "ff52a735af19358c44043d88f56b331a0cd868325eff205677d1c1f7da17134c",
+    "5ffb.bin": "1a317ded67b49d6247e1e6c4802e9c8e7150b0983856a260603490e8699f3aa8",
+    "5ffe.bin": "2d03446a1522d1c68661097a825e8b5905eab67a527d0dbc39063370a6ad02d3",
+    "5ffd.bin": "657d1609ea5b57f247c07175e7c68917a5d26959c9af4f94bcadf1da9b667a1e",
+    "nor.bin": "c7a7032672a958b591c5e8c40cac3369c2985e7283c623b6e60808ecc9e2fcc7",
+    "full.bin": "11070f9efedca6ca8393ae52ea2f5d05cc160a2a48b120ee3d9715b00d087f59",
+    "k_image.bin": "e319c4f78caed328d040f6ea47ed4b9294f8a8be9d31b938954aa80bffb66ce5"
+  },
+  "receiver_emulator_revision": "4323d0bd9c0cc57b5239618a5ed2f24f325939c6",
+  "receiver_emulator_local_changes": " M docs/INTERFACE.md\n M docs/families/supra-mid.md\n M hmiemu/run/vivgl.py\n M hmiemu/run/vivrender.py\n?? tests/test_viv_resolve_clear.py\n",
+  "emulator_binaries": {
+    "native-qemu": "65a1f15c4fa3f30c0720f7a87dd8f2c3d9d8a8dc4fe8a44d9e617dd34f345e71",
+    "angle-server": "2835916d42eacca81f3889a8febfb436d58547c5fb64932d9f408b00e568641d",
+    "receiver-qemu": "5fde3edf1e1956327cf6d98ef955eec0f3c7aae584d4e204f3a6a71c55f1c6ab"
+  },
+  "host_binaries": {
+    "worker": "bdd6b20c61c59a3e696c2b4561c216d5801fc52e765e954e53848ab5bb241361",
+    "supervisor": "332eab1129f8e85178d92043ca75f249d34b7d997258facd1af46d9ae89ee92a",
+    "profile": "f621e800338a3225f9fecf20f98b6938034aafb4f6bebb208e1ea156b89f4791"
+  },
+  "rehearsal_menu_sha256": "865c1d9325f1fdf64061f94cd7697b3fb4c4a5879fd93b6b78bcd6f7b54485bc",
+  "final_cleanup_changed_pixels": {
+    "hud": 0,
+    "cluster": 0
+  },
+  "native_reentry_proof": "37a87f29959a069fd15b67f055fa9e708f9bd9cdd28a215f44c2ef1ac32c9b0e",
+  "earlier_shutdown_scanout_difference_bbox": {
+    "hud": [
+      208,
+      65,
+      431,
+      91
+    ],
+    "cluster": [
+      817,
+      256,
+      1260,
+      308
+    ]
+  },
+  "final_cleanup_run": "combined-completion",
+  "completion_run": {
+    "passed": true,
+    "stages": 3,
+    "transactions": 443,
+    "uploads": 71,
+    "observer_rounds": 491,
+    "observer_rejected": 48,
+    "receiver_inputs_unchanged": true,
+    "scope": "Native instrumented menu callbacks; observed preference bytes bridged to host supervisor/worker; simulated RPM and factory diagnostics; factory lease fixture; stock paired008 renderer. No physical reboot."
+  },
+  "source_sha256": {
+    "tools/v22_menu_hud/run.py": "2d33b5f130b0bcd1f4950d4866bf3ecb11da02894ef836c1303bffdabdcb0b4d",
+    "tools/v22_menu_hud/horizontal_steps.py": "e12b5ab6932e1d2c68bd889617c6f2f4c4ff92de68c068aefb4d5a476b66491e",
+    "tools/v22_menu_hud/analyze_horizontal.py": "d5f8d3fd4bf275f707174761e14bc3e237d3f7e63755f3adc30e243f076684c8",
+    "tools/v22_menu_hud/finalize_horizontal.py": "7f7c1b0bdce58bd2bf985b7a83a5983475fc495dc2595a970e8367419f001cd0",
+    "tools/v22_menu_hud/horizontal_expected.cpp": "f1cab4c671c32da9f9d7b40204775432461f0fd478036a1794b6cdf48db0101b",
+    "tools/v22_menu_hud/export_horizontal.py": "2cdb19e18d053b03964dd24f593a7a1a3fe91fbd2d4aca98ff60827f3a40a0ad",
+    "tools/horizontal_menu_rehearsal.cpp": "ffba10873335ef336eb5b234e284d292645ddd262ae90a7f93ee572b24ea7f08",
+    "tools/v23_menu_rehearsal.cpp": "4258fdb1f235aea2539dbeb54a8a120a1b1f5b1233b32ab04957d1cd250dcb15",
+    "tests/factory_diagnostics_stub.cpp": "a139ed72b52625a2980c5218ee3130ed398b8a9838c9243090eb9b8191af0d87",
+    "tests/factory_rpm_stub.cpp": "ad0a4be8f2c5452e6cbb7d45975c2be5dfb5e2961671e9c29045b504aa8094c2",
+    "tools/v2_native_settings.cpp": "e4802df1044b79203884a19cd6c134ee6b27799c76c626b090ecbb0664f9fd6d",
+    "tools/supra_standalone.cpp": "d9fc10e126c2870687ebd13e034d4851b4d15c9499faeda78a0b54676f7a3beb",
+    "tools/supra_resident.cpp": "c3f794fb04fceccbf6ecea6d6bd96855806d26d2eae765b29786930512f6f27f",
+    "src/tach_bitmap.cpp": "e8a4eeda521d7dfe954fd716df39ac8ef13df4c09a14326f23526ee929c56b34",
+    "src/minimal_hud.hpp": "3775415cd125ef46b334f8111eba88f2e43f605bcd449b9c7328a1aed9da733c",
+    "src/minimal_preferences.hpp": "0669094a4118dddd7a73b93d81d11eaf51a892eb010a5cccd35abcf911f7a640"
+  },
+  "artifacts": {
+    "native-gears-3x.png": "3d45e075f9c081e5ae1ac49b62336d94daac7cd45d36a389b91b17f781d0a084",
+    "horizontal-restored-flash-cluster.png": "a3d69cc716a36cd38666673d5774b928e6c286d4e4eae023dc0b919ba6b1fa18",
+    "horizontal-threshold-6700-menu.png": "8103b40a3c2b07e2e279c95234d68603651f276d3e8232ae94c3d97d6a8ae36e",
+    "horizontal-selected-menu.png": "80547ddcb9f4e2ce650c193f7dfc0ce10d17ccd546708e6bc51b934585791124",
+    "horizontal-restored-flash-230x36.png": "e9cddb880ac820547d3abf4b58155bcfac529d97b84e3058438d6d19dd563f76",
+    "horizontal-rpm-4250-3x.png": "a37f53da385345f9f79ff56e21110c5d4d27aa42f6570d0b07c7cc1ae94afb48",
+    "horizontal-view-settings-menu.png": "02f98fb60c76d53be0bcacf3c9366dbf4245e4ef666a92301e7b199ec2f29326",
+    "provenance.json": "dbd0a28d2394a000b4226716e758584a55a929c37e5312719f7201c78b24e539",
+    "horizontal-rpm-6500-3x.png": "a25320f0323a5bb7827b2f862b780d3338bd5d4bceded15f06ad42cece062020",
+    "horizontal-restored-off-menu.png": "f6557baea8f9c1c248a201e719b5f557a1853f499959d6d2351fb68e1835b136",
+    "horizontal-rpm-6500-230x36.png": "08cb0e5fa72a7f7a6b83def76631a80b26a19b2a19e17ed2abf240d1050bf630",
+    "horizontal-selected-cluster.png": "80f918a52112541bb56359b204558f2a2a036d0735ca1dead8450ae5304f6734",
+    "horizontal-restored-flash-3x.png": "b3343c4b0d18fef2a6e927eeb1e71cb3174152cd73fd52c426467ba01c4e12fd",
+    "horizontal-rpm-6000-230x36.png": "c6dda69196f2d53df7a660eab47e1adf8cf6566600108dc879d3f2eb6ae4ba4f",
+    "horizontal-final-withdrawal-hud.png": "bee1402db311c2b3d6556394dbc63d62f20e6e23065825a01bcf851e13679782",
+    "horizontal-rpm-4250-230x36.png": "37817670aeb55f50550e9d57f42910c3d7516cdfd2cd3bb5e7afff5f690228c4",
+    "horizontal-final-withdrawal-cluster.png": "945d478366919067cbb6660b77559a4abc650fb6013fd773adbf79c54e54e083",
+    "native-shift-cue-3x.gif": "8f45fd05841a120888cca9000dda09d7b7f9d1210cf3870fbe82081a159d46aa",
+    "horizontal-selected-hud.png": "cc232372fd1aab6c1ba04fb2efa19cabfe6fb3211a0da3585faa6d503c4277a4",
+    "horizontal-rpm-6000-3x.png": "ebd01938bfbc031e38d5fb04ae2bb5069e0da86e1715c6228b1b6b3e3df37be9",
+    "horizontal-restored-flash-hud.png": "509dda86b4b5a39e9cce54a155499232626f2bf6dd7c4d2432ac458559d471a2",
+    "horizontal-reopened-confirmed-menu.png": "37a87f29959a069fd15b67f055fa9e708f9bd9cdd28a215f44c2ef1ac32c9b0e"
+  },
+  "preserved_limitations": [
+    "The main automation did not complete uninterrupted; final native navigation was assisted with ordinary controller input and a separate three-stage on/off run verified visible cleanup.",
+    "Native QNX menu is instrumented; worker/supervisor execute host builds with simulated RPM/diagnostic/lease inputs.",
+    "No target worker execution, physical reboot, installation, optical brightness, latency or road-stability qualification."
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "native_dimensions": [
+    230,
+    36
+  ],
+  "matched_pairs": 203,
+  "gear_and_cue_pixel_equality": true,
+  "current_ramp_exact_match_to_existing_preview": true,
+  "animation_duration_ms": 5000,
+  "animation_encoded_frames": 91,
+  "image_sha256": {
+    "bar-4250-230x36.png": "a23dd35741d90ac2c90444ec5142db828d49fa200ac6996a4696af2dc27f02ca",
+    "bar-6000-230x36.png": "71d83e1a067b0d245d7f0a5f9595629219c1764b541bb4cb32c226f078d1f5b1",
+    "bar-6500-230x36.png": "515c1859837d0af3245fe939a7382bed567b522c45ba47d6e7544d77a35e7233",
+    "comparison-3x.png": "04abc0f97ab428a134ec99cee3728aeb7eb5a51c6e6f390ea7230779b13dab4b",
+    "comparison-motion.gif": "62cc89cca53642491e292aae14d9c31c75d936dd93f092b993f7d5c567c9cbf1",
+    "native-size-comparison.png": "29f9bc14eebe6e915629eb57aecd6f807909c0e078b5d85805094e1b793e3c4b",
+    "ramp-4250-230x36.png": "817d31c0f00f5ad807a542ecb5f12731b4a6349bf5d26b73dcc485553b75a596",
+    "ramp-6000-230x36.png": "253c2928d726cd8c83515d3f4c0d59a244433b2168ea3d1025536ae987ec9cc2",
+    "ramp-6500-230x36.png": "c365072968e0ee72355ef1ebf8055947a0c468af7e6ac9379bfc1049f56134f7"
+  },
+  "approved_mock_equality": "New selectable production renderer reproduced all 406 original BGRA images exactly.",
+  "base_commit": "6732812215d347850f7d93a3862504f0e7e71c78",
+  "style_id": 9,
+  "native_hmi_execution": false,
+  "vehicle_deployment": false,
+  "host_checks": [
+    {
+      "name": "build-horizontal",
+      "exit_code": 0
+    },
+    {
+      "name": "horizontal",
+      "exit_code": 0
+    },
+    {
+      "name": "build-minimal",
+      "exit_code": 0
+    },
+    {
+      "name": "minimal",
+      "exit_code": 0
+    },
+    {
+      "name": "build-native-callbacks",
+      "exit_code": 0
+    },
+    {
+      "name": "native-callbacks",
+      "exit_code": 0
+    },
+    {
+      "name": "test_organized_menu.py",
+      "exit_code": 0
+    },
+    {
+      "name": "test_minimal_menu_bridge.py",
+      "exit_code": 0
+    },
+    {
+      "name": "build-preview",
+      "exit_code": 0
+    },
+    {
+      "name": "preview",
+      "exit_code": 0
+    }
+  ],
+  "worker_sha256": "a6f77d18b76aeeb2ca72bb1da71e04cf0b12946a895d76dfb4045eec4009e8c3",
+  "worker_static_gate_passed": true,
+  "menu_sha256": "353f65b261784359f1b6e3d8c88c15f8913cbdeb1bd51e68fd67a7f016895152",
+  "menu_static_gate_passed": true,
+  "evidence_sha256": {
+    "checks-01/checks.json": "c75318c3dae40ded24a123b2f174129f1111b2986ef7653fe26856644f4655ca",
+    "checks-01/source-manifest.json": "b854bc1b42ee0cfab7849c1f25914848be8ecf0c901c81ce7a447944a11ac1b9",
+    "target-build-command.json": "5b1bdf2a091128433c2455923dd1b56797e3f9b1b14271fb459032dffd60c5db",
+    "target-build-result.json": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17",
+    "worker-audit.json": "f63561ccb78c15473e00112607dd76cb8e644b419156d6d378317be24b0db90d",
+    "menu-audit.json": "6828114e0a588e122f900760ebbae3a636dfc446c52c7e7e83a9c2df3dfe78e3"
+  },
+  "new_selectable_view_implemented": true,
+  "existing_ramp_output_unchanged": true
+}

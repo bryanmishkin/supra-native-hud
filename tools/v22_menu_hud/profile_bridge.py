@@ -16,7 +16,7 @@ def decode_profile(data):
 
 class ProfileObserver(Observer):
  def __init__(self,root,journal,minimal=False):
-  choices={'dashboard-style':tuple('12345678' if minimal else '1234'),'tach-color':tuple('012345'),NAME:()}
+  choices={'dashboard-style':tuple('123456789' if minimal else '1234'),'tach-color':tuple('012345'),NAME:()}
   if minimal:choices['minimal-display']=()
   super().__init__(root,journal,choices)
  def line(self,line,offset):

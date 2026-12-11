@@ -1,31 +1,40 @@
 {
   "format": "supra-next-deployment-1",
   "selected_on": "2026-12-11",
-  "version": "2.4.6-rpm-display",
-  "public_version": "2.2.0",
-  "status": "installed_verified_one_restart",
+  "version": "2.4.7-horizontal",
+  "public_version": "2.3.0-candidate",
+  "status": "prepared_offline_not_installed",
   "installed_baseline": "2.4.6-rpm-display",
   "installed_public_version": "2.2.0",
   "installed_baseline_revision": "rpm-display-20261211",
-  "transaction_baseline": "2.4.5-recovery-menu",
-  "transaction_baseline_revision": "organized-recovery-20261211",
-  "workspace_relative_kit": "outputs/rpm-display-recovery-20261211/upgrade-kit",
+  "transaction_baseline": "2.4.6-rpm-display",
+  "transaction_baseline_revision": "rpm-display-20261211",
+  "workspace_date": "2026-11-18",
+  "workspace_relative_kit": "outputs/horizontal-bar-release-2026-12-11/upgrade-kit",
   "kit_identity": {
-    "manifest.json": "886fb4ced588b082e3376ab3b213c5a30fb3bfa12a23fd0dff77feffbaa18a14",
-    "SHA256SUMS": "e0354f4cc8ab45b41991075d1a4b2be288df1039d8e4010faf5521e3111dc807"
+    "hud-upgrade/manifest.json": "2ba0fb2a1d440b68373ed0d2e316faa7301c75af5afe2251e1165e6d5f099e24",
+    "menu-upgrade/menu-install.json": "ae6d64b4170658d459b14819ab538b38e8aeb46feede3620e66db2ceb7f7e408",
+    "SHA256SUMS": "02ef53b5b04046c50dc069747bece00f72dfad467300cf310a5b4dcf06050a19"
   },
   "candidate_binaries": {
     "supra-resident-qnx": "6f7b5ee088ba77a5099eb0115a6b1f69abeabdafdd30549d7a73289bc5046b0b",
-    "supra-standalone-parked-qnx": "ba0eb7a7d5331a8a81a9f2f59ac6c7dcf520dfc04b2662a326b677fc3a8add0a"
+    "supra-standalone-parked-qnx": "2982e9fb110a8984c453f661d64c251dfcf37dd3d496c13e7779d1423a586ef8"
   },
   "rollback_binaries": {
-    "supra-resident-qnx": "12249170fc4dee37683d01040fccb6ea4011fdf5df4e5e71354ca594b9d8849c",
-    "supra-standalone-parked-qnx": "757be76a0e3806a83a0627e2fb9c36391ef2e1d4ab6bb533bd2d0fd40a19d9a0"
+    "supra-resident-qnx": "6f7b5ee088ba77a5099eb0115a6b1f69abeabdafdd30549d7a73289bc5046b0b",
+    "supra-standalone-parked-qnx": "ba0eb7a7d5331a8a81a9f2f59ac6c7dcf520dfc04b2662a326b677fc3a8add0a"
   },
   "preserved_components": {
     "libsupra-navigation-handoff-experimental.so": "e8190abebb0beed9d03281494bcab19beca419ded262b4f64b2cc65b12da7676"
   },
   "production_menu": {
+    "libSupraV22Settings.so": "353f65b261784359f1b6e3d8c88c15f8913cbdeb1bd51e68fd67a7f016895152",
+    "SupraV22Settings_ALL_Texts.zip": "c58abe43c110c07dcf46eaa1bb21fd8204909d9c36b99dccc781b93bb152e711",
+    "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+    "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+    "SupraV22Settings.xml": "a2bd4eb822df1f1d1c624b7df70870b7ff7066410819ecaac4509f6f9ec2468a"
+  },
+  "rollback_menu": {
     "libSupraV22Settings.so": "fecc51805e22c4e63b4977ca2439115ecec823371d546f0357f22ff8ab7d4d99",
     "SupraV22Settings_ALL_Texts.zip": "ab2cc741258e1e50640513f6caa7e3a52e227898c112b3a8016011f31f0c44f3",
     "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
@@ -33,34 +42,29 @@
     "SupraV22Settings.xml": "575e4ee8fb75f1f7a9ead6202399e1423b5532a86cf8c57694c938066b8636b3"
   },
   "menu_location": "My Vehicle \u2192 Performance HUD",
-  "menus_unchanged": true,
+  "menus_unchanged": false,
   "settings_preserved_by_transaction": true,
   "normal_upgrade_preserves_enable": true,
   "temporary_trial": false,
-  "deployment_executed": true,
-  "physical_restart_owner_confirmed": true,
-  "current_car_action": "None. Logs-first pair-only upgrade and one normal restart are complete; SSH closed. Analyze captured logs offline. This package retains the exact previous-baseline transaction and rollback; do not rerun it as a fresh upgrade.",
-  "current_report": "docs/RPM-DISPLAY-INSTALLED-2026-12-11.md",
-  "qualification": "docs/evidence/rpm-display-installed-20261211.json",
-  "next_car_session": null,
+  "deployment_executed": false,
+  "physical_restart_owner_confirmed": false,
+  "current_car_action": "None. Offline preparation only. On separately authorized installation, save logs, verify exact baseline and fresh preferences, stage target loader/self-checks, use matched menu/HUD activation, then verify one normal restart.",
+  "current_report": "docs/HORIZONTAL-BAR-RELEASE-2026-12-11.md",
+  "qualification": "docs/evidence/horizontal-release-20261211.json",
+  "next_car_session": "docs/NEXT-HORIZONTAL-UPGRADE-2026-12-11.md",
   "last_installed_report": "docs/RPM-DISPLAY-INSTALLED-2026-12-11.md",
-  "previous_selection": "cd06526a050d6633a0f9589458bcac75e2e57f11:docs/NEXT-DEPLOYMENT.json",
-  "ramp_held_unchanged": "outputs/ramp-handoff-upgrade-20261210/upgrade-kit.zip",
+  "previous_selection": "987c80b9877aba09aa59ff6a677f354fee5a7c84:docs/NEXT-DEPLOYMENT.json",
   "repeat_extended_trial_required": false,
   "archive_identity": {
-    "workspace_relative_path": "outputs/rpm-display-recovery-20261211/upgrade-kit.zip",
-    "sha256": "edafd25e17cfa59e4f072b0ad3406ca3ac4d9221a9a66f78adcf9531ca7337b3",
-    "bytes": 909914
+    "workspace_relative_path": "outputs/horizontal-bar-release-2026-12-11/upgrade-kit.zip",
+    "sha256": "70aa26061cb28de7c202ba93e118c55b56bd9464fa53634604dc4de13eeca4bc",
+    "bytes": 969806
   },
-  "original_rollback_public_version": "2.2.0-candidate",
-  "original_rollback_revision": "organized-recovery-20261211",
-  "public_211_rollback_retained_separately": true,
+  "original_rollback_public_version": "2.2.0",
+  "original_rollback_revision": "rpm-display-20261211",
+  "older_private_rollback_retained_separately": true,
   "last_observed_owner_selected_style": 6,
   "preferences_require_fresh_readback_at_install": true,
-  "post_restart_machine_verified": true,
-  "all_eight_preferences_unchanged": true,
-  "last_post_restart_worker_starts": 2,
-  "public_release_tag": "v2.2.0",
-  "publication_changes_installed_bytes": false,
-  "historical_transaction_candidate_labels_preserved": true
+  "rollback_style_policy": "Upgrade preserves all eight preferences and absences. Rollback preserves supported selections 1 through 8; only style 9 maps to the captured original selection or absence. Other preferences stay as last saved.",
+  "public_release_created": false
 }

@@ -30,7 +30,12 @@ bool factoryDiagnosticRead(const unsigned char*p,size_t n,uint64_t deadline,std:
  std::vector<unsigned char> value;
  if(p[0]==0x22){value.push_back(0x62);value.push_back(p[1]);value.push_back(p[2]);
   if(p[1]==0xf1)value.resize(68,0); // Disclosed identity-shaped fixture, not car bytes.
-  else if(p[1]==0x59)value.push_back(getenv("SUPRA_TEST_FACTORY_BAD_GEAR")?0xff:measured?0x0c:0x84);
+  else if(p[1]==0x59){
+   unsigned raw=getenv("SUPRA_TEST_FACTORY_BAD_GEAR")?0xff:measured?0x0c:0x84;
+   const char* gearFile=getenv("SUPRA_TEST_GEAR_FILE");
+   if(gearFile){FILE* f=fopen(gearFile,"r");bool valid=f&&fscanf(f,"%u",&raw)==1&&raw<=255;if(f)fclose(f);if(!valid)return false;}
+   value.push_back(raw);
+  }
   else{value.push_back(measured?(p[2]==5?0x31:0x63):0x64);value.push_back(measured?(p[2]==5?0x9a:0x1e):0);}
  }else{value.push_back(0x41);value.push_back(p[1]);
   if(p[1]==0||p[1]==0x20||p[1]==0x40){unsigned char masks[][4]={{0xbe,0x3e,0xa8,0x13},{0xa0,7,0xb0,0x11},{0xfe,0xd0,0x84,0x11}};value.insert(value.end(),masks[p[1]/32],masks[p[1]/32]+4);}

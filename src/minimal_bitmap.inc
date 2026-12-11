@@ -28,6 +28,24 @@ struct MinimalDigits {
   }
  }
 };
+// Flat tach shares the exact Ramp gear and palette. Sparse 1,000-RPM marks
+// depend on tach maximum, never on the independently configured shift point.
+static void horizontalTach(std::vector<unsigned char>& p,const Frame& f,const V2WideOptions& o){
+ const unsigned left=40,width=184,top=21,height=10;
+ unsigned fill=(unsigned)(f.rpm*width/o.tachMaxRpm);if(fill>width)fill=width;
+ for(unsigned x=0;x<width;++x){
+  const unsigned char* c=v23Colors[v23SegmentColor(o,x*24/width)];
+  for(unsigned y=top;y<top+height;++y){unsigned n=4*(y*230+left+x);
+   for(unsigned k=0;k<3;++k)p[n+k]=(unsigned char)(x<fill?c[2-k]:c[2-k]/7);
+  }
+ }
+ for(unsigned tick=0;tick<=o.tachMaxRpm;tick+=1000){
+  const unsigned x=left+(width-1)*tick/o.tachMaxRpm;
+  for(unsigned y=33;y<36;++y){unsigned n=4*(y*230+x);p[n]=p[n+1]=p[n+2]=95;}
+ }
+ for(unsigned y=33;y<36;++y){unsigned n=4*(y*230+left+width-1);p[n]=p[n+1]=p[n+2]=95;}
+ static const RampShape shape;shape.drawGear(p,o);
+}
 // Included inside wide_v2. Uses existing glyphs, palette and tach rasterization.
 // No decorative frame, caption or secondary telemetry. Ramp keeps its
 // dedicated gear, including the same freshness/validation and unavailable dash.
@@ -47,20 +65,22 @@ std::vector<unsigned char> renderMinimal(const Frame& f,const V2WideOptions& o,c
   // expired RPM sample must never leave a standalone shift cue illuminated.
   if(!(f.rpm>=0&&f.rpm<=7700)||o.nowMs<f.sampleAt||o.nowMs-f.sampleAt>300)return p;
   if(m.mode==ShiftCueTach){
-   if(m.tachStyle!=1&&m.tachStyle!=4)return p;
+   if(m.tachStyle!=1&&m.tachStyle!=4&&m.tachStyle!=MinimalBar)return p;
    V2WideOptions tach=o;tach.dashboardStyle=m.tachStyle;tach.shiftEnabled=false;tach.menu=false;
    std::vector<unsigned char> original;
-   if(m.tachStyle==4){
+   if(m.tachStyle==4||m.tachStyle==MinimalBar){
     if(o.tachMaxRpm<1000||o.tachMaxRpm>20000)return p;
     original.assign(W*H*4,0);for(unsigned n=3;n<original.size();n+=4)original[n]=255;
     unsigned count=(unsigned)(f.rpm*24/o.tachMaxRpm);if(count>24)count=24;
-    static const RampShape smooth(8);smooth.draw(original,tach,count);
+    if(m.tachStyle==MinimalBar)horizontalTach(original,f,tach);
+    else{static const RampShape smooth(8);smooth.draw(original,tach,count);}
    }else original=renderV23(f,tach);
    // Ramp retains its complete gear/bar geometry, without translation/scaling,
    // and denser bar-edge coverage. Wave remains a design-comparison control.
-   const int x0=0,x1=m.tachStyle==4?230:210;
-   const int y0=m.tachStyle==4?10:0,y1=m.tachStyle==4?36:10;
-   const int dx=m.tachStyle==4?0:10,dy=m.tachStyle==4?0:26;
+   const bool withGear=m.tachStyle==4||m.tachStyle==MinimalBar;
+   const int x0=0,x1=withGear?230:210;
+   const int y0=withGear?10:0,y1=withGear?36:10;
+   const int dx=withGear?0:10,dy=withGear?0:26;
    for(int y=y0;y<y1;++y)for(int x=x0;x<x1;++x)
     memcpy(&p[4*((y+dy)*W+x+dx)],&original[4*(y*W+x)],4);
   }

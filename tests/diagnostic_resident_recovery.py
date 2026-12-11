@@ -16,6 +16,7 @@ def run(a,case):
     server=V22Server('gears',tmp);server.start()
     env={k:v for k,v in os.environ.items() if not k.startswith('SUPRA_')}
     env.update(SUPRA_TEST_DSI_DIR=str(tmp/'dsi'),SUPRA_TEST_DSI_CONTROL=str(control))
+    if a.style is not None:(root/'dashboard-style').write_text('%d\n'%a.style)
     if case=='extra-only':
         prefs=root/'display-profile-v21';prefs.write_text('SUPRA-DISPLAY-21\ncolor=3\nslots=5,6,7,8,9\n');prefs.chmod(0o600)
         env.update(SUPRA_V24_DISPLAY_FILE=str(prefs),SUPRA_V21_METRIC_TIMING='1')
@@ -44,6 +45,7 @@ def run(a,case):
     def dsi():return [r for p in (tmp/'dsi').glob('*.jsonl') for r in rows(p)]
     def fresh():
         data=rows(state/'active.jsonl')
+        if a.style==9:return any(r.get('manual_gear') and r.get('valid') for r in data)
         if case=='extra-only':return any(r.get('metric_frame') and all(s['valid'] for s in r['sources']) for r in data)
         return any(r.get('boost_visible') for r in data)
     try:
@@ -119,6 +121,6 @@ def run(a,case):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('resident','worker','profile','out'):p.add_argument('--'+k,type=lambda s:Path(s).resolve(),required=True)
-    p.add_argument('--cases',nargs='+');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=False);result=[]
+    p.add_argument('--style',type=int,choices=(9,));p.add_argument('--cases',nargs='+');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=False);result=[]
     for case in a.cases or ('lost-reply','extra-only','late-reply','unselected','factory-during-retry','stop-during-retry','persistent-loss','uncertain-cleanup'):
         r=run(a,case);result.append(r);(a.out/'summary.json').write_text(json.dumps(result,indent=2)+'\n');print(case,'passed',flush=True)

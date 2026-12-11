@@ -3,7 +3,7 @@ import argparse,json
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from generate_v21_metric_menu import generate as base,COLORS
-STYLES=['Shift cue','Shift cue + Ramp','Speed only (MPH)','Speed alert (MPH)']
+STYLES=['Shift cue','Shift cue + Ramp','Speed only (MPH)','Speed alert (MPH)','Horizontal bar + gear']
 LABELS=['Brightness','Shift cue color','Speed digit color','Speed alert color','Speed alert threshold (MPH)','Speed alert cadence','Speed alert pulses']
 def generate(output):
  root=base(output);app=root.find('pluginApp')
@@ -55,7 +55,7 @@ def generate(output):
  note(shift,10031,'Not used by speed views.')
  for i in (70,64,66):shift.append(original[i])
  note(overview,10032,'Settings do not change the view.')
- note(states.find("hmiState[@id='41']/components"),10300,'All four minimal views.')
+ note(states.find("hmiState[@id='41']/components"),10300,'All five minimal views.')
  # (title, explanatory scope, controls as action/model/label)
  tach=[(101,151,'Tach color'),(103,215,'Tach warning colors')]
  brightness=(8001,10000,'Brightness')
@@ -64,10 +64,11 @@ def generate(output):
  groups=[
   ('Wave / Converge / Orbit','Shared by these three dashboards.',[(102,214,'Data fields')]+tach),
   ('Ramp','Fixed gear; shared tach colors.',tach),
-  ('Shift cue','Cue color: both shift-cue views.',[brightness,cue]),
+  ('Shift cue','Cue color: all three cue views.',[brightness,cue]),
   ('Shift cue + Ramp','Cue / tach colors are shared.',[brightness,cue]+tach),
   ('Speed only (MPH)','Digit color: both speed views.',[brightness,speed]),
-  ('Speed alert (MPH)','Alert controls: this view only.',[brightness,speed]+[(8001+k,10000+k,LABELS[k]) for k in (3,4,5,6)])]
+  ('Speed alert (MPH)','Alert controls: this view only.',[brightness,speed]+[(8001+k,10000+k,LABELS[k]) for k in (3,4,5,6)]),
+  ('Horizontal bar + gear','Cue / tach colors are shared.',[brightness,cue]+tach)]
  for i,(title,scope,controls) in enumerate(groups):
   # Keep local page IDs below64: the retained native framework did not enter
   # the first draft's64/65 speed pages. Actions/components have separate IDs.

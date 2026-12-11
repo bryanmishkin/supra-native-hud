@@ -18,6 +18,13 @@
 
 For authorized connection work, use the documented current Ethernet/route checks and distinguish the diagnostic gateway from the SSH endpoint. Navigation guidance is not SSH enablement. Save logs before restarting; a healthy HUD is not a prerequisite to preserving its fault evidence.
 
+
+## Next prepared candidate
+
+Horizontal bar + gear is appended as style 9 in internal **2.4.7-horizontal / public 2.3.0-candidate**, built on the exact installed 2.4.6 baseline. It is not installed. Start with [the integration report](docs/HORIZONTAL-BAR-RELEASE-2026-12-11.md), [selected package](docs/NEXT-DEPLOYMENT.json) and [installation handoff](docs/NEXT-HORIZONTAL-UPGRADE-2026-12-11.md). This candidate preserves the installed supervisor and recovery/fast-RPM sources, uses the style6 gear scheduler, and adds a fifth minimal view with shared brightness controls. Existing views and root navigation retain their meanings.
+
+The new combined package restores the exact current menu before the HUD worker. Rollback maps only a selected style 9 to the captured pre-upgrade style/absence, preserving other current settings and permanent enable. The old 2.4.5→2.4.6 package stays historical. No optional factory-feed/send-isolation experiment is included. Offline qualification is complete; fresh target checks and one normal restart belong to a separately authorized installation.
+
 ## Scope and authority
 
 Work offline unless the current user request authorizes vehicle access. No inferred permission to connect, deploy, change startup/coding/firmware, restart services, force reconnects or clear fault state. Prior session permission does not create an ongoing unattended vehicle session. User instructions determine scope and override historical task suggestions.

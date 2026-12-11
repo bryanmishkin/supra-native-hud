@@ -42,7 +42,7 @@ public:
 #ifdef SUPRA_V23
 #ifdef SUPRA_V24
 #ifdef SUPRA_MINIMAL_HUD
-  readDashboardChoice(getenv("SUPRA_V23_STYLE_FILE"),Wave,MinimalSpeedFlash,style);
+  readDashboardChoice(getenv("SUPRA_V23_STYLE_FILE"),Wave,MinimalBar,style);
   readMinimalPreferences(minimalPreferencePath(),minimal);
 #else
   readDashboardChoice(getenv("SUPRA_V23_STYLE_FILE"),Wave,Ramp,style);
@@ -72,7 +72,7 @@ public:
   if(style==Ramp)for(unsigned i=0;i<5;++i)result.slots[i]=MetricGear;
 #ifdef SUPRA_MINIMAL_HUD
   if(style==MinimalShift)for(unsigned i=0;i<5;++i)result.slots[i]=MetricRpm;
-  if(style==MinimalRamp)for(unsigned i=0;i<5;++i)result.slots[i]=MetricGear;
+  if(style==MinimalRamp||style==MinimalBar)for(unsigned i=0;i<5;++i)result.slots[i]=MetricGear;
   if(style==MinimalSpeed||style==MinimalSpeedFlash)for(unsigned i=0;i<5;++i)result.slots[i]=MetricSpeed;
 #endif
   return result;
