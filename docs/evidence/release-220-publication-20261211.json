@@ -1,0 +1,26 @@
+{
+  "format": "supra-release-220-publication-1",
+  "release_url": "https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.2.0",
+  "latest_public_tag": "v2.2.0",
+  "engineering_commit": "b08d6790df767f5eedc36ea5464c42c1e6f2ceb9",
+  "main_documentation_commit": "90ae42b88c66ebb0f6932679afa19f5ac848bfec",
+  "assets": {
+    "SHA256SUMS.txt": {
+      "bytes": 94,
+      "sha256": "412a92202cc3e3a7c15f627d9a474038a23007ff91edadacb45116f72a520fd4",
+      "anonymous_readback_verified": true
+    },
+    "Supra-HUD-2.2.0-Runtime.zip": {
+      "bytes": 467020,
+      "sha256": "bdc5c9f1613dae99a0c6850080899d984a06ed22503420ac434a5805c96fb06e",
+      "anonymous_readback_verified": true
+    }
+  },
+  "all_archive_members_verified": true,
+  "default_branch_documentation_readback": true,
+  "prior_211_retained": true,
+  "binary_rebuild": false,
+  "vehicle_access": false,
+  "installed_build_unchanged": true,
+  "private_inputs_published": false
+}

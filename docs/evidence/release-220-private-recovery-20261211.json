@@ -1,0 +1,15 @@
+{
+  "format": "supra-release-220-private-recovery-1",
+  "date": "2026-12-11",
+  "drive_file_id": "1Ywe3NY-vKR5xEdXBMgDHkWtFmhRoltr5",
+  "archive": "Supra-HUD-2.2-Publication-Recovery-20261211.zip",
+  "bytes": 2328995,
+  "sha256": "e61643e493a503a4d4f6a6c60bb5b8891da2d0da0770bb56c0c16fa344de56b0",
+  "manifested_members_verified": 24,
+  "owner_only_permissions_verified": true,
+  "downloaded_readback_verified": true,
+  "engineering_release_commit": "b08d6790df767f5eedc36ea5464c42c1e6f2ceb9",
+  "main_docs_commit": "90ae42b88c66ebb0f6932679afa19f5ac848bfec",
+  "vehicle_access": false,
+  "original_installation_evidence_backup_unchanged": true
+}
