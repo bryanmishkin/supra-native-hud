@@ -166,3 +166,7 @@ validation property. No production predicate was weakened to make a test pass.
 Original firmware/library inputs are rehashed; raw disassembly, probes, binaries
 and private rollback stay outside Git. The verified recovery archive preserves
 failed as well as passing evidence.
+
+### Recovery verification
+
+Engineering commit `fdf5bd64253fc62d9d7d581441c5fff502876c5b` is pushed on the isolated feature branch. The owner-only Drive archive was downloaded and verified: 27,273,760 bytes, all 254 manifest members, SHA-256 `7e5b43296c5d700a6799ebcdcbd1653e1b8addca7a56316f1ce6f90746cbb0ce`. It includes exact native inputs, failed probes, target review kit/rollback, original settings snapshot, source snapshot, incremental Git bundle and the previous isolation recovery archive. The subsequent receipt-only checkpoint is not retroactively part of that archive. All 17 baseline/candidate files in the completed installed-release kit reverified unchanged; the original `v2-ux` checkout and unpublished menu directory remain untouched.

@@ -91,5 +91,13 @@
     "previous_maximum_crossing_to_selected_pixels_ms": 20.871,
     "physical_measurement": false
   },
-  "decision": "Native decoded-owner compatibility passed; prepared review kit remains gated on native DSI/shared-service progress and QNX helper lifecycle"
+  "decision": "Native decoded-owner compatibility passed; prepared review kit remains gated on native DSI/shared-service progress and QNX helper lifecycle",
+  "recovery": {
+    "engineering_commit": "fdf5bd64253fc62d9d7d581441c5fff502876c5b",
+    "owner_only": true,
+    "shared": false,
+    "archive_sha256": "7e5b43296c5d700a6799ebcdcbd1653e1b8addca7a56316f1ce6f90746cbb0ce",
+    "archive_bytes": 27273760,
+    "downloaded_member_hashes_verified": 254
+  }
 }
