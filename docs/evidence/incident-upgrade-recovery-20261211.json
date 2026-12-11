@@ -1,0 +1,10 @@
+{
+  "checkpoint": "9fb714a2c4059be258ba58227dd40388c11ca43e",
+  "archive_sha256": "61bb5d7ea9b2c90a5b14e1620197fd08df519d397501bba053216c833296581d",
+  "bytes": 5536255,
+  "members": 545,
+  "local_readback": true,
+  "downloaded_archive_verified": true,
+  "all_downloaded_members_verified": true,
+  "owner_only_verified": true
+}
