@@ -83,3 +83,5 @@ The updated `tools/analyze_stability_logs.py` now includes the separate critical
 Next engineering priorities are the fresh-cache-before-expiry correction, obsolete-frame handling with precise stage timings, and read-only display-timeout recovery qualification. Preserve the installed build until separately authorized. Do not lower RPM cadence, extend stale-data eligibility, or promote uncertain receiver ownership into automatic recovery to hide the symptoms.
 
 [Installation](RECOVERY-MENU-INSTALLED-2026-12-11.md) · [Sanitized findings](evidence/pickup-incident-analysis-20261211.json)
+
+Private recovery is complete: the exact installation/rollback package, original collected logs, failed controls, analysis fixtures and incremental engineering bundle are stored owner-only in Drive. The two archive parts were downloaded and reassembled; all 1,890 member hashes and the complete ZIP hash matched. [Recovery receipt](evidence/recovery-menu-private-recovery-20261211.json).
