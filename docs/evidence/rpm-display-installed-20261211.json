@@ -1,0 +1,86 @@
+{
+  "format": "supra-rpm-display-installed-1",
+  "date": "2026-12-11",
+  "version": "2.4.6-rpm-display",
+  "public_version": "2.2.0-candidate",
+  "engineering_commit": "e04b746409422de748e760219607b7271c5044c9",
+  "baseline": "2.4.5-recovery-menu",
+  "collection": {
+    "planned": 173,
+    "collected": 173,
+    "read_status": {
+      "ok": 133,
+      "missing": 40
+    },
+    "bytes": 8692987,
+    "all_raw_hashes_verified": true,
+    "installed_identity_matches": true,
+    "elapsed_seconds": 7.358796250002342
+  },
+  "native_loader_self_check_passed": true,
+  "native_diagnostic_format_checked": true,
+  "native_supervisor_loaded": true,
+  "machine": {
+    "version": "2.4.6-rpm-display",
+    "machine_health": {
+      "version": "2.4.6-rpm-display",
+      "machine_health_verified": true,
+      "visual_verified": false,
+      "restart_verified": false,
+      "target_writes": false
+    },
+    "settings": {
+      "settings_unchanged": true,
+      "permanent_startup_preserved": true,
+      "files_checked": 8
+    },
+    "menu_unchanged": true,
+    "menu_storage_read_only": true,
+    "state": {
+      "uptime_ms": 133825,
+      "worker_starts": 2,
+      "worker_running": true,
+      "clean_stops": 0,
+      "navigation_idle_commits": 3,
+      "navigation_active_commits": 0,
+      "radio_idle_commits": 1,
+      "radio_active_commits": 0,
+      "available": true,
+      "quarantined": false
+    },
+    "owner_normal_restart_confirmed": true,
+    "owner_hud_updating_factory_displays_normal": true
+  },
+  "connection_closed": {
+    "owned_ssh_master_closed": true,
+    "installed": "2.4.6-rpm-display",
+    "settings_preserved": true,
+    "permanent_startup_preserved": true,
+    "one_normal_restart_verified": true,
+    "owner_hud_normal": true,
+    "further_car_work_required": false,
+    "owned_forwarders_stopped": [],
+    "no_new_connection_after_close": true
+  },
+  "rollback_exact_and_staged": true,
+  "menu_reinstalled": false,
+  "firmware_changed": false,
+  "startup_files_changed": false,
+  "source_experiment_merged": false,
+  "road_endurance_proven": false,
+  "permanent_lost_reply_recovery_proven": false,
+  "observed_limit": "Final supervisor reports worker_starts=2; worker 2 is running and healthy. No uninterrupted-worker or road-stability claim.",
+  "retained_attempts": [
+    "First SSH command returned before a durable master was available; its zero-read collection was retained.",
+    "The first self-check wrapper expected a nonexistent boolean in the diagnostic-format JSON. The target returned the correct documented values; those original bytes were validated without rerunning or weakening the check.",
+    "Restart closed SSH; authenticated access was reopened for final verification."
+  ],
+  "identities": {
+    "logs-r2/manifest.json": "60f5bdcc69fff8f4e8c3075445f9423548a79f7d656aba174baa366a66d353ed",
+    "collection-verification.json": "f755b4c9320ec91541161dcd11b68563c29bd3413d558e133d2fe82b595660b1",
+    "target-self-checks.json": "02706cc2ae3ea19d529c316342bb746015d428156c1b25d023ee17d351b95a85",
+    "installation-result.json": "b147ace25c6461592b05458a8b37a99b52510da556ea2515aad303202b3260be",
+    "post-restart-verification.json": "cc943b4503aa4a377679395dfc37e2b03424e2340e53915e87d07f75dcb36338",
+    "connection-closed.json": "8a613edcab75c7b7180b62d0e4225850f6ee5519af219a43809b0828d6a83970"
+  }
+}
