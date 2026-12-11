@@ -30,7 +30,7 @@ Evidence: [current installed acceptance](https://github.com/bryanmishkin/supra-n
 
 - Elimination of every freeze, dropout and diagnostic outage. The installed check saw worker 2 healthy; one restart is not road endurance.
 - Physical ECU-to-windshield latency or a no-spikes guarantee. Receipt/ACK timing omits upstream acquisition and scanout.
-- Native send isolation. Optional work can block a shared sender even with different polling schedules. Factory notification-first acquisition is research, not released behavior.
+- Native send isolation. Optional work can block a shared sender even with different polling schedules. Factory notification-first acquisition is research, not released behavior. The [separate-client candidate](NATIVE-OPTIONAL-CLIENTS-2026-12-11.md) passes decoded native owner compatibility and production reply filtering; full native DSI/shared-service progress and QNX helper cleanup are still qualification gates. The prepared review kit cannot execute a target upgrade.
 - Recovery after a permanently missing/malformed display reply or uncertain drawing write. Ownership remains unproven, so quarantine is retained.
 - Equivalent availability, mapping and units for every metric on another vehicle. Factory HP/TQ are not calibrated wheel measurements. No ethanol controller is installed/integrated.
 - A deployable stock full-area 408 × 132 interface or supported physical loader. The working full-area adapter modifies an emulator application only.

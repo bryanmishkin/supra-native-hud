@@ -33,7 +33,11 @@ The installed correction checks a fresh RPM cache before expiring the prior samp
 
 [Optional-send isolation](docs/OPTIONAL-SEND-ISOLATION-2026-12-11.md) now keeps RPM alone on its native client and moves HP/TQ plus the single diagnostic owner into a separate helper. Selected-field demand and pending ownership are bounded. In host process/loopback tests, all four optional-send blocking controls withdrew the unisolated HUD; the isolated worker continued, with 53 pixel-correlated shift crossings, maximum 20.871 ms and no missed cue. The current fresh-cache/display recovery controls also passed. The QNX candidate compiled and passed static dependency/import checks.
 
-This remains a separate feature branch and compile-time candidate. Real native two-client/controller admission and shared-service behavior are unqualified; there is no automatic helper respawn after an unresolvable owned request. No release, car, settings, menus, permanent startup or installation kit changed. Public 2.2 retains the installed shared-sender behavior below.
+The [native two-client follow-up](docs/NATIVE-OPTIONAL-CLIENTS-2026-12-11.md) now establishes coexistence in the actual retained service constructors, registry and decoded handlers. Twelve observed native reply copies passed the actual production callback filters. A separate exact 2.2 upgrade/rollback review kit passed 38 interrupted transactions and preserved 26 protected paths. Real native DSI startup/shared-service scheduling and QNX helper lifecycle remain unqualified; target execution is gated and helper respawn stays disabled. No release, car, settings, menus, permanent startup or completed installation kit changed. Public 2.2 retains the installed shared-sender behavior below.
+
+## Requested simple-mode family
+
+[Daily / Sport / Sport 2 / Track handoff](docs/SIMPLE-MODE-FAMILY-2026-12-11.md) records the owner’s new direction. Daily must offer Posted speed limit or Custom speed. Both current/next recognized-limit properties are present in the retained HMI inventory; live payload/units/validity and client availability remain unqualified. This is a design/source investigation, not part of the prepared isolation binary. The separately implemented horizontal-bar branch remains untouched.
 
 ## Remaining limits and next evidence
 

@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-11",
+  "base_commit": "5116b0d7b832f82e3982583ceee88091c2daf64e",
+  "installed_public": "2.2.0",
+  "installed_internal": "2.4.6-rpm-display",
+  "vehicle_connected": false,
+  "installed_files_changed": false,
+  "production_cpp_changed": false,
+  "native": {
+    "passed": true,
+    "scope": [
+      "Pinned original ARM code; native admission/assertions untouched",
+      "Single framework context; modeled OS allocation/thread/timer/log facilities",
+      "Decoded request/MessageType inputs; not raw DSI transport or production client startup",
+      "External event enqueue modeled successful; no native client receive process",
+      "Outgoing native CGMOSTTXMessage construction, not a provider reply or connected device",
+      "Explicit unregister tested; process-death/disconnect and pending diagnostic drain not established",
+      "No concurrent service scheduling, physical refresh/latency, target fork/exec or vehicle test"
+    ],
+    "input_images": [
+      {
+        "name": "most",
+        "sha256": "b114af0fed2a02a89245c133b79f68e0df0120084b5b67ab1fb4abba444af511"
+      },
+      {
+        "name": "libimp_sys_most_base_nbt.cpp-ne.so.17",
+        "sha256": "63f534151854b50e9a8fd4cdd19f4d8837828d6c9a15ee9097dc97d609f3bc8f"
+      },
+      {
+        "name": "libsys_colibry.cpp-ne.so.7",
+        "sha256": "d66bd39fab5fe8a7a72014025d95134ee84880ade1da93b3a5d5c55f9430f035"
+      },
+      {
+        "name": "libcpp-ne.so.4",
+        "sha256": "5c8aea895d865499899e6f45242e8ac03fa95757f9cc2c22862969fef2b578b3"
+      },
+      {
+        "name": "libSysMoCCAFrameworkSharedSo.cpp-ne.so.11",
+        "sha256": "140ee2e9816b91b58f6b0d81df6a609e533035892710c54c4e520147a548ff15"
+      },
+      {
+        "name": "libc.so.3",
+        "sha256": "7d1199d75bd1187dc3e1842fa89320e9eb82d7215ccf4ce251edcf033cf46baf"
+      },
+      {
+        "name": "libsocket.so.3",
+        "sha256": "c81c1fc86b6497637004a9a3b690ab28398517e53288a6a0096eb56e6f20ec32"
+      }
+    ],
+    "report_sha256": "7ad9119532b4f8fd8bb9c39daf685a2d0f49bcca437c91eb00624b273e299e33",
+    "two_owners": true,
+    "overlapping_vehicle_registration": true,
+    "tx_constructions": 33,
+    "explicit_unregister": true,
+    "late_owned_replies_dropped": true,
+    "notification_fanout_observed": true,
+    "live_address_match": false
+  },
+  "callbacks": {
+    "passed": true,
+    "native_derived_records": 12,
+    "automatic_native_delivery": false,
+    "production_filters_and_provenance": true,
+    "diagnostic_control_complete": true,
+    "report_sha256": "f3fc82cca0872d7c7b765df7031be52f1192f4ff1bf9eb3589d4919ef9101d3b"
+  },
+  "package": {
+    "candidate_internal": "2.4.7-optional-isolation",
+    "candidate_hashes": {
+      "supra-resident-qnx": "6f7b5ee088ba77a5099eb0115a6b1f69abeabdafdd30549d7a73289bc5046b0b",
+      "supra-standalone-parked-qnx": "aaebb74520324b37d2e915d42d0a8bc0e87f53d3ca9ae636f4aa0247524ae250"
+    },
+    "review_only": true,
+    "qualification_required": [
+      "native-DSI-client-startup-and-shared-service-progress",
+      "QNX-helper-exec-snapshot-and-cleanup"
+    ],
+    "archive_sha256": "d734683915beedc63a3a4f8494d0f89bd31a47e5aa05adcb6f4c03f09333e565",
+    "archive_bytes": 924022,
+    "archive_readback_verified": true,
+    "manifest_sha256": "d937ccd150257c645747ae9c676adef6c148abdf57ae6204bd07f6861c82db86",
+    "interrupted_transactions": 38,
+    "protected_paths": 26,
+    "permanent_startup_regression_tests": 8,
+    "unqualified_execution_refused": true
+  },
+  "timing": {
+    "reused_unchanged_candidate": true,
+    "new_benchmark": false,
+    "previous_host_crossings": 53,
+    "previous_maximum_crossing_to_selected_pixels_ms": 20.871,
+    "physical_measurement": false
+  },
+  "decision": "Native decoded-owner compatibility passed; prepared review kit remains gated on native DSI/shared-service progress and QNX helper lifecycle"
+}

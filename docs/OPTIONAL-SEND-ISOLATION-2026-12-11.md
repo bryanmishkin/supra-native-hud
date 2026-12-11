@@ -84,3 +84,7 @@ From this checkout, run `python3 tools/check_optional_send_isolation.py --profil
 ### Recovery verification
 
 Engineering commit `0fd5709265628f76e4b941759bdfc8ee9c634e99` is pushed on `feature/rpm-send-isolation-20261211`. The owner-only Drive archive was downloaded again: all 523 manifest members and the 3,136,727-byte archive matched. Archive SHA-256: `a3f80d0d3a67724471936b1647acefa90950262197c74218bbff71653212a17c`. The private archive includes the incremental Git bundle, changed-source snapshot, original test inputs, failed controls, raw test evidence and target artifact. Seventeen baseline/candidate files in the existing installation kit verified unchanged. The original `v2-ux` checkout remains at `987c80b`, including its unrelated unpublished menu-tool directory.
+
+### Native follow-up and review kit
+
+The subsequent [native two-client verification](NATIVE-OPTIONAL-CLIENTS-2026-12-11.md) closes decoded service constructor/registration/owner/reply compatibility for the retained inputs. Twelve native-derived queue copies passed production callbacks; an exact 2.2 rollback and upgrade review kit passed 38 interrupted transactions. Full native DSI startup, shared-service progress and QNX helper lifecycle remain unqualified. The historical limitations above describe this report's original run; the follow-up does not turn host timing into vehicle timing or permit deployment/respawn.

@@ -12,10 +12,11 @@ from v241_menu_verify import UnchangedMenu
 from v24_menu_upgrade import DEST,FILES
 from stability_upgrade_contract import FORMAT
 from rpm_display_upgrade_contract import FORMAT as RPM_DISPLAY_FORMAT
+from optional_upgrade_contract import FORMAT as OPTIONAL_FORMAT
 
 def run(kit,out,preferences):
-    m=load(kit);assert m['format'] in (FORMAT,RPM_DISPLAY_FORMAT)
-    if m['format']==RPM_DISPLAY_FORMAT:
+    m=load(kit);assert m['format'] in (FORMAT,RPM_DISPLAY_FORMAT,OPTIONAL_FORMAT)
+    if m['format'] in (RPM_DISPLAY_FORMAT,OPTIONAL_FORMAT):
         from recovery_menu_verify import UnchangedMenu as Companion
     else:Companion=UnchangedMenu
     out.mkdir(parents=True,exist_ok=False);base=out/'baseline';b=Disk(base)
@@ -76,6 +77,13 @@ def run(kit,out,preferences):
     plans=[]
     for phase in ('preflight','activate','rollback'):
         c=subprocess.run([sys.executable,str(kit/'tools/v2_upgrade.py'),phase,'--kit',str(kit),'--menu-package',str(kit/'unchanged-menu')],cwd=out,capture_output=True,text=True,check=True);plans.append(c.stdout)
+    if m['format']==OPTIONAL_FORMAT:
+        for phase in ('preflight','stage','freeze','switch','activate','rollback'):
+            cmd=[sys.executable,str(kit/'tools/v2_upgrade.py'),phase,'--kit',str(kit),'--execute','--output',str(out/'must-not-exist'),'--ssh-socket',str(out/'absent-socket')]
+            r=subprocess.run(cmd,cwd=out,capture_output=True,text=True)
+            assert r.returncode!=0 and 'Review-only candidate' in r.stderr
+            assert not (out/'must-not-exist').exists()
+        result['unqualified_target_execution_refused']=True
     result.update(passed=True,interruption_cases=len(result['cases']),protected_files=len(protected),unknown_baseline_refusals=refusals,foreign_fault_refused=True,packaged_offline_plans=plans,vehicle_connected=False)
     (out/'verification.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k!='cases'}))
 if __name__=='__main__':
