@@ -2,10 +2,10 @@
   "format": "supra-next-deployment-1",
   "selected_on": "2026-12-11",
   "version": "2.4.6-rpm-display",
-  "public_version": "2.2.0-candidate",
+  "public_version": "2.2.0",
   "status": "installed_verified_one_restart",
   "installed_baseline": "2.4.6-rpm-display",
-  "installed_public_version": "2.2.0-candidate",
+  "installed_public_version": "2.2.0",
   "installed_baseline_revision": "rpm-display-20261211",
   "transaction_baseline": "2.4.5-recovery-menu",
   "transaction_baseline_revision": "organized-recovery-20261211",
@@ -59,5 +59,8 @@
   "preferences_require_fresh_readback_at_install": true,
   "post_restart_machine_verified": true,
   "all_eight_preferences_unchanged": true,
-  "last_post_restart_worker_starts": 2
+  "last_post_restart_worker_starts": 2,
+  "public_release_tag": "v2.2.0",
+  "publication_changes_installed_bytes": false,
+  "historical_transaction_candidate_labels_preserved": true
 }

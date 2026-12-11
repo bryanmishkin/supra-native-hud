@@ -1,6 +1,6 @@
 # Compatibility and installing on another vehicle
 
-**Reference target:** 2026 Toyota GR Supra 3.0 Premium six-speed manual, NBTevo_T24081I, QNX 6.5 ARM. [Public 2.0 / internal V2.3](docs/RELEASE-2.0.md) is installed with permanent startup and one normal restart verified. Extended road endurance remains unverified; older V1 drive results are historical and do not transfer to this build.
+**Reference target:** 2026 Toyota GR Supra 3.0 Premium six-speed manual, NBTevo_T24081I, QNX 6.5 ARM. [Public 2.2.0 / internal 2.4.6-rpm-display](docs/RELEASE-2.2.md) is installed with permanent startup and one normal restart verified. Extended road endurance remains unverified; older V1 drive results are historical and do not transfer to this build.
 
 The repository is sufficient to understand and build the source with an appropriate SDK. It is **not a self-contained generic installation kit**: factory captures, runtime libraries and the measured drawing profile are private inputs. The current installer pins exact images; it does not discover or adapt another firmware.
 
@@ -13,7 +13,7 @@ The repository is sufficient to understand and build the source with an appropri
 | RPM input | Factory EngineSpeed2, DSI/MOST Vehicle 05/00 function 0x0cd0, provider 0x5000, big-endian quarter RPM | `src/factory_rpm.*` |
 | Cluster and internal interface | `160.48.199.96:30502`, `vlan73` | Resident, worker, hook and stream classifier |
 | Guidance/list contracts | services `0xb006`/`0xb00e`, instances `200`/`100`, reviewed visibility models | Lease, wire encoder and profile |
-| Resource pool and geometry | IDs `0x01000000`–`0x01000009`; app uses last two; 230 × 36 in public 2.0 (historical V1: 150 × 36) | Worker and wire encoder |
+| Resource pool and geometry | IDs `0x01000000`–`0x01000009`; app uses last two; 230 × 36 in public 2.2 (historical V1: 150 × 36) | Worker and wire encoder |
 | Color/symbol behavior | Verified channel swap and empty-high/direction-zero graph | Native encoder and private profile |
 | Factory startup | Exact nav/HMI configuration paths and XML process contracts | `prepare_persistent.TARGETS` and transactions |
 | Factory ABI | Nav `TWeakPtr`, HMI `std::weak_ptr`; required SomeIP accessors | Hook and live HMI export preflight |

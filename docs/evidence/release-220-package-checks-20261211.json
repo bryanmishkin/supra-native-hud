@@ -1,0 +1,25 @@
+{
+  "existing-output": "Refuse existing release output",
+  "wrong-archive": "Not the verified public 2.1.1 archive",
+  "source-tamper": "Retained source receipt identity differs",
+  "binary-tamper": "Installed pair mismatch: supra-standalone-parked-qnx",
+  "menu-tamper": "Installed menu mismatch: SupraV22Settings.xml",
+  "zip_members": 24,
+  "checksums_verified": 23,
+  "private_inputs_included": false,
+  "local_links_checked": 90,
+  "format": "supra-release-220-package-checks-1",
+  "date": "2026-12-11",
+  "public_version": "2.2.0",
+  "internal_version": "2.4.6-rpm-display",
+  "binary_rebuilt": false,
+  "vehicle_access": false,
+  "exact_installed_pair_and_menu": true,
+  "compiled_pair_source": "e04b746409422de748e760219607b7271c5044c9",
+  "compiled_menu_source": "95d0267a17299fc936ae07e3e0569d4c76bd9d0a",
+  "source_receipts_verified": {
+    "pair": 9,
+    "menu": 73
+  },
+  "scope": "Preview packaging validation; final release hash and remote readbacks are recorded after the release snapshot is committed."
+}
