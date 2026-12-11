@@ -116,7 +116,8 @@
     "Home/input stall before menu admission",
     "Clipped explanatory text",
     "Settings states64/65 did not enter; reassigned unused51..56",
-    "Guest root extraction failed before HMI startup; identical final package retried"
+    "Guest root extraction failed before HMI startup; identical final package retried",
+    "Static localized-label assertion corrected to preserve native handles and visual screenshots; same-run continuation with prefix verification"
   ],
   "screenshots": {
     "view-settings.png": "f2fa8ad6c7158a97118c98b547d9091583a67968ad2816bec6703b5f5211359f",
@@ -130,5 +131,10 @@
     "scope-3.png": "22e4557bfd8b76fe9fb8e5679deda54153360214d2a753f3bce87c0b0ed4e56c",
     "scope-0.png": "aefee701323ece1c401f96c52195d6f3d5c6bfa1a1774207c1a1b89be8a6e253",
     "speed-threshold.png": "23c3b2422a53a7fe5908707dc9da4b458d47cb9d9e37b09e4d17874dbe2d9fbf"
+  },
+  "cleanup": {
+    "qmp_quit_accepted": true,
+    "owned_final_qemu_absent": true,
+    "vehicle_connection": false
   }
 }
