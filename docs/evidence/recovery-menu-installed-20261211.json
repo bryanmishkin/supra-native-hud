@@ -1,0 +1,57 @@
+{
+  "format": "supra-recovery-menu-installed-1",
+  "date": "2026-12-11",
+  "version": "2.4.5-recovery-menu",
+  "public_version": "2.2.0-candidate",
+  "collection": {
+    "records": 173,
+    "all_hashes_verified": true,
+    "status_counts": {
+      "ok": 109,
+      "missing": 62,
+      "failed": 2
+    }
+  },
+  "stdout_bytes": 5112302,
+  "incident_local": "2026-12-10T17:13:47-06:00",
+  "incident_reason": "I/O deadline at inactive_upload",
+  "incident_cleanup_verified": false,
+  "latest_rpm_receipt_age_at_exit_ms": 6,
+  "current_ownership_checks": "HUD processes and volatile state absent; all ten reserved bitmap IDs absent; owner factory displays normal",
+  "fault_guard_host_cases": 8,
+  "target_self_checks_passed": true,
+  "final": {
+    "candidate_health": {
+      "version": "2.4.5-recovery-menu",
+      "machine_health_verified": true,
+      "visual_verified": false,
+      "restart_verified": false,
+      "target_writes": false
+    },
+    "owner_restart_confirmed": true,
+    "owner_visual_confirmed": true,
+    "initial_blank_explained_by_shift_cue_only": true,
+    "owner_selected_shift_cue_plus_ramp": true,
+    "saved_style": 6,
+    "other_seven_settings_unchanged": true,
+    "permanent_startup_verified": true,
+    "menu_verified": true,
+    "filesystem_read_only": true,
+    "acceptance": {
+      "uptime_ms": 195177,
+      "worker_starts": 2,
+      "worker_running": true,
+      "clean_stops": 0,
+      "navigation_idle_commits": 2,
+      "navigation_active_commits": 0,
+      "radio_idle_commits": 1,
+      "radio_active_commits": 0,
+      "available": true,
+      "quarantined": false
+    }
+  },
+  "owned_connection_closed": true,
+  "private_evidence_workspace_relative": "outputs/recovery-menu-car-20261211T150611Z",
+  "prepared_manifest_sha256": "38bf5b4324c136599929af69e0c563f78ee29ba330bf5b9a7bde0bda3065e73a",
+  "new_io_timeout_claimed_fixed": false
+}
