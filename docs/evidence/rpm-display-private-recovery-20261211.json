@@ -1,0 +1,19 @@
+{
+  "format": "supra-private-recovery-receipt-1",
+  "date": "2026-12-11",
+  "engineering_commit": "e04b746409422de748e760219607b7271c5044c9",
+  "required_bundle_base": "22e1142d27b39b8f74f9dd3af083e6c5db275cf6",
+  "drive_file_id": "1wyHr2aGnIm07Vkm7na5gKX_Ox0KHnFKr",
+  "archive_sha256": "071501cb8e310401e971ae40fe6557452070db0cb1c85fde6d895d6543a7de5e",
+  "archive_bytes": 13002770,
+  "manifest_sha256": "9ffd94533090546b8ebcb8c47ac5d29b7c9bb9e4ffcca9f31983a6035b55caa7",
+  "verified_members": 1348,
+  "downloaded_readback_verified": true,
+  "drive_sha256_matched": true,
+  "drive_shared": false,
+  "sole_owner_permission_verified": true,
+  "private_evidence_only": true,
+  "original_receiver_inputs_unchanged": true,
+  "vehicle_connected": false,
+  "scope": "New source snapshot and verified incremental Git bundle, exact target and rollback kit, host/native receiver results, pixels, commands and failed controls. Disposable emulator runtime copies and Python caches excluded; original retained input identities remain included."
+}
