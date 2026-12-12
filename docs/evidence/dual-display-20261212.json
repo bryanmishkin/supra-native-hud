@@ -1,0 +1,39 @@
+{
+  "lifecycle": {
+    "checks": {
+      "cleanup_errors_absent": true,
+      "03-clear-cluster_both_restored": true,
+      "05-clear-mirror_both_restored": true,
+      "08-clear-both_both_restored": true,
+      "10-clear-mirror_both_restored": true,
+      "12-clear-cluster_both_restored": true,
+      "15-clear-final_both_restored": true,
+      "17-clear-control_both_restored": true,
+      "99-final-clear_both_restored": true,
+      "fresh_cluster_only": true,
+      "mirror_after_panel_hud_exact": true,
+      "mirror_after_panel_exact_control": true,
+      "cluster_only_after_mirror": true,
+      "remove_pip_hud_exact": true,
+      "remove_pip_exact_mirror_control": true,
+      "factory_outside_regions_preserved": true
+    },
+    "scope": "Actual receiver output; no target worker or physical transport execution"
+  },
+  "dashboard": {
+    "checks": {
+      "cleanup_errors_absent": true,
+      "both_displays_restored": true,
+      "hud_source_matches": true,
+      "panel_changes_correspond_to_source": true
+    },
+    "transmitted_video_frames": 103,
+    "transmit_gap_ms": {
+      "median": 211.52120850456413,
+      "p95": 226.2329684628639,
+      "maximum": 6267.440500028897
+    },
+    "scope": "Host send spacing and sampled native receiver screenshots; not acquisition-to-photon latency or physical QNX Screen timing."
+  },
+  "scope": "Stock paired receiver, simulated telemetry/capture input; not head-unit Screen execution or physical vehicle validation."
+}

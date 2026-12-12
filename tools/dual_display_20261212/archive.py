@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Private milestone bundle with exact member verification; never bundles firmware/SDK inputs."""
+import argparse,hashlib,json,subprocess,zipfile
+from pathlib import Path
+p=argparse.ArgumentParser();p.add_argument('--evidence',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+repo=Path(__file__).resolve().parents[2];ev=a.evidence.resolve();dest=a.output.resolve()
+if dest.exists():raise SystemExit('Refuse existing archive')
+commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()
+files={}
+for name in ['ledger.md','artifact-index.json','inputs/index.json']:
+ f=ev/name
+ if f.is_file():files['evidence/'+name]=f.read_bytes()
+for f in sorted(ev.iterdir()):
+ if f.is_file() and f.suffix in ('.log','.json','.md'):files['evidence/'+f.name]=f.read_bytes()
+ if f.is_dir() and f.name.startswith(('lifecycle-','geometry-','render-','regression-','build-','archive-receipts')):
+  for x in sorted(f.rglob('*')):
+   if x.is_file() and not x.is_symlink():files['evidence/'+str(x.relative_to(ev))]=x.read_bytes()
+ if f.is_dir() and f.name.startswith('boot-'):
+  for name in ['identity.json','owned-processes.json','exit.json','boot-events.jsonl','boot-stderr.log','hmiemu-diff.patch']:
+   x=f/name
+   if x.is_file():files['evidence/'+str(x.relative_to(ev))]=x.read_bytes()
+for f in sorted((repo/'tools/dual_display_20261212').rglob('*')):
+ if f.is_file() and '__pycache__' not in f.parts:files['source/'+str(f.relative_to(repo))]=f.read_bytes()
+for f in sorted((repo/'tools/cluster_hud_coexistence_008').glob('*')):
+ if f.is_file():files['source/'+str(f.relative_to(repo))]=f.read_bytes()
+for name in ['src/cluster_dashboard.hpp','src/cluster_dashboard_preference.hpp','tests/test_cluster_dashboard.cpp']:
+ f=repo/name
+ if f.is_file():files['source/'+name]=f.read_bytes()
+files['source/tracked-changes.patch']=subprocess.check_output(['git','diff','HEAD','--'],cwd=repo)
+files['source/baseline.json']=(json.dumps(dict(source_commit=commit,branch=subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=True).strip(),recovery='Git source commit plus included new source and tracked patch; firmware and licensed SDK retained separately'),indent=2)+'\n').encode()
+entries=[dict(path=k,bytes=len(v),sha256=hashlib.sha256(v).hexdigest(),source_commit=commit,evidence_classification='source' if k.startswith('source/') else 'offline-emulator-development') for k,v in sorted(files.items())]
+manifest=(json.dumps(dict(schema=1,source_commit=commit,entries=entries,exclusions=['Original/prepared firmware','Private profile','Licensed SDK/runtime dependencies','Credentials and signed transfer URLs']),indent=2)+'\n').encode()
+files['MANIFEST.json']=manifest
+with zipfile.ZipFile(dest,'x',zipfile.ZIP_DEFLATED) as z:
+ for name,b in sorted(files.items()):z.writestr(name,b)
+with zipfile.ZipFile(dest) as z:
+ assert z.testzip() is None;assert set(z.namelist())==set(files)
+ for e in entries:
+  b=z.read(e['path']);assert len(b)==e['bytes'] and hashlib.sha256(b).hexdigest()==e['sha256']
+r=dict(filename=dest.name,bytes=dest.stat().st_size,sha256=hashlib.sha256(dest.read_bytes()).hexdigest(),source_commit=commit,members=len(files),manifest_sha256=hashlib.sha256(manifest).hexdigest())
+dest.with_suffix('.receipt.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r))
