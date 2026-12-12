@@ -11,7 +11,7 @@
 #include <sys/stat.h>
 #include "native_screen.hpp"
 #include "cluster_dashboard.hpp"
-#include "displaysink_transport.hpp"
+#include "displaysink_runtime.hpp"
 static volatile sig_atomic_t stopped=0;
 static void stop(int){stopped=1;}
 static unsigned long long ms(){timespec t;if(clock_gettime(CLOCK_MONOTONIC,&t)){stopped=1;return 0;}return (unsigned long long)t.tv_sec*1000+t.tv_nsec/1000000;}

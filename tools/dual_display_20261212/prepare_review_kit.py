@@ -26,7 +26,7 @@ def copy(f,name,expected=None):
  d=out/name;d.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(f,d);assert sha(d)==sha(f)
 for n in ('supra-resident-qnx','supra-standalone-parked-qnx','supra-cluster-producer-qnx'):copy(build/n,'candidate/runtime/'+n)
 for n,h in proof['production'].items():copy(menu/n,'candidate/menu/'+n,h)
-copy(ev/'build-qnx-05/dual-panel-probe-qnx','qualification/dual-panel-probe-qnx')
+copy(ev/'build-qnx-06/dual-panel-probe-qnx','qualification/dual-panel-probe-qnx')
 copy(ev/'build-qnx-05/screen-inventory-qnx','qualification/screen-inventory-qnx')
 for version,side,hashes,mdir,mhash in [('2.2.0','v1',hud['v1'],old/'menu-upgrade/rollback',m['baseline']),('2.3.0-candidate','v2',hud['v2'],old/'menu-upgrade',m['sha256'])]:
  for n in ('supra-resident-qnx','supra-standalone-parked-qnx'):copy(old/'hud-upgrade'/side/n,'rollback/'+version+'/runtime/'+n,hashes[n])
