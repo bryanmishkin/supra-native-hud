@@ -12,7 +12,7 @@ for name in ['ledger.md','artifact-index.json','inputs/index.json']:
  if f.is_file():files['evidence/'+name]=f.read_bytes()
 for f in sorted(ev.iterdir()):
  if f.is_file() and f.suffix in ('.log','.json','.md'):files['evidence/'+f.name]=f.read_bytes()
- if f.is_dir() and f.name.startswith(('lifecycle-','geometry-','render-','regression-','build-','worker-receiver-','archive-receipts')):
+ if f.is_dir() and f.name.startswith(('lifecycle-','geometry-','render-','regression-','build-','worker-receiver-','archive-receipts','review-kit','presentation')):
   for x in sorted(f.rglob('*')):
    if x.is_file() and not x.is_symlink() and x.suffix!='.zip':files['evidence/'+str(x.relative_to(ev))]=x.read_bytes()
  if f.is_dir() and f.name.startswith('screen-native-'):
@@ -28,14 +28,14 @@ for f in sorted(ev.iterdir()):
   for x in sorted(f.rglob('*')):
    if x.is_file() and not x.is_symlink():files['evidence/'+str(x.relative_to(ev))]=x.read_bytes()
  if f.is_dir() and f.name.startswith('boot-'):
-  for name in ['identity.json','owned-processes.json','exit.json','boot-events.jsonl','boot-stderr.log','hmiemu-diff.patch']:
+  for name in ['identity.json','owned-processes.json','exit.json','boot-events.jsonl','boot-stderr.log','hmiemu-diff.patch','supra-mid/run/q_ser0.txt','supra-mid/run/q_ser1.txt']:
    x=f/name
    if x.is_file():files['evidence/'+str(x.relative_to(ev))]=x.read_bytes()
 for f in sorted((repo/'tools/dual_display_20261212').rglob('*')):
  if f.is_file() and '__pycache__' not in f.parts:files['source/'+str(f.relative_to(repo))]=f.read_bytes()
 for f in sorted((repo/'tools/cluster_hud_coexistence_008').glob('*')):
  if f.is_file():files['source/'+str(f.relative_to(repo))]=f.read_bytes()
-for name in ['src/cluster_dashboard.hpp','src/cluster_dashboard_preference.hpp','src/cluster_settings.inc','src/dual_display_contract.hpp','src/dual_display_process.hpp','tests/dual_cluster_child.cpp','tests/dual_screen_boundary.cpp','tests/test_dual_display_process.cpp','tests/test_dual_displaysink_transport.py','tests/test_cluster_dashboard.cpp','tests/test_cluster_native_settings.cpp','docs/DUAL-DISPLAY-2026-12-12.md']:
+for name in ['src/cluster_dashboard.hpp','src/cluster_dashboard_preference.hpp','src/cluster_settings.inc','src/dual_display_contract.hpp','src/dual_display_process.hpp','tests/dual_cluster_child.cpp','tests/dual_screen_boundary.cpp','tests/test_dual_display_process.cpp','tests/test_dual_displaysink_transport.py','tests/test_cluster_dashboard.cpp','tests/test_cluster_native_settings.cpp','docs/DUAL-DISPLAY-2026-12-12.md','docs/DUAL-DISPLAY-REVIEW-2026-12-12.md']:
  f=repo/name
  if f.is_file():files['source/'+name]=f.read_bytes()
 files['source/tracked-changes.patch']=subprocess.check_output(['git','diff','HEAD','--'],cwd=repo)

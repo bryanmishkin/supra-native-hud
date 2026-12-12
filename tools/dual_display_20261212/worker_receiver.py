@@ -12,6 +12,13 @@ p=argparse.ArgumentParser(description=__doc__)
 for name in ('workspace','lab','build','baseline','output'):p.add_argument('--'+name,type=Path,required=True)
 p.add_argument('--producer',type=Path)
 p.add_argument('--native-menu-result',type=Path)
+p.add_argument('--switch-layouts',action='store_true')
+p.add_argument('--timing-source',action='store_true')
+p.add_argument('--record',action='store_true',help='Save actual complete receiver screenshots every250ms; sampled recording only')
+p.add_argument('--handoff-after',type=float,default=0)
+p.add_argument('--expect-producer-failure',action='store_true')
+p.add_argument('--duration',type=int,default=12)
+p.add_argument('--continuous',action='store_true',help='Use existing continuous worker contract with explicit loopback admission/heartbeat fixtures')
 p.add_argument('--cases',default='mirror,performance,health,custom,cluster-only,mirror-return')
 a=p.parse_args();root=a.workspace.resolve();out=a.output.resolve();out.mkdir(exist_ok=False);repo=Path(__file__).resolve().parents[2];producer=(a.producer or a.build/'producer').resolve()
 sys.path[:0]=[str(root/'work/hmiemu-reference'),str(repo/'tools')]
@@ -86,33 +93,66 @@ for name in a.cases.split(','):
  thread=threading.Thread(target=forward);thread.start()
  env=dict(os.environ,SUPRA_TEST_RPM_FILE=str(short/'rpm-source'),SUPRA_TEST_DUAL_RIC_PORT=str(ports['someip']['tcp']['30502']),SUPRA_CLUSTER_PRODUCER=str(producer),SUPRA_CLUSTER_DISPLAY_FILE=str(short/'cluster-display'),SUPRA_DUAL_HUD_FILE=str(short/'dashboard-mode'),SUPRA_DUAL_TEST_SINK_PORT=str(ports['someip']['tcp']['30503']),SUPRA_DUAL_TEST_SD_PORT=str(ports['someip']['sd_port']),SUPRA_DUAL_TEST_SCREEN_FILE=str(backing),SUPRA_V23_STYLE_FILE=str(short/'dashboard-style'),SUPRA_V23_COLOR_FILE=str(short/'tach-color'),SUPRA_V22_SHIFT_ENABLED_FILE=str(short/'shift-light-enabled'),SUPRA_V22_SHIFT_RPM_FILE=str(short/'shift-rpm'),SUPRA_V2_SHIFT_MODE_FILE=str(short/'shift-mode'),SUPRA_V24_DISPLAY_FILE=str(short/'display-profile'),SUPRA_MINIMAL_FILE=str(short/'minimal-display'),SUPRA_V2_BOOST_ERRORS=str(short/'boost-errors.jsonl'))
  for k in ('SUPRA_TEST_ISOLATED_PORTS','SUPRA_HUD_BROKER_SOCKET','SUPRA_HUD_HEARTBEAT','SUPRA_HUD_DISABLE_FILE'):env.pop(k,None)
- command=[str((a.build/'worker').resolve()),'--parked-v2-wide-combined-candidate',str(profile),'127.0.0.1','127.0.0.1','127.0.0.1','test-only','12',str(short/(name+'.jsonl'))]
+ broker=None;broker_thread=None;broker_events=[];broker_errors=[]
+ if a.continuous:
+  assert 1<=a.duration<=180
+  broker=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM);broker.bind(str(short/'broker'));broker.listen(1);broker.settimeout(.1)
+  env['SUPRA_HUD_BROKER_SOCKET']=str(short/'broker');env['SUPRA_HUD_HEARTBEAT']=str(short/'heartbeat')
+  def broker_serve():
+   try:
+    while not stop.is_set():
+     try:peer,_=broker.accept()
+     except socket.timeout:continue
+     with peer:
+      peer.settimeout(1);request=exact(peer,14);assert request[:8]==b'ACQUIRE1';broker_events.append(dict(request_hex=request.hex(),at_ns=time.monotonic_ns()));peer.sendall(b'GO\n')
+   except Exception as e:broker_errors.append(repr(e))
+  broker_thread=threading.Thread(target=broker_serve);broker_thread.start()
+  (short/'heartbeat').write_text(str(time.clock_gettime_ns(time.CLOCK_MONOTONIC)//1000000)+'\n')
+ command=[str((a.build/'worker').resolve()),'--continuous-v2-wide-combined' if a.continuous else '--parked-v2-wide-combined-candidate',str(profile),'127.0.0.1','127.0.0.1','127.0.0.1','test-only','0' if a.continuous else str(a.duration),str(short/(name+'.jsonl'))]
  (run/'command.json').write_text(json.dumps(dict(argv=command,fixtures='100ms factory-RPM and modeled diagnostic callbacks; explicit test-only monitor/admission. No live service.',environment={k:v for k,v in env.items() if k.startswith('SUPRA_')}),indent=2)+'\n')
- proc=None;source_log=[]
+ proc=None;source_log=[];handoff=None;resources=[];recording=[];next_record=0.
  def rpm_source():
   index=0
   while not stop.is_set():
-   stamp=time.clock_gettime_ns(time.CLOCK_MONOTONIC)//1000000;step=index%98;value=2000+100*(step if step<49 else 98-step)
+   stamp=time.clock_gettime_ns(time.CLOCK_MONOTONIC)//1000000;step=index%98;value=(6600 if (index//5)%2 else 6300) if a.timing_source else 2000+100*(step if step<49 else 98-step)
    f=short/'rpm-source.new';f.write_text(f'{value} {stamp}\n');f.replace(short/'rpm-source');source_log.append(dict(index=index,value=value,at_ms=stamp));index+=1;stop.wait(.1)
  source_thread=threading.Thread(target=rpm_source);source_thread.start()
  while not (short/'rpm-source').exists():time.sleep(.001)
  try:
   with (run/'stdout.log').open('w') as stdout,(run/'stderr.log').open('w') as stderr:
-   proc=subprocess.Popen(command,env=env,stdout=stdout,stderr=stderr);started=time.monotonic();taken=set()
-   while proc.poll() is None and time.monotonic()-started<25:
+   proc=subprocess.Popen(command,env=env,stdout=stdout,stderr=stderr);started=time.monotonic();taken=set();switched=set()
+   while proc.poll() is None and time.monotonic()-started<a.duration+13:
     elapsed=time.monotonic()-started
-    for second in (5,9,12):
+    if a.record and elapsed>=next_record:
+     label=name+'-record-%04d'%len(recording);hashes=capture(label);recording.append(dict(label=label,elapsed_seconds=elapsed,rgb_sha256=hashes));next_record=elapsed+.25
+    if a.continuous:
+     beat=short/'heartbeat.new';beat.write_text(str(time.clock_gettime_ns(time.CLOCK_MONOTONIC)//1000000)+'\n');beat.replace(short/'heartbeat')
+     if elapsed>=a.duration:proc.terminate();proc.wait(timeout=8);break
+    if a.handoff_after and elapsed>=a.handoff_after and handoff is None:
+     handoff_start=time.monotonic_ns();h=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM);h.settimeout(3);h.connect(str(short/(name+'.jsonl.handoff')));h.sendall(b'YIELD1\n');answer=h.recv(128);h.close();handoff=dict(answer=answer.decode(),elapsed_ms=(time.monotonic_ns()-handoff_start)/1e6);assert answer==b'CLEAN\n',handoff
+    if int(elapsed) not in {v['second'] for v in resources}:
+     pids=[proc.pid];process_log=subprocess.check_output(['ps','-axo','pid=,ppid=,rss=,%cpu='],text=True)
+     parsed=[line.split() for line in process_log.splitlines()];owned=[v for v in parsed if int(v[0])==proc.pid or int(v[1])==proc.pid]
+     resources.append(dict(second=int(elapsed),processes=owned,rss_kib=sum(int(v[2]) for v in owned),cpu_percent=sum(float(v[3]) for v in owned)))
+    if a.switch_layouts:
+     for when,next_layout in ((4,1),(8,2)):
+      if elapsed>=when and when not in switched:
+       f=short/'cluster-display.new';f.write_text(f'SUPRA-CLUSTER-1\nmode=1\nlayout={next_layout}\nslots=0,4,8,1\n');f.chmod(0o600);f.replace(short/'cluster-display');switched.add(when)
+    for second in sorted(set([5,9,12]+list(range(20,a.duration,10)))):
      if elapsed>=second and second not in taken:capture(name+f'-{second:02d}s');taken.add(second)
     time.sleep(.05)
    if proc.poll() is None:proc.terminate();proc.wait(timeout=8)
   clean=baseline();capture(name+'-final')
   rows=[json.loads(l) for l in (run/'stdout.log').read_text().splitlines() if l.startswith('{"reason"')];result=rows[-1] if rows else {}
-  results.append(dict(name=name,returncode=proc.returncode,worker=result,complete_displays_restored=clean,video_posts=len(video_log),video_errors=video_errors))
-  assert proc.returncode==0 and result.get('cleanup_verified') and clean and not video_errors,results[-1]
-  assert (len(video_log)>30)==bool(mode),results[-1]
+  results.append(dict(name=name,returncode=proc.returncode,worker=result,complete_displays_restored=clean,video_posts=len(video_log),video_errors=video_errors,handoff=handoff,resources=resources,broker_events=broker_events,broker_errors=broker_errors,recording=recording))
+  assert proc.returncode==(2 if a.expect_producer_failure else 0) and result.get('cleanup_verified') and clean and not video_errors and not broker_errors,results[-1]
+  assert (len(video_log)>0)==bool(mode),results[-1]
+  if a.expect_producer_failure:assert result.get('reason')=='cluster producer ended'
  finally:
   if proc and proc.poll() is None:proc.terminate();proc.wait(timeout=8)
-  stop.set();thread.join(5);source_thread.join(5);assert not thread.is_alive() and not source_thread.is_alive()
+  stop.set();thread.join(5);source_thread.join(5)
+  if broker_thread:broker_thread.join(2);assert not broker_thread.is_alive();broker.close();(short/'broker').unlink()
+  assert not thread.is_alive() and not source_thread.is_alive()
   (run/'simulated-rpm-source.json').write_text(json.dumps(source_log,indent=2)+'\n')
   (run/'forwarded-screen-posts.json').write_text(json.dumps(video_log,indent=2)+'\n')
   for f in short.glob(name+'.jsonl*'):

@@ -29,7 +29,9 @@ int main(int argc,char** argv){
  setvbuf(stdout,0,_IOLBF,0);signal(SIGTERM,stop);signal(SIGINT,stop);signal(SIGPIPE,SIG_IGN);
  pid_t parent=getppid();if(parent<=1)return 65;
  supra_pip::DisplaySink sink;
- char identity[64];snprintf(identity,sizeof(identity),"supra-cluster-%ld",(long)getpid());
+ // Retained native LayerManager routing qualifies this unlisted surface.
+ // Ownership is the private context/channel, not an arbitrary PID caption.
+ const char* identity="268444457";
  kombi::pip::corrected_screen::ScreenOutput screen={0,0,0,0,identity,1,0x0f000004};
  bool ok=outputEmpty();const char* reason=ok?"startup":"secondary-display-occupied-or-unqualified";
  unsigned sinkPort=30503,sdPort=30490;
@@ -45,7 +47,8 @@ int main(int argc,char** argv){
  if(ok){reason="screen-create";ok=screen.inspect(1)&&screen.create();}
  supra::ClusterMessage latest;latest.settings.mode=supra::ClusterDashboard::Independent;
  unsigned posts=0;uint64_t first=supra::dualNow(),lastPost=0,maxPost=0;bool have=false,requested=false;
- if(ok){std::vector<unsigned char> p=supra::renderClusterDashboard(latest.settings,latest.samples,first,false);ok=screen.present(&p[0],++posts,false);}
+ unsigned picture=0; // Native 16-bit picture sequence; no speculative restart offset.
+ if(ok){std::vector<unsigned char> p=supra::renderClusterDashboard(latest.settings,latest.samples,first,false);ok=(++posts,screen.present(&p[0],++picture,false));}
  if(ok)ok=reply(supra::ClusterReply::Ready,false,posts);
  while(ok&&!ending&&!requested&&getppid()==parent){
   for(unsigned i=0;i<32;++i){unsigned char b[sizeof(supra::ClusterMessage)+1];ssize_t n=recv(3,b,sizeof(b),0);
@@ -62,7 +65,7 @@ int main(int argc,char** argv){
   if(stale){for(unsigned i=0;i<supra::MetricCount;++i)latest.samples.value[i]=supra::Sample();}
   if(!lastPost||t-lastPost>=100||stale){
    std::vector<unsigned char> p=supra::renderClusterDashboard(latest.settings,latest.samples,t,false);
-   uint64_t before=supra::dualNow();ok=screen.present(&p[0],++posts,false);uint64_t duration=supra::dualNow()-before;if(duration>maxPost)maxPost=duration;lastPost=t;
+   uint64_t before=supra::dualNow();ok=(++posts,screen.present(&p[0],++picture,false));uint64_t duration=supra::dualNow()-before;if(duration>maxPost)maxPost=duration;lastPost=t;
    if(!ok){reason="screen-post";break;}
   }
   if(stale){ok=false;reason="source-watchdog";break;}

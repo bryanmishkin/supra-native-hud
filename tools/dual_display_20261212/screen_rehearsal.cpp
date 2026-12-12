@@ -6,7 +6,7 @@
 int main() {
     setvbuf(stdout,0,_IONBF,0);
     puts("DUAL_SCREEN_RENDER_BEGIN simulated=1");
-    kombi::pip::corrected_screen::ScreenOutput out={0,0,0,0,"dual-emulator-rehearsal",1,0x0f000004};
+    kombi::pip::corrected_screen::ScreenOutput out={0,0,0,0,"268444457",1,0x0f000004};
     bool ok=out.inspect(1);
     void* displays[2]={0,0};int size[2]={0,0};
     ok=ok&&!screen_get_context_property_pv(out.context,60,displays)&&

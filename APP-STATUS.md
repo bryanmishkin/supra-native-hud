@@ -2,7 +2,9 @@
 
 Branch `feature/dual-display-20261212` builds on the current `v2-ux` horizontal candidate. Installed public2.2, the prepared horizontal package, V4 and other worktrees remain unchanged. This branch is **not an installation selection**.
 
-Stock paired-receiver experiments demonstrate a separate460×237 source panel (414×219 visible) alongside the existing HUD bitmap, cluster-only construction and exact full withdrawal. HUD-on/cluster-FactoryOnly remains unsupported by the qualified application paths. Native QNX Screen posts and native My Vehicle settings/restart persistence are separately demonstrated. The integrated worker/producer is undergoing lifecycle qualification; no physical video pipeline or all-alert coexistence claim. See [the dated ledger](docs/DUAL-DISPLAY-2026-12-12.md).
+Stock paired-receiver execution now demonstrates the implemented independent dashboard, simultaneous updates, cluster-only operation, native menu persistence and exact withdrawal. A90s run completed822 cluster posts and845 HUD updates. Matched simulated shift crossings remained fast, including a250ms delayed cluster sender. The native QNX components compile and pass static import checks.
+
+**Not installation-ready:** one earlier receiver boot logged six native video-capture start failures and retained an older panel. Later controls passed, but the trigger/recovery and complete physical Screen-to-receiver routing remain unqualified. HUD-on/cluster-FactoryOnly remains unavailable. A development review kit and exact2.2/2.3 rollback components are retained; the existing installer/installation selection is unchanged. [Review, measurements and gates](docs/DUAL-DISPLAY-REVIEW-2026-12-12.md) · [Experiment ledger](docs/DUAL-DISPLAY-2026-12-12.md).
 
 # Current HUD status — 11 December 2026
 
