@@ -32,6 +32,11 @@ assert json.loads((a.lab/'identity.json').read_text())['hmiemu_revision']=='4323
 profile=root/'outputs/hud-receiver-inputs-2026-11-19/supra-profile.bin';assert hashlib.sha256(profile.read_bytes()).hexdigest()=='f621e800338a3225f9fecf20f98b6938034aafb4f6bebb208e1ea156b89f4791'
 short=Path(tempfile.mkdtemp(prefix='dual-worker-'));(out/'temporary-owner.json').write_text(json.dumps(dict(path=str(short))))
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def native_health():
+ text=(runtime/'run/q_ser0.txt').read_text(errors='replace')
+ if 'WDGM RequestReset' in text:
+  (out/'native-health-refusal.json').write_text(json.dumps(dict(reason='Native watchdog requested reset; receiver execution does not qualify',at_ns=time.monotonic_ns()))+'\n')
+  raise RuntimeError('Native watchdog reset request')
 def capture(name):
  d={}
  for panel in ('hud','cluster'):
@@ -43,6 +48,7 @@ def capture(name):
 def baseline(timeout=30):
  count=0;end=time.monotonic()+timeout
  while count<6 and time.monotonic()<end:
+  native_health()
   try:
    equal=all(ImageChops.difference(Image.open(runtime/f'out/{s}.png').convert('RGB'),Image.open(a.baseline/f'00-baseline-{s}.png').convert('RGB')).getbbox() is None for s in ('hud','cluster'))
   except OSError:equal=False
@@ -123,6 +129,7 @@ for name in a.cases.split(','):
   with (run/'stdout.log').open('w') as stdout,(run/'stderr.log').open('w') as stderr:
    proc=subprocess.Popen(command,env=env,stdout=stdout,stderr=stderr);started=time.monotonic();taken=set();switched=set()
    while proc.poll() is None and time.monotonic()-started<a.duration+13:
+    native_health()
     elapsed=time.monotonic()-started
     if a.record and elapsed>=next_record:
      label=name+'-record-%04d'%len(recording);hashes=capture(label);recording.append(dict(label=label,elapsed_seconds=elapsed,rgb_sha256=hashes));next_record=elapsed+.25

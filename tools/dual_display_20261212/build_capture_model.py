@@ -63,6 +63,21 @@ ninja=root/'work/analysis-venv/bin/ninja';obj=out/'minidig.o';binary=out/'qemu-s
 koriginal=q/'hw/arm/minikss.c';ks=koriginal.read_text()
 assert sha(koriginal)=='23a7b6d60e1c8125b6b87a722392749b820cf2b8ac674aa469a9f51f93b002db'
 before.update({str(f):sha(f) for f in (koriginal,build/'libsystem_arm.a.p/hw_arm_minikss.c.o')})
+kedge='''                    if (port * 256 + pin == s->link.rdy && lv != s->link.rdylv && getenv("MINIKSS_LINKEDGE") && getenv("MINIKSS_LINKHOLD")'''
+assert ks.count(kedge)==1
+ks=ks.replace(kedge,'''                    if (port * 256 + pin == s->link.rdy && lv != s->link.rdylv && getenv("SUPRA_LINK_EDGE_LOG")) {
+                        static FILE *f; static unsigned count, attempts, pending_count;
+                        unsigned bit = getenv("MINIKSS_RDYBIT") ? atoi(getenv("MINIKSS_RDYBIT")) : 5;
+                        unsigned pending = reg32(s,0xB062000Cu) >> bit & 1;
+                        attempts++; pending_count += pending;
+                        if (!f) { f=fopen(getenv("SUPRA_LINK_EDGE_LOG"),"wx"); if (!f) abort(); setvbuf(f,NULL,_IOLBF,0); }
+                        if (pending || attempts % 1000 == 0) {
+                            struct timespec ht; clock_gettime(CLOCK_MONOTONIC,&ht);
+                            if (++count<=20000) fprintf(f,"{\\"kind\\":\\"ready-edge-attempt\\",\\"host_ns\\":%lld,\\"fp_ns\\":%lld,\\"gp_ms\\":%ld,\\"offset\\":%ld,\\"level\\":%d,\\"pending\\":%u,\\"attempts\\":%u,\\"pending_attempts\\":%u,\\"waiting\\":%d}\\n",(long long)ht.tv_sec*1000000000+ht.tv_nsec,(long long)qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL),ms,before,lv,pending,attempts,pending_count,s->link.wait);
+                            else if(count==20001) fprintf(f,"{\\"truncated\\":true}\\n");
+                        }
+                    }
+''' + kedge)
 kneedle='''                if (r) { *r = s->gdc.val; }'''
 assert ks.count(kneedle)==1
 ks=ks.replace(kneedle,kneedle+'''

@@ -4,6 +4,10 @@
 
 Branch: `feature/dual-display-20261212`, based on `d629253413567299cd4ea94ad08f1aa5c4ff5d19`. Installed public2.2/internal2.4.6 and the prepared public2.3/internal2.4.7-horizontal package are unchanged. V4, separate factory-feed work, unpublished work and original inputs are preserved. No vehicle access occurred.
 
+## Latest qualification result
+
+The actual supervisor integration passed four complete 23-state sequences. Helper diagnostics previously contaminated the worker result and caused quarantine; child stdout is now redirected to stderr, with the strict cleanup parser preserved. Corrected QNX build-runtime-05 and target audit06 pass. Longer paired operation still logs native SPI wait errors and watchdog reset requests. A 90-second run containing those requests is rejected, even if its final images restore. The clock/edge controls did not produce a qualified replacement boot. See [the current qualification report](DUAL-EMULATOR-QUALIFICATION-2026-12-12.md) for exact results, preserved failures and hashes. Review-kit-02 supersedes the compiled artifacts in the original review kit; neither is an installer.
+
 ## What runs
 
 | Configuration | Demonstrated result |
@@ -68,7 +72,7 @@ A different picture-number seed did not fix the failure. Fresh boot05 and boot06
 Do not silently waive these gates:
 1. Qualify capture restart/recovery, including failure after earlier success; retain the original native error and compare source generation with visible pixels. Do not fix this by patching the receiver or forcing a native success flag.
 2. Establish the complete native secondary Screen output → stock receiver transport on the actual compatible configuration. Native Screen posts and receiver video-input rendering are separate proofs today. The Mac emulator has no demonstrated complete HU video-output bridge for this application.
-3. Qualify actual supervisor mode-change/restart integration and the combined worker/supervisor/menu/third-helper transaction. Component rollback bytes are verified; an interrupted dual-display installation transaction is not.
+3. Actual supervisor mode-change/restart integration now passes in healthy paired runs. The combined worker/supervisor/menu/third-helper transaction remains unqualified. Component rollback bytes are verified; an interrupted dual-display installation transaction is not.
 4. Fresh stationary target checks, then warning/navigation/driver-assistance priority and one normal restart, require separate vehicle authorization. No road test or permanent installation is currently selected.
 
 The first useful physical experiment, **after gates1/3 and separate authorization**, is a bounded temporary native panel test using the included qualification program and existing owned Guidance lifecycle. Save logs/settings/activation and exact component hashes first. Confirm OTHER2 is the retained800×480 empty output and the nonfactory surface is unowned. Require lease tuple selection1/460×237, native post evidence, distinct visible panels, clean withdrawal, original Screen state and normal HUD restoration. Stop on any mismatch. A failed/missing image does not justify changing coding, factory windows or firmware. The package does not execute this procedure.

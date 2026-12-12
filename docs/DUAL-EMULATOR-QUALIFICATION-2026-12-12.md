@@ -1,0 +1,66 @@
+# Dual-display emulator qualification — 12 December 2026
+
+**The supervisor integration is working, and a real helper-output bug is fixed. Sustained paired-emulator qualification is still failing. This is not a car-installable dual-display release.** Installed public 2.2, the prepared horizontal candidate, settings, permanent startup, original receiver inputs and V4 are unchanged.
+
+## Application fix and actual integration
+
+The cluster helper inherited the worker's stdout. Its diagnostic lines entered the supervisor's strictly parsed terminal-result stream. A mode change could therefore finish native cleanup but still quarantine the application because the worker result was no longer a valid standalone record.
+
+The child now redirects stdout to stderr before exec. The supervisor's strict result parser is unchanged. Real process tests retain four helper diagnostic lines on stderr and none on the terminal-result channel. Clean and unclean child outcomes, no acknowledgment, failed exec, descriptor ownership and a full publication queue remain checked. The queue control dropped 990 snapshots with a measured maximum 1 ms publication call; this is a host observation, not a target deadline guarantee.
+
+Four actual resident/worker/helper runs passed 23 recorded states each:
+
+| Run | Cluster posts | Scope |
+| --- | ---: | --- |
+| resident-receiver-06 | 162 | Original receiver application; read-only GP observation plugin, no debugger |
+| resident-receiver-07 | 214 | Same boot; repeated complete sequence |
+| resident-receiver-09 | 169 | No GP plugin or debugger |
+| resident-receiver-11 | 160 | No GP plugin or debugger; peripheral ready-edge observation |
+
+Each sequence covers Mirror, Independent Performance/Health/Custom, HUD-off cluster-only, all-off, return to Mirror/Independent, six alternating radio/navigation handoffs, withheld acknowledgment, resident restart with persisted Custom settings, and exact final RGB restoration of both complete displays. Original setting bytes and permanent-enable sentinel remain unchanged. Layout titles are compared against actual receiver screenshots; this is not a claim that every numeric frame was independently matched pixel for pixel. Telemetry, Screen forwarding and the factory caller are disclosed host fixtures. These runs do not execute the physical head unit's video-output transport or every factory warning.
+
+## Peripheral omission and remaining failure
+
+The original function-processor application issues native MIPI start/stop writes. The old peripheral model stored these writes but continued graphics-processor CSI0 frame events independently. A new isolated QEMU build connects the modeled MIPI source state to CSI0 events and pixel capture. Other display DMA channels and receiver instructions are unchanged. Exact native packets/callers, input hashes, the source diff and build commands are retained in `mipi-native-audit-01` and `capture-model-build-*`.
+
+Three observed cycles cleared the activity with return 0, preserved drain return 209, stopped with IdleActivity 76 and restarted with return 0. This fixes the missing modeled connection in those tests; it does not establish a complete physical display-chip model. The earlier failure remains: clearing returned 74, a callback rearmed during stop, and the next start returned 59 with stale pixels.
+
+Longer tests still lose native progress. In `capture-link-control-01`, after the passing resident sequence, the receiver logged repeated `gh_SPI_Wait: 209`, then supervision failures for entity 2, rendering at approximately 5 FPS after approximately 115 FPS, and two `WDGM RequestReset` messages. The guarded endurance test stopped after 26.71 seconds of source progression and 240 cluster posts. It did not complete its requested 90-second window. Raw return 209 is retained without assigning it a new error-name interpretation.
+
+An earlier 90-second run produced 792 posts and restored both displays, but its boot also contains two native reset requests. It is **not accepted endurance evidence**. Likewise, a short successful sequence does not make the rest of its boot valid after a reset request. The harness now rejects reset-requested execution instead of accepting surviving images and cleanup alone.
+
+## Concrete alternatives tested
+
+| Experiment | Result / boundary |
+| --- | --- |
+| Existing one-edge/pending-interrupt hold option | Failed the 70-second exact factory-baseline wait; no application drawing was started. Retained as an incompatible configuration, not adopted for Supra. |
+| Graphics processor instruction clock | Failed the exact factory baseline; incomplete native state and speed 0. Rejected. |
+| Function processor adaptive instruction clock | Failed the exact factory baseline; repeated native SPI wait errors and no accepted application events. Rejected. |
+| Original scheduling plus MIPI bridge | Passes full resident sequences, but subsequent sustained operation can trigger native supervision failure. Not sufficient for installation. |
+
+Ready-edge observation proves that new levels can arrive while the previous interrupt is pending. This also occurs in healthy execution, so it is not sufficient causal evidence. In the failing control, the observed GP timestamp span is 203.548 seconds while the FP virtual-clock span is 122.745450172 seconds, over 200.469528 host seconds. These spans establish divergent time domains, not an exclusive explanation for the reset. The boot recipe runs FP with fixed instruction timing and GP with a different clock basis. Simply changing one clock or borrowing another receiver family's edge-hold setting did not produce a qualified paired boot.
+
+The remaining emulator requirement is a coherent FP/GP timing and handshake model that preserves native initialization, SPI progress and supervision throughout sustained capture and subsequent stop/restart. It cannot be closed by suppressing the watchdog, ignoring stale pixels, forcing activity state, or calling a shorter run endurance. No such bypass was made. No new receiver firmware instruction changes were made; the prior prepared kernel/peripheral accommodations remain disclosed.
+
+## Target artifacts and car decision
+
+The fixed application was compiled using the retained isolated QNX 6.5 / GCC 4.4.2 SDK. All four artifact import/library-name audits pass against retained target libraries. ARM32 little-endian EABI5 executables use `/usr/lib/ldqnx.so.2`. Static linking evidence is not execution on the car.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Worker | `6973786c55788afa37c364f4554e071b273aa1204458f660ea4f113a696a760a` |
+| Supervisor | `ff931121344957bc84d6252286d2c50f834ffbcae3d92c13facb38217c508293` |
+| Cluster helper | `96ea16a2b3cdcdd992252b24e51bfa21171d20fa4f98f28c18574a619b04c5c8` |
+| Production menu | `6de9f4b15f33a1e1cb9949e02a9a66d33f4f459c320d01a6c2658fa0656afb17` |
+
+`review-kit-02` updates the compiled candidate and includes exact public 2.2 and prepared 2.3 rollback components. Original `review-kit` remains retained. Both are review packages, rejected by the production installer; `installation_ready=false`. No vehicle deployment command is selected.
+
+Beyond emulator supervision, the physical secondary Screen output → receiver transport still requires a separately authorized bounded stationary test. The complete three-executable/menu installation and interruption/rollback transaction also remains unqualified. Existing HUD startup must not be changed to discover whether this transport works. HUD-on/cluster-Factory-Only is still unsupported by the demonstrated consumer; the HUD strip mirrors to the cluster.
+
+Fast RPM/shift logic is unchanged by the stdout fix. Prior matched host timing controls remain separate evidence (dual maximum 24 ms to selection ACK, delayed-Screen maximum 21 ms); failed native-supervision runs do not create new timing guarantees. No ECU acquisition-time or photon-latency claim is made.
+
+## Reproduction and retention
+
+Use `tools/dual_display_20261212/audit_qualification.py --evidence PRIVATE_EVIDENCE --output NEW_JSON` to verify closed boot logs, original input hashes and the four supervisor results. `trace_mipi_boot.py` records the isolated QEMU identity and each clock/edge option. `resident_receiver.py` tests the real application process tree; `worker_receiver.py` now rejects a logged native watchdog reset during endurance. Baseline failures are retained, including those before drawing starts.
+
+Private evidence includes successful and failed screenshots, posted frames, process records, the clock/edge observations, native logs, source/build manifests, target artifacts and exact rollback. Firmware, profile bytes, licensed libraries/SDK files and native disassembly excerpts are not included in the distributable review archive. Original native inputs and disassembly stay in their existing local private archive. The machine-readable recovery receipt and Drive artifact index identify downloaded-and-hash-verified archives; no archival claim rests on upload success alone.

@@ -33,16 +33,24 @@ events=[];errors=[];proc=None;state=None;stop=threading.Event();posts=[];seq=0;s
 def wait(fn,limit=10):
  end=time.monotonic()+limit
  while time.monotonic()<end:
+  health()
   if fn():return
   if proc and proc.poll() is not None:raise RuntimeError('resident exited '+str(proc.returncode))
   time.sleep(.05)
  raise TimeoutError('condition deadline')
+def health():
+ f=runtime/'run/q_ser0.txt'
+ if f.exists():
+  text=f.read_text(errors='replace')
+  assert 'WDGM RequestReset' not in text,'Native watchdog reset request: receiver execution no longer qualifies'
 def img(s):
  for i in range(30):
   try:return Image.open(runtime/f'out/{s}.png').convert('RGB')
   except OSError:time.sleep(.02)
  raise RuntimeError('no complete receiver image')
-def clean():return all(ImageChops.difference(img(s),base[s]).getbbox() is None for s in base)
+def clean():
+ try:return all(ImageChops.difference(img(s),base[s]).getbbox() is None for s in base)
+ except (OSError,RuntimeError):return False # Initial boot has not published both images.
 def stable_clean():
  for _ in range(4):
   if not clean():return False
@@ -63,6 +71,7 @@ def shown(k,label,hud=True):
  # Require a sustained complete destination state, not a transient matching crop.
  end=time.monotonic()+10;matches=0
  while time.monotonic()<end and matches<8:
+  health()
   ok=title(k) and (ImageChops.difference(img('hud'),base['hud']).getbbox() is not None)==hud
   matches=matches+1 if ok else 0
   if proc.poll() is not None:raise RuntimeError('resident exited '+str(proc.returncode))
@@ -140,7 +149,10 @@ for k in ('SUPRA_HUD_BROKER_SOCKET','SUPRA_HUD_HEARTBEAT','SUPRA_HUD_DISABLE_FIL
 for n,b in {'enabled':'permanent-preservation-test\n','dashboard-mode':'on\n','dashboard-style':'1\n','shift-mode':'flash\n','shift-rpm':'6500\n','shift-light-enabled':'on\n','tach-color':'3\n'}.items():setting(n,b)
 preserved={n:(release/n).read_bytes() for n in ('enabled','dashboard-style','shift-mode','shift-rpm','shift-light-enabled','tach-color')}
 cluster(0)
-wait(stable_clean,70)
+try:wait(stable_clean,70)
+except Exception as exc:
+ (out/'result.json').write_text(json.dumps(dict(passed=False,stage='factory-baseline',error=str(exc),drawing_started=False,scope=__doc__))+'\n')
+ raise
 with socket.create_connection(('127.0.0.1',ports['someip']['tcp']['30502']),timeout=5) as s:
  b=ric_string('BMW.IC.Guidance')+ric_string('ICGuidanceControl')+ric_string('')+struct.pack('>III',3,3,1)
  s.sendall(struct.pack('>HHIHHBBBB',0xb006,1,len(b)+8,0x5348,1,1,1,0,0)+b)
@@ -182,6 +194,7 @@ finally:
   for f in folder.rglob('*'):
    if f.is_file() and f.name not in ('supra-profile.bin','supra-standalone-parked-qnx','supra-cluster-producer-qnx'):
     d=out/'retained'/f.relative_to(short);d.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(f,d)
- (out/'result.json').write_text(json.dumps(dict(passed=len(events)==23 and not errors and clean(),events=len(events),posts=len(posts),errors=errors,originals_unchanged=all(sha(Path(f))==h for f,h in identities.items()),scope=__doc__),indent=2)+'\n')
+ resets=(runtime/'run/q_ser0.txt').read_text(errors='replace').count('WDGM RequestReset')
+ (out/'result.json').write_text(json.dumps(dict(passed=len(events)==23 and not errors and clean() and not resets,events=len(events),posts=len(posts),errors=errors,native_reset_requests=resets,originals_unchanged=all(sha(Path(f))==h for f,h in identities.items()),scope=__doc__),indent=2)+'\n')
 print((out/'result.json').read_text())
 assert json.loads((out/'result.json').read_text())['passed']

@@ -8,10 +8,14 @@ import argparse,hashlib,json,shutil,subprocess,zipfile
 from pathlib import Path
 p=argparse.ArgumentParser(description=__doc__)
 for n in ('evidence','horizontal','output'):p.add_argument('--'+n,type=Path,required=True)
+p.add_argument('--build',default='build-runtime-05')
+p.add_argument('--audit',default='regression-target-audit-06.json')
 a=p.parse_args();ev=a.evidence.resolve();old=a.horizontal.resolve();out=a.output.resolve();assert not out.exists() and not out.with_suffix('.zip').exists()
 repo=Path(__file__).resolve().parents[2];commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()
 sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
-build=ev/'build-runtime-04';audit=json.loads((ev/'regression-target-audit-04.json').read_text());assert len(audit['artifacts'])==4
+build=ev/a.build;audit_path=ev/a.audit
+assert build.parent==ev and audit_path.parent==ev
+audit=json.loads(audit_path.read_text());assert len(audit['artifacts'])==4
 for r in audit['artifacts']:assert r['name_comparison_passed'] and sha(build/r['filename'])==r['sha256']
 menu=ev/'menu-native-01/menu';proof=json.loads((ev/'menu-native-01/preparation.json').read_text());assert json.loads((ev/'menu-native-01/result.json').read_text())['passed']
 for n,h in proof['production'].items():assert sha(menu/n)==h
@@ -31,10 +35,11 @@ copy(ev/'build-qnx-05/screen-inventory-qnx','qualification/screen-inventory-qnx'
 for version,side,hashes,mdir,mhash in [('2.2.0','v1',hud['v1'],old/'menu-upgrade/rollback',m['baseline']),('2.3.0-candidate','v2',hud['v2'],old/'menu-upgrade',m['sha256'])]:
  for n in ('supra-resident-qnx','supra-standalone-parked-qnx'):copy(old/'hud-upgrade'/side/n,'rollback/'+version+'/runtime/'+n,hashes[n])
  for n,h in mhash.items():copy(mdir/n,'rollback/'+version+'/menu/'+n,h)
-copy(ev/'regression-target-audit-04.json','evidence/target-audit.json');copy(ev/'screen-native-06/result.json','evidence/native-screen.json');copy(ev/'menu-native-01/result.json','evidence/native-menu.json')
-for n in ('DUAL-DISPLAY-REVIEW-2026-12-12.md','DUAL-DISPLAY-2026-12-12.md'):copy(repo/'docs'/n,'docs/'+n)
+copy(audit_path,'evidence/target-audit.json');copy(ev/'screen-native-06/result.json','evidence/native-screen.json');copy(ev/'menu-native-01/result.json','evidence/native-menu.json')
+copy(ev/'process-regression-06/result.json','evidence/helper-process-controls.json')
+for n in ('DUAL-DISPLAY-REVIEW-2026-12-12.md','DUAL-DISPLAY-2026-12-12.md','DUAL-EMULATOR-QUALIFICATION-2026-12-12.md'):copy(repo/'docs'/n,'docs/'+n)
 manifest=dict(format='supra-dual-display-review-1',source_commit=commit,branch='feature/dual-display-20261212',installed=False,released=False,installation_ready=False,
- blockers=['Native capture-start failure retained stale panel in one receiver boot; trigger and recovery not qualified.','Native QNX Screen posting and paired receiver rendering use separate qualified boundaries; complete target video routing remains unmeasured.','Combined three-executable upgrade/rollback transaction not authorized for installation until qualification gates close.'],
+ blockers=['Native receiver supervision and capture restart must remain valid throughout endurance; see the current qualification report and retained failed controls.','Native QNX Screen posting and paired receiver rendering use separate qualified boundaries; complete target video routing remains unmeasured.','Combined three-executable upgrade/rollback transaction is not yet qualified.'],
  native_screen_window='268444457; owned context only, original factory windows untouched',
  persistence=dict(cluster_file='/var/opt/supra-hud/v1/cluster-display',format='SUPRA-CLUSTER-1',missing='Mirror HUD',invalid='refuse new drawing',hud_settings='Preserve exact bytes and absences of all existing settings',startup='Preserve permanent enabled bytes; no startup file changes'),
  rollback=dict(order=['Quiesce through existing owned handoff; require CLEAN and child reaped','Restore exact selected baseline menu and read-only protection','Restore exact selected baseline worker and supervisor','Remove experiment helper only after identity and stopped ownership checks','Preserve all settings and permanent enable; map style9 only when returning to2.2 under existing policy','Fresh baseline health and separately authorized normal restart'],scope='Exact components, not an executed dual-display installation transaction. Unchanged hook, firmware, original profile and startup remain in the private baseline recovery. No original firmware/profile/library/SDK payload in this package.'),
