@@ -12,6 +12,7 @@ p=argparse.ArgumentParser(description=__doc__)
 for name in ('workspace','lab','build','baseline','output'):p.add_argument('--'+name,type=Path,required=True)
 p.add_argument('--producer',type=Path)
 p.add_argument('--native-menu-result',type=Path)
+p.add_argument('--title-reference',type=Path,help='Require saved native title correspondence; a successful ACK/cleanup alone is insufficient')
 p.add_argument('--switch-layouts',action='store_true')
 p.add_argument('--timing-source',action='store_true')
 p.add_argument('--record',action='store_true',help='Save actual complete receiver screenshots every250ms; sampled recording only')
@@ -159,4 +160,8 @@ for name in a.cases.split(','):
    if f.is_file():shutil.copyfile(f,run/f.name)
   (out/'results.json').write_text(json.dumps(dict(cases=results,scope=__doc__,inputs_unchanged=all(sha(Path(p))==h for p,h in identities.items())),indent=2)+'\n')
  print(name,results[-1],flush=True)
-print('Completed independent worker/producer controls; native Screen execution has separate evidence.')
+if a.title_reference:
+ subprocess.run([sys.executable,str(Path(__file__).with_name('verify_capture_frames.py')),
+  '--run',str(out),'--reference',str(a.title_reference.resolve()),'--baseline',str(a.baseline.resolve()),
+  '--output',str(out/'native-title-verification.json')],check=True)
+print('Completed transport/cleanup controls; native Screen and full-frame correspondence have separate evidence.')

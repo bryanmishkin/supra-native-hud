@@ -64,3 +64,11 @@
 
 ## Verified retention
 Milestone7 was downloaded from Drive:41,806,471bytes, SHA256 `4be57e15083e3070668bdd8fbccd921e32e12c99d7ea14284610d16a77a986f2`. All5,315 ZIP entries verified; nested review-package checks passed and1,181 source snapshot files matched Git blobs. The final closed emulator logs contain capture start/stop counts9/9,9/9 and7/7, with failures6,0,0 respectively. The earlier capture-count report sampled still-running logs; the final report pins the stopped logs. [Recovery receipt](evidence/dual-display-private-recovery-20261212.json).
+
+## Capture failure follow-up
+
+- Reproduced first-start success followed by error59 in capture-rootcause-01 and08, with actual stale title pixels. Native task and stop tests prove failure latching and skipped activity cleanup after a failed start.
+- capture-rootcause-09 traces the decisive native race: clear returns74, callback rearms during stopping, stop returns0 while activity remains59, and the next capture start returns59. Custom retains Health in all three active screenshots; exact full-display withdrawal still passes.
+- Detailed traces sometimes alter occurrence. Clean controls are retained alongside the failure, including a separate short-handoff producer-initialization failure. Read-only debugger stops and the host plugin are observation tools, not acceptance performance claims.
+- Added a native-title acceptance guard so the integrated harness rejects this stale-panel result instead of ending on transport/cleanup success. No production source, receiver instruction, original input or installed build changed.
+- [Diagnosis, evidence boundaries and remaining recovery requirement](DUAL-CAPTURE-RACE-2026-12-12.md). Private checkpoint M09 was uploaded/read back during investigation; the final checkpoint and updated index retain the later traces and native tests.

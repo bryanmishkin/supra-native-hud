@@ -1,0 +1,199 @@
+{
+  "passed": true,
+  "scope": "Native shutdown race reproduced in stock application under the disclosed paired emulator and observation setup. Debugger timing affects occurrence; this is not proof of a physical vehicle defect or a qualified repair.",
+  "failure": "Activity-clear returns74; callback rearms during stopping; stop ignores failure and leaves activity waiting59; next start returns59.",
+  "error_names": {
+    "74": "ActivityIsNotSuspended",
+    "59": "WaitingForSend",
+    "76": "IdleActivity"
+  },
+  "timeline": [
+    {
+      "operation": "stop-reset-return",
+      "relative_ms": 0.0,
+      "return_or_arg0": 74,
+      "port_state": 2,
+      "activity_state": 0
+    },
+    {
+      "operation": "kernel-async-enter",
+      "relative_ms": 0.548,
+      "return_or_arg0": 1228441216,
+      "port_state": 2,
+      "activity_state": 76
+    },
+    {
+      "operation": "kernel-async-return",
+      "relative_ms": 1.484,
+      "return_or_arg0": 0,
+      "port_state": 2,
+      "activity_state": 59
+    },
+    {
+      "operation": "capture-stop-return",
+      "relative_ms": 23.748,
+      "return_or_arg0": 0,
+      "port_state": 0,
+      "activity_state": 59
+    },
+    {
+      "operation": "capture-start-return",
+      "relative_ms": 3875.55,
+      "return_or_arg0": 59,
+      "port_state": 0,
+      "activity_state": 59
+    }
+  ],
+  "runs": [
+    {
+      "run": "capture-rootcause-01",
+      "starts": [
+        0,
+        59,
+        59
+      ],
+      "original_image_unchanged": true,
+      "closed": true
+    },
+    {
+      "run": "capture-rootcause-02",
+      "starts": [
+        0,
+        0,
+        0
+      ],
+      "original_image_unchanged": true,
+      "closed": true
+    },
+    {
+      "run": "capture-rootcause-04",
+      "starts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_image_unchanged": true,
+      "closed": true
+    },
+    {
+      "run": "capture-rootcause-05",
+      "starts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_image_unchanged": true,
+      "closed": true
+    },
+    {
+      "run": "capture-rootcause-06",
+      "starts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_image_unchanged": true,
+      "closed": true
+    },
+    {
+      "run": "capture-rootcause-07",
+      "starts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_image_unchanged": true,
+      "closed": true
+    },
+    {
+      "run": "capture-rootcause-08",
+      "starts": [
+        0,
+        59,
+        59
+      ],
+      "original_image_unchanged": true,
+      "closed": true
+    },
+    {
+      "run": "capture-rootcause-09",
+      "starts": [
+        0,
+        0,
+        59
+      ],
+      "original_image_unchanged": true,
+      "closed": true
+    }
+  ],
+  "evidence_sha256": {
+    "capture-rootcause-01/result.json": "8a6a05486f6cf53772d438f5130ec707ed595dd408d46cd2bacc44aab7f2a2c8",
+    "capture-rootcause-01/capture-events.jsonl": "989bacff0a06589ce5ab0d017a7406b5f403aeb47a1a7091941f79fa0eac37f1",
+    "capture-rootcause-02/result.json": "0443e805345ef5167444a46913067c88cc4fca0a5e38f9758a49f74ec953a656",
+    "capture-rootcause-02/capture-events.jsonl": "a9babdf4937bb5dbac6f7384265504b38a1c2f1f3a66572ed5bb097b035b5ff5",
+    "capture-rootcause-04/result.json": "9715be3579033259edf8dc09d23958a45449ee3baadf583e4cae7d78b106f1c1",
+    "capture-rootcause-04/capture-events.jsonl": "494171f8abf2522f902a3bcc0fb9ded14f40941b66b4cbbe293dfb092cfdc317",
+    "capture-rootcause-05/result.json": "9715be3579033259edf8dc09d23958a45449ee3baadf583e4cae7d78b106f1c1",
+    "capture-rootcause-05/capture-events.jsonl": "dc29dde840e394488b5443c6343e7a4b23371cf5e885d1c430293ea6a69d7431",
+    "capture-rootcause-06/result.json": "a26dc2d0491756da658a7d7b33e3b6b084c2efb391d00c26c79b04edb97d92fc",
+    "capture-rootcause-06/capture-events.jsonl": "7252ecdc9c50e77e89238ecfbfce4cdaad8d9fdc42cfc7fb27c1eff943dee778",
+    "capture-rootcause-07/result.json": "9715be3579033259edf8dc09d23958a45449ee3baadf583e4cae7d78b106f1c1",
+    "capture-rootcause-07/capture-events.jsonl": "05ee40b4d3a2c5d373c497c5d580869af3f1508aac1254e691418f5d13a3eabd",
+    "capture-rootcause-08/result.json": "8a6a05486f6cf53772d438f5130ec707ed595dd408d46cd2bacc44aab7f2a2c8",
+    "capture-rootcause-08/capture-events.jsonl": "ced5a0e5d9dea38e72ae204a0ec7dbba3d1c75d15f6f47750ddb9546f8f62528",
+    "capture-rootcause-09/result.json": "04eefc71931d0d6738f34a3cd7dc67fd1cd8a498941c782c802ea686cd52565e",
+    "capture-rootcause-09/capture-events.jsonl": "a6181f6a8ec071f03f2f35f4de9af9bdaf1219f2e8fcbf0aa441df9420852189",
+    "capture-rootcause-09/plugin-events.jsonl": "5bb6ce03ec942e8c7a06fa78d3b08f439bd7d06aac077da5e8dd178b8dbb7def",
+    "worker-receiver-capture-probe-09/native-title-verification.json": "e307cf31a8874ff66c8d3c6528865157285ce31c66f11a07167504efb782c229",
+    "regression-capture-latch-01.json": "2395bf9c0486f74cb509430a60831a91912ef86f71d34976832acef8bd068483",
+    "regression-capture-stop-03.json": "b50ace8e6284122539f172e1510b47ced6d970f5fb0bda03f37278c37b4d08ac"
+  },
+  "visible_result": "Custom request retained Health title in all three saved active frames; both complete displays restored on withdrawal.",
+  "boundaries": [
+    "Observed race explains this reproduction; original boot04 has matching capture-failure/stale-panel symptoms but no native-return trace.",
+    "No application/firmware patch or injected call. Read-only debugger stops and a host plugin perturb emulator scheduling.",
+    "No stock external recovery that resets the orphaned activity has been established."
+  ]
+}
