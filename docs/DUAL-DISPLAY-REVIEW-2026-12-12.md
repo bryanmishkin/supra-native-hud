@@ -81,7 +81,7 @@ No SDK, licensed runtime libraries, receiver firmware, profile bytes or credenti
 
 ## Evidence locations
 
-Private evidence root: `outputs/dual-display-20261212` under the November16 project. Key files: `regression-integrated-audit-final.json`, `regression-shift-timing-02.json`, `regression-native-capture-starts.json`, `regression-target-audit-04.json`, `worker-receiver-continuous-01`, `worker-receiver-sd-recovery-02`, `worker-receiver-source-stall`, `screen-native-06`, `menu-native-01` and `presentation/`.
+Private evidence root: `outputs/dual-display-20261212` under the November16 project. Key files: `regression-integrated-audit-final.json`, `regression-shift-timing-02.json`, `regression-native-capture-starts-final.json`, `regression-target-audit-04.json`, `worker-receiver-continuous-01`, `worker-receiver-sd-recovery-02`, `worker-receiver-source-stall`, `screen-native-06`, `menu-native-01` and `presentation/`.
 
 The dedicated [private Drive folder](https://drive.google.com/drive/folders/1a6_yH15qVYUYhx8ZIErXSXSj3Su-hQ1S) holds versioned, downloaded-and-hash-verified milestones. The final artifact index links archive members to their verified Drive archives. See the chronological [development ledger](DUAL-DISPLAY-2026-12-12.md) for successful and failed experiments.
 

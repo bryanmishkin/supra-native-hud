@@ -1,0 +1,42 @@
+{
+  "filename": "Supra-Dual-Display-M07-20261212.zip",
+  "bytes": 41806471,
+  "sha256": "4be57e15083e3070668bdd8fbccd921e32e12c99d7ea14284610d16a77a986f2",
+  "source_commit": "08f9ba899e711a462ea3cef871a444251c791f12",
+  "members": 5315,
+  "manifest_sha256": "5123318244a6d6ba867500c8550d314c2cb9086660b6c622524e42e9f0446ae9",
+  "drive_id": "1TJSw3hpC3zED-5w6AKHXyj9jCNn_ULmk",
+  "drive_url": "https://drive.google.com/file/d/1TJSw3hpC3zED-5w6AKHXyj9jCNn_ULmk/view",
+  "download_sha256_verified": true,
+  "all_members_verified": true,
+  "nested_review_package_verified": true,
+  "git_source_snapshot_files_verified": 1181,
+  "evidence_classification": "offline-development-not-install-qualified",
+  "capture_start_final_counts": [
+    {
+      "boot": "boot-04",
+      "bytes": 100797,
+      "sha256": "956cb3afad4000ed8a68bc7351baf2612baa29541b9b96edc56f3f382cb32194",
+      "starts": 9,
+      "stops": 9,
+      "failed_starts": 6
+    },
+    {
+      "boot": "boot-05",
+      "bytes": 200390,
+      "sha256": "7d6ed1ada00fd925f791295365c286313eb6db0c7e4727aec25a7f60e4a07eb7",
+      "starts": 9,
+      "stops": 9,
+      "failed_starts": 0
+    },
+    {
+      "boot": "boot-06",
+      "bytes": 88799,
+      "sha256": "12d246589587e767cc94120fe396eee3b29a8aef40cdfd83cefbbab44a6a461c",
+      "starts": 7,
+      "stops": 7,
+      "failed_starts": 0
+    }
+  ],
+  "installation_ready": false
+}
