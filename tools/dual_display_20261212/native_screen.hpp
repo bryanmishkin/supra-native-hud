@@ -40,8 +40,8 @@ namespace pip {
 namespace corrected_screen {
 
 struct VideoProfile {
- enum {BackingWidth=800,BackingHeight=480,ContentWidth=277,ContentHeight=160,
- ContentY=1,CompactWidth=139,CompactHeight=80,DisplayCount=2,DisplayIndex=1,
+ enum {BackingWidth=800,BackingHeight=480,ContentWidth=460,ContentHeight=237,
+ ContentY=1,CompactWidth=230,CompactHeight=119,DisplayCount=2,DisplayIndex=1,
  ScreenFormat=8,ScreenUsage=6,ScreenTransparency=0,ScreenAlpha=255,ScreenZOrder=1000};
 };
 // Full factory backing, visible content below the metadata row, and the
@@ -281,7 +281,7 @@ struct ScreenOutput {
         // The reserved first row holds metadata followed by transparent zeros.
         // Profile geometry places the visible image below that row; all unused
         // backing pixels remain zero.
-        supra_pip::MetadataInput meta={4402,sequence,maneuver_id,0,style_flag};
+        supra_pip::MetadataInput meta={4402,sequence&0xffffu,maneuver_id,0,style_flag};
         if (!supra_pip::native_metadata_bgra_framebuffer((uint8_t*)memory,84,meta)) return false;
 
         // Swap the entire backing after metadata insertion: metadata channels

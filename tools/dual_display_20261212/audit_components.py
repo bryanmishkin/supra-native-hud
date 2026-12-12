@@ -3,7 +3,7 @@
 import argparse,hashlib,json
 from pathlib import Path
 from elftools.elf.elffile import ELFFile
-p=argparse.ArgumentParser();p.add_argument('build',type=Path);p.add_argument('runtime',type=Path);p.add_argument('output',type=Path);p.add_argument('--extra-library',action='append',default=[]);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('build',type=Path);p.add_argument('runtime',type=Path);p.add_argument('output',type=Path);p.add_argument('--extra-library',action='append',default=[]);p.add_argument('--artifact',action='append',default=[]);a=p.parse_args()
 assert not a.output.exists()
 def inspect(path):
  with path.open('rb') as f:
@@ -18,7 +18,7 @@ for spec in a.extra_library:
  if name in paths:assert paths[name].read_bytes()==path.read_bytes()
  paths[name]=path
 reports=[]
-for name in ('cluster-render-qnx','dual-panel-probe-qnx'):
+for name in (a.artifact or ['cluster-render-qnx','dual-panel-probe-qnx']):
  r=inspect(a.build/name);pending=list(r['needed']);libs={};missing=[]
  while pending:
   n=pending.pop()

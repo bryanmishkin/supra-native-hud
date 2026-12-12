@@ -40,7 +40,12 @@ struct Resident {
  ~Resident(){if(bootTrace)fclose(bootTrace);if(cap)pcap_close(cap);if(server>=0)close(server);if(!socketPath.empty())unlink(socketPath.c_str());}
 #ifdef SUPRA_V22
  TripJournal trip;int dashboardState;uint64_t lastPreferenceCheck;unsigned diagnosticRetries;
- void refreshDashboard(){if(lastPreferenceCheck&&now()-lastPreferenceCheck<100)return;lastPreferenceCheck=now();int selected=dashboardPreference((root+"/dashboard-mode").c_str());if(selected!=dashboardState){dashboardState=selected;trip.event("\"dashboard_preference\":"+boostSigned(selected),now());saveText(state+"/dashboard-mode",selected==1?"on\n":selected==0?"off\n":"invalid\n");}}
+ void refreshDashboard(){if(lastPreferenceCheck&&now()-lastPreferenceCheck<100)return;lastPreferenceCheck=now();int selected=dashboardPreference((root+"/dashboard-mode").c_str());
+#ifdef SUPRA_DUAL_DISPLAY
+  ClusterDashboard c;if(!readClusterDashboard((root+"/cluster-display").c_str(),c)||selected<0||!c.permitted(selected==1))selected=-1;
+  else if(c.mode==ClusterDashboard::Independent)selected=1;
+#endif
+  if(selected!=dashboardState){dashboardState=selected;trip.event("\"dashboard_preference\":"+boostSigned(selected),now());saveText(state+"/dashboard-mode",selected==1?"on\n":selected==0?"off\n":"invalid\n");}}
  void beginTrip(){dashboardState=1;lastPreferenceCheck=0;std::string base=TripJournal::begin(root,now());if(base.empty())fprintf(stderr,"V2.2 session allocation failed; retained diagnostic coverage unavailable\n");setenv("SUPRA_V22_TRIP_BASE",base.c_str(),1);trip=TripJournal();}
 #endif
  void capture(const char* iface){
@@ -78,6 +83,9 @@ struct Resident {
   bool exited=WIFEXITED(status)&&(WEXITSTATUS(status)==0||WEXITSTATUS(status)==2),clean=outcome.valid&&outcome.clean;
   cleanupProven=exited&&clean;
   bool expected=outcome.valid&&(outcome.reason=="factory_navigation_request"||outcome.reason=="admission_denied"||outcome.reason=="disabled"||((quit||stopped)&&outcome.reason=="signal"));
+#ifdef SUPRA_DUAL_DISPLAY
+  expected=expected||(outcome.valid&&outcome.reason=="cluster_configuration_changed");
+#endif
   bool busy=exited&&poolRecovery(outcome);
   bool admissionRace=exited&&factoryAdmissionRecovery(outcome);
   bool retryable=exited&&(inputRecovery(outcome)||displayReadRecovery(outcome));
@@ -132,6 +140,11 @@ struct Resident {
   if(!p){close(server);int result=open((state+"/worker.result").c_str(),O_WRONLY|O_CREAT|O_TRUNC,0600);int error=open((state+"/worker.stderr").c_str(),O_WRONLY|O_CREAT|O_TRUNC,0600);if(result<0||error<0)_exit(126);dup2(result,1);dup2(error,2);close(result);close(error);
    setenv("SUPRA_HUD_BROKER_SOCKET",socketPath.c_str(),1);setenv("SUPRA_HUD_HEARTBEAT",(state+"/heartbeat").c_str(),1);setenv("SUPRA_HUD_DISABLE_FILE",(root+"/disabled").c_str(),1);
    std::string exe=root+"/supra-standalone-parked-qnx",profile=root+"/supra-profile.bin",journal=state+"/active.jsonl";
+#ifdef SUPRA_DUAL_DISPLAY
+   setenv("SUPRA_CLUSTER_DISPLAY_FILE",(root+"/cluster-display").c_str(),1);
+   setenv("SUPRA_DUAL_HUD_FILE",(root+"/dashboard-mode").c_str(),1);
+   setenv("SUPRA_CLUSTER_PRODUCER",(root+"/supra-cluster-producer-qnx").c_str(),1);
+#endif
 #ifdef SUPRA_TEST
    const char* local="127.0.0.1";const char* gateway=local;const char* cluster=local;const char* iface="test-only";
 #else

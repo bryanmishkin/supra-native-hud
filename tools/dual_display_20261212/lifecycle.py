@@ -27,8 +27,13 @@ p.add_argument('--baseline-dir', type=Path, required=True)
 p.add_argument('--native-headers', type=Path)
 p.add_argument('--dashboard-inputs', type=Path)
 p.add_argument('--boundary-probe', action='store_true')
+p.add_argument('--endurance-seconds',type=int,default=0)
+p.add_argument('--source-size',default='277x160',choices=['277x160','460x237'])
+p.add_argument('--video-hz',type=int,default=5,choices=[5,10,20])
 p.add_argument('--extended', action='store_true', help='Add producer interruption and interleaved updates')
 a = p.parse_args()
+assert 0<=a.endurance_seconds<=600
+source_size=tuple(map(int,a.source_size.split('x')))
 root, lab, out = a.workspace.resolve(), a.lab.resolve(), a.output.resolve()
 out.mkdir(parents=True, exist_ok=False)
 sys.path[:0] = [str(root/'work/hmiemu-reference'), str(Path(__file__).resolve().parents[1])]
@@ -129,7 +134,7 @@ def poll(seconds):
                 events.append(ev)
                 if ev[0] == 'request':
                     selection = ev[1:]; print('selection', selection, flush=True)
-        if current_video is not None and selection and now-last >= .2:
+        if current_video is not None and selection and now-last >= 1./a.video_hz:
             assert tuple(selection[:3]) == (1,460,237), selection
             nframe += 1
             raw = frame(current_video, nframe, 1)
@@ -219,6 +224,7 @@ def start_mode(mode,index=30):
 try:
     create=call(1,ric_string('BMW.IC.Guidance')+ric_string('ICGuidanceControl')+ric_string('')+struct.pack('>III',3,3,1),False)
     allocation=plan(create,profile,'day',69)
+    if a.dashboard_inputs:allocation.update(width=source_size[0],height=source_size[1])
     call(4,struct.pack('>I',200)); shot('00-baseline')
     rid=allocation['resource_id']
     assert call(2,struct.pack('>IIB',200,rid,2),False)[16:]==b'\0'
@@ -228,9 +234,10 @@ try:
         native_mode=True;start_mode('both',30)
         dashboard_files=sorted(a.dashboard_inputs.glob('frame-*.bgra'))
         assert len(dashboard_files)>=10
+        if a.endurance_seconds:dashboard_files=[dashboard_files[i%len(dashboard_files)] for i in range(a.endurance_seconds)]
         for idx,path in enumerate(dashboard_files):
-            pixels=path.read_bytes();assert len(pixels)==277*160*4
-            current_video=Image.frombytes('RGBA',(277,160),pixels,'raw','BGRA')
+            pixels=path.read_bytes();assert len(pixels)==source_size[0]*source_size[1]*4
+            current_video=Image.frombytes('RGBA',source_size,pixels,'raw','BGRA')
             current_video.save(out/('input-'+path.stem+'.png'))
             shot('dashboard-%03d'%idx,1)
             if idx%4==3: upload(50 if idx%8==3 else 30)

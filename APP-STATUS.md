@@ -1,3 +1,9 @@
+## Isolated dual-display development — 12 December 2026
+
+Branch `feature/dual-display-20261212` builds on the current `v2-ux` horizontal candidate. Installed public2.2, the prepared horizontal package, V4 and other worktrees remain unchanged. This branch is **not an installation selection**.
+
+Stock paired-receiver experiments demonstrate a separate460×237 source panel (414×219 visible) alongside the existing HUD bitmap, cluster-only construction and exact full withdrawal. HUD-on/cluster-FactoryOnly remains unsupported by the qualified application paths. Native QNX Screen posts and native My Vehicle settings/restart persistence are separately demonstrated. The integrated worker/producer is undergoing lifecycle qualification; no physical video pipeline or all-alert coexistence claim. See [the dated ledger](docs/DUAL-DISPLAY-2026-12-12.md).
+
 # Current HUD status — 11 December 2026
 
 **Public 2.2.0 is the exact installed internal 2.4.6-rpm-display build.** No binary is rebuilt for publication, and no vehicle file or setting changes for the public version label. [Release](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.2.0) · [Release notes](docs/RELEASE-2.2.md) · [Upgrade requirements](docs/UPGRADE-2.2.md).

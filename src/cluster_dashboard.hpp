@@ -8,7 +8,7 @@
 #include <cmath>
 namespace supra {
 struct ClusterDashboard {
- enum { Width=277, Height=160, Slots=4 };
+ enum { Width=460, Height=237, Slots=4 };
  enum Layout { Performance, Health, Custom };
  enum Mode { Mirror, Independent, FactoryOnly };
  unsigned mode,layout,slots[Slots];
@@ -45,7 +45,7 @@ inline const char* glyph(char c){
  }
 }
 inline void rect(std::vector<unsigned char>& p,int x,int y,int w,int h,unsigned r,unsigned g,unsigned b){
- for(int yy=y;yy<y+h;++yy)for(int xx=x;xx<x+w;++xx)if(xx>=0&&yy>=0&&xx<277&&yy<160){unsigned at=(yy*277+xx)*4;p[at]=b;p[at+1]=g;p[at+2]=r;}
+ for(int yy=y;yy<y+h;++yy)for(int xx=x;xx<x+w;++xx)if(xx>=0&&yy>=0&&xx<ClusterDashboard::Width&&yy<ClusterDashboard::Height){unsigned at=(yy*ClusterDashboard::Width+xx)*4;p[at]=b;p[at+1]=g;p[at+2]=r;}
 }
 inline void text(std::vector<unsigned char>& p,const char* s,int cx,int y,int scale,unsigned r,unsigned g,unsigned b){
  int len=int(strlen(s)),x=cx-(len*4-1)*scale/2;
@@ -61,13 +61,13 @@ inline bool value(unsigned id,const Sample& s,uint64_t now,char* out,size_t n){
 }
 }
 inline std::vector<unsigned char> renderClusterDashboard(const ClusterDashboard& c,const ClusterSamples& s,uint64_t now,bool simulated){
- std::vector<unsigned char> p(277*160*4,0);for(unsigned i=3;i<p.size();i+=4)p[i]=255;
+ std::vector<unsigned char> p(ClusterDashboard::Width*ClusterDashboard::Height*4,0);for(unsigned i=3;i<p.size();i+=4)p[i]=255;
  if(!c.valid()||c.mode!=ClusterDashboard::Independent)return p;
  using namespace cluster_pixels;
- text(p,simulated?"SIMULATED":c.layout==0?"PERFORMANCE":c.layout==1?"VEHICLE HEALTH":"CUSTOM",138,8,2,110,190,210);
- for(unsigned i=0;i<4;++i){unsigned id=c.metric(i);int cx=i%2?207:69,y=i/2?96:35;char number[24];bool valid=value(id,s.value[id],now,number,sizeof(number));
-  text(p,number,cx,y,4,valid?255:125,valid?255:125,valid?255:125);
-  text(p,metricDefinition(id).label,cx,y+27,2,110,190,210);
+ text(p,simulated?"SIMULATED":c.layout==0?"PERFORMANCE":c.layout==1?"VEHICLE HEALTH":"CUSTOM",230,12,3,110,190,210);
+ for(unsigned i=0;i<4;++i){unsigned id=c.metric(i);int cx=i%2?345:115,y=i/2?145:55;char number[24];bool valid=value(id,s.value[id],now,number,sizeof(number));
+  text(p,number,cx,y,7,valid?255:125,valid?255:125,valid?255:125);
+  text(p,metricDefinition(id).label,cx,y+43,3,110,190,210);
  }
  return p;
 }

@@ -35,10 +35,19 @@ class AsyncBoost {
 #ifdef SUPRA_V24
     preferences.refresh(started);bool wantBoost=false,wantGear=false;
     DisplayProfile acquisition=preferences.acquisitionProfile();
+#ifdef SUPRA_DUAL_DISPLAY
+    DualDisplayConfiguration dual;dual.read();unsigned demand=dual.valid?(dual.hud?metricDemand(acquisition):0)|clusterMetricDemand(dual.cluster):0;
+    wantBoost=(demand&(1U<<MetricBoost))!=0;wantGear=(demand&(1U<<MetricGear))!=0;
+#else
     for(unsigned i=0;i<5;++i){wantBoost=wantBoost||acquisition.slots[i]==MetricBoost;wantGear=wantGear||acquisition.slots[i]==MetricGear;}
+#endif
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
     bool wanted=wantBoost||wantGear;
+#ifdef SUPRA_DUAL_DISPLAY
+    wanted=wanted||(demand&(((1U<<MetricCount)-1)^((1U<<MetricOil)-1)));
+#else
     for(unsigned i=0;i<5;++i)wanted=wanted||(acquisition.slots[i]>=MetricOil&&acquisition.slots[i]<MetricCount);
+#endif
     FactoryDiagnosticStatus status=factoryDiagnosticStatus();
     pthread_mutex_lock(&a.lock_);a.recovery_.observe(status,wanted,started);pthread_mutex_unlock(&a.lock_);
 #endif
@@ -72,7 +81,14 @@ class AsyncBoost {
 #endif
 #ifdef SUPRA_V24
     pthread_mutex_lock(&a.lock_);a.latest_=value;pthread_mutex_unlock(&a.lock_);
-    if(!a.stopping()){preferences.refresh(now());standard.service(preferences.acquisitionProfile(),a.local_.c_str(),a.gateway_.c_str(),started,pressureOnly,a.log_,connection);value.extra=standard.latest;}
+    if(!a.stopping()){preferences.refresh(now());
+#ifdef SUPRA_DUAL_DISPLAY
+     dual.read();demand=dual.valid?(dual.hud?metricDemand(preferences.acquisitionProfile()):0)|clusterMetricDemand(dual.cluster):0;
+     standard.serviceMask(demand,a.local_.c_str(),a.gateway_.c_str(),started,pressureOnly,a.log_,connection);
+#else
+     standard.service(preferences.acquisitionProfile(),a.local_.c_str(),a.gateway_.c_str(),started,pressureOnly,a.log_,connection);
+#endif
+     value.extra=standard.latest;}
 #endif
 #endif
 #ifdef SUPRA_V22

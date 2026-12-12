@@ -22,7 +22,7 @@ int main(int argc,char** argv){
  std::vector<unsigned char> original=renderClusterDashboard(d,samples,1000,true);
  samples.value[MetricGear].value=3;std::vector<unsigned char> changed=renderClusterDashboard(d,samples,1000,true);assert(original!=changed);
  samples.value[MetricGear].at=0;assert(renderClusterDashboard(d,samples,1000,true)==original);
- assert(original.size()==277*160*4);
+ assert(original.size()==ClusterDashboard::Width*ClusterDashboard::Height*4);
  // Reject a symlink, a writable record and a truncated record, preserving state.
  std::string link=file+"-link";assert(!symlink(file.c_str(),link.c_str()));assert(!readClusterDashboard(link.c_str(),d));unlink(link.c_str());
  chmod(file.c_str(),0666);assert(!readClusterDashboard(file.c_str(),d));chmod(file.c_str(),0600);

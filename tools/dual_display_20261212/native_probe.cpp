@@ -55,7 +55,7 @@ int main(int argc,char**argv){
  std::vector<unsigned char> image=supra::renderClusterDashboard(dashboard,samples,ms(),true);
  unsigned frame=0;unsigned char metadata[84];supra_pip::MetadataInput mi={4402,1,id,0,style};
  ok=ok&&supra_pip::native_metadata_bgra_framebuffer(metadata,sizeof(metadata),mi);
- if(ok){printf("PIP_BINDING {\"schema\":%u,\"description_id\":%u,\"resource_id\":33554436,\"backing\":[800,480],\"content\":[277,160],\"depth\":0,\"packing\":0,\"screen_format\":8,\"metadata_id_be\":\"%02x%02x%02x%02x\",\"guidance_type\":4402,\"style\":\"%s\",\"destination_flag\":1,\"selection\":%u}\n",hud_candidate?4u:3u,id,metadata[16],metadata[17],metadata[18],metadata[19],argv[3],last_sink);printf("OWNED_WINDOW id=%s run=%s physical_binding_proven=0\n",wid,token);ok=out.inspect(1)&&out.create()&&out.present(&image[0],++frame,false);}
+ if(ok){printf("PIP_BINDING {\"schema\":%u,\"description_id\":%u,\"resource_id\":33554436,\"backing\":[800,480],\"content\":[460,237],\"depth\":0,\"packing\":0,\"screen_format\":8,\"metadata_id_be\":\"%02x%02x%02x%02x\",\"guidance_type\":4402,\"style\":\"%s\",\"destination_flag\":1,\"selection\":%u}\n",hud_candidate?4u:3u,id,metadata[16],metadata[17],metadata[18],metadata[19],argv[3],last_sink);printf("OWNED_WINDOW id=%s run=%s physical_binding_proven=0\n",wid,token);ok=out.inspect(1)&&out.create()&&out.present(&image[0],++frame,false);}
  unsigned long long ready=ms();
  if(ok){snapshot("first-post");puts("PRODUCER_READY");}
  while(ok&&!stopped&&absent(halt)&&absent(go)&&ms()-ready<10000&&ms()-start<13000){ok=quiet()&&sink.pump()&&(sink.negotiated_cluster()||(hud_candidate&&sink.negotiated_hud()));usleep(20000);}

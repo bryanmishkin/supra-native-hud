@@ -17,6 +17,9 @@
 #include <pcap.h>
 #include <pthread.h>
 #include "v2_shift_preference.hpp"
+#ifdef SUPRA_DUAL_DISPLAY
+#include "dual_display_process.hpp"
+#endif
 #ifdef SUPRA_V22
 #include "shift_rpm_preference.hpp"
 #include "v22_shift_trigger.hpp"
@@ -119,6 +122,8 @@ static void ready(int fd,bool write,uint64_t deadline,Monitor* m){
 }
 static void connectTo(Fd& s,const char* address,unsigned port,const char* local,uint64_t deadline){
 #ifdef SUPRA_TEST
+ const char* dualPort=getenv("SUPRA_TEST_DUAL_RIC_PORT");
+ if(dualPort&&port==30502){if(strcmp(address,"127.0.0.1"))fail("dual test port requires loopback");char* end=0;unsigned n=strtoul(dualPort,&end,10);if(!end||*end||!n||n>65535)fail("dual test port");port=n;}
  // Separate loopback ports allow endurance testing alongside isolated emulator
  // tests. This switch is absent from target builds and refuses other addresses.
  const char* isolated=getenv("SUPRA_TEST_ISOLATED_PORTS");
@@ -281,6 +286,18 @@ static void metricSnapshot(FILE* log,const Frame& f,const V2WideOptions& o,const
 static void metricOutcome(FILE* log,const char* stage){if(log&&metricTiming())fprintf(log,"{\"metric_outcome\":%llu,\"stage\":\"%s\",\"at_ms\":%llu}\n",(unsigned long long)metricFrameId,stage,(unsigned long long)now());}
 #endif
 #endif
+#ifdef SUPRA_DUAL_DISPLAY
+static ClusterSamples dualSamples;
+static void collectCluster(double rpm,uint64_t stamp,const Frame& f,const V2WideOptions& o,const BoostCandidate* b){
+ dualSamples=ClusterSamples();Sample& r=dualSamples.value[MetricRpm];r.valid=true;r.value=rpm;r.at=stamp;
+ Sample& pressure=dualSamples.value[MetricBoost];pressure.value=f.boostPsi;pressure.valid=f.boostVisible;
+ if(b){pressure.at=b->absolute.at<b->ambient.at?b->absolute.at:b->ambient.at;pressure.factoryDiagnostics=b->factoryDiagnostics;}
+ dualSamples.value[MetricPower]=o.horsepower;dualSamples.value[MetricPower].valid=o.performanceValidated&&o.horsepower.valid;
+ dualSamples.value[MetricTorque]=o.torqueLbFt;dualSamples.value[MetricTorque].valid=o.performanceValidated&&o.torqueLbFt.valid;
+ dualSamples.value[MetricGear]=o.gear;dualSamples.value[MetricGear].valid=o.gearValidated&&o.gear.valid;
+ for(unsigned i=MetricOil;i<MetricCount;++i)dualSamples.value[i]=o.extra.samples[i-MetricOil];
+}
+#endif
 static Bytes frame(double rpm,uint64_t stamp,bool v2=false,const BoostCandidate* boost=0,FILE* log=0,bool wide=false,bool sport=false){Config c;c.maxRpm=7000;c.shiftRpm=6500;
 #ifdef SUPRA_V22
 static V22FramePreferences preferences;if(wide){preferences.refresh(now());c.shiftRpm=preferences.rpm;}
@@ -337,6 +354,9 @@ if(wide&&boost){options.factoryDiagnostics=boost->factoryDiagnostics;options.gea
 options.shiftEnabled=shiftEnabled;
 #endif
 static V2ShiftPhase shiftPhase;if(wide)shiftPhase.apply(u.frame,options);
+#ifdef SUPRA_DUAL_DISPLAY
+if(wide)collectCluster(rpm,stamp,u.frame,options,boost);
+#endif
 #ifdef SUPRA_V22
 nextFlashWake=wide&&options.shiftPhaseValid&&options.shiftMode==V2WideOptions::Flash?options.shiftOnsetMs+125*((options.nowMs-options.shiftOnsetMs)/125+1):0;
 if(wide){
@@ -435,6 +455,9 @@ static int workerMain(int argc,char** argv){
  if(argc!=9 || (!continuous && !v2 && strcmp(argv[1],"--parked-guidance-stopped"))){fprintf(stderr,"No connections made. Parked candidate only:\n%s --parked-guidance-stopped PROFILE LOCAL_IP GATEWAY_IP CLUSTER_IP MONITOR_INTERFACE SECONDS NEW_JOURNAL\nV2 layout: 1..120 seconds; explicit boost candidate: 1..30 seconds.\nNo autostart; navigation activity stops writes without canceling factory state.\n",argv[0]);return 64;}
  char* end=0;long seconds=strtol(argv[7],&end,10);if(!end||*end||(continuous?seconds!=0:(seconds<1||seconds>((v2&&!boostMode&&!sport)?120:30))))return 64;
  signal(SIGINT,stop);signal(SIGTERM,stop);signal(SIGPIPE,SIG_IGN);Ric ric;AsyncBoost asyncBoost;Profile profile;bool graph=false,owned[2]={false,false},clean=true;unsigned visible=0x01000009,frames=0;std::string reason="duration_complete";uint64_t stamp=0;const char* rpmStage="initialization";
+#ifdef SUPRA_DUAL_DISPLAY
+ ClusterProcess cluster;DualDisplayConfiguration dual;bool clusterOwned=false;bool hudEnabled=true;uint64_t configAt=0;
+#endif
  try{
   if(disabled())fail("disabled");profile=readProfile(argv[2]);int logfd=::open(argv[8],O_WRONLY|O_CREAT|O_EXCL,0600);if(logfd<0)fail("new journal required");ric.log=fdopen(logfd,"w");if(!ric.log){close(logfd);fail("journal");}
   #ifdef SUPRA_TEST
@@ -443,6 +466,22 @@ static int workerMain(int argc,char** argv){
   ric.monitor.listenControl(argv[8]);
   connectTo(ric.connection,argv[5],30502,0,now()+2000);if(wide){int one=1;if(setsockopt(ric.connection.fd,IPPROTO_TCP,TCP_NODELAY,&one,sizeof(one)))fail("TCP_NODELAY unavailable");}sockaddr_in address;socklen_t len=sizeof(address);if(getsockname(ric.connection.fd,(sockaddr*)&address,&len))fail("local port");ric.monitor.open(argv[6],argv[5],ntohs(address.sin_port),ntohl(address.sin_addr.s_addr));
   acquireAdmission(ric.monitor);heartbeatCheck();
+#ifdef SUPRA_DUAL_DISPLAY
+  dual.read();if(!dual.active())fail("cluster_configuration_changed");hudEnabled=dual.hud;
+  if(dual.independent()){
+   if(!wide||!combined)fail("dual display requires combined worker");
+   if(ric.call(2,clusterPresence(),2000)[0])fail("cluster resource in use");
+   clusterOwned=true;ric.empty(3,clusterDescriptor(),DRAW_ACK_MS);
+   if(!ric.call(2,clusterPresence(),DRAW_ACK_MS)[0])fail("cluster resource absent");
+   const char* helper=getenv("SUPRA_CLUSTER_PRODUCER");
+   if(!cluster.start(helper,argv[3],argv[5]))fail("cluster producer start");
+   if(ric.log)fprintf(ric.log,"{\"cluster_process\":%ld}\n",(long)cluster.pid());
+   uint64_t readyBy=now()+3500;
+   while(now()<readyBy&&!cluster.ready()){checkpoint(ric);if(!cluster.observe())fail("cluster producer initialization");usleep(1000);}
+   if(!cluster.ready())fail("cluster producer readiness timeout");
+   profile=clusterProfile(profile,hudEnabled);
+  }
+#endif
   // Only the two resources this worker may create/remove must be free.
   // Factory images in slots 0..7 do not grant or revoke model ownership.
   for(unsigned id=0x01000008;id<=0x01000009;++id)if(ric.check(id,2000)){fprintf(stderr,"occupied tach bitmap: 0x%08x; no images created\n",id);fail("bitmap pool in use");}
@@ -450,7 +489,16 @@ static int workerMain(int argc,char** argv){
   if(sport&&!startFactorySport())fail("sport_transport:factory feed unavailable");
 #endif
   BoostReader boostReader;BoostCandidate boost;if(combined)asyncBoost.start(argv[3],argv[4],argv[8]);if(boostMode)boost=boostReader.sample(argv[3],argv[4],ric.monitor,ric.log);
-  rpmStage="initial_source_read";double rpm=rpmSample(argv[3],argv[4],stamp,ric.monitor);rpmStage="initial_render";if(combined)boost=asyncBoost.snapshot();Bytes image=frame(rpm,stamp,v2,(boostMode||combined)?&boost:0,ric.log,wide,sport);rpmStage="initial_upload";checkpoint(ric);owned[1]=true;ric.empty(3,bitmapBody(visible,image,wide?230:150),DRAW_ACK_MS);if(!ric.check(visible,DRAW_ACK_MS))fail("upload absent");fresh(stamp);
+  rpmStage="initial_source_read";double rpm=rpmSample(argv[3],argv[4],stamp,ric.monitor);rpmStage="initial_render";if(combined)boost=asyncBoost.snapshot();Bytes image=frame(rpm,stamp,v2,(boostMode||combined)?&boost:0,ric.log,wide,sport);rpmStage="initial_upload";checkpoint(ric);
+#ifdef SUPRA_DUAL_DISPLAY
+  if(dual.independent()&&!cluster.publish(dual.cluster,dualSamples,now()))fail("cluster snapshot publication");
+  if(hudEnabled){
+#endif
+  owned[1]=true;ric.empty(3,bitmapBody(visible,image,wide?230:150),DRAW_ACK_MS);if(!ric.check(visible,DRAW_ACK_MS))fail("upload absent");
+#ifdef SUPRA_DUAL_DISPLAY
+  }
+#endif
+  fresh(stamp);
   for(unsigned i=0;i<profile.setup.size();++i){rpmStage="setup_sample_check";fresh(stamp);checkpoint(ric);graph=true;ric.empty(profile.setup[i].method,profile.setup[i].body,DRAW_ACK_MS);}++frames;
   #ifdef SUPRA_V24
   metricOutcome(ric.log,"setup_ack");
@@ -458,6 +506,10 @@ static int workerMain(int argc,char** argv){
   Bytes lastImage=image;uint64_t lastUpload=now();
   uint64_t deadline=continuous?~uint64_t(0):now()+seconds*1000;
   while(!stopped&&!disabled()&&!ric.monitor.yield&&now()<deadline){
+#ifdef SUPRA_DUAL_DISPLAY
+   if(!configAt||now()-configAt>=100){DualDisplayConfiguration latest;latest.read();configAt=now();if(!dual.sameOwnership(latest))fail("cluster_configuration_changed");dual=latest;}
+   if(dual.independent()&&!cluster.observe())fail("cluster producer ended");
+#endif
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
    if(combined&&asyncBoost.recoveryNeeded()){
     // Honor a concurrent factory/STOP request before initiating self-recovery.
@@ -469,7 +521,14 @@ static int workerMain(int argc,char** argv){
    // Wide V2 checks fresh inputs every cycle. Suppress identical uploads only;
    // changed pixels (including expiry/flash) bypass the500ms refresh limit.
    // V1 and narrow V2 retain their original upload behavior.
-   const bool upload=!wide||image!=lastImage||cycleStart-lastUpload>=500;
+   const bool upload=(!wide||image!=lastImage||cycleStart-lastUpload>=500)
+#ifdef SUPRA_DUAL_DISPLAY
+    &&hudEnabled
+#endif
+    ;
+#ifdef SUPRA_DUAL_DISPLAY
+   if(dual.independent()&&!cluster.publish(dual.cluster,dualSamples,now()))fail("cluster snapshot publication");
+#endif
    if(upload){rpmStage="inactive_upload";if(ric.check(next,DRAW_ACK_MS))fail("next bitmap in use");checkpoint(ric);owned[next-0x01000008]=true;ric.empty(3,bitmapBody(next,image,wide?230:150),DRAW_ACK_MS);if(!ric.check(next,DRAW_ACK_MS))fail("upload absent");fresh(stamp);checkpoint(ric);
    rpmStage="selection_ack";Bytes road=profile.setup[4].body;set32(road,32,next);ric.empty(14,road,DRAW_ACK_MS);
 #ifdef SUPRA_V24
@@ -518,6 +577,10 @@ fflush(ric.log);
 #ifdef SUPRA_V22
  ric.journal.service(ric.log,now(),true);
 #endif
+#ifdef SUPRA_DUAL_DISPLAY
+ bool producerClean=cluster.stop();
+ if(ric.log)fprintf(ric.log,"{\"cluster_producer_cleanup\":%s,\"cluster_snapshots\":%u,\"cluster_dropped_snapshots\":%u}\n",producerClean?"true":"false",cluster.sent,cluster.dropped);
+#endif
  asyncBoost.shutdown();
  // Passive detection is revocation, not permission to cancel shared factory models.
  // Never send state5/state0 after foreign activity, capture loss or uncertain I/O.
@@ -529,6 +592,13 @@ fflush(ric.log);
   if(clean)for(unsigned i=0;i<2;++i)if(owned[i]){try{unsigned id=0x01000008+i;ric.empty(8,removeBody(id),2000);if(ric.check(id,2000))fail("cleanup image retained");owned[i]=false;}catch(...){clean=false;break;}}
  }
  if(owned[0]||owned[1])clean=false;
+#ifdef SUPRA_DUAL_DISPLAY
+ if(clusterOwned){
+  if(clean&&!ric.uncertain&&!ric.monitor.foreign&&!ric.monitor.unhealthy){try{ric.empty(8,clusterRemoval(),2000);if(ric.call(2,clusterPresence(),2000)[0])fail("cluster retained");clusterOwned=false;}catch(...){clean=false;}}
+  else clean=false;
+ }
+ if(clusterOwned||!producerClean)clean=false;
+#endif
  ric.monitor.finishControl(clean);
 #ifdef SUPRA_TEST
  const char* exitDelay=getenv("SUPRA_TEST_EXIT_DELAY_US");if(exitDelay&&clean){unlink(ric.monitor.controlPath.c_str());usleep((unsigned)strtoul(exitDelay,0,10));}
@@ -554,7 +624,11 @@ fflush(ric.log);
 #endif
 #endif
  fprintf(stdout,"{\"reason\":\"%s\",\"frames\":%u,\"cleanup_verified\":%s,\"factory_activity\":%s,\"monitor_unknown\":%s,\"automatic_resume\":false,\"shared_instance_preserved\":true}\n",reason.c_str(),frames,clean?"true":"false",ric.monitor.foreign?"true":"false",ric.monitor.unhealthy?"true":"false");
- return clean&&(reason=="duration_complete"||reason=="signal"||reason=="factory_navigation_request"||reason=="disabled")?0:2;
+ return clean&&(reason=="duration_complete"||reason=="signal"||reason=="factory_navigation_request"||reason=="disabled"
+#ifdef SUPRA_DUAL_DISPLAY
+ ||reason=="cluster_configuration_changed"
+#endif
+ )?0:2;
 }
 
 int main(int argc,char** argv){

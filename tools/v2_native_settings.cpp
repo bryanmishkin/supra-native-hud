@@ -4,6 +4,9 @@
 // https://github.com/Sq00ky/Supra-iDrive6-Android-Auto
 // Separate prototype app. No firmware, V1, input interception or focus forcing.
 #include "v2_shift_preference.hpp"
+#ifdef SUPRA_DUAL_DISPLAY_SETTINGS
+#include "cluster_dashboard_preference.hpp"
+#endif
 #ifdef SUPRA_V22_SETTINGS
 #include "dashboard_preference.hpp"
 #include "shift_rpm_preference.hpp"
@@ -218,6 +221,9 @@ template<unsigned Value,bool IsStyle>bool choose(void* p,const bmw::Parcel&){
 #ifdef SUPRA_MINIMAL_SETTINGS
 #include "minimal_settings.inc"
 #endif
+#ifdef SUPRA_DUAL_DISPLAY_SETTINGS
+#include "cluster_settings.inc"
+#endif
 #endif
 void initChoices(bmw::PluginApp* app){
  styleFocused=colorFocused=false;style=supra::Wave;color=supra::Cyan;
@@ -233,6 +239,9 @@ void initChoices(bmw::PluginApp* app){
 #ifdef SUPRA_MINIMAL_SETTINGS
  bmw::ActionDelegate minimalStyles[]={{app,choose<5,true>},{app,choose<6,true>},{app,choose<7,true>},{app,choose<8,true>},{app,choose<9,true>}};
  for(unsigned i=0;i<5;++i)app->addHandler(114+i,minimalStyles[i]);initMinimal(app);
+#ifdef SUPRA_DUAL_DISPLAY_SETTINGS
+ initCluster(app);
+#endif
 #endif
  bmw::ActionDelegate extraColors[]={{app,choose<6,false>},{app,choose<7,false>},{app,choose<8,false>},{app,choose<9,false>},{app,choose<10,false>},{app,choose<11,false>},{app,choose<12,false>}};
  for(unsigned i=0;i<7;++i)app->addHandler(126+i,extraColors[i]);

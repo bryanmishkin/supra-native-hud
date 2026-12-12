@@ -37,9 +37,17 @@ void runRehearsal(void*) {
    printf("SUPRA_NATIVE_MINIMAL_HEX ");if(!complete)printf("invalid");else for(size_t i=0;i<n;++i)printf("%02x",value[i]);printf("\n");}}
 #endif
  // A separate guest supervisor restarts only this emulated HMI process.
+#ifdef SUPRA_DUAL_DISPLAY_SETTINGS
+ {unsigned char value[128];FILE* f=fopen(clusterPath(),"rb");
+  if(!f)printf("SUPRA_NATIVE_CLUSTER_HEX absent\n");
+  else{size_t n=fread(value,1,sizeof(value),f);bool complete=feof(f)&&!ferror(f);fclose(f);
+   printf("SUPRA_NATIVE_CLUSTER_HEX ");if(!complete)printf("invalid");else for(size_t i=0;i<n;++i)printf("%02x",value[i]);printf("\n");}}
+#endif
  // This condition reads settings that only native menu actions can write.
  if(
-#ifdef SUPRA_MINIMAL_SETTINGS
+#ifdef SUPRA_DUAL_DISPLAY_SETTINGS
+    clusterPrefs.mode==supra::ClusterDashboard::Independent&&clusterPrefs.layout==supra::ClusterDashboard::Custom&&clusterPrefs.slots[0]==supra::MetricSpeed&&
+#elif defined(SUPRA_MINIMAL_SETTINGS)
     style==SUPRA_REHEARSAL_RESTART_STYLE &&
 #else
     style==3 && color==

@@ -42,8 +42,12 @@ struct StandardMetricReader {
   return Bytes();
  }
  void service(const DisplayProfile& profile,const char* local,const char* gateway,uint64_t cycleStart,Monitor& monitor,FILE* log,DiagnosticSession& connection){
+  unsigned mask=0;for(unsigned i=0;i<5;++i)if(profile.slots[i]<MetricCount)mask|=1U<<profile.slots[i];
+  serviceMask(mask,local,gateway,cycleStart,monitor,log,connection);
+ }
+ void serviceMask(unsigned mask,const char* local,const char* gateway,uint64_t cycleStart,Monitor& monitor,FILE* log,DiagnosticSession& connection){
   bool wanted[5]={false,false,false,false,false};bool any=false;
-  for(unsigned i=0;i<5;++i)if(profile.slots[i]>=MetricOil){wanted[profile.slots[i]-MetricOil]=true;any=true;}
+  for(unsigned i=0;i<5;++i)if(mask&(1U<<(i+MetricOil))){wanted[i]=true;any=true;}
   for(unsigned i=0;i<5;++i)if(!wanted[i])latest.samples[i]=Sample();
   // A healthy pressure pair plus gear can already cost50ms. An elapsed-time
   // admission gate here can starve every support/value request indefinitely.
