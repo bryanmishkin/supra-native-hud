@@ -11,7 +11,7 @@ for name in ['ledger.md','artifact-index.json','inputs/index.json']:
  f=ev/name
  if f.is_file():files['evidence/'+name]=f.read_bytes()
 for f in sorted(ev.iterdir()):
- if f.is_file() and f.suffix in ('.log','.json','.md'):files['evidence/'+f.name]=f.read_bytes()
+ if f.is_file() and (f.suffix in ('.log','.json','.md') or f.name in ('review-kit.zip','source-engineering.tar')):files['evidence/'+f.name]=f.read_bytes()
  if f.is_dir() and f.name.startswith(('lifecycle-','geometry-','render-','regression-','build-','worker-receiver-','archive-receipts','review-kit','presentation')):
   for x in sorted(f.rglob('*')):
    if x.is_file() and not x.is_symlink() and x.suffix!='.zip':files['evidence/'+str(x.relative_to(ev))]=x.read_bytes()
