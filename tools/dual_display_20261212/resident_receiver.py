@@ -10,7 +10,11 @@ from pathlib import Path
 from PIL import Image,ImageChops
 p=argparse.ArgumentParser(description=__doc__)
 for n in ('workspace','lab','build','baseline','reference','output'):p.add_argument('--'+n,type=Path,required=True)
+p.add_argument('--baseline-timeout',type=int,default=70,help='Bounded initialization only; exact factory pixels and native health remain required')
+p.add_argument('--hold-seconds',type=int,default=0,help='Sustain Custom after proven initialization, retaining native supervision and actual screenshots')
 a=p.parse_args();root=a.workspace.resolve();out=a.output.resolve();out.mkdir(exist_ok=False)
+assert 30<=a.baseline_timeout<=240
+assert 0<=a.hold_seconds<=180
 shutil.copy2(__file__,out/Path(__file__).name)
 repo=Path(__file__).resolve().parents[2];runtime=a.lab.resolve()/'supra-mid'
 sys.path[:0]=[str(root/'work/hmiemu-reference'),str(repo/'tools')]
@@ -27,6 +31,7 @@ short=Path(tempfile.mkdtemp(prefix='dual-resident-'));release=short/'release';re
 for source,dest in ((a.build/'worker','supra-standalone-parked-qnx'),(a.build/'producer','supra-cluster-producer-qnx'),(profile,'supra-profile.bin')):shutil.copy2(source,release/dest)
 identities={str(f):sha(f) for f in (a.build/'worker',a.build/'resident',a.build/'producer',profile)}
 (out/'identities.json').write_text(json.dumps(identities,indent=2)+'\n')
+(out/'arguments.json').write_text(json.dumps(dict(argv=sys.argv,baseline_timeout=a.baseline_timeout,hold_seconds=a.hold_seconds),indent=2)+'\n')
 base={s:Image.open(a.baseline/('00-baseline-'+s+'.png')).convert('RGB') for s in ('hud','cluster')}
 refs={k:Image.open(a.reference/(k+'-09s-cluster.png')).convert('RGB').crop((960,132,1160,155)) for k in ('performance','health','custom')}
 events=[];errors=[];proc=None;state=None;stop=threading.Event();posts=[];seq=0;source=[]
@@ -149,7 +154,7 @@ for k in ('SUPRA_HUD_BROKER_SOCKET','SUPRA_HUD_HEARTBEAT','SUPRA_HUD_DISABLE_FIL
 for n,b in {'enabled':'permanent-preservation-test\n','dashboard-mode':'on\n','dashboard-style':'1\n','shift-mode':'flash\n','shift-rpm':'6500\n','shift-light-enabled':'on\n','tach-color':'3\n'}.items():setting(n,b)
 preserved={n:(release/n).read_bytes() for n in ('enabled','dashboard-style','shift-mode','shift-rpm','shift-light-enabled','tach-color')}
 cluster(0)
-try:wait(stable_clean,70)
+try:wait(stable_clean,a.baseline_timeout)
 except Exception as exc:
  (out/'result.json').write_text(json.dumps(dict(passed=False,stage='factory-baseline',error=str(exc),drawing_started=False,scope=__doc__))+'\n')
  raise
@@ -168,6 +173,23 @@ try:
  shown('performance','02-independent');assert starts()>n;n=starts()
  cluster(1,1);shown('health','03-health');assert starts()==n
  cluster(1,2);shown('custom','04-custom');assert starts()==n
+ if a.hold_seconds:
+  began=time.monotonic();next_image=0;endurance=[];before_posts=len(posts)
+  try:
+   while time.monotonic()-began<a.hold_seconds:
+    health();assert title('custom'),'Lost Custom title during sustained rendering'
+    assert proc.poll() is None,'Resident exited during sustained rendering'
+    elapsed=time.monotonic()-began
+    if elapsed>=next_image:
+     entry=dict(elapsed_seconds=elapsed,posts=len(posts),images={})
+     for display in base:
+      f=out/(f'endurance-{len(endurance):03d}-{display}.png');img(display).save(f);entry['images'][display]=sha(f)
+     endurance.append(entry);next_image=elapsed+1
+    time.sleep(.1)
+   assert len(posts)-before_posts>=a.hold_seconds*5,'Insufficient post progress'
+   assert len({x['images']['cluster'] for x in endurance})>=2,'No observed changing cluster image'
+  finally:
+   (out/'endurance.json').write_text(json.dumps(dict(requested_seconds=a.hold_seconds,observed_seconds=time.monotonic()-began,posts=len(posts)-before_posts,samples=endurance),indent=2)+'\n')
  setting('dashboard-mode','off\n');wait(lambda:starts()>n);shown('custom','05-cluster-only',False)
  cluster(0);wait(stable_clean);wait(lambda:not json.loads((state/'acceptance.json').read_text())['worker_running']);snap('06-all-off')
  setting('dashboard-mode','on\n');wait(lambda:ImageChops.difference(img('hud'),base['hud']).getbbox() is not None);snap('07-mirror-return')

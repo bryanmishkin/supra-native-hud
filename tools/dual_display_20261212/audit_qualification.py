@@ -9,7 +9,8 @@ a=p.parse_args(); assert not a.output.exists(); e=a.evidence.resolve()
 def sha(f): return hashlib.sha256(f.read_bytes()).hexdigest()
 boots=[]
 names=['capture-mipi-trace-02','capture-mipi-acceptance-02','capture-mipi-clock-01',
-       'capture-link-control-01','capture-link-hold-01','capture-adaptive-fp-01']
+       'capture-link-control-01','capture-link-hold-01','capture-adaptive-fp-01',
+       'capture-link-hold-02','capture-atomic-hold-01']
 for name in names:
  d=e/name; b=d/'boot' if (d/'boot').is_dir() else d
  assert (b/'exit.json').is_file(), 'Refuse an active boot'
@@ -36,20 +37,24 @@ for name in names:
        gp_span_seconds=(last['gp_ms']-first['gp_ms'])/1000)
  boots.append(row)
 resident=[]
-for n in (6,7,9,11):
+for n in (6,7,9,11,15):
  d=e/('resident-receiver-%02d'%n); f=d/'result.json'; result=json.loads(f.read_text())
  assert result['passed'] and result['events']==23 and result['originals_unchanged']
  resident.append(dict(run=d.name,sha256=sha(f),**result))
 rejected=[]
-for n,boot in [(10,'capture-mipi-clock-01'),(12,'capture-link-hold-01'),(13,'capture-adaptive-fp-01')]:
+for n,boot in [(10,'capture-mipi-clock-01'),(12,'capture-link-hold-01'),(13,'capture-adaptive-fp-01'),(14,'capture-link-hold-02')]:
  d=e/('resident-receiver-%02d'%n)
  assert d.is_dir() and not (d/'events.json').exists()
  rejected.append(dict(run=d.name,boot=boot,scope='No accepted factory baseline or application events; observed baseline timeout retained separately'))
 abort=e/'capture-link-endurance-01/native-health-refusal.json'
 assert abort.is_file()
+atomic=json.loads((e/'resident-receiver-16/result.json').read_text())
+assert not atomic['passed'] and atomic['native_reset_requests']>0
+atomic_endurance=json.loads((e/'resident-receiver-16/endurance.json').read_text())
 value=dict(schema=1,scope=__doc__,installation_ready=False,boots=boots,
            supervisor_passes=resident,rejected_baseline_runs=rejected,
            endurance_refusal=dict(sha256=sha(abort),**json.loads(abort.read_text())),
+           atomic_hold_endurance=dict(result=atomic,**{k:v for k,v in atomic_endurance.items() if k!='samples'}),
            limitations=['Frame title and full cleanup guards are not every-frame numeric pixel correspondence.',
              'Different processor-clock spans establish timing divergence, not its exclusive causality.',
              'Ready edges while pending also occur in healthy runs; not sufficient evidence of the failure cause.',

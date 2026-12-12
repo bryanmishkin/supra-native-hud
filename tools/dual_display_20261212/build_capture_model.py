@@ -11,6 +11,7 @@ from pathlib import Path
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--workspace',type=Path,required=True)
 p.add_argument('--output',type=Path,required=True)
+p.add_argument('--atomic-edge-hold',action='store_true',help='Test deferring both mapped GPIO level and interrupt together while the previous edge is pending')
 a=p.parse_args();root=a.workspace.resolve();out=a.output.resolve();out.mkdir(exist_ok=False)
 q=root/'outputs/hud-full-emulator-008/tools/qemu-11.1.3';build=q/'build-x86'
 original=q/'hw/arm/minidig.c';sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
@@ -78,6 +79,16 @@ ks=ks.replace(kedge,'''                    if (port * 256 + pin == s->link.rdy &
                         }
                     }
 ''' + kedge)
+if a.atomic_edge_hold:
+    # The existing i8 hold was after PINMAP/RDYPIN writes. Supra uses PINMAP,
+    # so a held edge still exposed its future level before its interrupt.
+    # Defer the complete modeled input event, with no receiver-state override.
+    start=ks.index('                    if (port * 256 + pin == s->link.rdy && lv != s->link.rdylv && getenv("SUPRA_LINK_EDGE_LOG"))')
+    end=ks.index('                    if (port * 256 + pin == s->link.rdy && lv != s->link.rdylv) { int rb',start)
+    block=ks[start:end];ks=ks[:start]+ks[end:]
+    needle='                    if (getenv("MINIKSS_PINMAP"))'
+    assert ks.count(needle)==1
+    ks=ks.replace(needle,block+needle)
 kneedle='''                if (r) { *r = s->gdc.val; }'''
 assert ks.count(kneedle)==1
 ks=ks.replace(kneedle,kneedle+'''
@@ -115,5 +126,5 @@ subprocess.run(['codesign','--force','--sign','-',str(binary)],check=True,captur
 assert all(sha(Path(f))==h for f,h in before.items())
 (out/'identity.json').write_text(json.dumps(dict(originals_unchanged=before,source_sha256=sha(source),
     sources={f.name:sha(f) for f in (source,ksource)},objects={f.name:sha(f) for f in (obj,kobj)},
-    qemu_sha256=sha(binary),scope=__doc__,receiver_changes=False),indent=2)+'\n')
+    qemu_sha256=sha(binary),scope=__doc__,atomic_edge_hold=a.atomic_edge_hold,receiver_changes=False),indent=2)+'\n')
 print(binary)

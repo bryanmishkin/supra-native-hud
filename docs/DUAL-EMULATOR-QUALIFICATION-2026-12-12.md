@@ -8,7 +8,7 @@ The cluster helper inherited the worker's stdout. Its diagnostic lines entered t
 
 The child now redirects stdout to stderr before exec. The supervisor's strict result parser is unchanged. Real process tests retain four helper diagnostic lines on stderr and none on the terminal-result channel. Clean and unclean child outcomes, no acknowledgment, failed exec, descriptor ownership and a full publication queue remain checked. The queue control dropped 990 snapshots with a measured maximum 1 ms publication call; this is a host observation, not a target deadline guarantee.
 
-Four actual resident/worker/helper runs passed 23 recorded states each:
+Five actual resident/worker/helper runs passed 23 recorded states each:
 
 | Run | Cluster posts | Scope |
 | --- | ---: | --- |
@@ -16,6 +16,7 @@ Four actual resident/worker/helper runs passed 23 recorded states each:
 | resident-receiver-07 | 214 | Same boot; repeated complete sequence |
 | resident-receiver-09 | 169 | No GP plugin or debugger |
 | resident-receiver-11 | 160 | No GP plugin or debugger; peripheral ready-edge observation |
+| resident-receiver-15 | 164 | Atomic GPIO-level/interrupt hold experiment; no GP plugin or debugger |
 
 Each sequence covers Mirror, Independent Performance/Health/Custom, HUD-off cluster-only, all-off, return to Mirror/Independent, six alternating radio/navigation handoffs, withheld acknowledgment, resident restart with persisted Custom settings, and exact final RGB restoration of both complete displays. Original setting bytes and permanent-enable sentinel remain unchanged. Layout titles are compared against actual receiver screenshots; this is not a claim that every numeric frame was independently matched pixel for pixel. Telemetry, Screen forwarding and the factory caller are disclosed host fixtures. These runs do not execute the physical head unit's video-output transport or every factory warning.
 
@@ -42,6 +43,12 @@ Ready-edge observation proves that new levels can arrive while the previous inte
 
 The remaining emulator requirement is a coherent FP/GP timing and handshake model that preserves native initialization, SPI progress and supervision throughout sustained capture and subsequent stop/restart. It cannot be closed by suppressing the watchdog, ignoring stale pixels, forcing activity state, or calling a shorter run endurance. No such bypass was made. No new receiver firmware instruction changes were made; the prior prepared kernel/peripheral accommodations remain disclosed.
 
+## Longer initialization and atomic-edge follow-up
+
+The first edge-hold run's final cluster exactly matched the factory baseline, but its HUD retained the native refuel warning. A second run was therefore allowed a bounded 240-second initialization window, still requiring exact factory pixels and valid supervision. It did not qualify: the factory HUD remained blank, with no custom drawing started. This was not rejected merely because a warning took longer than expected.
+
+The existing hold option also updated the mapped GPIO level before deciding to defer its interrupt. An isolated model correction now defers the complete input event before changing either. That experiment reached the exact factory baseline and passed resident-receiver-15's 23 states with 164 posts and zero reset requests at its completion. It is not sufficient as an endurance fix: the following full-resident run16 reached Custom, then observed a native reset request 2.19 seconds into its requested 90-second sustained phase (19 posts in that phase, 72 total). Its result is false, all original inputs match, and the failed evidence is retained. There is no claim that a 90-second run passed under this model.
+
 ## Target artifacts and car decision
 
 The fixed application was compiled using the retained isolated QNX 6.5 / GCC 4.4.2 SDK. All four artifact import/library-name audits pass against retained target libraries. ARM32 little-endian EABI5 executables use `/usr/lib/ldqnx.so.2`. Static linking evidence is not execution on the car.
@@ -53,7 +60,7 @@ The fixed application was compiled using the retained isolated QNX 6.5 / GCC 4.4
 | Cluster helper | `96ea16a2b3cdcdd992252b24e51bfa21171d20fa4f98f28c18574a619b04c5c8` |
 | Production menu | `6de9f4b15f33a1e1cb9949e02a9a66d33f4f459c320d01a6c2658fa0656afb17` |
 
-`review-kit-02` updates the compiled candidate and includes exact public 2.2 and prepared 2.3 rollback components. Original `review-kit` remains retained. Both are review packages, rejected by the production installer; `installation_ready=false`. No vehicle deployment command is selected.
+`review-kit-03` updates the compiled candidate and includes exact public 2.2 and prepared 2.3 rollback components. Original `review-kit` and `review-kit-02` remain retained. These are review packages, rejected by the production installer; `installation_ready=false`. No vehicle deployment command is selected.
 
 Beyond emulator supervision, the physical secondary Screen output → receiver transport still requires a separately authorized bounded stationary test. The complete three-executable/menu installation and interruption/rollback transaction also remains unqualified. Existing HUD startup must not be changed to discover whether this transport works. HUD-on/cluster-Factory-Only is still unsupported by the demonstrated consumer; the HUD strip mirrors to the cluster.
 
@@ -61,6 +68,6 @@ Fast RPM/shift logic is unchanged by the stdout fix. Prior matched host timing c
 
 ## Reproduction and retention
 
-Use `tools/dual_display_20261212/audit_qualification.py --evidence PRIVATE_EVIDENCE --output NEW_JSON` to verify closed boot logs, original input hashes and the four supervisor results. `trace_mipi_boot.py` records the isolated QEMU identity and each clock/edge option. `resident_receiver.py` tests the real application process tree; `worker_receiver.py` now rejects a logged native watchdog reset during endurance. Baseline failures are retained, including those before drawing starts.
+Use `tools/dual_display_20261212/audit_qualification.py --evidence PRIVATE_EVIDENCE --output NEW_JSON` to verify closed boot logs, original input hashes and the five supervisor results. `trace_mipi_boot.py` records the isolated QEMU identity and each clock/edge option. `resident_receiver.py` tests the real application process tree; `worker_receiver.py` now rejects a logged native watchdog reset during endurance. Baseline failures are retained, including those before drawing starts.
 
 Private evidence includes successful and failed screenshots, posted frames, process records, the clock/edge observations, native logs, source/build manifests, target artifacts and exact rollback. Firmware, profile bytes, licensed libraries/SDK files and native disassembly excerpts are not included in the distributable review archive. Original native inputs and disassembly stay in their existing local private archive. The machine-readable recovery receipt and Drive artifact index identify downloaded-and-hash-verified archives; no archival claim rests on upload success alone.

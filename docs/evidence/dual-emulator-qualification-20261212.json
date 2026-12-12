@@ -164,6 +164,92 @@
         "fp_span_seconds": 8.2816e-05,
         "gp_span_seconds": 0.001
       }
+    },
+    {
+      "run": "capture-link-hold-02",
+      "log_sha256": "59a04b590fbd7dfbcf062e6da737df47fec6d78c36be92818630cec5a1da3bbf",
+      "native_reset_requests": 0,
+      "supervision_failures": 0,
+      "spi_wait_209": 1,
+      "capture_start_failures": 0,
+      "capture_start_requests": 0,
+      "capture_stop_requests": 0,
+      "original_inputs_unchanged": true,
+      "ready_edge_observation": {
+        "sha256": "61e156d32248e06402b35a2f95809720346d008d8310acf14903410bf65f8dfa",
+        "records": 528,
+        "truncated": false,
+        "first": {
+          "kind": "ready-edge-attempt",
+          "host_ns": 204799701056000,
+          "fp_ns": 5801464584,
+          "gp_ms": 4233,
+          "offset": 116011,
+          "level": 0,
+          "pending": 1,
+          "attempts": 968,
+          "pending_attempts": 1,
+          "waiting": 0
+        },
+        "last": {
+          "kind": "ready-edge-attempt",
+          "host_ns": 205068397962000,
+          "fp_ns": 212454777212,
+          "gp_ms": 272930,
+          "offset": 4769884,
+          "level": 0,
+          "pending": 0,
+          "attempts": 37000,
+          "pending_attempts": 492,
+          "waiting": 0
+        },
+        "host_span_seconds": 268.696906,
+        "fp_span_seconds": 206.653312628,
+        "gp_span_seconds": 268.697
+      }
+    },
+    {
+      "run": "capture-atomic-hold-01",
+      "log_sha256": "66c7742fe57bf6b96d4db547cf3b1578ab407353699d17d22c1a756f0a02ff57",
+      "native_reset_requests": 3,
+      "supervision_failures": 3,
+      "spi_wait_209": 76,
+      "capture_start_failures": 0,
+      "capture_start_requests": 12,
+      "capture_stop_requests": 12,
+      "original_inputs_unchanged": true,
+      "ready_edge_observation": {
+        "sha256": "9c6297fc911a4525cc3a2d5121cc52939505ac642f8ff96d45130a58567902e3",
+        "records": 529,
+        "truncated": false,
+        "first": {
+          "kind": "ready-edge-attempt",
+          "host_ns": 205117983398000,
+          "fp_ns": 4002210928,
+          "gp_ms": 22699,
+          "offset": 5800,
+          "level": 1,
+          "pending": 1,
+          "attempts": 45,
+          "pending_attempts": 1,
+          "waiting": 0
+        },
+        "last": {
+          "kind": "ready-edge-attempt",
+          "host_ns": 205372228602000,
+          "fp_ns": 114304536244,
+          "gp_ms": 287429,
+          "offset": 10173609,
+          "level": 0,
+          "pending": 0,
+          "attempts": 78000,
+          "pending_attempts": 452,
+          "waiting": 0
+        },
+        "host_span_seconds": 254.245204,
+        "fp_span_seconds": 110.302325316,
+        "gp_span_seconds": 264.73
+      }
     }
   ],
   "supervisor_passes": [
@@ -206,6 +292,17 @@
       "errors": [],
       "originals_unchanged": true,
       "scope": "Real resident, worker and producer with original paired receiver graphics.\n\nHost Screen and telemetry are explicit fixtures. Factory PRE/request/ACK events\nare injected into the existing SUPRA_TEST broker, not a vehicle or native factory\nproducer. Posted pixels alone feed the emulator video port. No receiver debugger.\n"
+    },
+    {
+      "run": "resident-receiver-15",
+      "sha256": "156aa4c2086d4f5d51d61b7d8378ec0ea915a4d81319d950ca44ee3bc5328bd0",
+      "passed": true,
+      "events": 23,
+      "posts": 164,
+      "errors": [],
+      "native_reset_requests": 0,
+      "originals_unchanged": true,
+      "scope": "Real resident, worker and producer with original paired receiver graphics.\n\nHost Screen and telemetry are explicit fixtures. Factory PRE/request/ACK events\nare injected into the existing SUPRA_TEST broker, not a vehicle or native factory\nproducer. Posted pixels alone feed the emulator video port. No receiver debugger.\n"
     }
   ],
   "rejected_baseline_runs": [
@@ -223,12 +320,31 @@
       "run": "resident-receiver-13",
       "boot": "capture-adaptive-fp-01",
       "scope": "No accepted factory baseline or application events; observed baseline timeout retained separately"
+    },
+    {
+      "run": "resident-receiver-14",
+      "boot": "capture-link-hold-02",
+      "scope": "No accepted factory baseline or application events; observed baseline timeout retained separately"
     }
   ],
   "endurance_refusal": {
     "sha256": "6a9319f6fe7435359a840c5590be5c54c0bb1264ca61e37d7605fa1fe725f5cb",
     "reason": "Native watchdog requested reset; receiver execution does not qualify",
     "at_ns": 151087925680958
+  },
+  "atomic_hold_endurance": {
+    "result": {
+      "passed": false,
+      "events": 4,
+      "posts": 72,
+      "errors": [],
+      "native_reset_requests": 2,
+      "originals_unchanged": true,
+      "scope": "Real resident, worker and producer with original paired receiver graphics.\n\nHost Screen and telemetry are explicit fixtures. Factory PRE/request/ACK events\nare injected into the existing SUPRA_TEST broker, not a vehicle or native factory\nproducer. Posted pixels alone feed the emulator video port. No receiver debugger.\n"
+    },
+    "requested_seconds": 90,
+    "observed_seconds": 2.1906437920115422,
+    "posts": 19
   },
   "limitations": [
     "Frame title and full cleanup guards are not every-frame numeric pixel correspondence.",

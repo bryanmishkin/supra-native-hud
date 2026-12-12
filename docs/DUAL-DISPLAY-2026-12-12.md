@@ -92,3 +92,10 @@ M10 recovery verified: 51,647,583 bytes, SHA256 `72160efedf253a46716fab49f65fe91
 - Existing edge-hold, GP instruction-clock and FP adaptive-clock controls fail the exact factory baseline; no dashboard drawing was started in those runs. These alternatives are retained, not adopted. No additional watchdog suppression or receiver instruction change was introduced. The pre-existing emulator watchdog action setting does not make a logged software reset request acceptable.
 - Target build05/audit06 contains the tested helper-output correction. Review-kit-02 preserves exact2.2/2.3 rollback and settings/startup requirements, with installation_ready=false. Coherent paired timing and sustained capture, physical Screen routing, and the combined installation transaction remain separate gates.
 - [Current report and hashes](DUAL-EMULATOR-QUALIFICATION-2026-12-12.md). All owned paired boots closed; original inputs remain unchanged. No vehicle or other worktree modified.
+
+## Final bounded qualification follow-up
+
+- Extended the second edge-hold initialization window to240seconds because the first run reached a correct cluster while retaining a native HUD warning. The second run still never matched the full factory baseline; its HUD stayed blank. No custom drawing started.
+- Corrected the emulator hold option to defer the mapped GPIO level together with its interrupt. This original i8-oriented option previously exposed a future level before accepting that edge. The change is opt-in and remains only in a private QEMU copy.
+- Resident15 then passed all23states with164posts and no reset request. Resident16 subsequently failed after2.19seconds/19posts in its requested90second Custom hold, with a native reset request. It is rejected. Five successful short lifecycle sequences therefore do not qualify sustained operation.
+- Review-kit-03 includes the corrected target artifacts, exact baseline rollback and the final report. It remains installation_ready=false; physical transport and combined permanent-install transaction are not promoted. All owned emulator boots are stopped.
