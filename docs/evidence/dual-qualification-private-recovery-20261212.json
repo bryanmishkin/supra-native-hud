@@ -1,0 +1,49 @@
+{
+  "source_commit": "d76e65c798dae7d7255b48dcb00b1775be648bdf",
+  "branch": "feature/dual-display-20261212",
+  "installation_ready": false,
+  "m12": {
+    "drive_id": "1yqvn05Gc5dv-R4ZNs7alZMN0BxnYnI8t",
+    "drive_url": "https://drive.google.com/file/d/1yqvn05Gc5dv-R4ZNs7alZMN0BxnYnI8t/view",
+    "bytes": 52795074,
+    "sha256": "da93ed9d28b33119d446129b51215dc7324343e48844f78722c3208314b915a6",
+    "source_commit": "a04f7654949238e45514765211ca6d6d958c5286",
+    "members": 1174,
+    "nested_source_files": 1962,
+    "download_verified": true,
+    "members_verified": true
+  },
+  "m13": {
+    "filename": "Supra-Dual-Display-M13-Qualification-20261212.zip",
+    "bytes": 69321473,
+    "sha256": "4218f07f4220e7dda460573c086089106cb35053104c5358f6eca59404d98f09",
+    "source_commit": "d76e65c798dae7d7255b48dcb00b1775be648bdf",
+    "members": 2589,
+    "manifest_sha256": "8547a443554e5c6bf6c9aa749381a64caeed37bc2de11ef2a26f73219501e332",
+    "drive_id": "1SQpI_gQUYstNz-vglKxdCZWGgGDXBpIV",
+    "drive_url": "https://drive.google.com/file/d/1SQpI_gQUYstNz-vglKxdCZWGgGDXBpIV/view",
+    "download_verified": true,
+    "all_members_verified": true,
+    "nested_packages": [
+      {
+        "package": "review-kit-02",
+        "verified_files": 33
+      },
+      {
+        "package": "review-kit-03",
+        "verified_files": 33
+      }
+    ],
+    "nested_source_files": 1966,
+    "evidence_classification": "private-offline-qualification-not-installable"
+  },
+  "artifact_index": {
+    "drive_id": "1bcl6LBd1QYQpqaWgTalPHhDZdeJ5yAhT",
+    "drive_url": "https://drive.google.com/file/d/1bcl6LBd1QYQpqaWgTalPHhDZdeJ5yAhT/view",
+    "bytes": 10285023,
+    "sha256": "d0c2443ee34c42d778bd9b0df5605f94e055434ccf0761fcc25536d8a8d51b60",
+    "download_verified": true,
+    "archives": 13,
+    "member_records": 14035
+  }
+}
