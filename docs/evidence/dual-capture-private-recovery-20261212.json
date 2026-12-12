@@ -1,0 +1,35 @@
+{
+  "source_commit": "091b08ed9bad06e02c76340fc7f075b9eac33868",
+  "branch": "feature/dual-display-20261212",
+  "installation_ready": false,
+  "m09": {
+    "id": "1TAAvwFjQTdLII12ew5jPQE9dBEoZtbw3",
+    "sha256": "8f9f61f05e7fa4ba8504cc33017583774c036054a6036fbcf617821805f00b06",
+    "bytes": 1966470,
+    "members": 205,
+    "download_and_member_verification": true
+  },
+  "m10": {
+    "filename": "Supra-Dual-Display-M10-Capture-Race-20261212.zip",
+    "bytes": 51647583,
+    "sha256": "72160efedf253a46716fab49f65fe91167194fc2ca93c777d5285ee13ccc3be5",
+    "source_commit": "091b08ed9bad06e02c76340fc7f075b9eac33868",
+    "members": 2784,
+    "manifest_sha256": "718d652821a278ced8440b937ad855cf2a64ff103c43c8c52db9b52be944d740",
+    "drive_id": "1rUt6P67C3KAd9dRrZToNmUeF68oMauQK",
+    "drive_url": "https://drive.google.com/file/d/1rUt6P67C3KAd9dRrZToNmUeF68oMauQK/view",
+    "download_sha256_verified": true,
+    "all_members_verified": true,
+    "git_source_files_verified": 1958,
+    "evidence_classification": "private-offline-capture-diagnosis"
+  },
+  "artifact_index": {
+    "drive_id": "1aTHnDuzQDM-VpugO3LdwcvtILI7NVGKL",
+    "drive_url": "https://drive.google.com/file/d/1aTHnDuzQDM-VpugO3LdwcvtILI7NVGKL/view",
+    "bytes": 8032357,
+    "sha256": "3b988e7fbadea7d57001bef7f8c1ce44dccdebe1684f2144baaa987942a23b4c",
+    "download_verified": true,
+    "archives": 10,
+    "member_records": 10267
+  }
+}
