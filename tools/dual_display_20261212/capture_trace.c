@@ -16,6 +16,7 @@ static GByteArray *scratch;
 static uint32_t handle, activity;
 static unsigned count, frames, phase;
 static const struct Point {uint32_t pc; const char *name;} points[]={
+ {0x13ced4,"factory-capture-control"},
  {0x18c738,"capture-start-enter"},{0x18c74c,"port-start-return"},
  {0x10e8f2,"capture-start-return"},{0x18c76a,"capture-stop-enter"},
  {0x10ec9c,"capture-stop-return"},{0x10c816,"port-async-enter"},

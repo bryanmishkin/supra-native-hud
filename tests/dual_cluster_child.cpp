@@ -6,6 +6,9 @@ int main(int argc,char**argv){
  const char* mode=getenv("DUAL_CHILD_CASE");if(!mode)return 64;
  // File descriptor55 is deliberately open in the parent. It must not leak.
  if(fcntl(55,F_GETFD)>=0)return 66;
+ // This deliberately uses stdout: ClusterProcess must redirect it away from
+ // the parent's strict worker-result stream while retaining the diagnostic.
+ puts("CHILD_DIAGNOSTIC_STDOUT");fflush(stdout);
  if(!strcmp(mode,"noack"))return 0;
  supra::ClusterReply r={1,1,0,0};if(send(3,&r,sizeof(r),0)!=sizeof(r))return 65;
  if(!strcmp(mode,"slow"))usleep(400000);

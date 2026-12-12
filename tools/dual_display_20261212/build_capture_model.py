@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Build a private QEMU peripheral experiment; never change receiver binaries.
+
+Reuses the retained build's compile/link commands and immutable objects, replaces
+only the minidig/minikss observation objects, and writes all outputs into a new
+directory. SUPRA_MIPI_LINK opts into the native-controlled MIPI source gate;
+without it the prior peripheral behavior is retained as a comparison control.
+"""
+import argparse, difflib, hashlib, json, shlex, shutil, subprocess
+from pathlib import Path
+p=argparse.ArgumentParser(description=__doc__)
+p.add_argument('--workspace',type=Path,required=True)
+p.add_argument('--output',type=Path,required=True)
+a=p.parse_args();root=a.workspace.resolve();out=a.output.resolve();out.mkdir(exist_ok=False)
+q=root/'outputs/hud-full-emulator-008/tools/qemu-11.1.3';build=q/'build-x86'
+original=q/'hw/arm/minidig.c';sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+assert sha(original)=='fff5537c5ba837da50d7c5d044d9cf508bdf0dd3fe9b9f49659173f486f2035a'
+before={str(f):sha(f) for f in (original,build/'qemu-system-arm',build/'libsystem_arm.a.p/hw_arm_minidig.c.o')}
+s=original.read_text()
+helper='''/* Isolated capture qualification. No receiver addresses or guest state writes. */
+static int capture_source_on(void)
+{
+    const char *path = getenv("SUPRA_MIPI_LINK");
+    if (!path) return 1; /* Original peripheral model, explicit control. */
+    gchar *d = NULL; gsize n = 0;
+    int on = g_file_get_contents(path, &d, &n, NULL) && n == 2 && d[0] == '1' && d[1] == '\\n';
+    g_free(d); return on;
+}
+static void capture_observe(struct Ipu *u, const char *kind, unsigned a, unsigned v)
+{
+    static FILE *f; static unsigned records; const char *path = getenv("SUPRA_CAPTURE_REG_LOG");
+    if (!path) return;
+    if (!f) { f = fopen(path, "wx"); if (!f) abort(); setvbuf(f, NULL, _IOLBF, 0); }
+    if (++records > 30000) { if (records == 30001) fprintf(f, "{\\"truncated\\":true}\\n"); return; }
+    fprintf(f, "{\\"kind\\":\\"%s\\",\\"unit\\":\\"%s\\",\\"ns\\":%lld,\\"offset\\":%u,\\"value\\":%u,\\"pc\\":%u,\\"csi\\":%u,\\"dma\\":%u,\\"db\\":%u,\\"ready0\\":%u,\\"ready1\\":%u}\\n",
+        kind,u->name,(long long)qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL),a,v,cur_pc(),u->r[0],u->r[0x8004>>2],u->r[0x150>>2],u->r[0x268>>2],u->r[0x270>>2]);
+}
+'''
+assert s.count('static void ipu_frame(void *o)')==1
+s=s.replace('static void ipu_frame(void *o)',helper+'static void ipu_frame(void *o)')
+needle='''        uint32_t *cur = &r[(0x23C + 4 * w) >> 2], *r0 = &r[(0x268 + 4 * w) >> 2], *r1 = &r[(0x270 + 4 * w) >> 2];'''
+assert s.count(needle)==1
+s=s.replace(needle,needle+'''
+        if (!w && (en & 1)) {
+            capture_observe(u, "capture-tick", 0, en);
+            /* CSI0 frame events require the upstream native MIPI output.
+             * Never gate display DMA channels or change receiver activity state. */
+            if (getenv("SUPRA_MIPI_LINK") && (!(r[0] & 1) || !capture_source_on())) en &= ~1u;
+        }''')
+needle='''if ((u->cap || u->caplive) && (r[0] & 1) && (r[0x8004 >> 2] & 1)) { ipu_capture(u); }'''
+assert s.count(needle)==1
+s=s.replace(needle,'''if ((u->cap || u->caplive) && (r[0] & 1) && (r[0x8004 >> 2] & 1) && capture_source_on()) { ipu_capture(u); }''')
+needle='''    struct Ipu *u = o;
+    LOG(u->s, "%s: write %06x = %08x (pc %08x)\\n", u->name, (unsigned)a, (unsigned)v, cur_pc());'''
+assert s.count(needle)==1
+s=s.replace(needle,needle+'''
+    if ((!strcmp(u->name,"ipu1")) && (a == 0 || a == 0x8004 || a == 0x150 || ((a == 0x268 || a == 0x270) && (v & 1)) || a == 0x23c || a == 0x60))
+        capture_observe(u, "write-before", (unsigned)a, (unsigned)v);''')
+source=out/'minidig.c';source.write_text(s)
+(out/'peripheral.patch').write_text(''.join(difflib.unified_diff(original.read_text().splitlines(True),s.splitlines(True),fromfile='original/minidig.c',tofile='experiment/minidig.c')))
+shutil.copy2(__file__,out/Path(__file__).name)
+ninja=root/'work/analysis-venv/bin/ninja';obj=out/'minidig.o';binary=out/'qemu-system-arm'
+koriginal=q/'hw/arm/minikss.c';ks=koriginal.read_text()
+assert sha(koriginal)=='23a7b6d60e1c8125b6b87a722392749b820cf2b8ac674aa469a9f51f93b002db'
+before.update({str(f):sha(f) for f in (koriginal,build/'libsystem_arm.a.p/hw_arm_minikss.c.o')})
+kneedle='''                if (r) { *r = s->gdc.val; }'''
+assert ks.count(kneedle)==1
+ks=ks.replace(kneedle,kneedle+'''
+                /* Original KSS MIPI start/stop sequences write this register:
+                 * 80 -> 81 starts; 0 -> 60000 stops/resets. Bridge only this
+                 * modeled hardware signal; no guest pointers or native calls. */
+                if (s->gdc.addr == 0x04D008 && getenv("SUPRA_MIPI_LINK")) {
+                    const char *gate = s->gdc.val == 0x81 ? "1\\n" : "0\\n";
+                    if (!g_file_set_contents(getenv("SUPRA_MIPI_LINK"),gate,2,NULL)) abort();
+                }
+                if (getenv("SUPRA_GDC_LOG")) {
+                    static FILE *f; static unsigned count;
+                    if (!f) { f=fopen(getenv("SUPRA_GDC_LOG"),"wx"); if(!f) abort(); setvbuf(f,NULL,_IOLBF,0); }
+                    struct timespec ht; clock_gettime(CLOCK_MONOTONIC,&ht);
+                    if (++count<=20000) fprintf(f,"{\\"kind\\":\\"gdc-write\\",\\"ns\\":%lld,\\"host_ns\\":%lld,\\"address\\":%u,\\"value\\":%u,\\"pc\\":%u}\\n",(long long)qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL),(long long)ht.tv_sec*1000000000+ht.tv_nsec,s->gdc.addr,s->gdc.val,(unsigned)(current_cpu?current_cpu->cc->get_pc(current_cpu):0));
+                    else if(count==20001) fprintf(f,"{\\"truncated\\":true}\\n");
+                }''')
+ksource=out/'minikss.c';ksource.write_text(ks);kobj=out/'minikss.o'
+(out/'display-chip-observation.patch').write_text(''.join(difflib.unified_diff(koriginal.read_text().splitlines(True),ks.splitlines(True),fromfile='original/minikss.c',tofile='experiment/minikss.c')))
+commands=[]
+for target in ('libsystem_arm.a.p/hw_arm_minidig.c.o','libsystem_arm.a.p/hw_arm_minikss.c.o','qemu-system-arm-unsigned'):
+    lines=subprocess.check_output([str(ninja),'-t','commands',target],cwd=build,text=True).splitlines()
+    cmd=shlex.split(lines[-1])
+    if target.endswith('.o'):
+        chosen,objectfile=(ksource,kobj) if 'minikss' in target else (source,obj)
+        cmd=[str(chosen) if x=='../hw/arm/'+chosen.name else str(objectfile) if x==target else str(objectfile.with_suffix('.d')) if x==target+'.d' else x for x in cmd]
+    else:
+        cmd=[str(obj) if x=='libsystem_arm.a.p/hw_arm_minidig.c.o' else str(kobj) if x=='libsystem_arm.a.p/hw_arm_minikss.c.o' else str(binary) if x=='qemu-system-arm-unsigned' else x for x in cmd]
+    assert cmd[cmd.index('-o')+1] in (str(obj),str(kobj),str(binary)),cmd[:5]
+    commands.append(cmd)
+    with (out/(str(len(commands))+'.stdout')).open('w') as stdout,(out/(str(len(commands))+'.stderr')).open('w') as stderr:
+        r=subprocess.run(cmd,cwd=build,stdout=stdout,stderr=stderr)
+    (out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n');r.check_returncode()
+subprocess.run(['codesign','--force','--sign','-',str(binary)],check=True,capture_output=True)
+assert all(sha(Path(f))==h for f,h in before.items())
+(out/'identity.json').write_text(json.dumps(dict(originals_unchanged=before,source_sha256=sha(source),
+    sources={f.name:sha(f) for f in (source,ksource)},objects={f.name:sha(f) for f in (obj,kobj)},
+    qemu_sha256=sha(binary),scope=__doc__,receiver_changes=False),indent=2)+'\n')
+print(binary)

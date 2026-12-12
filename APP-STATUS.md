@@ -1,5 +1,7 @@
 ## Isolated dual-display development — 12 December 2026
 
+Qualification in progress: a missing emulated MIPI source-control connection is now modeled, but repeated unobserved transitions still retained a capture-start failure. A real supervisor integration defect was fixed: helper diagnostics now go to stderr instead of contaminating the worker terminal result. The strict cleanup parser remains unchanged. New target artifacts compile/import-audit successfully; no installation promotion. See the current dual-display ledger.
+
 Branch `feature/dual-display-20261212` builds on the current `v2-ux` horizontal candidate. Installed public2.2, the prepared horizontal package, V4 and other worktrees remain unchanged. This branch is **not an installation selection**.
 
 Stock paired-receiver execution now demonstrates the implemented independent dashboard, simultaneous updates, cluster-only operation, native menu persistence and exact withdrawal. A90s run completed822 cluster posts and845 HUD updates. Matched simulated shift crossings remained fast, including a250ms delayed cluster sender. The native QNX components compile and pass static import checks.

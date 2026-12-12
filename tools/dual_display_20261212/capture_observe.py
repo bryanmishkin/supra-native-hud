@@ -15,12 +15,14 @@ p.add_argument('--seconds', type=int, default=900)
 p.add_argument('--minimal', action='store_true', help='Original five start/stop observation points')
 p.add_argument('--trace-plugin', type=Path, help='Additional observation-only host plugin')
 p.add_argument('--activity-proof', type=Path, help='Prior native trace identifying activity; validate stable header before reads')
+p.add_argument('--qemu', type=Path, help='Explicit isolated peripheral-model executable; recorded by hash')
 a = p.parse_args()
 root = a.workspace.resolve()
 out = a.output.resolve()
 out.mkdir(parents=True, exist_ok=False)
 repo = Path(__file__).resolve().parents[2]
 real = root/'outputs/hud-full-emulator-008/tools/qemu-11.1.3/build-x86/qemu-system-arm'
+if a.qemu: real=a.qemu.resolve()
 source = root/'outputs/hud-external-command-2026-11-30/decoded008/5ffc-49800000.bin'
 code = source.read_bytes()
 assert hashlib.sha256(code).hexdigest() == '4d0206b3fdc55661f40e360b49495e0043bd0838102291219aa393a76427779e'

@@ -74,3 +74,12 @@ Milestone7 was downloaded from Drive:41,806,471bytes, SHA256 `4be57e15083e307066
 - [Diagnosis, evidence boundaries and remaining recovery requirement](DUAL-CAPTURE-RACE-2026-12-12.md). Private checkpoint M09 was uploaded/read back during investigation; the final checkpoint and updated index retain the later traces and native tests.
 
 M10 recovery verified: 51,647,583 bytes, SHA256 `72160efedf253a46716fab49f65fe91167194fc2ca93c777d5285ee13ccc3be5`; all 2,784 ZIP members and 1,958 nested source files match after downloaded readback. The updated 10-archive/10,267-member index also matches its downloaded SHA256. Engineering commit `091b08ed9bad06e02c76340fc7f075b9eac33868`. [Verification receipt](evidence/dual-capture-private-recovery-20261212.json) · [Private artifact index](https://drive.google.com/file/d/1aTHnDuzQDM-VpugO3LdwcvtILI7NVGKL/view).
+
+
+## Emulator qualification checkpoint (in progress)
+
+- Original FP native MIPI start/stop code writes the display-chip output-control register. The old emulator stores those writes but continues CSI0 frame events independently. An isolated QEMU build connects those two peripheral models; receiver application bytes remain unchanged.
+- Three observed cycles now clear the capture activity successfully (0), retain the drain return209, stop with IdleActivity76, and restart successfully. Performance/Health/Custom title comparisons and complete two-display restoration passed. This is not yet acceptance: an unobserved repeated-transition run still recorded one capture-start failure. The peripheral connection alone is therefore insufficient qualification.
+- Actual resident/worker/producer integration found a separate application bug: helper stdout contaminated the worker's strictly parsed terminal record, causing quarantine on configuration changes. The child now redirects stdout diagnostics to stderr before exec. The strict worker result parser is unchanged. Process-boundary controls pass, including four retained helper diagnostics, clean/unclean child outcomes, no-ACK/exec failure and nonblocking queue drops.
+- Corrected target artifacts built in build-runtime-05; the complete retained-library name/import audit06 passes. These are compiled artifacts, not installed or target-executed qualification.
+- Continued work tests the native FP-to-GP stop timing without debugger pauses and the supervisor's mode/factory/restart sequence. Both successes and failures remain retained. No vehicle or other worktree changed; installation selection remains unchanged.

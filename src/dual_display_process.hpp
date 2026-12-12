@@ -28,6 +28,10 @@ public:
   pid_t child=fork();
   if(child<0){::close(pair[0]);::close(pair[1]);return false;}
   if(!child){
+   // stdout belongs exclusively to the worker's strict terminal-result record.
+   // Native Screen/helper diagnostics belong on stderr, including exec errors.
+   // Do not weaken workerOutcome parsing to accept unrelated helper output.
+   if(dup2(STDERR_FILENO,STDOUT_FILENO)!=STDOUT_FILENO)_exit(126);
    ::close(pair[0]);if(pair[1]!=3){if(dup2(pair[1],3)!=3)_exit(126);::close(pair[1]);}
    if(fcntl(3,F_SETFD,0))_exit(126);
    for(int i=4;i<limit;++i)::close(i);
