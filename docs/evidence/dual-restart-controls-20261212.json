@@ -1,0 +1,115 @@
+{
+  "scope": "Original receiver application; isolated peripheral models and disclosed host forwarding fixtures",
+  "installed_unchanged": true,
+  "installation_ready": false,
+  "runs": [
+    {
+      "name": "restart-qualification-07",
+      "result_sha256": "11687ba1c077ea986c91c6e5ea1351a6073ac4bf3bcf91e7fee6bc35683d36e2",
+      "passed": false,
+      "failure": {
+        "kind": "RuntimeError",
+        "message": "Visible/lifecycle qualification failed: first-sustained"
+      },
+      "native": {
+        "returncode": 0,
+        "native_reset_requests": 0,
+        "capture_start_failures": 1,
+        "no_native_reset_logged": true,
+        "boot_or_application_qualification": false
+      },
+      "steps": [
+        {
+          "name": "first-sustained",
+          "passed": false,
+          "posts": null,
+          "states": 0
+        }
+      ]
+    },
+    {
+      "name": "restart-qualification-08",
+      "result_sha256": "fef86b5c11b0cb3a3687c7ef476956693074d1b9c53ff3de4315b6fe2a1b0271",
+      "passed": false,
+      "failure": {
+        "kind": "RuntimeError",
+        "message": "Visible/lifecycle qualification failed: first-sustained"
+      },
+      "native": {
+        "returncode": 0,
+        "native_reset_requests": 0,
+        "capture_start_failures": 0,
+        "no_native_reset_logged": true,
+        "boot_or_application_qualification": false
+      },
+      "steps": [
+        {
+          "name": "first-sustained",
+          "passed": false,
+          "posts": null,
+          "states": 0
+        }
+      ]
+    },
+    {
+      "name": "restart-qualification-09",
+      "result_sha256": "69e0ceb5d5a2888381ddd895b0833fc3b4e6348530f95a3d342e19c144cf367b",
+      "passed": false,
+      "failure": {
+        "kind": "RuntimeError",
+        "message": "Visible/lifecycle qualification failed: first-sustained"
+      },
+      "native": {
+        "returncode": 0,
+        "native_reset_requests": 0,
+        "capture_start_failures": 0,
+        "no_native_reset_logged": true,
+        "boot_or_application_qualification": false
+      },
+      "steps": [
+        {
+          "name": "first-sustained",
+          "passed": false,
+          "posts": null,
+          "states": 0
+        }
+      ]
+    },
+    {
+      "name": "restart-qualification-10",
+      "result_sha256": "ac749f9137d768664a72353738d6b0cd0b06b88055f51c30a31fa6040a87672a",
+      "passed": false,
+      "failure": {
+        "kind": "RuntimeError",
+        "message": "Visible/lifecycle qualification failed: restart-sustained"
+      },
+      "native": {
+        "returncode": 0,
+        "native_reset_requests": 0,
+        "capture_start_failures": 0,
+        "no_native_reset_logged": true,
+        "boot_or_application_qualification": false
+      },
+      "steps": [
+        {
+          "name": "first-sustained",
+          "passed": true,
+          "posts": null,
+          "states": 0
+        },
+        {
+          "name": "guarded",
+          "passed": true,
+          "posts": null,
+          "states": 0
+        },
+        {
+          "name": "restart-sustained",
+          "passed": false,
+          "posts": null,
+          "states": 0
+        }
+      ]
+    }
+  ]
+}

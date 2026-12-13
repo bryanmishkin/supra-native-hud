@@ -190,6 +190,19 @@ ks=ks.replace(kneedle,kneedle+'''
                     if (++count<=20000) fprintf(f,"{\\"kind\\":\\"gdc-write\\",\\"ns\\":%lld,\\"host_ns\\":%lld,\\"address\\":%u,\\"value\\":%u,\\"pc\\":%u}\\n",(long long)qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL),(long long)ht.tv_sec*1000000000+ht.tv_nsec,s->gdc.addr,s->gdc.val,(unsigned)(current_cpu?current_cpu->cc->get_pc(current_cpu):0));
                     else if(count==20001) fprintf(f,"{\\"truncated\\":true}\\n");
                 }''')
+# Read observation is separate from write/source-gate behavior. It never changes
+# register values and permits correlation of a delayed native stop with polling.
+read_point='            if (s->log) { qemu_log("kss: display chip read %06x = %x\\n", s->gdc.addr, s->gdc.val); }'
+assert ks.count(read_point)==1
+read_log=r'''
+            if (getenv("SUPRA_GDC_READ_LOG")) {
+                static FILE *f; static unsigned count; struct timespec ht; clock_gettime(CLOCK_MONOTONIC,&ht);
+                if (!f) { f=fopen(getenv("SUPRA_GDC_READ_LOG"),"wx"); if(!f) abort(); setvbuf(f,NULL,_IOLBF,0); }
+                if (++count<=30000) fprintf(f,"{\"kind\":\"gdc-read\",\"ns\":%lld,\"host_ns\":%lld,\"address\":%u,\"value\":%u}\n",(long long)qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL),(long long)ht.tv_sec*1000000000+ht.tv_nsec,s->gdc.addr,s->gdc.val);
+                else if(count==30001) fprintf(f,"{\"truncated\":true}\n");
+            }
+'''
+ks=ks.replace(read_point,read_log+read_point)
 ksource=out/'minikss.c';ksource.write_text(ks);kobj=out/'minikss.o'
 (out/'display-chip-observation.patch').write_text(''.join(difflib.unified_diff(koriginal.read_text().splitlines(True),ks.splitlines(True),fromfile='original/minikss.c',tofile='experiment/minikss.c')))
 commands=[]

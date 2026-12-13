@@ -19,7 +19,9 @@ if plugin:extra+=['-plugin',str(plugin)+',out='+str(out/'plugin-events.jsonl')]
 if a.instruction_clock:extra+=['-icount','shift=2,sleep=on']
 w=out/'qemu-launch';w.write_text('#!'+sys.executable+'\nimport os,sys\na=sys.argv[1:]\nif "minidig" in a:a += '+repr(extra)+'\nif "minikss" in a and '+repr(a.adaptive_fp_clock)+':\n assert a[a.index("-icount")+1]=="shift=2,sleep=on"\n a[a.index("-icount")+1]="shift=auto,sleep=on"\nif "minikss" in a and '+repr(a.host_fp_clock)+':\n i=a.index("-icount");assert a[i+1]=="shift=2,sleep=on"\n del a[i:i+2]\nos.execv('+repr(str(qemu))+',['+repr(str(qemu))+']+a)\n');w.chmod(0o700)
 env=dict(os.environ,SUPRA_MIPI_LINK=str(out/'mipi-link'),SUPRA_GDC_LOG=str(out/'gdc.jsonl'))
-if a.observe_capture:env['SUPRA_CAPTURE_REG_LOG']=str(out/'capture-regs.jsonl')
+if a.observe_capture:
+ env['SUPRA_CAPTURE_REG_LOG']=str(out/'capture-regs.jsonl')
+ env['SUPRA_GDC_READ_LOG']=str(out/'gdc-reads.jsonl')
 if a.observe_link_edges:
  env['SUPRA_LINK_EDGE_LOG']=str(out/'link-edges.jsonl')
  env['SUPRA_LINK_REQUEST_LOG']=str(out/'link-requests.jsonl')
