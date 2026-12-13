@@ -1,0 +1,235 @@
+{
+  "scope": "Offline paired receiver controls; no physical vehicle claim",
+  "runs": [
+    {
+      "run": 19,
+      "passed": false,
+      "steps": [
+        {
+          "name": "first-sustained",
+          "passed": false,
+          "events": 7,
+          "posts": 892,
+          "stage": null,
+          "hold": {
+            "requested_seconds": 90,
+            "observed_seconds": 90.07219025000813,
+            "posts": 826
+          }
+        }
+      ],
+      "native_reset_requests": 0,
+      "capture_start_failures": 1,
+      "result_sha256": "91074198cc527ad2248a2b25ab2fc688cee90d2b6a44d3518cfcb57674d3c366"
+    },
+    {
+      "run": 20,
+      "passed": false,
+      "steps": [
+        {
+          "name": "first-sustained",
+          "passed": false,
+          "events": null,
+          "posts": null,
+          "stage": "factory-baseline"
+        }
+      ],
+      "native_reset_requests": 0,
+      "capture_start_failures": 0,
+      "result_sha256": "fef86b5c11b0cb3a3687c7ef476956693074d1b9c53ff3de4315b6fe2a1b0271"
+    },
+    {
+      "run": 21,
+      "passed": false,
+      "steps": [
+        {
+          "name": "first-sustained",
+          "passed": false,
+          "events": null,
+          "posts": null,
+          "stage": "factory-baseline"
+        }
+      ],
+      "native_reset_requests": 0,
+      "capture_start_failures": 0,
+      "result_sha256": "fef86b5c11b0cb3a3687c7ef476956693074d1b9c53ff3de4315b6fe2a1b0271"
+    },
+    {
+      "run": 22,
+      "passed": false,
+      "steps": [
+        {
+          "name": "first-sustained",
+          "passed": false,
+          "events": null,
+          "posts": null,
+          "stage": "factory-baseline"
+        }
+      ],
+      "native_reset_requests": 0,
+      "capture_start_failures": 0,
+      "result_sha256": "fef86b5c11b0cb3a3687c7ef476956693074d1b9c53ff3de4315b6fe2a1b0271"
+    },
+    {
+      "run": 23,
+      "passed": false,
+      "steps": [
+        {
+          "name": "first-sustained",
+          "passed": true,
+          "events": 23,
+          "posts": 991,
+          "stage": null,
+          "hold": {
+            "requested_seconds": 90,
+            "observed_seconds": 90.0947983340011,
+            "posts": 829
+          }
+        },
+        {
+          "name": "guarded",
+          "passed": true,
+          "events": 9,
+          "posts": 1033,
+          "stage": null
+        },
+        {
+          "name": "restart-sustained",
+          "passed": false,
+          "events": 7,
+          "posts": 905,
+          "stage": null,
+          "hold": {
+            "requested_seconds": 90,
+            "observed_seconds": 90.1398116670025,
+            "posts": 815
+          }
+        }
+      ],
+      "native_reset_requests": 0,
+      "capture_start_failures": 1,
+      "result_sha256": "7d1672749f73efb4e767a47533cd0989b70307c93fdec413eda41d45602f3e2f"
+    }
+  ],
+  "spi_record_coverage": [
+    {
+      "run": 18,
+      "transfer_counts": [
+        82439,
+        82439
+      ],
+      "transfer_lengths_match": true,
+      "acknowledgments": 16205,
+      "tail_ms_after_last_ack": 8482,
+      "crc_valid_groups": [
+        16518,
+        16518
+      ],
+      "report_sha256": "8e067049145efca3ef0e48f3a2e0fbf3952a043bd52b12f4c1cde477ceaa41ac"
+    },
+    {
+      "run": 19,
+      "transfer_counts": [
+        66120,
+        66120
+      ],
+      "transfer_lengths_match": true,
+      "acknowledgments": 13032,
+      "tail_ms_after_last_ack": 8082,
+      "crc_valid_groups": [
+        13272,
+        13271
+      ],
+      "report_sha256": "cc68fc70faa2537f5826acc69ab9cd870e5f91c1a1bacc9a367b3c6f44b3bb38"
+    },
+    {
+      "run": 20,
+      "transfer_counts": [
+        3390,
+        3390
+      ],
+      "transfer_lengths_match": true,
+      "acknowledgments": 1,
+      "tail_ms_after_last_ack": 116235,
+      "crc_valid_groups": [
+        72,
+        71
+      ],
+      "report_sha256": "194d23b6974c87e4792f8ad19a1901a36a2c917539fc6b25cd320ee23d858771"
+    },
+    {
+      "run": 21,
+      "transfer_counts": [
+        5061,
+        5061
+      ],
+      "transfer_lengths_match": true,
+      "acknowledgments": 187,
+      "tail_ms_after_last_ack": 113448,
+      "crc_valid_groups": [
+        264,
+        264
+      ],
+      "report_sha256": "1e64fd191cdb3701c24b7a2ef73a8ba7d7f7df14f8d279466d2da858418e6d97"
+    },
+    {
+      "run": 22,
+      "transfer_counts": [
+        14133,
+        14133
+      ],
+      "transfer_lengths_match": true,
+      "acknowledgments": 2126,
+      "tail_ms_after_last_ack": 96524,
+      "crc_valid_groups": [
+        3000,
+        3001
+      ],
+      "report_sha256": "fcf2249aa8d332f1581cfc567d6b7c3530bcd16b1c14e9e9137cd04a62364efa"
+    },
+    {
+      "run": 23,
+      "transfer_counts": [
+        78770,
+        78770
+      ],
+      "transfer_lengths_match": true,
+      "acknowledgments": 15078,
+      "tail_ms_after_last_ack": 53443,
+      "crc_valid_groups": [
+        15719,
+        15717
+      ],
+      "report_sha256": "d6533db51b07e5ee2be57b38bf4578d0955b5e10bdef4fe1f71409c95d8f69a8"
+    }
+  ],
+  "spi_reset_control": {
+    "control": {
+      "soft_reset_complete": false,
+      "disabled_writes_ignored": false,
+      "irq_level": 1
+    },
+    "candidate": {
+      "soft_reset_complete": true,
+      "disabled_writes_ignored": true,
+      "irq_level": 0
+    },
+    "passed": true,
+    "scope": "Execute actual generated SPI register code at inert IRQ/master boundaries.",
+    "receiver_execution": false,
+    "inputs": {
+      "minidig.c": "831cdaafe95273ba52b988ffacb77618cea1eeb7efefe008f0ede350e0dc78d3",
+      "imx_spi.c": "0317a7a2518395e49115d120a57c7b69299243812a82fe8ae555458101853f5f",
+      "test_spi_reset_contract.py": "feaf5b981e9dad85e5bcdce08ee3988a0e2187fe70c4f703eadd3d4c1f4d7f02",
+      "spi_reset_contract.py": "8225eb4abf270169fef339c50d8a565ca5b10d61295dee2f651a32dbbd1d9ec7"
+    }
+  },
+  "focused_tests": {
+    "spi_record_audit": 8,
+    "visible_progress": 3,
+    "result": "passed"
+  },
+  "run24": "Separate ongoing SPI soft-reset control; no result claimed",
+  "installation_ready": false,
+  "installed_files_changed": false
+}

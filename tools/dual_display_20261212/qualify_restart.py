@@ -17,6 +17,7 @@ p.add_argument('--observe-capture',action='store_true')
 p.add_argument('--observe-timer-config',action='store_true')
 p.add_argument('--link-live-from-reset',action='store_true')
 p.add_argument('--shared-clock',action='store_true')
+p.add_argument('--ready-edge-policy',choices=('retained-hold','level'),default='retained-hold',help='Explicit peripheral control: level removes the experimental interrupt-pending backpressure; native IRQ/port handling is unchanged')
 a=p.parse_args();out=a.output.resolve();out.mkdir(exist_ok=False);repo=Path(__file__).resolve().parents[2]
 def save(name,v):(out/name).write_text(json.dumps(v,indent=2)+'\n')
 def execute(command,name,timeout):
@@ -31,7 +32,8 @@ def execute(command,name,timeout):
    except subprocess.TimeoutExpired:
     save(name+'-cleanup-unknown.json',dict(pid=child.pid,reason='Harness did not finish graceful cleanup; no subsequent application run permitted'))
    raise RuntimeError('Harness exceeded its bounded window: '+name)
-boot=out/'paired';cmd=[sys.executable,str(repo/'tools/dual_display_20261212/trace_mipi_boot.py'),'--workspace',str(a.workspace.resolve()),'--qemu',str(a.qemu.resolve()),'--output',str(boot),'--observe-link-edges','--hold-link-edges']
+boot=out/'paired';cmd=[sys.executable,str(repo/'tools/dual_display_20261212/trace_mipi_boot.py'),'--workspace',str(a.workspace.resolve()),'--qemu',str(a.qemu.resolve()),'--output',str(boot),'--observe-link-edges']
+if a.ready_edge_policy=='retained-hold':cmd+=['--hold-link-edges']
 if a.fp_clock=='host':cmd+=['--host-fp-clock']
 if a.fp_clock=='adaptive':cmd+=['--adaptive-fp-clock']
 if a.fp_clock=='aligned':cmd+=['--aligned-fp-clock']

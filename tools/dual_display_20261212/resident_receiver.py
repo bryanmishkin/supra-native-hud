@@ -8,6 +8,7 @@ producer. Posted pixels alone feed the emulator video port. No receiver debugger
 import argparse,hashlib,json,os,shutil,socket,struct,subprocess,sys,tempfile,threading,time,uuid
 from pathlib import Path
 from PIL import Image,ImageChops
+from visible_progress import VisibleProgress
 p=argparse.ArgumentParser(description=__doc__)
 for n in ('workspace','lab','build','baseline','reference','output'):p.add_argument('--'+n,type=Path,required=True)
 p.add_argument('--baseline-timeout',type=int,default=70,help='Bounded initialization only; exact factory pixels and native health remain required')
@@ -24,6 +25,7 @@ assert not (a.trial_guard and a.normal_boot_trial)
 guarded=bool(a.trial_guard or a.normal_boot_trial)
 if a.normal_boot_trial:a.trial_seconds=120
 shutil.copy2(__file__,out/Path(__file__).name)
+shutil.copy2(Path(__file__).with_name('visible_progress.py'),out/'visible_progress.py')
 repo=Path(__file__).resolve().parents[2];runtime=a.lab.resolve()/'supra-mid'
 sys.path[:0]=[str(root/'work/hmiemu-reference'),str(repo/'tools')]
 from hmiemu.ports.pip_picture import pieces
@@ -204,9 +206,19 @@ try:
    factory(role,9,False);factory(role,4,False);wait(stable_clean);snap(f'guard-{role}-withdrawn')
    factory(role,9,True);factory(role,4,True);shown('custom',f'guard-{role}-returned')
   deadline=time.monotonic()+a.trial_seconds+12
-  while proc.poll() is None and time.monotonic()<deadline:health();time.sleep(.1)
-  assert proc.poll()==0,'Guard deadline did not establish clean process completion'
+  progress=VisibleProgress(out/'guard-visible-progress.jsonl')
   guard_dir=state/'normal-boot-trial' if a.normal_boot_trial else short/'guard'
+  while proc.poll() is None and time.monotonic()<deadline:
+   health()
+   # At the guard deadline withdrawal is expected. Before it, prove visible
+   # changes instead of counting host posts or sampling at the RPM period.
+   guard_events=guard_dir/'events.jsonl'
+   stopping=guard_events.is_file() and 'graceful_stop_requested' in guard_events.read_text()
+   if not stopping:
+    assert title('custom'),'Cluster disappeared before the owned guard requested withdrawal'
+    progress.observe(time.monotonic(),img('cluster').crop((829,125,1243,344)).tobytes(),len(source)-1)
+   time.sleep(.1)
+  assert proc.poll()==0,'Guard deadline did not establish clean process completion'
   guard=json.loads((guard_dir/'result.json').read_text())
   assert guard['native_cleanup_recorded'] and guard['process_group_gone'] and not guard['forced_exit']
   assert 'graceful_stop_requested' in (guard_dir/'events.jsonl').read_text()
@@ -220,11 +232,13 @@ try:
   raise SystemExit(0)
  if a.hold_seconds:
   began=time.monotonic();next_image=0;endurance=[];before_posts=len(posts)
+  progress=VisibleProgress(out/'hold-visible-progress.jsonl')
   try:
    while time.monotonic()-began<a.hold_seconds:
     health();assert title('custom'),'Lost Custom title during sustained rendering'
     assert proc.poll() is None,'Resident exited during sustained rendering'
     elapsed=time.monotonic()-began
+    progress.observe(time.monotonic(),img('cluster').crop((829,125,1243,344)).tobytes(),len(source)-1)
     if elapsed>=next_image:
      entry=dict(elapsed_seconds=elapsed,posts=len(posts),images={})
      for display in base:

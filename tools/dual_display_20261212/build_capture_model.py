@@ -17,6 +17,7 @@ p.add_argument('--persistent-request-hold',action='store_true',help='Preserve th
 p.add_argument('--edge-only-ready',action='store_true',help='Do not count repeated writes of an unchanged ready level as an acknowledgment edge')
 p.add_argument('--changed-pin-events',action='store_true',help='Emit the initial GPIO level and real changes only; preserve every transition and SPI exchange while reducing redundant host IPC')
 p.add_argument('--separate-link-completions',action='store_true',help='Isolated control: defer ready edges in a bounded FIFO without blocking later SPI completion records')
+p.add_argument('--spi-reset-contract',action='store_true',help='Isolated control: retained upstream QEMU SPI soft reset and disabled register-write semantics')
 p.add_argument('--csi-buffer-contract',action='store_true',help='CSI0 consumes only a ready buffer, writes its selected address before EOF, and honors GPR ready-clear controls; other DMA channels are unchanged')
 a=p.parse_args();root=a.workspace.resolve();out=a.output.resolve();out.mkdir(exist_ok=False)
 q=root/'outputs/hud-full-emulator-008/tools/qemu-11.1.3';build=a.base_build.resolve() if a.base_build else q/'build-x86'
@@ -155,6 +156,9 @@ if a.csi_buffer_contract:
         else u->r[a >> 2] |= v;
         return;
     }''')
+if a.spi_reset_contract:
+    from spi_reset_contract import transform as spi_transform
+    s=spi_transform(s)
 source=out/'minidig.c';source.write_text(s)
 (out/'peripheral.patch').write_text(''.join(difflib.unified_diff(original.read_text().splitlines(True),s.splitlines(True),fromfile='original/minidig.c',tofile='experiment/minidig.c')))
 shutil.copy2(__file__,out/Path(__file__).name)
@@ -251,5 +255,5 @@ subprocess.run(sign+[str(binary)],check=True,capture_output=True)
 assert all(sha(Path(f))==h for f,h in before.items())
 (out/'identity.json').write_text(json.dumps(dict(originals_unchanged=before,source_sha256=sha(source),
     sources={f.name:sha(f) for f in (source,ksource)},objects={f.name:sha(f) for f in (obj,kobj)},
-    qemu_sha256=sha(binary),host_binary_format=subprocess.check_output(['file',str(binary)],text=True).strip(),base_build=str(build),scope=__doc__,atomic_edge_hold=a.atomic_edge_hold,persistent_request_hold=a.persistent_request_hold,edge_only_ready=a.edge_only_ready,changed_pin_events=a.changed_pin_events,separate_link_completions=a.separate_link_completions,csi_buffer_contract=a.csi_buffer_contract,receiver_changes=False),indent=2)+'\n')
+    qemu_sha256=sha(binary),host_binary_format=subprocess.check_output(['file',str(binary)],text=True).strip(),base_build=str(build),scope=__doc__,atomic_edge_hold=a.atomic_edge_hold,persistent_request_hold=a.persistent_request_hold,edge_only_ready=a.edge_only_ready,changed_pin_events=a.changed_pin_events,separate_link_completions=a.separate_link_completions,csi_buffer_contract=a.csi_buffer_contract,spi_reset_contract=a.spi_reset_contract,receiver_changes=False),indent=2)+'\n')
 print(binary)

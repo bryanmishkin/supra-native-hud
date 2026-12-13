@@ -113,3 +113,9 @@ The final native run05 executes the exact normal target guard binary, with 30,15
 ## Resumed car-readiness engineering
 
 The goal remains active. Native ARM64 host runtime now passes its pipe and initialization checks; original FP timing rendered981posts through a90secondhold but later failed capture restart. Native capture-buffer/GPR contracts and a normal-boot trial guard are under qualification. Failed runs and disproven single-buffer gating are retained; see [current evidence](DUAL-NATIVE-HOST-2026-12-12.md). No vehicle work occurred.
+
+## Startup and SPI follow-through
+
+Run23 closes the actual embedded120second deadline in one paired boot:1,033posts, nine states, child exit0, exact full-display restoration, unchanged permanent enable and no forced termination. First sequence991posts/23states passed. A later capture start failed after the restarted90second hold, so the complete test remains rejected. Runs20–22 are failed factory baselines, not graphics tests.
+
+A new transfer audit retains original acknowledgment evidence and refuses missing/truncated alignment. The actual paired SPI register implementation also demonstrably retains interrupt state across disable, unlike the retained upstream QEMU soft-reset contract. The optional correction passes focused generated-C controls; run24 tests its paired effect separately. Pixel-progress checks now distinguish continued helper posts from a frozen receiver image and avoid the one-second source/sample alias. [Report and scope](DUAL-SPI-STARTUP-2026-12-12.md). No vehicle work or installation selection occurred.
