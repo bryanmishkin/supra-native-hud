@@ -1,27 +1,47 @@
 {
-  "passed": true,
-  "filename": "Supra-Dual-Display-M16-Car-Preparation-20261212.zip",
-  "bytes": 33237272,
-  "sha256": "88783b092c6ec4644b85b71de9626e8443ca5b7b2e652380316da73e6816ce40",
-  "source_commit": "4605c41ebf0411d774c9cddcfcfc8f9a76b505be",
-  "members": 717,
-  "nested_packages": [
-    {
-      "name": "evidence/upgrade-kit-02.zip",
-      "files_verified": 57
-    },
-    {
-      "name": "evidence/upgrade-kit-03.zip",
-      "files_verified": 57
-    }
-  ],
-  "source_files": 1978,
-  "drive_id": "1uIR9M096QwspY5hsd3gO4VqpLUOm8eTI",
-  "drive_url": "https://drive.google.com/file/d/1uIR9M096QwspY5hsd3gO4VqpLUOm8eTI/view",
-  "installation_ready": false,
-  "artifact_index": {
-    "url": "https://drive.google.com/file/d/10kuUp-QVdOJl1P3mwBeBbhUZI0GuKa3Y/view",
-    "sha256": "9c2053a8433aaafb521e9809d7808258eb11fc4960d171acd6b3d0f23eeee900",
+  "filename": "Supra-Dual-Display-M17-Exact-Guard-20261212.zip",
+  "bytes": 8318764,
+  "sha256": "152fe0eb3b51fc1c0b716e8c084d0c38dcf1eaea06742c0526c7f9ce002cb002",
+  "source_commit": "e0fc4226866958988fe3729265e603e9ae4e44c4",
+  "members": 21,
+  "manifest_sha256": "e922dd2731331a2422e8c5e94d45381ba237180e042123fa9ae3552bf4394c26",
+  "drive_id": "1-OtDQDCV8XD3VgMPnnvanYrW68XV4wch",
+  "drive_url": "https://drive.google.com/file/d/1-OtDQDCV8XD3VgMPnnvanYrW68XV4wch/view",
+  "download_sha256_verified": true,
+  "all_members_verified": true,
+  "git_source_files_verified": 1980,
+  "evidence_classification": "private-offline-exact-QNX-guard-and-qualification-boundary",
+  "index": {
+    "drive_url": "https://drive.google.com/file/d/1mdPKkBL-c1RB52-1rTD9LNAAAW9x1jmD/view",
+    "bytes": 11568369,
+    "sha256": "3dda9afc97ef86f7c3ce3894b8e6c63857e303f65849c3486a246f456b3cf97f",
     "download_verified": true
+  },
+  "prior_checkpoint": {
+    "passed": true,
+    "filename": "Supra-Dual-Display-M16-Car-Preparation-20261212.zip",
+    "bytes": 33237272,
+    "sha256": "88783b092c6ec4644b85b71de9626e8443ca5b7b2e652380316da73e6816ce40",
+    "source_commit": "4605c41ebf0411d774c9cddcfcfc8f9a76b505be",
+    "members": 717,
+    "nested_packages": [
+      {
+        "name": "evidence/upgrade-kit-02.zip",
+        "files_verified": 57
+      },
+      {
+        "name": "evidence/upgrade-kit-03.zip",
+        "files_verified": 57
+      }
+    ],
+    "source_files": 1978,
+    "drive_id": "1uIR9M096QwspY5hsd3gO4VqpLUOm8eTI",
+    "drive_url": "https://drive.google.com/file/d/1uIR9M096QwspY5hsd3gO4VqpLUOm8eTI/view",
+    "installation_ready": false,
+    "artifact_index": {
+      "url": "https://drive.google.com/file/d/10kuUp-QVdOJl1P3mwBeBbhUZI0GuKa3Y/view",
+      "sha256": "9c2053a8433aaafb521e9809d7808258eb11fc4960d171acd6b3d0f23eeee900",
+      "download_verified": true
+    }
   }
 }
