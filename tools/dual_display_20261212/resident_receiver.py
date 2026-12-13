@@ -5,16 +5,20 @@ Host Screen and telemetry are explicit fixtures. Factory PRE/request/ACK events
 are injected into the existing SUPRA_TEST broker, not a vehicle or native factory
 producer. Posted pixels alone feed the emulator video port. No receiver debugger.
 """
-import argparse,hashlib,json,os,shutil,socket,struct,subprocess,sys,tempfile,threading,time
+import argparse,hashlib,json,os,shutil,socket,struct,subprocess,sys,tempfile,threading,time,uuid
 from pathlib import Path
 from PIL import Image,ImageChops
 p=argparse.ArgumentParser(description=__doc__)
 for n in ('workspace','lab','build','baseline','reference','output'):p.add_argument('--'+n,type=Path,required=True)
 p.add_argument('--baseline-timeout',type=int,default=70,help='Bounded initialization only; exact factory pixels and native health remain required')
 p.add_argument('--hold-seconds',type=int,default=0,help='Sustain Custom after proven initialization, retaining native supervision and actual screenshots')
+p.add_argument('--trial-guard',type=Path,help='Host guard: exercise deadline-driven termination of the real process tree')
+p.add_argument('--trial-seconds',type=int,default=30)
 a=p.parse_args();root=a.workspace.resolve();out=a.output.resolve();out.mkdir(exist_ok=False)
 assert 30<=a.baseline_timeout<=240
 assert 0<=a.hold_seconds<=180
+assert 15<=a.trial_seconds<=120
+assert not (a.trial_guard and a.hold_seconds)
 shutil.copy2(__file__,out/Path(__file__).name)
 repo=Path(__file__).resolve().parents[2];runtime=a.lab.resolve()/'supra-mid'
 sys.path[:0]=[str(root/'work/hmiemu-reference'),str(repo/'tools')]
@@ -26,15 +30,19 @@ assert str(a.lab.resolve()) in subprocess.check_output(['ps','-p',str(ports['pid
 sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
 profile=root/'outputs/hud-receiver-inputs-2026-11-19/supra-profile.bin'
 assert sha(profile)=='f621e800338a3225f9fecf20f98b6938034aafb4f6bebb208e1ea156b89f4791'
-short=Path(tempfile.mkdtemp(prefix='dual-resident-'));release=short/'release';release.mkdir(mode=0o700)
+short=Path('/tmp/supra-dual-trial-'+uuid.uuid4().hex[:16]) if a.trial_guard else Path(tempfile.mkdtemp(prefix='dual-resident-'))
+if a.trial_guard:short.mkdir(mode=0o700)
+release=short/'release';release.mkdir(mode=0o700)
 (out/'temporary-owner.json').write_text(json.dumps(dict(path=str(short))))
 for source,dest in ((a.build/'worker','supra-standalone-parked-qnx'),(a.build/'producer','supra-cluster-producer-qnx'),(profile,'supra-profile.bin')):shutil.copy2(source,release/dest)
+if a.trial_guard:shutil.copy2(a.build/'resident',release/'supra-resident-qnx')
 identities={str(f):sha(f) for f in (a.build/'worker',a.build/'resident',a.build/'producer',profile)}
 (out/'identities.json').write_text(json.dumps(identities,indent=2)+'\n')
+if a.trial_guard:(out/'guard-identity.json').write_text(json.dumps(dict(path=str(a.trial_guard.resolve()),sha256=sha(a.trial_guard.resolve()),seconds=a.trial_seconds))+'\n')
 (out/'arguments.json').write_text(json.dumps(dict(argv=sys.argv,baseline_timeout=a.baseline_timeout,hold_seconds=a.hold_seconds),indent=2)+'\n')
 base={s:Image.open(a.baseline/('00-baseline-'+s+'.png')).convert('RGB') for s in ('hud','cluster')}
 refs={k:Image.open(a.reference/(k+'-09s-cluster.png')).convert('RGB').crop((960,132,1160,155)) for k in ('performance','health','custom')}
-events=[];errors=[];proc=None;state=None;stop=threading.Event();posts=[];seq=0;source=[]
+events=[];errors=[];proc=None;state=None;stop=threading.Event();posts=[];seq=0;source=[];completed=False
 def wait(fn,limit=10):
  end=time.monotonic()+limit
  while time.monotonic()<end:
@@ -48,6 +56,8 @@ def health():
  if f.exists():
   text=f.read_text(errors='replace')
   assert 'WDGM RequestReset' not in text,'Native watchdog reset request: receiver execution no longer qualifies'
+  assert 'WDGM supervision failed' not in text,'Native supervision failure'
+  assert 'gh_VC_StartCapture() failed' not in text,'Native capture restart failed'
 def img(s):
  for i in range(30):
   try:return Image.open(runtime/f'out/{s}.png').convert('RGB')
@@ -112,9 +122,10 @@ def acknowledge(packet):
 def idle(role):factory(role,9,True);factory(role,4,True)
 def start_resident(number):
  global proc,state
- state=short/('state'+str(number));
+ state=short/('state' if a.trial_guard else 'state'+str(number));
  stdout=(out/f'resident-{number}.stdout').open('w');stderr=(out/f'resident-{number}.stderr').open('w')
- proc=subprocess.Popen([str((a.build/'resident').resolve()),str(release),str(state),'test-only'],env=env,stdout=stdout,stderr=stderr)
+ argv=[str(a.trial_guard.resolve()),str(short),str(state),'test-only',str(a.trial_seconds)] if a.trial_guard else [str((a.build/'resident').resolve()),str(release),str(state),'test-only']
+ proc=subprocess.Popen(argv,env=env,stdout=stdout,stderr=stderr)
  stdout.close();stderr.close();wait(lambda:(state/'ready').exists());time.sleep(.3)
  assert not (state/'worker.starts').exists(),'Drawing before factory admission'
  idle(0);idle(1)
@@ -173,6 +184,25 @@ try:
  shown('performance','02-independent');assert starts()>n;n=starts()
  cluster(1,1);shown('health','03-health');assert starts()==n
  cluster(1,2);shown('custom','04-custom');assert starts()==n
+ if a.trial_guard:
+  # Deadline is owned by the guard, not a host STOP request or its SSH session.
+  for role in range(2):
+   factory(role,9,False);factory(role,4,False);wait(stable_clean);snap(f'guard-{role}-withdrawn')
+   factory(role,9,True);factory(role,4,True);shown('custom',f'guard-{role}-returned')
+  deadline=time.monotonic()+a.trial_seconds+12
+  while proc.poll() is None and time.monotonic()<deadline:health();time.sleep(.1)
+  assert proc.poll()==0,'Guard deadline did not establish clean process completion'
+  guard=json.loads((short/'guard/result.json').read_text())
+  assert guard['native_cleanup_recorded'] and guard['process_group_gone'] and not guard['forced_exit']
+  assert 'graceful_stop_requested' in (short/'guard/events.jsonl').read_text()
+  assert guard['elapsed_ms']>=a.trial_seconds*1000
+  end=time.monotonic()+8
+  while not stable_clean() and time.monotonic()<end:health();time.sleep(.1)
+  assert stable_clean();snap('guard-deadline-clean')
+  assert all((release/n).read_bytes()==b for n,b in preserved.items())
+  assert not errors
+  completed=True
+  raise SystemExit(0)
  if a.hold_seconds:
   began=time.monotonic();next_image=0;endurance=[];before_posts=len(posts)
   try:
@@ -206,17 +236,18 @@ try:
  stop_resident(2);snap('13-final')
  assert all((release/n).read_bytes()==b for n,b in preserved.items())
  assert not errors
+ completed=True
 finally:
  if proc and proc.poll() is None:proc.terminate();proc.wait(timeout=8)
  stop.set()
  for t in threads:t.join(5)
  assert not any(t.is_alive() for t in threads)
  (out/'posted-frames.json').write_text(json.dumps(posts,indent=2)+'\n');(out/'source.json').write_text(json.dumps(source,indent=2)+'\n')
- for folder in [release]+list(short.glob('state*')):
+ for folder in [release]+list(short.glob('state*'))+([short/'guard'] if a.trial_guard else []):
   for f in folder.rglob('*'):
-   if f.is_file() and f.name not in ('supra-profile.bin','supra-standalone-parked-qnx','supra-cluster-producer-qnx'):
+   if f.is_file() and f.name not in ('supra-profile.bin','supra-standalone-parked-qnx','supra-cluster-producer-qnx','supra-resident-qnx'):
     d=out/'retained'/f.relative_to(short);d.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(f,d)
  resets=(runtime/'run/q_ser0.txt').read_text(errors='replace').count('WDGM RequestReset')
- (out/'result.json').write_text(json.dumps(dict(passed=len(events)==23 and not errors and clean() and not resets,events=len(events),posts=len(posts),errors=errors,native_reset_requests=resets,originals_unchanged=all(sha(Path(f))==h for f,h in identities.items()),scope=__doc__),indent=2)+'\n')
+ (out/'result.json').write_text(json.dumps(dict(passed=completed and len(events)==(9 if a.trial_guard else 23) and not errors and clean() and not resets,events=len(events),posts=len(posts),errors=errors,native_reset_requests=resets,guard_deadline_test=bool(a.trial_guard),originals_unchanged=all(sha(Path(f))==h for f,h in identities.items()),scope=__doc__),indent=2)+'\n')
 print((out/'result.json').read_text())
 assert json.loads((out/'result.json').read_text())['passed']
