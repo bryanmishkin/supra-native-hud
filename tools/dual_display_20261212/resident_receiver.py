@@ -52,6 +52,13 @@ def wait(fn,limit=10):
   time.sleep(.05)
  raise TimeoutError('condition deadline')
 def health():
+ f=runtime.parent/'boot-events.jsonl'
+ if f.exists():
+  for line in f.read_text().splitlines():
+   try:event=json.loads(line)
+   except ValueError:continue # An incomplete final logging write is not an event.
+   if event.get('event')=='state' and event.get('state')=='stopped':
+    raise RuntimeError('Receiver process stopped: '+event.get('text','no reason recorded'))
  f=runtime/'run/q_ser0.txt'
  if f.exists():
   text=f.read_text(errors='replace')

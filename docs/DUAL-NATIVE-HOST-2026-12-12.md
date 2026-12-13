@@ -19,3 +19,9 @@ GLib 2.88.2 source was downloaded from its official GNOME source server and chec
 The next executable experiment is the existing serial sustained/guarded/restarted paired-display qualification against the native host binary. Acceptance still requires complete expected pixels, repeated visible updates, factory handoffs, exact two-display restoration, and no native capture/supervision error. A faster host build alone is not qualification or a measured car refresh rate.
 
 The ARM64 QEMU binary and its private GLib dependency closure now build. Both patched peripheral source hashes match the Intel control exactly. The serial qualification is running as `restart-qualification-05`; no passing result is asserted before it completes.
+
+## Native host runtime failure and correction
+
+The first ARM64 paired attempt stopped in host `g_unix_open_pipe` before any receiver instruction executed. The retained macOS crash report identifies a null call; a direct runtime symbol probe confirms `pipe2` is absent while `pipe` and `fcntl` are present. SDK link probing had incorrectly enabled `HAVE_PIPE2`. The private GLib build now selects its existing pipe/fcntl implementation. This is a host build configuration correction, not a receiver or watchdog modification.
+
+Actual pipe/write/read/close and native QEMU machine initialization now pass. All eight failed-runtime dynamic libraries were reconstructed from retained original source/configuration and match their original recorded SHA-256 hashes; they are retained separately. The corrected native emulator's full non-system dependency closure is pinned, seven ARM64 artifacts. Run06 is the new receiver acceptance attempt. A harness improvement rejects a stopped receiver process immediately instead of spending the remaining factory-baseline timeout waiting for images.
