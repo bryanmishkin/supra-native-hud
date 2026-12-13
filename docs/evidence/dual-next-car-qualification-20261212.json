@@ -3,18 +3,6 @@
   "scope": "Offline dual-display next-car qualification; no vehicle execution",
   "installation_ready": false,
   "installed_version_unchanged": "public 2.2 / internal 2.4.6",
-  "native_guard": {
-    "result_sha256": "3ced4a7bf53ab44741ecf859e3b6542bfca41cd99720195cbd18784b381f61d3",
-    "passed": true,
-    "cases": 3,
-    "elapsed_ms": [
-      30150,
-      144,
-      38109
-    ],
-    "child_logic": "inert fixture; actual QNX process and OS operations",
-    "guard_sha256": "784ea30c61177da6c4b523b29ccb9adb0ec293ddd6bc61eda4441c9ab8c70016"
-  },
   "host_guard_cases": 15,
   "paired_guard": {
     "result_sha256": "548fc6d63ec7a04a87cbb88393c85787a2d40b9b1dc90615cb66b29d754a80d3",
@@ -119,5 +107,38 @@
     }
   },
   "physical_transport_qualified": false,
-  "normal_boot_required": true
+  "normal_boot_required": true,
+  "native_guard_source_fixture": {
+    "result_sha256": "3ced4a7bf53ab44741ecf859e3b6542bfca41cd99720195cbd18784b381f61d3",
+    "passed": true,
+    "cases": 3,
+    "elapsed_ms": [
+      30150,
+      144,
+      38109
+    ],
+    "child_logic": "inert fixture; actual QNX process and OS operations",
+    "guard_sha256": "784ea30c61177da6c4b523b29ccb9adb0ec293ddd6bc61eda4441c9ab8c70016"
+  },
+  "native_guard": {
+    "result_sha256": "6ace09c22166d2c26b078a0fb9c0b1e5ab419dba1f3ea2e250acb146b6939254",
+    "passed": true,
+    "cases": 3,
+    "elapsed_ms": [
+      30152,
+      122,
+      38114
+    ],
+    "child_logic": "inert fixture; actual QNX process and OS operations",
+    "guard_sha256": "784ea30c61177da6c4b523b29ccb9adb0ec293ddd6bc61eda4441c9ab8c70016",
+    "execution": "exec of exact separately built normal target artifact; not embedded traced guard source",
+    "input_identities_sha256": "dc59527d3f0fdab34760f932d679c4b3d9444b78074a2688023a01f15d83d23a",
+    "physical_execution": false,
+    "native_graphics_cleanup": false
+  },
+  "package_execution_refusal": {
+    "passed": true,
+    "remote_objects_constructed": 0,
+    "result_sha256": "e69384c74931dd424f7a14cbcf5125304245471b907bbade91ab6e84dd58b04d"
+  }
 }

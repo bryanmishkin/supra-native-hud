@@ -70,7 +70,7 @@ for d in sorted(e.glob('restart-qualification-*')):
  if not f.is_file():continue # Running/unfinished experiments are never closure evidence.
  assert (d/'paired/boot/exit.json').is_file()
  value['serial_restart_sequences'].append(dict(path=str(f.relative_to(e)),sha256=sha(f),result=json.loads(f.read_text())))
-for key,path in [('native_qnx_guard','trial-guard-native-04/result.json'),('expanded_upgrade_rehearsal','upgrade-rehearsal-04/result.json')]:
+for key,path in [('native_qnx_guard','trial-guard-native-05/result.json'),('expanded_upgrade_rehearsal','upgrade-rehearsal-04/result.json')]:
  f=e/path;assert f.is_file();r=json.loads(f.read_text());assert r['passed']
  value[key]=dict(path=path,sha256=sha(f),passed=True,scope=r['scope'])
 a.output.write_text(json.dumps(value,indent=2)+'\n')

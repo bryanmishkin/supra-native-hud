@@ -39,7 +39,9 @@ int main(int argc,char**argv){
   if(!save(root+"/release/mode",modes[i]))return failed("save-mode");
   int f=open("/dev/null",O_RDONLY);if(f<0||dup2(f,127)!=127)return 4;close(f);
   unsigned long long start=ms();pid_t child=fork();if(child<0)return 5;
-  if(!child){execl(argv[0],argv[0],path,"/tmp/supra-hud-v1","vlan73","30",(char*)0);_exit(127);}
+  // Execute the exact separately built target artifact, not guard_entry in
+  // this traced fixture binary. The emulator runner copies and hashes it.
+  if(!child){execl("/tmp/supra-dual-guard-qnx","/tmp/supra-dual-guard-qnx",path,"/tmp/supra-hud-v1","vlan73","30",(char*)0);_exit(127);}
   printf("DUAL_TRIAL_GUARD_FORK child=%ld\n",(long)child);
   close(127);int status=0;if(waitpid(child,&status,0)!=child)return 6;
   std::string report=read(root+"/guard/result.json");bool expected=i==0;

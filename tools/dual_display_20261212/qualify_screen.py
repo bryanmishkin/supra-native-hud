@@ -2,7 +2,8 @@
 """Execute the actual Screen inventory in a disposable QNX emulator, never a car."""
 import argparse,hashlib,json,os,re,shutil,socket,subprocess,time
 from pathlib import Path
-p=argparse.ArgumentParser();p.add_argument('--workspace',type=Path,required=True);p.add_argument('--rootfs',type=Path,required=True);p.add_argument('--binary',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--secondary-stock-config',action='store_true');p.add_argument('--guard-rehearsal',action='store_true');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--workspace',type=Path,required=True);p.add_argument('--rootfs',type=Path,required=True);p.add_argument('--binary',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--secondary-stock-config',action='store_true');p.add_argument('--guard-rehearsal',action='store_true');p.add_argument('--guard-binary',type=Path);a=p.parse_args()
+assert not a.guard_binary or a.guard_rehearsal
 root=a.workspace.resolve();out=a.output.resolve();out.mkdir(exist_ok=False)
 origin=root/'outputs/v22-native-menus-20261207/emulator-source';base=root/'outputs/v22-native-hmi-20261207';source=out/'emulator-source';tree=out/'rootfs'
 for s,d in [(origin,source),(a.rootfs.resolve(),tree)]:subprocess.run(['cp','-cR',str(s),str(d)],check=True)
@@ -11,6 +12,9 @@ if a.guard_rehearsal:
  # scratch directory; this is not the car's RAM mount or storage qualification.
  scratch=tree/'tmp';assert not scratch.exists() and not scratch.is_symlink()
  scratch.mkdir(mode=0o1777);scratch.chmod(0o1777)
+ if a.guard_binary:
+  assert a.guard_binary.is_file() and not a.guard_binary.is_symlink()
+  standalone=scratch/'supra-dual-guard-qnx';shutil.copy2(a.guard_binary,standalone);standalone.chmod(0o700)
  bootstrap=source/'tools/embed-qnx6-rootfs.py';before=bootstrap.read_text()
  needle='        "/proc/boot/screen-test\\n"'
  assert before.count(needle)==1
@@ -19,6 +23,7 @@ if a.guard_rehearsal:
  (out/'guard-filesystem-fixture.json').write_text(json.dumps(dict(added='/fs/sda0/tmp',namespace_link='/tmp',mode='1777',bootstrap_before=hashlib.sha256(before.encode()).hexdigest(),bootstrap_after=hashlib.sha256(after.encode()).hexdigest(),scope='Disposable QNX rootfs and own bootstrap only; not a model of physical RAM5 storage'),indent=2)+'\n')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 originals={str(p):sha(p) for p in [origin/'run-emulator.sh',origin/'tools/embed-qnx6-rootfs.py',origin/'tools/graphics-omap5-software.conf',a.binary.resolve(),a.rootfs.resolve()/'lib/libscreen.so.1']}
+if a.guard_binary:originals[str(a.guard_binary.resolve())]=sha(a.guard_binary)
 if a.secondary_stock_config:
  factory=a.rootfs.resolve()/'lib/graphics/omap5430_ES2_0/graphics-1440_540.conf';originals[str(factory)]=sha(factory)
  text=factory.read_text();display=re.search(r'begin display 2\s+.*?end display',text,re.S).group(0);fb=re.search(r'begin class framebuffer2\s+.*?end class',text,re.S).group(0)
