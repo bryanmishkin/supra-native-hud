@@ -52,7 +52,7 @@ with (out/'launch.stdout').open('w') as stdout,(out/'launch.stderr').open('w') a
  proc=subprocess.Popen(['/Library/Frameworks/Python.framework/Versions/3.13/bin/python3.13',str(source/'tools/run-hmi-profile.py'),str(out/'profile.json'),'--run-id','inventory'],env=env,stdout=stdout,stderr=stderr)
  (out/'owned-process.json').write_text(json.dumps(dict(pid=proc.pid,qmp=qmp),indent=2)+'\n')
  try:
-  deadline=time.monotonic()+360
+  deadline=time.monotonic()+(540 if a.normal_boot_trial else 360)
   while time.monotonic()<deadline and proc.poll() is None:
    serial=out/'cache/runs/inventory/serial.log';text=serial.read_text(errors='replace') if serial.exists() else ''
    if 'DUAL_SCREEN_INVENTORY_END' in text or 'DUAL_SCREEN_RENDER_END' in text or (a.guard_rehearsal and 'DUAL_TRIAL_GUARD_END' in text) or (a.normal_boot_trial and 'DUAL_BOOT_TRIAL_END' in text):

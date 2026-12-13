@@ -9,6 +9,7 @@ from pathlib import Path
 p=argparse.ArgumentParser(description=__doc__)
 for n in ('workspace','output','qemu','build','baseline','reference','guard'):p.add_argument('--'+n,type=Path,required=True)
 p.add_argument('--plugin',type=Path)
+p.add_argument('--fp-plugin',type=Path)
 p.add_argument('--fp-clock',choices=('host','original','adaptive'),default='host',help='Explicit FP timing control; original retains the existing shift=2 instruction clock')
 p.add_argument('--baseline-timeout',type=int,default=70,choices=(70,120),help='Initialization only; retained emulator notes require at least80seconds for retry-dependent startup')
 p.add_argument('--observe-capture',action='store_true')
@@ -31,6 +32,7 @@ if a.fp_clock=='host':cmd+=['--host-fp-clock']
 if a.fp_clock=='adaptive':cmd+=['--adaptive-fp-clock']
 if a.observe_capture:cmd+=['--observe-capture']
 if a.plugin:cmd+=['--plugin',str(a.plugin.resolve())]
+if a.fp_plugin:cmd+=['--fp-plugin',str(a.fp_plugin.resolve())]
 save('identity.json',dict(scope=__doc__,argv=sys.argv,boot_command=cmd,source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),receiver_modified=False))
 steps=[];failure=None
 with (out/'boot.stdout').open('w') as so,(out/'boot.stderr').open('w') as se:owner=subprocess.Popen(cmd,stdout=so,stderr=se)

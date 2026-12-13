@@ -7,6 +7,7 @@ from dual_display_20261212.upgrade import Upgrade,MenuUpgrade,load,ROOT,STATE,DE
 from rehearse_horizontal_package import Disk
 p=argparse.ArgumentParser(description=__doc__)
 for n in ('kit','baseline-kit','output'):p.add_argument('--'+n,type=Path,required=True)
+p.add_argument('--bounded-trial',action='store_true')
 a=p.parse_args();out=a.output.resolve();out.mkdir(exist_ok=False);kit=a.kit.resolve();m=load(kit/'hud-upgrade')
 def pair(b):
  u=Upgrade(b,kit/'hud-upgrade');menu=MenuUpgrade(b,kit/'menu-upgrade',u);menu.runtime=lambda:None
@@ -23,13 +24,17 @@ b.p(DEST).mkdir(parents=True)
 for n in FILES:shutil.copyfile(kit/'menu-upgrade/rollback'/n,b.p(DEST+'/'+n))
 protected=[ROOT+'/enabled']+[v for n,v in m['paths'].items() if n not in NAMES]+[ROOT+'/'+n for n,v in preferences.items() if v is not None]
 b.protect(protected);u,menu=pair(b);u.stage_files();menu.stage_files();u.freeze()
-def forward(u,c):u.switch('v2');c.activate();u.activate(c)
+def activate(u,c):return u.activate_trial(c) if a.bounded_trial else u.activate(c)
+def forward(u,c):u.switch('v2');c.activate();activate(u,c)
 def backward(u,c):c.rollback();u.restore(c)
 cases=[]
 for branch in ('forward','rollback'):
  source=base
  if branch=='rollback':
   source=out/'private-rollback';shutil.copytree(base,source);b=Disk(source);b.protect(protected);u,c=pair(b);forward(u,c);u.freeze()
+  if a.bounded_trial:
+   import os
+   os.link(b.p(ROOT+'/dual-trial-request'),b.p(ROOT+'/dual-trial-consumed'))
   # A real owner may choose the appended layout and change preferences before
   # rollback. Preserve those later choices except unsupported layout 9.
   b.protected.clear();b.p(ROOT+'/dashboard-style').write_bytes(b'9\n')
@@ -55,10 +60,13 @@ for branch in ('forward','rollback'):
      else:c.original(DEST)
     b.cut=None
     if b.exists(ROOT+'/disabled'):action(u,c)
-    elif branch=='forward':u.activate(c)
+    elif branch=='forward':activate(u,c)
     u.verify('v2' if branch=='forward' else 'v1');b.check_protected()
     assert not b.exists(ROOT+'/disabled') and not b.exists(ROOT+'/armed')
     assert b.exists(ROOT+'/'+HELPER)==(branch=='forward')
+    if a.bounded_trial:
+     assert b.exists(ROOT+'/dual-trial-request')==(branch=='forward')
+     if branch=='rollback':assert not b.exists(ROOT+'/dual-trial-consumed')
     if branch=='rollback':assert b.read(ROOT+'/dashboard-style')==b'6\n' and b.read(ROOT+'/shift-rpm')==b'6500\n'
     cases.append(dict(direction=branch,when=when,cut=cut,failure=failure,retry_passed=True))
  (out/'progress.json').write_text(json.dumps(cases,indent=2)+'\n')
@@ -77,10 +85,25 @@ for mode in ('foreign-helper','partial-helper','missing-menu','uncertain-stop','
   before=b.writes
   try:
    if mode=='uncertain-stop':u.restore(c)
-   elif mode in ('missing-menu','changed-settings'):u.activate(None if mode=='missing-menu' else c)
+   elif mode in ('missing-menu','changed-settings'):activate(u,None if mode=='missing-menu' else c)
    else:u.switch('v2')
   except ValueError as exc:refusals.append(dict(case=mode,error=str(exc)))
   else:raise AssertionError('Expected refusal: '+mode)
   assert b.writes==before and b.read(ROOT+'/enabled')==TOKENS['enabled'],(mode,b.writes,before)
-report=dict(passed=True,scope=__doc__,interruption_cases=cases,refusals=refusals,settings_preserved=True,permanent_enable_untouched=True,installed_target_unchanged=True,manifest_sha256=hashlib.sha256((kit/'hud-upgrade/manifest.json').read_bytes()).hexdigest())
+if a.bounded_trial:
+ for mode in ('unknown-request','unknown-consumed','unknown-partial','consumed-repeat','permanent-with-request','unknown-rollback'):
+  with tempfile.TemporaryDirectory(dir=out) as tmp:
+   from dual_display_20261212.upgrade import TRIAL_TOKEN
+   tree=Path(tmp)/'live';shutil.copytree(base,tree);b=Disk(tree);u,c=pair(b);u.switch('v2');c.activate()
+   name='dual-trial-request.new' if mode=='unknown-partial' else 'dual-trial-consumed' if mode in ('unknown-consumed','consumed-repeat') else 'dual-trial-request'
+   b.p(ROOT+'/'+name).write_bytes(TRIAL_TOKEN if mode in ('consumed-repeat','permanent-with-request') else b'foreign')
+   before=b.writes
+   try:
+    if mode=='permanent-with-request':u.activate(c)
+    elif mode=='unknown-rollback':c.rollback()
+    else:u.activate_trial(c)
+   except ValueError as exc:refusals.append(dict(case=mode,error=str(exc)))
+   else:raise AssertionError('Expected refusal: '+mode)
+   assert b.writes==before and b.read(ROOT+'/enabled')==TOKENS['enabled']
+report=dict(passed=True,scope=__doc__,bounded_normal_boot_trial=a.bounded_trial,interruption_cases=cases,refusals=refusals,settings_preserved=True,permanent_enable_untouched=True,installed_target_unchanged=True,manifest_sha256=hashlib.sha256((kit/'hud-upgrade/manifest.json').read_bytes()).hexdigest())
 (out/'result.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(dict(passed=True,interruption_cases=len(cases),refusals=len(refusals))))

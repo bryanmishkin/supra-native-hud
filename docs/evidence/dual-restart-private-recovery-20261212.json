@@ -1,0 +1,17 @@
+{
+  "archive": {
+    "archive_sha256": "8c350c1bd9794e719ba0e0da9fe2932c19128dc3017bf09a0e553ba12a4287ca",
+    "members_verified": 1388,
+    "source_files_verified": 1991,
+    "source_commit": "d1810bd71db6bd104e1fd416cd02dd4561247603",
+    "drive_url": "https://drive.google.com/file/d/13u88IiexoTVnYufPqSCr1ozDF1ziix5l/view",
+    "summary_field_correction_commit": "7587e3c"
+  },
+  "index": {
+    "drive_url": "https://drive.google.com/file/d/1IhWr23cLeCRwURkZS6enk2ruf8OLi5fj/view",
+    "sha256": "aa6006a73a7449a5933d6f6a51c6baa031198389b4188030734b9cad278ae24d",
+    "bytes": 12542972,
+    "download_verified": true
+  },
+  "installation_ready": false
+}

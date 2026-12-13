@@ -18,7 +18,7 @@ for folder,side,hashes in [('', 'candidate/menu',MENU),('rollback','rollback/2.2
  for n,d in hashes.items():copy(a.review/side/n,out/'menu-upgrade'/folder/n,d)
 for n in ('sync-tool.json','support/sync-qnx'):copy(a.horizontal/'hud-upgrade'/n,out/'hud-upgrade'/n)
 manifest=dict(format=FORMAT,baseline_version='2.4.6-rpm-display',candidate_version='dual-display-qualification',public_baseline='2.2.0',public_candidate='unreleased-dual-candidate',v1=h,paths=paths,v2=PAIR,
- helper=dict(name=HELPER,sha256=HELPER_HASH,baseline='absent'),installation_ready=False,qualification='offline transaction preparation; closed receiver qualification and target admission review still required',settings_preserved=True,permanent_startup_preserved=True)
+ helper=dict(name=HELPER,sha256=HELPER_HASH,baseline='absent'),installation_ready=False,qualification='offline transaction preparation; closed receiver qualification and target admission review still required',settings_preserved=True,permanent_startup_preserved=True,normal_boot_trial=dict(seconds=120,grace_ms=8000,one_shot=True,automatic_restore=False,startup_files_changed=False))
 (out/'hud-upgrade/manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 (out/'menu-upgrade/menu-install.json').write_text(json.dumps(dict(format='supra-dual-menu-upgrade-1',destination=DEST,baseline=MENU_BASELINE,sha256=MENU,instrumented=False),indent=2)+'\n')
 load(out/'hud-upgrade');MenuUpgrade.__new__(MenuUpgrade).load(out/'menu-upgrade')
@@ -28,7 +28,7 @@ copy(Path(__file__).with_name('upgrade.py'),hud/'tools/dual_display_20261212/upg
 for dest in (out/'README.md',hud/'README.md'):copy(repo/'docs/DUAL-NEXT-CAR-2026-12-12.md',dest)
 proof=dict(source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip(),installation_ready=False,offline_phases=[])
 with tempfile.TemporaryDirectory() as cwd:
- for phase in ('preflight','collect','stage','freeze','switch','menu-stage','menu-activate','menu-rollback','activate','rollback','verify-candidate'):
+ for phase in ('preflight','collect','stage','freeze','switch','menu-stage','menu-activate','menu-rollback','activate','activate-trial','rollback','verify-candidate'):
   r=subprocess.run([sys.executable,'-I',str(hud/'tools/dual_display_20261212/upgrade.py'),phase,'--kit',str(out)],cwd=cwd,text=True,capture_output=True)
   assert r.returncode==0,(phase,r.stderr);answer=json.loads(r.stdout);assert answer['offline'] and not answer['installation_ready'];proof['offline_phases'].append(answer)
 (out/'package-validation.json').write_text(json.dumps(proof,indent=2)+'\n')

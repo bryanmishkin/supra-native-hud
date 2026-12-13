@@ -10,6 +10,8 @@ p=argparse.ArgumentParser(description=__doc__)
 for n in ('evidence','horizontal','output'):p.add_argument('--'+n,type=Path,required=True)
 p.add_argument('--build',default='build-runtime-05')
 p.add_argument('--audit',default='regression-target-audit-06.json')
+p.add_argument('--boot-resident',type=Path)
+p.add_argument('--boot-resident-audit',type=Path)
 a=p.parse_args();ev=a.evidence.resolve();old=a.horizontal.resolve();out=a.output.resolve();assert not out.exists() and not out.with_suffix('.zip').exists()
 repo=Path(__file__).resolve().parents[2];commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()
 sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
@@ -17,6 +19,10 @@ build=ev/a.build;audit_path=ev/a.audit
 assert build.parent==ev and audit_path.parent==ev
 audit=json.loads(audit_path.read_text());assert len(audit['artifacts'])==4
 for r in audit['artifacts']:assert r['name_comparison_passed'] and sha(build/r['filename'])==r['sha256']
+assert bool(a.boot_resident)==bool(a.boot_resident_audit)
+if a.boot_resident:
+ br=json.loads(a.boot_resident_audit.read_text());assert len(br['artifacts'])==1
+ b=br['artifacts'][0];assert b['filename']=='supra-resident-qnx' and b['name_comparison_passed'] and sha(a.boot_resident)==b['sha256']
 menu=ev/'menu-native-01/menu';proof=json.loads((ev/'menu-native-01/preparation.json').read_text());assert json.loads((ev/'menu-native-01/result.json').read_text())['passed']
 for n,h in proof['production'].items():assert sha(menu/n)==h
 assert sha(menu/'libSupraV22Settings.so')==sha(build/'production/libSupraV22Settings.so')
@@ -28,7 +34,8 @@ def copy(f,name,expected=None):
  assert f.is_file() and not f.is_symlink()
  if expected:assert sha(f)==expected,(str(f),'unexpected identity')
  d=out/name;d.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(f,d);assert sha(d)==sha(f)
-for n in ('supra-resident-qnx','supra-standalone-parked-qnx','supra-cluster-producer-qnx'):copy(build/n,'candidate/runtime/'+n)
+for n in ('supra-resident-qnx','supra-standalone-parked-qnx','supra-cluster-producer-qnx'):copy(a.boot_resident if n=='supra-resident-qnx' and a.boot_resident else build/n,'candidate/runtime/'+n)
+if a.boot_resident:copy(a.boot_resident_audit,'evidence/normal-boot-resident-audit.json')
 for n,h in proof['production'].items():copy(menu/n,'candidate/menu/'+n,h)
 copy(ev/'build-qnx-06/dual-panel-probe-qnx','qualification/dual-panel-probe-qnx')
 copy(ev/'build-qnx-05/screen-inventory-qnx','qualification/screen-inventory-qnx')
@@ -39,7 +46,7 @@ copy(audit_path,'evidence/target-audit.json');copy(ev/'screen-native-06/result.j
 copy(ev/'process-regression-06/result.json','evidence/helper-process-controls.json')
 for n in ('DUAL-DISPLAY-REVIEW-2026-12-12.md','DUAL-DISPLAY-2026-12-12.md','DUAL-EMULATOR-QUALIFICATION-2026-12-12.md'):copy(repo/'docs'/n,'docs/'+n)
 manifest=dict(format='supra-dual-display-review-1',source_commit=commit,branch='feature/dual-display-20261212',installed=False,released=False,installation_ready=False,
- blockers=['Native receiver supervision and capture restart must remain valid throughout endurance; see the current qualification report and retained failed controls.','Native QNX Screen posting and paired receiver rendering use separate qualified boundaries; complete target video routing remains unmeasured.','Combined three-executable upgrade/rollback transaction is not yet qualified.'],
+ blockers=['Native receiver supervision and capture restart must remain valid throughout endurance; see the current qualification report and retained failed controls.','Native QNX Screen posting and paired receiver rendering use separate qualified boundaries; complete target video routing remains unmeasured.','Normal-boot bounded-trial transaction must pass its current exact-artifact rehearsal before review.'],
  native_screen_window='268444457; owned context only, original factory windows untouched',
  persistence=dict(cluster_file='/var/opt/supra-hud/v1/cluster-display',format='SUPRA-CLUSTER-1',missing='Mirror HUD',invalid='refuse new drawing',hud_settings='Preserve exact bytes and absences of all existing settings',startup='Preserve permanent enabled bytes; no startup file changes'),
  rollback=dict(order=['Quiesce through existing owned handoff; require CLEAN and child reaped','Restore exact selected baseline menu and read-only protection','Restore exact selected baseline worker and supervisor','Remove experiment helper only after identity and stopped ownership checks','Preserve all settings and permanent enable; map style9 only when returning to2.2 under existing policy','Fresh baseline health and separately authorized normal restart'],scope='Exact components, not an executed dual-display installation transaction. Unchanged hook, firmware, original profile and startup remain in the private baseline recovery. No original firmware/profile/library/SDK payload in this package.'),
