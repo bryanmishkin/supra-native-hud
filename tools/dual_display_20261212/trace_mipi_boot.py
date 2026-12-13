@@ -6,6 +6,7 @@ p=argparse.ArgumentParser(description=__doc__)
 for n in ('workspace','qemu','output'):p.add_argument('--'+n,type=Path,required=True)
 p.add_argument('--plugin',type=Path)
 p.add_argument('--observe-link-edges',action='store_true')
+p.add_argument('--observe-capture',action='store_true',help='Bounded IPU capture-register/frame observation; may perturb timing')
 p.add_argument('--hold-link-edges',action='store_true',help='Isolated peripheral experiment: use existing one-edge/pending-interrupt hold mechanism; not a qualified Supra hardware behavior')
 p.add_argument('--adaptive-fp-clock',action='store_true',help='Use QEMU adaptive instruction timing for FP; original firmware and graphics clock unchanged')
 p.add_argument('--host-fp-clock',action='store_true',help='Explicit clock-coherence control: remove FP instruction timing; native supervision remains mandatory')
@@ -18,6 +19,7 @@ if plugin:extra+=['-plugin',str(plugin)+',out='+str(out/'plugin-events.jsonl')]
 if a.instruction_clock:extra+=['-icount','shift=2,sleep=on']
 w=out/'qemu-launch';w.write_text('#!'+sys.executable+'\nimport os,sys\na=sys.argv[1:]\nif "minidig" in a:a += '+repr(extra)+'\nif "minikss" in a and '+repr(a.adaptive_fp_clock)+':\n assert a[a.index("-icount")+1]=="shift=2,sleep=on"\n a[a.index("-icount")+1]="shift=auto,sleep=on"\nif "minikss" in a and '+repr(a.host_fp_clock)+':\n i=a.index("-icount");assert a[i+1]=="shift=2,sleep=on"\n del a[i:i+2]\nos.execv('+repr(str(qemu))+',['+repr(str(qemu))+']+a)\n');w.chmod(0o700)
 env=dict(os.environ,SUPRA_MIPI_LINK=str(out/'mipi-link'),SUPRA_GDC_LOG=str(out/'gdc.jsonl'))
+if a.observe_capture:env['SUPRA_CAPTURE_REG_LOG']=str(out/'capture-regs.jsonl')
 if a.observe_link_edges:
  env['SUPRA_LINK_EDGE_LOG']=str(out/'link-edges.jsonl')
  env['SUPRA_LINK_REQUEST_LOG']=str(out/'link-requests.jsonl')

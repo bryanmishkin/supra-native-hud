@@ -239,7 +239,7 @@ if(grant)admitted=true;replyText(fd,grant?"GO\n":"WAIT\n");close(fd);return;}
 };
 
 #ifndef SUPRA_RESIDENT_NO_MAIN
-int main(int argc,char** argv){
+static int residentEntry(int argc,char** argv){
  if(argc==2&&!strcmp(argv[1],"--sync-state")){sync();puts("STATE_SYNCED");return 0;}
  if(argc==3&&!strcmp(argv[1],"--stop")){signal(SIGPIPE,SIG_IGN);int fd=unixConnect(std::string(argv[2])+"/factory.sock");if(fd<0)return 2;replyText(fd,"STOPAPP1");char b[6];bool ok=readAll(fd,(unsigned char*)b,6,3000)&&!memcmp(b,"CLEAN\n",6);close(fd);if(ok)puts("CLEAN");return ok?0:2;}
  if(argc!=4){fprintf(stderr,"usage: supra-resident ROOT RAM_STATE INTERFACE\n");return 64;}
@@ -253,5 +253,10 @@ int main(int argc,char** argv){
   r.heartbeat();saveText(state+"/ready","CAPTURE_READY\n");r.loop();return r.lease.failed()?2:0;
  }catch(const std::exception& e){fprintf(stderr,"resident: %s\n",e.what());try{if(privateDir(argv[1]))saveText(std::string(argv[1])+"/last-resident.status",std::string("STARTUP_OR_RUNTIME_EXCEPTION: ")+e.what()+"\n");}catch(...){}return 2;}
 }
-
+#ifdef SUPRA_DUAL_DISPLAY
+#include "dual_display_20261212/normal_boot_trial.hpp"
+int main(int argc,char**argv){return supra_boot_trial::enter(argc,argv,residentEntry);}
+#else
+int main(int argc,char**argv){return residentEntry(argc,argv);}
+#endif
 #endif

@@ -1,0 +1,23 @@
+{
+  "archive": {
+    "filename": "Supra-Dual-Display-M18-Native-Host-20261212.zip",
+    "bytes": 29830852,
+    "sha256": "7f2de12568fec220142847d3bc2ca47484c3bba25a0812ba9dde0e88a0ec14e8",
+    "source_commit": "0bd0312300f763e0c2e31c5ba1a700953b8bdbdd",
+    "members": 202,
+    "manifest_sha256": "bd87f872f56d28b1b807a6c3644d192fd9d50c4a3c9bce22c534078ae64953d2",
+    "drive_id": "17w4e0la4tbDQGKxVRiXBxUg3N52Bd2cW",
+    "drive_url": "https://drive.google.com/file/d/17w4e0la4tbDQGKxVRiXBxUg3N52Bd2cW/view",
+    "download_sha256_verified": true,
+    "all_members_verified": true,
+    "git_source_files_verified": 1983,
+    "evidence_classification": "private-offline-native-host-and-failed-qualifications"
+  },
+  "index": {
+    "drive_url": "https://drive.google.com/file/d/1Y7Z-RvUdeGF_3RE5Iqn7m8eY3QFBrSqj/view",
+    "bytes": 11687428,
+    "sha256": "0e97b5946397eba4bede052156dae1cdab9279a716de462b4216ab99d8e4aaf2",
+    "download_verified": true
+  },
+  "installation_ready": false
+}

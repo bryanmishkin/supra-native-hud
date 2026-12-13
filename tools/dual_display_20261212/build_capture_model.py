@@ -15,6 +15,7 @@ p.add_argument('--base-build',type=Path,help='Already built matching QEMU source
 p.add_argument('--atomic-edge-hold',action='store_true',help='Test deferring both mapped GPIO level and interrupt together while the previous edge is pending')
 p.add_argument('--persistent-request-hold',action='store_true',help='Preserve the existing 300 us request-level hold across wake-pipe callbacks, not only timer callbacks')
 p.add_argument('--edge-only-ready',action='store_true',help='Do not count repeated writes of an unchanged ready level as an acknowledgment edge')
+p.add_argument('--csi-buffer-contract',action='store_true',help='CSI0 consumes only a ready buffer, writes its selected address before EOF, and honors GPR ready-clear controls; other DMA channels are unchanged')
 a=p.parse_args();root=a.workspace.resolve();out=a.output.resolve();out.mkdir(exist_ok=False)
 q=root/'outputs/hud-full-emulator-008/tools/qemu-11.1.3';build=a.base_build.resolve() if a.base_build else q/'build-x86'
 original=q/'hw/arm/minidig.c';sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
@@ -100,8 +101,46 @@ needle='''    struct Ipu *u = o;
     LOG(u->s, "%s: write %06x = %08x (pc %08x)\\n", u->name, (unsigned)a, (unsigned)v, cur_pc());'''
 assert s.count(needle)==1
 s=s.replace(needle,needle+'''
-    if ((!strcmp(u->name,"ipu1")) && (a == 0 || a == 0x8004 || a == 0x150 || ((a == 0x268 || a == 0x270) && (v & 1)) || a == 0x23c || a == 0x60))
+    if ((!strcmp(u->name,"ipu1")) && (a == 0 || a == 0x8004 || a == 0x150 || a == 0xe4 || ((a == 0x268 || a == 0x270) && (v & 1)) || a == 0x23c || a == 0x60))
         capture_observe(u, "write-before", (unsigned)a, (unsigned)v);''')
+if a.csi_buffer_contract:
+    needle='    uint32_t eba = (c[8] & 0x1FFFFFFF) << 3; size_t z, n;'
+    assert s.count(needle)==1
+    s=s.replace(needle,'''    /* CPMEM EBA0/EBA1 are 29-bit values in eight-byte units. */
+    uint32_t selected=(u->r[0x150 >> 2] & u->r[0x23c >> 2] & 1);
+    uint32_t eba = ((selected ? ((c[8] >> 29) | (c[9] << 3)) : c[8]) & 0x1FFFFFFF) << 3; size_t z, n;''')
+    needle='''        uint32_t to1 = db & ~*cur & *r1, to0 = db & *cur & *r0;'''
+    assert s.count(needle)==1
+    s=s.replace(needle,'''        if (!w) {
+            /* CSI0 is an input DMA, not a free-running display channel.
+             * Complete one frame only with the selected ready buffer.
+             * Preserve an already pending IRQ until the guest acknowledges it. */
+            if (!(r[0] & 1)) en &= ~1u;
+            if (en & 1) {
+                uint32_t selected=(db & *cur & 1), ready=selected ? *r1 : *r0;
+                /* Native single-buffer CSI is source-triggered: retained
+                 * driver never sets BUF0_RDY_0. Do not impose a software
+                 * producer trigger on that hardware input flow. */
+                if (!(db & 1) || (ready & 1)) {
+                    if (u->cap || u->caplive) ipu_capture(u);
+                    if (db & 1) { if (selected) *r1 &= ~1u; else *r0 &= ~1u; }
+                    if (db & 1) *cur ^= 1;
+                    capture_observe(u,"capture-complete",0,selected);
+                } else en &= ~1u;
+            }
+            db &= ~1u; /* CSI0 toggled above, after writing its current buffer. */
+        }
+'''+needle)
+    needle='''    if ((u->cap || u->caplive) && (r[0] & 1) && (r[0x8004 >> 2] & 1) && capture_source_on()) { ipu_capture(u); }'''
+    assert s.count(needle)==1;s=s.replace(needle,'    /* CSI0 writes are performed before its EOF above. */')
+    needle='''    if (a >= 0x268 && a < 0x288) { u->r[a >> 2] |= v; return; }'''
+    assert s.count(needle)==1
+    s=s.replace(needle,'''    if (a >= 0x268 && a < 0x288) {
+        unsigned index=(a-0x268)/4, bit=index<4 ? 28+index : 24+index-4;
+        if (u->r[0xe4 >> 2] & (1u << bit)) u->r[a >> 2] &= ~(uint32_t)v;
+        else u->r[a >> 2] |= v;
+        return;
+    }''')
 source=out/'minidig.c';source.write_text(s)
 (out/'peripheral.patch').write_text(''.join(difflib.unified_diff(original.read_text().splitlines(True),s.splitlines(True),fromfile='original/minidig.c',tofile='experiment/minidig.c')))
 shutil.copy2(__file__,out/Path(__file__).name)
@@ -181,5 +220,5 @@ subprocess.run(sign+[str(binary)],check=True,capture_output=True)
 assert all(sha(Path(f))==h for f,h in before.items())
 (out/'identity.json').write_text(json.dumps(dict(originals_unchanged=before,source_sha256=sha(source),
     sources={f.name:sha(f) for f in (source,ksource)},objects={f.name:sha(f) for f in (obj,kobj)},
-    qemu_sha256=sha(binary),host_binary_format=subprocess.check_output(['file',str(binary)],text=True).strip(),base_build=str(build),scope=__doc__,atomic_edge_hold=a.atomic_edge_hold,persistent_request_hold=a.persistent_request_hold,edge_only_ready=a.edge_only_ready,receiver_changes=False),indent=2)+'\n')
+    qemu_sha256=sha(binary),host_binary_format=subprocess.check_output(['file',str(binary)],text=True).strip(),base_build=str(build),scope=__doc__,atomic_edge_hold=a.atomic_edge_hold,persistent_request_hold=a.persistent_request_hold,edge_only_ready=a.edge_only_ready,csi_buffer_contract=a.csi_buffer_contract,receiver_changes=False),indent=2)+'\n')
 print(binary)
