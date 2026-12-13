@@ -237,6 +237,17 @@ try:
  assert all((release/n).read_bytes()==b for n,b in preserved.items())
  assert not errors
  completed=True
+except BaseException as exc:
+ if not completed:
+  failure=dict(kind=type(exc).__name__,message=str(exc),events_completed=len(events),posts=len(posts))
+  for display in base:
+   try:
+    f=out/('failure-'+display+'.png');img(display).save(f);failure[display+'_sha256']=sha(f)
+   except Exception as capture_error:failure[display+'_capture_error']=type(capture_error).__name__
+  frame=short/'posted.bgra'
+  if frame.exists():shutil.copy2(frame,out/'failure-posted.bgra');failure['posted_sha256']=sha(frame)
+  (out/'failure.json').write_text(json.dumps(failure,indent=2)+'\n')
+ raise
 finally:
  if proc and proc.poll() is None:proc.terminate();proc.wait(timeout=8)
  stop.set()

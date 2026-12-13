@@ -6,6 +6,17 @@ p=argparse.ArgumentParser();p.add_argument('--workspace',type=Path,required=True
 root=a.workspace.resolve();out=a.output.resolve();out.mkdir(exist_ok=False)
 origin=root/'outputs/v22-native-menus-20261207/emulator-source';base=root/'outputs/v22-native-hmi-20261207';source=out/'emulator-source';tree=out/'rootfs'
 for s,d in [(origin,source),(a.rootfs.resolve(),tree)]:subprocess.run(['cp','-cR',str(s),str(d)],check=True)
+if a.guard_rehearsal:
+ # The minimal Screen rootfs omits /tmp. Supply an ordinary private-emulator
+ # scratch directory; this is not the car's RAM mount or storage qualification.
+ scratch=tree/'tmp';assert not scratch.exists() and not scratch.is_symlink()
+ scratch.mkdir(mode=0o1777);scratch.chmod(0o1777)
+ bootstrap=source/'tools/embed-qnx6-rootfs.py';before=bootstrap.read_text()
+ needle='        "/proc/boot/screen-test\\n"'
+ assert before.count(needle)==1
+ after=before.replace(needle,'        "/bin/ln -sPf /fs/sda0/tmp /tmp || exit 1\\n"\n'+needle)
+ bootstrap.write_text(after)
+ (out/'guard-filesystem-fixture.json').write_text(json.dumps(dict(added='/fs/sda0/tmp',namespace_link='/tmp',mode='1777',bootstrap_before=hashlib.sha256(before.encode()).hexdigest(),bootstrap_after=hashlib.sha256(after.encode()).hexdigest(),scope='Disposable QNX rootfs and own bootstrap only; not a model of physical RAM5 storage'),indent=2)+'\n')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 originals={str(p):sha(p) for p in [origin/'run-emulator.sh',origin/'tools/embed-qnx6-rootfs.py',origin/'tools/graphics-omap5-software.conf',a.binary.resolve(),a.rootfs.resolve()/'lib/libscreen.so.1']}
 if a.secondary_stock_config:

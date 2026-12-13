@@ -30,13 +30,20 @@ for branch in ('forward','rollback'):
  source=base
  if branch=='rollback':
   source=out/'private-rollback';shutil.copytree(base,source);b=Disk(source);b.protect(protected);u,c=pair(b);forward(u,c);u.freeze()
+  # A real owner may choose the appended layout and change preferences before
+  # rollback. Preserve those later choices except unsupported layout 9.
+  b.protected.clear();b.p(ROOT+'/dashboard-style').write_bytes(b'9\n')
+  b.p(ROOT+'/shift-rpm').write_bytes(b'6500\n')
+  b.p(ROOT+'/cluster-display').write_bytes(b'SUPRA-CLUSTER-1\nmode=1\nlayout=1\nslots=0,1,2,3\n')
+ branch_protected=[x for x in protected if not (branch=='rollback' and x==ROOT+'/dashboard-style')]
+ if branch=='rollback':branch_protected.append(ROOT+'/cluster-display')
  action=forward if branch=='forward' else backward
  with tempfile.TemporaryDirectory(dir=out) as tmp:
-  tree=Path(tmp)/'live';shutil.copytree(source,tree);b=Disk(tree);b.protect(protected);u,c=pair(b);action(u,c);count=b.writes
+  tree=Path(tmp)/'live';shutil.copytree(source,tree);b=Disk(tree);b.protect(branch_protected);u,c=pair(b);action(u,c);count=b.writes
  for when in ('before','after'):
   for cut in range(1,count+1):
    with tempfile.TemporaryDirectory(dir=out) as tmp:
-    tree=Path(tmp)/'live';shutil.copytree(source,tree);b=Disk(tree);b.protect(protected);u,c=pair(b);b.when=when;b.cut=cut
+    tree=Path(tmp)/'live';shutil.copytree(source,tree);b=Disk(tree);b.protect(branch_protected);u,c=pair(b);b.when=when;b.cut=cut
     try:action(u,c)
     except OSError as exc:failure=str(exc)
     else:raise AssertionError('Expected interruption')
@@ -52,6 +59,7 @@ for branch in ('forward','rollback'):
     u.verify('v2' if branch=='forward' else 'v1');b.check_protected()
     assert not b.exists(ROOT+'/disabled') and not b.exists(ROOT+'/armed')
     assert b.exists(ROOT+'/'+HELPER)==(branch=='forward')
+    if branch=='rollback':assert b.read(ROOT+'/dashboard-style')==b'6\n' and b.read(ROOT+'/shift-rpm')==b'6500\n'
     cases.append(dict(direction=branch,when=when,cut=cut,failure=failure,retry_passed=True))
  (out/'progress.json').write_text(json.dumps(cases,indent=2)+'\n')
 # Unknown helper, partial helper and uncertain cleanup must stop before mutation.

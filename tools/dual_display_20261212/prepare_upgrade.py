@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Prepare exact application/menu upgrade and rollback, without target access."""
-import argparse,hashlib,json,shutil,sys
+import argparse,hashlib,json,shutil,sys,subprocess,tempfile,zipfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from dual_display_20261212.upgrade import FORMAT,PAIR,HELPER,HELPER_HASH,MENU,MENU_BASELINE,DEST,NAMES,installed_contract,load,MenuUpgrade
+from prepare_v2_upgrade import package_controller
 p=argparse.ArgumentParser(description=__doc__)
 for n in ('review','horizontal','output'):p.add_argument('--'+n,type=Path,required=True)
 a=p.parse_args();out=a.output.resolve();out.mkdir(exist_ok=False);h,paths=installed_contract()
@@ -21,4 +22,24 @@ manifest=dict(format=FORMAT,baseline_version='2.4.6-rpm-display',candidate_versi
 (out/'hud-upgrade/manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 (out/'menu-upgrade/menu-install.json').write_text(json.dumps(dict(format='supra-dual-menu-upgrade-1',destination=DEST,baseline=MENU_BASELINE,sha256=MENU,instrumented=False),indent=2)+'\n')
 load(out/'hud-upgrade');MenuUpgrade.__new__(MenuUpgrade).load(out/'menu-upgrade')
-print(json.dumps(dict(path=str(out),installation_ready=False,exact_component_hashes_verified=True)))
+repo=Path(__file__).resolve().parents[2];hud=out/'hud-upgrade'
+package_controller(hud)
+copy(Path(__file__).with_name('upgrade.py'),hud/'tools/dual_display_20261212/upgrade.py')
+for dest in (out/'README.md',hud/'README.md'):copy(repo/'docs/DUAL-NEXT-CAR-2026-12-12.md',dest)
+proof=dict(source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip(),installation_ready=False,offline_phases=[])
+with tempfile.TemporaryDirectory() as cwd:
+ for phase in ('preflight','collect','stage','freeze','switch','menu-stage','menu-activate','menu-rollback','activate','rollback','verify-candidate'):
+  r=subprocess.run([sys.executable,'-I',str(hud/'tools/dual_display_20261212/upgrade.py'),phase,'--kit',str(out)],cwd=cwd,text=True,capture_output=True)
+  assert r.returncode==0,(phase,r.stderr);answer=json.loads(r.stdout);assert answer['offline'] and not answer['installation_ready'];proof['offline_phases'].append(answer)
+(out/'package-validation.json').write_text(json.dumps(proof,indent=2)+'\n')
+for folder in (hud,out/'menu-upgrade',out):
+ (folder/'SHA256SUMS').write_text(''.join(hashlib.sha256(f.read_bytes()).hexdigest()+'  '+str(f.relative_to(folder))+'\n' for f in sorted(folder.rglob('*')) if f.is_file() and f.name!='SHA256SUMS' and '__pycache__' not in f.parts))
+archive=out.with_suffix('.zip');assert not archive.exists()
+with zipfile.ZipFile(archive,'x',zipfile.ZIP_DEFLATED) as z:
+ for f in sorted(out.rglob('*')):
+  if f.is_file() and '__pycache__' not in f.parts:z.write(f,out.name+'/'+str(f.relative_to(out)))
+with zipfile.ZipFile(archive) as z:
+ assert z.testzip() is None
+ for f in out.rglob('*'):
+  if f.is_file() and '__pycache__' not in f.parts:assert z.read(out.name+'/'+str(f.relative_to(out)))==f.read_bytes()
+print(json.dumps(dict(path=str(out),installation_ready=False,exact_component_hashes_verified=True,offline_phases=len(proof['offline_phases']),archive_sha256=hashlib.sha256(archive.read_bytes()).hexdigest(),archive_readback_verified=True)))

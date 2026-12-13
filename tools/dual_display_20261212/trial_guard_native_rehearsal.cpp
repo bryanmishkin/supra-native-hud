@@ -9,6 +9,7 @@ static bool copyself(const char*source,const std::string&dest){
  while((n=::read(in,b,sizeof(b)))>0)if(!writeall(out,b,n)){ok=false;break;}
  ok=ok&&n==0&&!fchmod(out,0700);close(in);close(out);return ok;
 }
+static int failed(const char*stage){printf("DUAL_TRIAL_GUARD_FAILURE stage=%s errno=%d text=%s\nDUAL_TRIAL_GUARD_END passed=0\n",stage,errno,strerror(errno));return 3;}
 static int fixture(int argc,char**argv){
  (void)argc;std::string root=argv[1],state=argv[2];if(mkdir(state.c_str(),0700))return 2;
  std::string mode=read(root+"/mode");if(mode=="exit")return 7;
@@ -31,7 +32,11 @@ int main(int argc,char**argv){
   printf("DUAL_TRIAL_GUARD_CASE_BEGIN mode=%s ms=%llu\n",modes[i],ms());
   if(!absent("/tmp/supra-hud-v1")){puts("REFUSE_EXISTING_RUNTIME");return 2;}
   char path[100];snprintf(path,sizeof(path),"/tmp/supra-dual-trial-0000000000000c%02u",i);
-  std::string root=path;if(mkdir(path,0700)||mkdir((root+"/release").c_str(),0700)||!copyself(argv[0],root+"/release/supra-resident-qnx")||!save(root+"/release/mode",modes[i]))return 3;
+  std::string root=path;
+  if(mkdir(path,0700))return failed("mkdir-trial-root");
+  if(mkdir((root+"/release").c_str(),0700))return failed("mkdir-release");
+  if(!copyself(argv[0],root+"/release/supra-resident-qnx"))return failed("copy-executable");
+  if(!save(root+"/release/mode",modes[i]))return failed("save-mode");
   int f=open("/dev/null",O_RDONLY);if(f<0||dup2(f,127)!=127)return 4;close(f);
   unsigned long long start=ms();pid_t child=fork();if(child<0)return 5;
   if(!child){execl(argv[0],argv[0],path,"/tmp/supra-hud-v1","vlan73","30",(char*)0);_exit(127);}
