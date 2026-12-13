@@ -1,0 +1,35 @@
+{
+  "archive_sha256": "d7b912c63e4f82605f4dfb8a74418b47b83c2e933917b1b52c0643c54baa4963",
+  "members_verified": 822,
+  "source_files_verified": 1996,
+  "source_commit": "d51197054a6d2ac933aed6dbe73bcaf8a5735636",
+  "nested_packages": [
+    {
+      "name": "evidence/review-kit-04.zip",
+      "files": 35,
+      "manifest_verified_files": 34
+    },
+    {
+      "name": "evidence/review-kit-05.zip",
+      "files": 35,
+      "manifest_verified_files": 34
+    },
+    {
+      "name": "evidence/upgrade-kit-04.zip",
+      "files": 60,
+      "manifest_verified_files": 57
+    },
+    {
+      "name": "evidence/upgrade-kit-05.zip",
+      "files": 60,
+      "manifest_verified_files": 57
+    }
+  ],
+  "drive_url": "https://drive.google.com/file/d/1Hpw_AtpzZQpXkwZMjGmLQYZO4AxO6iB6/view",
+  "index": {
+    "passed": true,
+    "bytes": 12973054,
+    "sha256": "562fdc8489088cfb5b54e749f8878ffea172fe9d4109365f94fcf0b29bcfa710",
+    "drive_url": "https://drive.google.com/file/d/1IolVpMG_HXJYRUBjcOTT-nl60FgvjdV7/view"
+  }
+}

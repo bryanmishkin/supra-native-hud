@@ -36,6 +36,8 @@ static int enter(int argc,char**argv,int(*resident)(int,char**)){
  unsigned seconds=120,grace=8000;
 #ifdef SUPRA_BOOT_TRIAL_HOST_TEST
  seconds=1;grace=1000;
+#endif
+#if defined(SUPRA_BOOT_TRIAL_HOST_TEST) || defined(SUPRA_BOOT_TRIAL_HOST_PATHS)
  if(root.compare(0,22,"/tmp/supra-boot-trial-")!=0||strcmp(argv[3],"test-only"))return 64;
 #else
  if(root!="/var/opt/supra-hud/v1"||state!="/tmp/supra-hud-v1"||strcmp(argv[3],"vlan73"))return 64;

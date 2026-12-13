@@ -16,6 +16,7 @@ p.add_argument('--atomic-edge-hold',action='store_true',help='Test deferring bot
 p.add_argument('--persistent-request-hold',action='store_true',help='Preserve the existing 300 us request-level hold across wake-pipe callbacks, not only timer callbacks')
 p.add_argument('--edge-only-ready',action='store_true',help='Do not count repeated writes of an unchanged ready level as an acknowledgment edge')
 p.add_argument('--changed-pin-events',action='store_true',help='Emit the initial GPIO level and real changes only; preserve every transition and SPI exchange while reducing redundant host IPC')
+p.add_argument('--separate-link-completions',action='store_true',help='Isolated control: defer ready edges in a bounded FIFO without blocking later SPI completion records')
 p.add_argument('--csi-buffer-contract',action='store_true',help='CSI0 consumes only a ready buffer, writes its selected address before EOF, and honors GPR ready-clear controls; other DMA channels are unchanged')
 a=p.parse_args();root=a.workspace.resolve();out=a.output.resolve();out.mkdir(exist_ok=False)
 q=root/'outputs/hud-full-emulator-008/tools/qemu-11.1.3';build=a.base_build.resolve() if a.base_build else q/'build-x86'
@@ -216,6 +217,10 @@ read_log=r'''
             }
 '''
 ks=ks.replace(read_point,read_log+read_point)
+if a.separate_link_completions:
+    assert a.atomic_edge_hold, 'Separate completion control requires the atomic edge-hold model'
+    from link_completion_queue import transform
+    ks=transform(ks)
 ksource=out/'minikss.c';ksource.write_text(ks);kobj=out/'minikss.o'
 (out/'display-chip-observation.patch').write_text(''.join(difflib.unified_diff(koriginal.read_text().splitlines(True),ks.splitlines(True),fromfile='original/minikss.c',tofile='experiment/minikss.c')))
 commands=[]
@@ -246,5 +251,5 @@ subprocess.run(sign+[str(binary)],check=True,capture_output=True)
 assert all(sha(Path(f))==h for f,h in before.items())
 (out/'identity.json').write_text(json.dumps(dict(originals_unchanged=before,source_sha256=sha(source),
     sources={f.name:sha(f) for f in (source,ksource)},objects={f.name:sha(f) for f in (obj,kobj)},
-    qemu_sha256=sha(binary),host_binary_format=subprocess.check_output(['file',str(binary)],text=True).strip(),base_build=str(build),scope=__doc__,atomic_edge_hold=a.atomic_edge_hold,persistent_request_hold=a.persistent_request_hold,edge_only_ready=a.edge_only_ready,changed_pin_events=a.changed_pin_events,csi_buffer_contract=a.csi_buffer_contract,receiver_changes=False),indent=2)+'\n')
+    qemu_sha256=sha(binary),host_binary_format=subprocess.check_output(['file',str(binary)],text=True).strip(),base_build=str(build),scope=__doc__,atomic_edge_hold=a.atomic_edge_hold,persistent_request_hold=a.persistent_request_hold,edge_only_ready=a.edge_only_ready,changed_pin_events=a.changed_pin_events,separate_link_completions=a.separate_link_completions,csi_buffer_contract=a.csi_buffer_contract,receiver_changes=False),indent=2)+'\n')
 print(binary)

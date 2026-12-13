@@ -1,0 +1,111 @@
+[
+  {
+    "run": 14,
+    "passed": false,
+    "steps": [
+      {
+        "name": "first-sustained",
+        "passed": false,
+        "posts": null,
+        "events": null,
+        "stage": "factory-baseline"
+      }
+    ],
+    "failure": {
+      "kind": "RuntimeError",
+      "message": "Visible/lifecycle qualification failed: first-sustained"
+    },
+    "boot_result": {
+      "returncode": 0,
+      "native_reset_requests": 0,
+      "capture_start_failures": 0,
+      "no_native_reset_logged": true,
+      "boot_or_application_qualification": false
+    }
+  },
+  {
+    "run": 15,
+    "passed": false,
+    "steps": [
+      {
+        "name": "first-sustained",
+        "passed": false,
+        "posts": 512,
+        "events": 4,
+        "stage": null
+      }
+    ],
+    "failure": {
+      "kind": "RuntimeError",
+      "message": "Visible/lifecycle qualification failed: first-sustained"
+    },
+    "boot_result": {
+      "returncode": 0,
+      "native_reset_requests": 0,
+      "capture_start_failures": 0,
+      "no_native_reset_logged": true,
+      "boot_or_application_qualification": false
+    }
+  },
+  {
+    "run": 16,
+    "passed": false,
+    "steps": [
+      {
+        "name": "first-sustained",
+        "passed": true,
+        "posts": 1021,
+        "events": 23,
+        "stage": null
+      },
+      {
+        "name": "guarded",
+        "passed": true,
+        "posts": 195,
+        "events": 9,
+        "stage": null
+      },
+      {
+        "name": "restart-sustained",
+        "passed": false,
+        "posts": 917,
+        "events": 10,
+        "stage": null
+      }
+    ],
+    "failure": {
+      "kind": "RuntimeError",
+      "message": "Visible/lifecycle qualification failed: restart-sustained"
+    },
+    "boot_result": {
+      "returncode": 0,
+      "native_reset_requests": 0,
+      "capture_start_failures": 1,
+      "no_native_reset_logged": true,
+      "boot_or_application_qualification": false
+    }
+  },
+  {
+    "run": 17,
+    "passed": false,
+    "steps": [
+      {
+        "name": "first-sustained",
+        "passed": false,
+        "stage": "factory-baseline",
+        "drawing_started": false
+      }
+    ],
+    "failure": {
+      "kind": "RuntimeError",
+      "message": "Visible/lifecycle qualification failed: first-sustained"
+    },
+    "boot_result": {
+      "returncode": 0,
+      "native_reset_requests": 0,
+      "capture_start_failures": 0,
+      "no_native_reset_logged": true,
+      "boot_or_application_qualification": false
+    }
+  }
+]
