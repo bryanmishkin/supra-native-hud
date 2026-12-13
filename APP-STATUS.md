@@ -6,7 +6,7 @@ Branch: `feature/dual-display-20261212`. The exact QNX application/menu artifact
 
 Demonstrated capabilities are Mirror, Independent Performance/Health/Custom, cluster-only operation, native My Vehicle persistence and factory-handoff controls. HUD-on/cluster-FactoryOnly remains unavailable. The cluster source is 460×237 with 414×219 measured visible change; the HUD stays 230×36. Fast RPM/shift logic and the single diagnostic owner are preserved. Host Screen, telemetry and factory-event boundaries are disclosed fixtures.
 
-[Current trial and exact recovery handoff](docs/DUAL-NEXT-CAR-2026-12-12.md) · [Repeated qualification](docs/evidence/dual-repeated-stationary-20261212.json) · [SPI/startup findings](docs/DUAL-SPI-STARTUP-2026-12-12.md) · [Capabilities and physical limits](docs/DUAL-DISPLAY-REVIEW-2026-12-12.md). Earlier failed boots remain retained. The production installation selection is not changed by this trial.
+[Current trial and exact recovery handoff](docs/DUAL-NEXT-CAR-2026-12-12.md) · [Repeated qualification](docs/evidence/dual-repeated-stationary-20261212.json) · [SPI/startup findings](docs/DUAL-SPI-STARTUP-2026-12-12.md) · [Capabilities and physical limits](docs/DUAL-DISPLAY-REVIEW-2026-12-12.md). Earlier failed boots remain retained. The production installation selection is not changed by this trial. [Exact trial package selection](docs/DUAL-NEXT-TRIAL.json) and [verified M27 private recovery](docs/evidence/dual-final-trial-private-recovery-20261212.json) record the final kit, 110 interruption/14 refusal checks and downloaded archive/index verification.
 
 # Current HUD status — 11 December 2026
 

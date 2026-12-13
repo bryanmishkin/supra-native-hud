@@ -800,7 +800,8 @@
     ],
     "notes": "Exact package host-filesystem rehearsal; health, stop and mount boundaries are modeled. No vehicle access.",
     "refusal_cases": 14,
-    "rehearsal_passed": true
+    "rehearsal_passed": true,
+    "trial_interruption_case_count": 110
   },
   "qualification_sha256": "fa25cdbfc5c17f9254b8b39fce64da8134077bfc0f4035e9a1a82c7f30d0f544",
   "qualification": "docs/evidence/dual-repeated-stationary-20261212.json",
@@ -814,6 +815,9 @@
     "Physical secondary Screen routing"
   ],
   "private_recovery": {
-    "pending_final_readback": true
+    "receipt": "docs/evidence/dual-final-trial-private-recovery-20261212.json",
+    "archive_url": "https://drive.google.com/file/d/1d9Kxs_fqczFz0juYGGZqBwigHPVn3QOv/view",
+    "artifact_index_url": "https://drive.google.com/file/d/1m24DFAwSIQ8E4vcVhIh8p1rz5umfzzU0/view",
+    "downloaded_bytes_and_manifests_verified": true
   }
 }

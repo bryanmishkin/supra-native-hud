@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "archive": {
+    "filename": "Supra-Dual-Display-M27-Qualified-Trial.zip",
+    "bytes": 48845477,
+    "sha256": "bc5198da05d94074a600f976c692a7f8016dbc2e337b3dfdc78dc7b356597e62",
+    "source_commit": "d8c2f3f108cf33a92a8e9af12af43de490b71076",
+    "members": 2302,
+    "manifest_sha256": "abd5fd0317e9bc0a31162c4c0333c116dae54c927d135edfeb305c8187592187",
+    "url": "https://drive.google.com/file/d/1d9Kxs_fqczFz0juYGGZqBwigHPVn3QOv/view"
+  },
+  "archive_readback": {
+    "archive_sha256": "bc5198da05d94074a600f976c692a7f8016dbc2e337b3dfdc78dc7b356597e62",
+    "archive_bytes": 48845477,
+    "manifest_entries": 2301,
+    "all_members_verified": true,
+    "nested_source_exact_git_archive": true,
+    "source_commit": "d8c2f3f108cf33a92a8e9af12af43de490b71076",
+    "nested_packages": [
+      {
+        "package": "upgrade-kit-08",
+        "files": 66,
+        "all_files_and_manifests_verified": true
+      },
+      {
+        "package": "upgrade-kit-09",
+        "files": 67,
+        "all_files_and_manifests_verified": true
+      }
+    ]
+  },
+  "index": {
+    "filename": "readback-artifact-index-M27.json",
+    "sha256": "bfb97d787c3fe3ae004cb133a73c320d3c7de35f657b629f4d0ec6af9a3fa3be",
+    "bytes": 17381360,
+    "exact_bytes": true,
+    "archives": 27,
+    "historical_verification_fields_preserved": true,
+    "first_validation_note": "Initial validator required a newer field name for every historical entry; older entries use explicit readback_verified or download_sha256_verified. Downloaded bytes matched. Corrected validation accepts these three documented positive fields without modifying the index.",
+    "url": "https://drive.google.com/file/d/1m24DFAwSIQ8E4vcVhIh8p1rz5umfzzU0/view"
+  },
+  "stationary_trial_ready": true,
+  "permanent_install_qualified": false,
+  "physical_transport_verified": false,
+  "vehicle_access": false
+}
