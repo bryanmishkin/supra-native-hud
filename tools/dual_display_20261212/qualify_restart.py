@@ -9,6 +9,7 @@ from pathlib import Path
 p=argparse.ArgumentParser(description=__doc__)
 for n in ('workspace','output','qemu','build','baseline','reference','guard'):p.add_argument('--'+n,type=Path,required=True)
 p.add_argument('--plugin',type=Path)
+p.add_argument('--fp-clock',choices=('host','original'),default='host',help='Explicit FP timing control; original retains the existing shift=2 instruction clock')
 a=p.parse_args();out=a.output.resolve();out.mkdir(exist_ok=False);repo=Path(__file__).resolve().parents[2]
 def save(name,v):(out/name).write_text(json.dumps(v,indent=2)+'\n')
 def execute(command,name,timeout):
@@ -23,7 +24,8 @@ def execute(command,name,timeout):
    except subprocess.TimeoutExpired:
     save(name+'-cleanup-unknown.json',dict(pid=child.pid,reason='Harness did not finish graceful cleanup; no subsequent application run permitted'))
    raise RuntimeError('Harness exceeded its bounded window: '+name)
-boot=out/'paired';cmd=[sys.executable,str(repo/'tools/dual_display_20261212/trace_mipi_boot.py'),'--workspace',str(a.workspace.resolve()),'--qemu',str(a.qemu.resolve()),'--output',str(boot),'--observe-link-edges','--host-fp-clock','--hold-link-edges']
+boot=out/'paired';cmd=[sys.executable,str(repo/'tools/dual_display_20261212/trace_mipi_boot.py'),'--workspace',str(a.workspace.resolve()),'--qemu',str(a.qemu.resolve()),'--output',str(boot),'--observe-link-edges','--hold-link-edges']
+if a.fp_clock=='host':cmd+=['--host-fp-clock']
 if a.plugin:cmd+=['--plugin',str(a.plugin.resolve())]
 save('identity.json',dict(scope=__doc__,argv=sys.argv,boot_command=cmd,source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),receiver_modified=False))
 steps=[];failure=None
