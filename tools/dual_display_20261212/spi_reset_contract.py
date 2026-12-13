@@ -24,3 +24,15 @@ def transform(source):
             p->ntx = p->nrx = 0; spi_irq(p); return;
         }''')
     return source
+
+
+def gate_disabled_exchange(source):
+    entry = 'static void spi_exchange(struct Spi *p, const uint8_t *in, uint8_t *out, int n)\n{\n'
+    assert source.count(entry) == 1
+    return source.replace(entry, entry+'''    if (!(p->r[2] & 1)) {
+        /* A disabled controller does not receive or signal completion. Keep
+         * the existing empty-FIFO transport bytes; this does not assert a
+         * physical pull-up/down value on an undriven MISO wire. */
+        memset(out,0,(n+3)&~3); return;
+    }
+''')

@@ -15,6 +15,10 @@ inputs and other worktrees are unchanged; all work is offline.
 | 21 | Reduced read-only lifecycle observer; factory baseline failed. Cluster remained at zero, HUD blank. |
 | 22 | Normal GPIO level delivery, without the experimental pending-interrupt hold; factory baseline failed. |
 | 23 | Same model and level delivery, but actual input delivery from reset instead of the inherited four-second input backlog. First sequence passed all 23 states and 991 posts. The actual embedded guard passed all nine states, 1,033 posts, and stopped cleanly at 120.148 seconds. The restarted hold ran 90.140 seconds/815 posts, then a later capture start failed. Total restarted-phase posts: 905; seven state snapshots. Zero native reset requests, one native capture-start failure. |
+| 24 | Isolated SPI soft-reset correction. Factory baseline failed; custom drawing did not start. Zero native reset requests or capture-start failures. This correction is not adopted. |
+| 25 | Original SPI register semantics with a bounded, read-only peripheral observer. Factory baseline failed. The observer caught an external one-byte transfer with controller EN=0; the model nevertheless put data in RX and set completion before initialization. Subsequent disabled configuration writes and empty-FIFO exchanges were also observed. |
+| 26 | Narrow disabled-transfer correction with the same observer. Factory baseline failed; no custom drawing. The complete transfer records match in both directions, but only the initial one-byte exchange is present; no later acknowledgment exchange appears over the remaining 116.678 seconds of GP trace. |
+| 27 | Same peripheral correction with the separately tested shared virtual-clock control and input delivery from reset. Factory baseline failed; no custom drawing. Neither clock coherence nor the disabled-transfer correction is a qualified fix. |
 
 Run23 preserves the receiver application and native error checks. It demonstrates
 a successful complete deadline stop in this boot, not reliable startup across
@@ -67,8 +71,58 @@ instruction, assertion, return or ownership state changes.
 `--spi-reset-contract` is an isolated peripheral option, not the cause claimed
 for every failure or an adopted vehicle fix. The generated source, binary,
 original-input hashes and a supplement recording the initially omitted option
-field are retained in model-build18. Run24 is the separate paired execution;
-its result is not asserted in this checkpoint.
+field are retained in model-build18. Run24 failed the factory baseline. The
+native initialization also writes configuration while disabled, so the generic
+master-model contract cannot be treated as a qualified replacement for this
+custom slave model.
+
+## Disabled-transfer control
+
+Run25 establishes a narrower model defect independently of that reset proposal:
+an external transfer arrives while EN is zero, yet changes RX/completion state.
+The isolated `--spi-disabled-transfer` control prevents those state changes while
+preserving the existing zero idle-response bytes. It does not manufacture an ACK
+or establish the physical voltage of an undriven MISO line. Executing the actual
+generated exchange code verifies disabled state preservation, then enabled
+one-byte and sixteen-byte exchanges, followed by another disabled exchange.
+
+The read-only observer records pre-operation state, including transfers rejected
+by this control. It is bounded to 10,000 records plus an explicit truncation marker.
+Receiver instructions, return values, error checks and application state are
+unchanged. Model20 combines this narrow control with observation; run26 tests it
+through the existing factory-baseline and complete lifecycle gates. No causal
+claim for the later capture restart follows from the isolated test alone.
+
+The retained link wiring identifies FP serial0 as master and GP ECSPI5 channel0
+as slave. CONREG's channel-selection field must not be confused with that physical
+channel's master/slave bit. Configuration `0x07fce2e1` does not establish that the
+receiver has incorrectly switched this physical link to master mode.
+
+## Missing function-processor receive event
+
+The retained FP model contains a separate, direct inconsistency. Its local SPI
+device receive path appends real bytes to RX and sets `rxnew`. Its paired-processor
+reply parser appends the received bytes but omits that event. With the existing
+`MINIKSS_SPIDELAY=1` recipe, `spi_irq` requires `rxnew` as well as elapsed wire time,
+the receive threshold and the interrupt enable. Bytes in RX alone cannot assert
+the receive-ready interrupt under those conditions.
+
+`test_link_receive_event.py` executes the actual retained `link_poll`,
+`spi_finish`, `spi_irq` and register-access functions with inert QEMU timer/IRQ
+boundaries. The old model receives the exact sixteen bytes but never raises the
+receive event at its deadline. The isolated correction sets the event only when
+the parser actually appends a received word. It preserves the existing deadline,
+threshold and mask; there is no early IRQ. Actual clear-register and FIFO-read
+paths then drain the event. A missing reply creates no event; a later one-byte
+reply asserts it only after its own deadline; masking suppresses it.
+
+The first test failed compilation because its fixture lacked the unrelated
+EEPROM-address field; the second lacked the output stream needed by the existing
+one-byte handshake. Both failures are retained. The corrected third test passes.
+This proves a model inconsistency, not the cause of every retained receiver
+failure or a vehicle defect. Model21 adds only this receive-event correction to
+model20. Run28 is the full paired test; it retains native supervision and all
+pixel/withdrawal requirements.
 
 ## Visible progress requirement
 
@@ -81,9 +135,16 @@ input and refusal to overwrite evidence. This five-second qualification bound
 is not a production RPM-freshness policy or physical latency guarantee. Earlier
 run23 did not execute this new detector; its exact copied harness is retained.
 
-Next: complete run24, retain its actual outcome, and continue only from supported
+Next: complete run28, retain its actual outcome, and continue only from supported
 remaining model/lifecycle evidence. Do not release the package on a passing hold,
 positive ACK, successful compile or one clean guard alone. No vehicle action is
 authorized by this work.
 
 [Sanitized execution receipt](evidence/dual-spi-startup-20261212.json)
+
+The source and closed run19–23 evidence are privately retained in the verified
+[M22 archive](https://drive.google.com/file/d/13ZHLqeZbc__dNJfBT5F9vNVYieXBvuoC/view)
+and [artifact index](https://drive.google.com/file/d/1NmnVUrIPd97ktE_7LKLqw6oCeObdtmUD/view).
+The downloaded archive matched all 1,257 manifest entries, including the exact
+source archive at `9a67ace46a44a0c4aed408ba2f6d8effbf7e2fbc`. Later experiments
+are not covered by that checkpoint.

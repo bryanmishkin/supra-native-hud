@@ -8,6 +8,7 @@ p.add_argument('--plugin',type=Path)
 p.add_argument('--fp-plugin',type=Path)
 p.add_argument('--observe-link-edges',action='store_true')
 p.add_argument('--observe-capture',action='store_true',help='Bounded IPU capture-register/frame observation; may perturb timing')
+p.add_argument('--observe-spi',action='store_true',help='Bounded peripheral SPI anomaly/reset observer; no native execution hook')
 p.add_argument('--observe-timer-config',action='store_true',help='Existing QEMU clock-frequency tracepoints only; timer reads/writes and per-tick tracing are excluded')
 p.add_argument('--link-live-from-reset',action='store_true',help='Peripheral control: deliver actual GPIO events from reset instead of replaying them after the model default four-second delay')
 p.add_argument('--hold-link-edges',action='store_true',help='Isolated peripheral experiment: use existing one-edge/pending-interrupt hold mechanism; not a qualified Supra hardware behavior')
@@ -38,6 +39,7 @@ if a.shared_clock:
  assert source.count(needle)==1
  w.write_text(source.replace(needle,'if "minikss" in a or "minidig" in a:\n os.environ["SUPRA_SHARED_CLOCK"]='+repr(str(out/'virtual-clock'))+'\n os.environ["SUPRA_SHARED_CLOCK_ROLE"]="source" if "minikss" in a else "follower"\n'+needle))
 env=dict(os.environ,SUPRA_MIPI_LINK=str(out/'mipi-link'),SUPRA_GDC_LOG=str(out/'gdc.jsonl'))
+if a.observe_spi:env['SUPRA_SPI_LIFECYCLE_LOG']=str(out/'spi-lifecycle.jsonl')
 if a.link_live_from_reset:env['MINIKSS_LINKWAIT']='0'
 if a.observe_capture:
  env['SUPRA_CAPTURE_REG_LOG']=str(out/'capture-regs.jsonl')

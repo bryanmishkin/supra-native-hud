@@ -14,6 +14,7 @@ p.add_argument('--normal-boot-build',type=Path,help='Use actual embedded120s gua
 p.add_argument('--fp-clock',choices=('host','original','adaptive','aligned'),default='host',help='Explicit FP timing control; original retains the existing shift=2 instruction clock')
 p.add_argument('--baseline-timeout',type=int,default=70,choices=(70,120),help='Initialization only; retained emulator notes require at least80seconds for retry-dependent startup')
 p.add_argument('--observe-capture',action='store_true')
+p.add_argument('--observe-spi',action='store_true')
 p.add_argument('--observe-timer-config',action='store_true')
 p.add_argument('--link-live-from-reset',action='store_true')
 p.add_argument('--shared-clock',action='store_true')
@@ -38,6 +39,7 @@ if a.fp_clock=='host':cmd+=['--host-fp-clock']
 if a.fp_clock=='adaptive':cmd+=['--adaptive-fp-clock']
 if a.fp_clock=='aligned':cmd+=['--aligned-fp-clock']
 if a.observe_capture:cmd+=['--observe-capture']
+if a.observe_spi:cmd+=['--observe-spi']
 if a.observe_timer_config:cmd+=['--observe-timer-config']
 if a.link_live_from_reset:cmd+=['--link-live-from-reset']
 if a.shared_clock:cmd+=['--shared-clock']
