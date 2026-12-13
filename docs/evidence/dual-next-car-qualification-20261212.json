@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "scope": "Offline dual-display next-car qualification; no vehicle execution",
+  "installation_ready": false,
+  "installed_version_unchanged": "public 2.2 / internal 2.4.6",
+  "native_guard": {
+    "result_sha256": "3ced4a7bf53ab44741ecf859e3b6542bfca41cd99720195cbd18784b381f61d3",
+    "passed": true,
+    "cases": 3,
+    "elapsed_ms": [
+      30150,
+      144,
+      38109
+    ],
+    "child_logic": "inert fixture; actual QNX process and OS operations",
+    "guard_sha256": "784ea30c61177da6c4b523b29ccb9adb0ec293ddd6bc61eda4441c9ab8c70016"
+  },
+  "host_guard_cases": 15,
+  "paired_guard": {
+    "result_sha256": "548fc6d63ec7a04a87cbb88393c85787a2d40b9b1dc90615cb66b29d754a80d3",
+    "deadline_ms": 30087,
+    "events": 9,
+    "posts": 236,
+    "both_complete_displays_restored": true
+  },
+  "transaction": {
+    "result_sha256": "465d0e88b04168c1b22fdd61152f9cf0e24a72ffada7a39ba5402e4822173d70",
+    "interruption_cases": 94,
+    "refusals": 5,
+    "health_stop_mount": "modeled; real host filesystem and exact packaged bytes"
+  },
+  "serial_controls": [
+    {
+      "name": "restart-qualification-01",
+      "sha256": "fef86b5c11b0cb3a3687c7ef476956693074d1b9c53ff3de4315b6fe2a1b0271",
+      "passed": false,
+      "steps": [
+        {
+          "name": "first-sustained",
+          "returncode": 1,
+          "result": {
+            "passed": false,
+            "stage": "factory-baseline",
+            "error": "condition deadline",
+            "drawing_started": false,
+            "scope": "Real resident, worker and producer with original paired receiver graphics.\n\nHost Screen and telemetry are explicit fixtures. Factory PRE/request/ACK events\nare injected into the existing SUPRA_TEST broker, not a vehicle or native factory\nproducer. Posted pixels alone feed the emulator video port. No receiver debugger.\n"
+          }
+        }
+      ],
+      "failure": {
+        "kind": "RuntimeError",
+        "message": "Visible/lifecycle qualification failed: first-sustained"
+      }
+    },
+    {
+      "name": "restart-qualification-02",
+      "sha256": "de28aa4f1e18790e2e313e01cf3c894bdc22e9757084fa19c027e0214887a1fd",
+      "passed": false,
+      "steps": [
+        {
+          "name": "first-sustained",
+          "returncode": 1,
+          "result": {
+            "passed": false,
+            "events": 19,
+            "posts": 981,
+            "errors": [],
+            "native_reset_requests": 0,
+            "guard_deadline_test": false,
+            "originals_unchanged": true,
+            "scope": "Real resident, worker and producer with original paired receiver graphics.\n\nHost Screen and telemetry are explicit fixtures. Factory PRE/request/ACK events\nare injected into the existing SUPRA_TEST broker, not a vehicle or native factory\nproducer. Posted pixels alone feed the emulator video port. No receiver debugger.\n"
+          }
+        }
+      ],
+      "failure": {
+        "kind": "RuntimeError",
+        "message": "Visible/lifecycle qualification failed: first-sustained"
+      }
+    },
+    {
+      "name": "restart-qualification-03",
+      "sha256": "fef86b5c11b0cb3a3687c7ef476956693074d1b9c53ff3de4315b6fe2a1b0271",
+      "passed": false,
+      "steps": [
+        {
+          "name": "first-sustained",
+          "returncode": 1,
+          "result": {
+            "passed": false,
+            "stage": "factory-baseline",
+            "error": "condition deadline",
+            "drawing_started": false,
+            "scope": "Real resident, worker and producer with original paired receiver graphics.\n\nHost Screen and telemetry are explicit fixtures. Factory PRE/request/ACK events\nare injected into the existing SUPRA_TEST broker, not a vehicle or native factory\nproducer. Posted pixels alone feed the emulator video port. No receiver debugger.\n"
+          }
+        }
+      ],
+      "failure": {
+        "kind": "RuntimeError",
+        "message": "Visible/lifecycle qualification failed: first-sustained"
+      }
+    }
+  ],
+  "request_hold": {
+    "control": {
+      "records": 103,
+      "changes": 102,
+      "minimum_ns": 269000,
+      "under_300us": 8,
+      "truncated": false,
+      "sha256": "c9a09f95a3827e1de8ab010e37c32ea92190d29bc0a786a44a5adfa254594759"
+    },
+    "persistent_hold": {
+      "records": 1648,
+      "changes": 1647,
+      "minimum_ns": 309000,
+      "under_300us": 0,
+      "truncated": false,
+      "sha256": "886b93767ec341af9fd4c89f63f7cee953310aea2d77761c8ae41db2fd18716b"
+    }
+  },
+  "physical_transport_qualified": false,
+  "normal_boot_required": true
+}

@@ -10,7 +10,8 @@ def sha(f): return hashlib.sha256(f.read_bytes()).hexdigest()
 boots=[]
 names=['capture-mipi-trace-02','capture-mipi-acceptance-02','capture-mipi-clock-01',
        'capture-link-control-01','capture-link-hold-01','capture-adaptive-fp-01',
-       'capture-link-hold-02','capture-atomic-hold-01']
+       'capture-link-hold-02','capture-atomic-hold-01',
+       'capture-host-fp-01','capture-host-atomic-01']
 for name in names:
  d=e/name; b=d/'boot' if (d/'boot').is_dir() else d
  assert (b/'exit.json').is_file(), 'Refuse an active boot'
@@ -37,7 +38,7 @@ for name in names:
        gp_span_seconds=(last['gp_ms']-first['gp_ms'])/1000)
  boots.append(row)
 resident=[]
-for n in (6,7,9,11,15):
+for n in (6,7,9,11,15,17,19):
  d=e/('resident-receiver-%02d'%n); f=d/'result.json'; result=json.loads(f.read_text())
  assert result['passed'] and result['events']==23 and result['originals_unchanged']
  resident.append(dict(run=d.name,sha256=sha(f),**result))
@@ -59,5 +60,18 @@ value=dict(schema=1,scope=__doc__,installation_ready=False,boots=boots,
              'Different processor-clock spans establish timing divergence, not its exclusive causality.',
              'Ready edges while pending also occur in healthy runs; not sufficient evidence of the failure cause.',
              'No receiver firmware changes, physical transport qualification or vehicle execution.'])
+value['later_restart_failures']=[]
+for n in (18,21):
+ f=e/('resident-receiver-%02d'%n)/'result.json';r=json.loads(f.read_text());assert not r['passed']
+ value['later_restart_failures'].append(dict(path=str(f.relative_to(e)),sha256=sha(f),result=r))
+value['serial_restart_sequences']=[]
+for d in sorted(e.glob('restart-qualification-*')):
+ f=d/'result.json'
+ if not f.is_file():continue # Running/unfinished experiments are never closure evidence.
+ assert (d/'paired/boot/exit.json').is_file()
+ value['serial_restart_sequences'].append(dict(path=str(f.relative_to(e)),sha256=sha(f),result=json.loads(f.read_text())))
+for key,path in [('native_qnx_guard','trial-guard-native-04/result.json'),('expanded_upgrade_rehearsal','upgrade-rehearsal-04/result.json')]:
+ f=e/path;assert f.is_file();r=json.loads(f.read_text());assert r['passed']
+ value[key]=dict(path=path,sha256=sha(f),passed=True,scope=r['scope'])
 a.output.write_text(json.dumps(value,indent=2)+'\n')
 print(json.dumps(dict(supervisor_passes=len(resident),boot_results=[{k:r[k] for k in ('run','native_reset_requests','capture_start_failures')} for r in boots],installation_ready=False)))

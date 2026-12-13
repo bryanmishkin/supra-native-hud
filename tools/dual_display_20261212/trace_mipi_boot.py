@@ -18,7 +18,9 @@ if plugin:extra+=['-plugin',str(plugin)+',out='+str(out/'plugin-events.jsonl')]
 if a.instruction_clock:extra+=['-icount','shift=2,sleep=on']
 w=out/'qemu-launch';w.write_text('#!'+sys.executable+'\nimport os,sys\na=sys.argv[1:]\nif "minidig" in a:a += '+repr(extra)+'\nif "minikss" in a and '+repr(a.adaptive_fp_clock)+':\n assert a[a.index("-icount")+1]=="shift=2,sleep=on"\n a[a.index("-icount")+1]="shift=auto,sleep=on"\nif "minikss" in a and '+repr(a.host_fp_clock)+':\n i=a.index("-icount");assert a[i+1]=="shift=2,sleep=on"\n del a[i:i+2]\nos.execv('+repr(str(qemu))+',['+repr(str(qemu))+']+a)\n');w.chmod(0o700)
 env=dict(os.environ,SUPRA_MIPI_LINK=str(out/'mipi-link'),SUPRA_GDC_LOG=str(out/'gdc.jsonl'))
-if a.observe_link_edges:env['SUPRA_LINK_EDGE_LOG']=str(out/'link-edges.jsonl')
+if a.observe_link_edges:
+ env['SUPRA_LINK_EDGE_LOG']=str(out/'link-edges.jsonl')
+ env['SUPRA_LINK_REQUEST_LOG']=str(out/'link-requests.jsonl')
 if a.hold_link_edges:env.update(MINIKSS_LINKEDGE='1',MINIKSS_LINKHOLD='1')
 cmd=[sys.executable,str(repo/'tools/cluster_hud_coexistence_008/boot.py'),'--prepared',str(root/'outputs/hud-full-emulator-008/supra-mid'),'--hmiemu',str(root/'work/hmiemu-reference'),'--qemu',str(w),'--lab',str(out/'boot'),'--seconds','900']
 (out/'identity.json').write_text(json.dumps(dict(scope=__doc__,argv=cmd,extra_graphics_arguments=extra,edge_observation=a.observe_link_edges,edge_hold_experiment=a.hold_link_edges,adaptive_fp_clock=a.adaptive_fp_clock,host_fp_clock=a.host_fp_clock,sha256={str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in [Path(__file__),qemu]+([plugin] if plugin else [])},debugger=False,receiver_patch=False),indent=2)+'\n')

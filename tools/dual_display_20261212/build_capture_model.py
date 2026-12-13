@@ -12,12 +12,35 @@ p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--workspace',type=Path,required=True)
 p.add_argument('--output',type=Path,required=True)
 p.add_argument('--atomic-edge-hold',action='store_true',help='Test deferring both mapped GPIO level and interrupt together while the previous edge is pending')
+p.add_argument('--persistent-request-hold',action='store_true',help='Preserve the existing 300 us request-level hold across wake-pipe callbacks, not only timer callbacks')
 a=p.parse_args();root=a.workspace.resolve();out=a.output.resolve();out.mkdir(exist_ok=False)
 q=root/'outputs/hud-full-emulator-008/tools/qemu-11.1.3';build=q/'build-x86'
 original=q/'hw/arm/minidig.c';sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
 assert sha(original)=='fff5537c5ba837da50d7c5d044d9cf508bdf0dd3fe9b9f49659173f486f2035a'
 before={str(f):sha(f) for f in (original,build/'qemu-system-arm',build/'libsystem_arm.a.p/hw_arm_minidig.c.o')}
 s=original.read_text()
+request_decl='static int64_t link_x_ns; static int link_waitrdy;'
+assert s.count(request_decl)==1
+s=s.replace(request_decl,request_decl+'\nstatic int64_t link_request_not_before;')
+request_entry='    if (s->link_in) {\n        clearerr(s->link_in); fseek(s->link_in, s->link_pos, SEEK_SET);'
+assert s.count(request_entry)==1
+if a.persistent_request_hold:
+ s=s.replace(request_entry,'''    if (fast && qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) < link_request_not_before) {
+        timer_mod_ns(s->link, link_request_not_before); return;
+    }
+'''+request_entry)
+request_write="if (line[0] == 'g') { qemu_set_irq(s->req, atoi(line + 1));"
+assert s.count(request_write)==1
+request_extra='''
+                if (getenv("SUPRA_LINK_REQUEST_LOG")) {
+                    static FILE *f; static unsigned count;
+                    if (!f) { f=fopen(getenv("SUPRA_LINK_REQUEST_LOG"),"wx"); if(!f) abort(); setvbuf(f,NULL,_IOLBF,0); }
+                    if (++count<=20000) fprintf(f,"{\\"ns\\":%lld,\\"level\\":%d}\\n",(long long)qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL),atoi(line+1));
+                    else if(count==20001) fprintf(f,"{\\"truncated\\":true}\\n");
+                }
+'''
+if a.persistent_request_hold:request_extra+='                if (fast) link_request_not_before=qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL)+300000;\n'
+s=s.replace(request_write,request_write+request_extra)
 helper='''/* Isolated capture qualification. No receiver addresses or guest state writes. */
 static int capture_source_on(void)
 {
@@ -126,5 +149,5 @@ subprocess.run(['codesign','--force','--sign','-',str(binary)],check=True,captur
 assert all(sha(Path(f))==h for f,h in before.items())
 (out/'identity.json').write_text(json.dumps(dict(originals_unchanged=before,source_sha256=sha(source),
     sources={f.name:sha(f) for f in (source,ksource)},objects={f.name:sha(f) for f in (obj,kobj)},
-    qemu_sha256=sha(binary),scope=__doc__,atomic_edge_hold=a.atomic_edge_hold,receiver_changes=False),indent=2)+'\n')
+    qemu_sha256=sha(binary),scope=__doc__,atomic_edge_hold=a.atomic_edge_hold,persistent_request_hold=a.persistent_request_hold,receiver_changes=False),indent=2)+'\n')
 print(binary)

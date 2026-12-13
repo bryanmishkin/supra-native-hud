@@ -31,6 +31,25 @@ The self-contained `upgrade-kit-02` contains exact own application/menu candidat
 
 The next qualification must establish repeated visible restart/withdrawal without the later SPI/capture failure. `qualify_restart.py` runs a 90-second sustained sequence, a guarded deadline sequence, and another 90-second restarted sequence serially on one owned boot. The optional host plugin is observation-only; untraced acceptance remains separate. Failure snapshots retain both actual receiver displays and the last supplied frame. Physical secondary Screen-to-receiver routing remains a separate stationary acceptance question. HUD-on/cluster-Factory-Only remains unsupported by the demonstrated mirrored road-image consumer. No permanent dual-display release, physical timing, all-warning coverage or road endurance is claimed.
 
+## Closed serial controls and supported decision
+
+The QNX rehearsal finished and its emulator exited before these receiver runs. No paired boots overlapped and no concurrent HMI emulator ran during them.
+
+| Closed control | Result |
+| --- | --- |
+| `restart-qualification-01`, read-only native observation plugin | No factory baseline within 70 seconds; no dashboard drawing started. |
+| `restart-qualification-02`, no native plugin | Completed the 90-second Custom hold, then failed native entity-2 supervision during handoff after 19 recorded states and 981 posted frames. No reset request was required to reject this run. The failure screenshots and posted source frame are retained. |
+| Request-hold observation control | Eight of 102 request-level changes were shorter than the model's intended 300 µs hold; minimum 269 µs. A wake callback could bypass its timer-only hold. |
+| `restart-qualification-03`, persistent request-hold model | All 1,647 observed level changes met the hold (minimum 309 µs), but the factory baseline still did not appear. No dashboard drawing started. The fix is a verified model-timing correction, not a qualified capture solution or physical timing claim. |
+
+**The dual-display installation is not ready.** The specific remaining prerequisite is coherent paired FP/GP SPI/ready/request timing that reaches factory initialization and continues through capture stop/restart without native supervision failure. The controls above show that absence of a reset request, successful uploads, a good initial image, and one corrected timing defect are insufficient. This does not prove an application-caused car fault or establish that all possible emulator repairs are exhausted.
+
+There is also no qualified midstream launch of a fresh supervisor: its packet monitor requires the observed factory TCP beginning. The tested deadline guard cannot be advertised as a drop-in car launcher without integrating that normal-boot admission requirement. No replacement boot wrapper or startup modification is selected. A physical Screen inventory alone would not resolve these lifecycle gates and is not presented as a dual-display installation.
+
+Keep the package gate false. After these prerequisites are met, the separately authorized car session must pull logs and verify the exact installed 2.2 identities/settings first; use the preserved normal-boot application architecture; verify the actual empty secondary Screen output and native receiver routing; then test distinct visible panels, factory handoff and exact restoration with a finite owner deadline. Unknown cleanup requires preserving evidence and the exact rollback, not automatic relaunch. None of that procedure was executed on the car here.
+
+For offline package inspection only, run `python3 -I PACKAGE/hud-upgrade/tools/dual_display_20261212/upgrade.py preflight --kit PACKAGE`. The reviewed candidate deliberately rejects `--execute` while `installation_ready` is false. Original inputs, installed 2.2, settings, permanent startup and unrelated worktrees remain unchanged.
+
 ## Verified private checkpoint
 
 [M15 source, packages and evidence](https://drive.google.com/file/d/1Zct8xrPHUENgmtaUnsUrK3ERTinHZjma/view) was downloaded back: SHA-256 `93e507e09d8742c0a34e7015bb3c568341b49ab0b0a6d7d6769b54c2245cbe93`; all 1,398 manifest entries and 1,975 nested source files verified. [M15 artifact index](https://drive.google.com/file/d/1j6xnhfBeffl08JuBIXhenILHX_PEoNs6/view) also matches downloaded bytes. This checkpoint precedes the expanded 94-case and successful native-guard results; their subsequent retention is recorded separately.

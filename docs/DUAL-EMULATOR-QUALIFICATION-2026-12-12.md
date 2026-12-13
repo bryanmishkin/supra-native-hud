@@ -51,6 +51,8 @@ The existing hold option also updated the mapped GPIO level before deciding to d
 
 ## Target artifacts and car decision
 
+Later bounded preparation is recorded in [the next-car report](DUAL-NEXT-CAR-2026-12-12.md): two more 23-state passes, an actual 30-second guarded cleanup, native QNX process tests and a 94-case exact transaction rehearsal. Serial follow-up still fails native supervision/initialization. A request-line timer defect was measured and corrected in a private QEMU copy; its corrected timing did not qualify the receiver. These results supersede the earlier pending guard/transaction statements without closing the capture gate.
+
 The fixed application was compiled using the retained isolated QNX 6.5 / GCC 4.4.2 SDK. All four artifact import/library-name audits pass against retained target libraries. ARM32 little-endian EABI5 executables use `/usr/lib/ldqnx.so.2`. Static linking evidence is not execution on the car.
 
 | Artifact | SHA-256 |
@@ -62,7 +64,7 @@ The fixed application was compiled using the retained isolated QNX 6.5 / GCC 4.4
 
 `review-kit-03` updates the compiled candidate and includes exact public 2.2 and prepared 2.3 rollback components. Original `review-kit` and `review-kit-02` remain retained. These are review packages, rejected by the production installer; `installation_ready=false`. No vehicle deployment command is selected.
 
-Beyond emulator supervision, the physical secondary Screen output → receiver transport still requires a separately authorized bounded stationary test. The complete three-executable/menu installation and interruption/rollback transaction also remains unqualified. Existing HUD startup must not be changed to discover whether this transport works. HUD-on/cluster-Factory-Only is still unsupported by the demonstrated consumer; the HUD strip mirrors to the cluster.
+Beyond emulator supervision, the physical secondary Screen output → receiver transport still requires a separately authorized bounded stationary test. The complete three-executable/menu interruption/rollback transaction is now qualified on a host filesystem, with target stop/health/mount boundaries disclosed as fixtures. No physical transaction is claimed. Existing HUD startup must not be changed to discover whether this transport works. HUD-on/cluster-Factory-Only is still unsupported by the demonstrated consumer; the HUD strip mirrors to the cluster.
 
 Fast RPM/shift logic is unchanged by the stdout fix. Prior matched host timing controls remain separate evidence (dual maximum 24 ms to selection ACK, delayed-Screen maximum 21 ms); failed native-supervision runs do not create new timing guarantees. No ECU acquisition-time or photon-latency claim is made.
 

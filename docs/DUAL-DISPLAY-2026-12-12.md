@@ -101,3 +101,9 @@ M10 recovery verified: 51,647,583 bytes, SHA256 `72160efedf253a46716fab49f65fe91
 - Review-kit-03 includes the corrected target artifacts, exact baseline rollback and the final report. It remains installation_ready=false; physical transport and combined permanent-install transaction are not promoted. All owned emulator boots are stopped.
 
 M12 and M13 private recovery archives and the13-archive artifact index are verified by downloaded readback. M13 includes2,589entries, both updated review packages and1,966Git-matched source files. [Verification receipt](evidence/dual-qualification-private-recovery-20261212.json). The final checkpoint is documentation/retention only; no installation readiness or native-supervision failure is waived.
+
+## Bounded next-car preparation and serial decision
+
+Native QNX guard clean/early-exit/hang cases now pass, as do 94 interrupted exact-package transactions and five refusals. The self-contained controller verifies all eleven phases offline. The first failed native guard controls are preserved; the successful run supplies only the missing temporary-filesystem namespace in the disposable emulator. No production guard behavior or installed files were bypassed.
+
+Serial receiver controls still fail: one before baseline with a native observation plugin, one after 90 seconds and 981 posts during a handoff, and one before baseline after a newly verified emulator request-hold correction. The correction enforces the model’s existing 300 µs deadline across wake callbacks; 1,647 level changes then respect it, but initialization remains unqualified. The exact next prerequisite is paired native startup/handshake/supervision qualification, followed separately by physical secondary Screen routing and a normal-boot bounded trial arrangement. The package remains execution-disabled. [Current report](DUAL-NEXT-CAR-2026-12-12.md) · [Sanitized evidence](evidence/dual-next-car-qualification-20261212.json).
