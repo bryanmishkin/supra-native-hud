@@ -1,0 +1,139 @@
+{
+  "normal-boot-native-02": {
+    "native_execution": true,
+    "complete": true,
+    "observations": [
+      "DUAL_BOOT_TRIAL_BEGIN native_QNX=1 inert_child=1",
+      "DUAL_BOOT_TRIAL_CHILD_READY pid=159766",
+      "DUAL_BOOT_TRIAL_CASE mode=clean passed=1 elapsed_ms=120148 status=0",
+      "DUAL_BOOT_TRIAL_CASE mode=exit passed=1 elapsed_ms=103 status=512",
+      "DUAL_BOOT_TRIAL_CHILD_READY pid=225300",
+      "DUAL_BOOT_TRIAL_CASE mode=hang passed=1 elapsed_ms=128112 status=512",
+      "DUAL_BOOT_TRIAL_END passed=1 physical_execution=0 native_graphics=0"
+    ],
+    "launcher_exit": 0,
+    "scope": "Actual QNX normal-boot guard source with inert child logic; not the compiled application or native factory startup",
+    "passed": true,
+    "originals_unchanged": true
+  },
+  "normal-boot-gate-host-02": {
+    "passed": true,
+    "scope": "Original boot-gate source plus actual guard, with inert host-only boundaries.\n\nNo pcap, native factory application, Screen or vehicle service is executed.\nThe host-only guard selector uses test-only in place of recorded vlan73; its\none-second deadline is a fixture. Production guard remains 120 seconds.\n",
+    "cases": [
+      {
+        "mode": "clean",
+        "passed": true,
+        "elapsed_seconds": 0.6078635409940034,
+        "factory": {
+          "pid": 86599,
+          "argv": [
+            "argument with spaces",
+            "--unchanged"
+          ],
+          "ms": 221881662,
+          "role": "nav",
+          "sentinel": "unchanged",
+          "fds": []
+        }
+      },
+      {
+        "mode": "noload",
+        "passed": true,
+        "elapsed_seconds": 2.9962307499954477,
+        "factory": {
+          "pid": 86608,
+          "argv": [
+            "argument with spaces",
+            "--unchanged"
+          ],
+          "ms": 221885476,
+          "role": null,
+          "sentinel": "unchanged",
+          "fds": []
+        }
+      },
+      {
+        "mode": "exit",
+        "passed": true,
+        "elapsed_seconds": 2.9322775000182446,
+        "factory": {
+          "pid": 86614,
+          "argv": [
+            "argument with spaces",
+            "--unchanged"
+          ],
+          "ms": 221888472,
+          "role": null,
+          "sentinel": "unchanged",
+          "fds": []
+        }
+      },
+      {
+        "mode": "noready",
+        "passed": true,
+        "elapsed_seconds": 2.944334958010586,
+        "factory": {
+          "pid": 86621,
+          "argv": [
+            "argument with spaces",
+            "--unchanged"
+          ],
+          "ms": 221891477,
+          "role": null,
+          "sentinel": "unchanged",
+          "fds": []
+        }
+      },
+      {
+        "mode": "consumed",
+        "passed": true,
+        "elapsed_seconds": 2.8842667920107488,
+        "factory": {
+          "pid": 86629,
+          "argv": [
+            "argument with spaces",
+            "--unchanged"
+          ],
+          "ms": 221894428,
+          "role": null,
+          "sentinel": "unchanged",
+          "fds": []
+        }
+      },
+      {
+        "mode": "missing-artifact",
+        "passed": true,
+        "elapsed_seconds": 0.2823466669942718,
+        "factory": {
+          "pid": 86635,
+          "argv": [
+            "argument with spaces",
+            "--unchanged"
+          ],
+          "ms": 221894773,
+          "role": null,
+          "sentinel": "unchanged",
+          "fds": []
+        }
+      }
+    ],
+    "gate_source_sha256": "c6eaca68be92a5428e32d954531019515d5fdad5942148066f761dbca5ddd883"
+  },
+  "upgrade-rehearsal-08": {
+    "passed": true,
+    "scope": "Exact binary/menu transaction on host files; stop, health and mounts modeled.",
+    "bounded_normal_boot_trial": true,
+    "settings_preserved": true,
+    "permanent_enable_untouched": true,
+    "installed_target_unchanged": true,
+    "manifest_sha256": "17bdc8edf06716273a81fc851c2cca267d5c4cafa5f00e44668cfe631f2fea71",
+    "interruption_count": 110,
+    "refusal_count": 14
+  },
+  "package": {
+    "name": "upgrade-kit-05",
+    "sha256": "afefd1975c932cef97e7a27a655fcf6272c3e00ede615fd6d9ab1c86e1fc176a",
+    "offline_phases": 12,
+    "installation_ready": false
+  }
+}

@@ -15,6 +15,7 @@ p.add_argument('--base-build',type=Path,help='Already built matching QEMU source
 p.add_argument('--atomic-edge-hold',action='store_true',help='Test deferring both mapped GPIO level and interrupt together while the previous edge is pending')
 p.add_argument('--persistent-request-hold',action='store_true',help='Preserve the existing 300 us request-level hold across wake-pipe callbacks, not only timer callbacks')
 p.add_argument('--edge-only-ready',action='store_true',help='Do not count repeated writes of an unchanged ready level as an acknowledgment edge')
+p.add_argument('--changed-pin-events',action='store_true',help='Emit the initial GPIO level and real changes only; preserve every transition and SPI exchange while reducing redundant host IPC')
 p.add_argument('--csi-buffer-contract',action='store_true',help='CSI0 consumes only a ready buffer, writes its selected address before EOF, and honors GPR ready-clear controls; other DMA channels are unchanged')
 a=p.parse_args();root=a.workspace.resolve();out=a.output.resolve();out.mkdir(exist_ok=False)
 q=root/'outputs/hud-full-emulator-008/tools/qemu-11.1.3';build=a.base_build.resolve() if a.base_build else q/'build-x86'
@@ -42,6 +43,18 @@ ready_replacement='''    if (n == link_rdypin) {
         link_rdylevel=level;
     }'''.replace('READY_EDGE_CONDITION','changed' if a.edge_only_ready else '1')
 s=s.replace(ready_body,ready_replacement)
+if a.changed_pin_events:
+    output='    if (s->link_out) { fprintf(s->link_out, "%" PRId64 " p %d.%d %d\\n",'
+    assert s.count(output)==1
+    s=s.replace(output,'''    if (s->link_out && n >= 0 && n < 2048) {
+        /* A wire carries a level, not repeated writes of that level. Keep
+         * first publication (including zero) and every actual transition.
+         * Ready bookkeeping above still runs; SPI records are untouched. */
+        static unsigned char seen[2048], levels[2048];
+        if (seen[n] && levels[n] == level) return;
+        seen[n]=1; levels[n]=level;
+    }
+'''+output)
 request_decl='static int64_t link_x_ns; static int link_waitrdy;'
 assert s.count(request_decl)==1
 s=s.replace(request_decl,request_decl+'\nstatic int64_t link_request_not_before;')
@@ -233,5 +246,5 @@ subprocess.run(sign+[str(binary)],check=True,capture_output=True)
 assert all(sha(Path(f))==h for f,h in before.items())
 (out/'identity.json').write_text(json.dumps(dict(originals_unchanged=before,source_sha256=sha(source),
     sources={f.name:sha(f) for f in (source,ksource)},objects={f.name:sha(f) for f in (obj,kobj)},
-    qemu_sha256=sha(binary),host_binary_format=subprocess.check_output(['file',str(binary)],text=True).strip(),base_build=str(build),scope=__doc__,atomic_edge_hold=a.atomic_edge_hold,persistent_request_hold=a.persistent_request_hold,edge_only_ready=a.edge_only_ready,csi_buffer_contract=a.csi_buffer_contract,receiver_changes=False),indent=2)+'\n')
+    qemu_sha256=sha(binary),host_binary_format=subprocess.check_output(['file',str(binary)],text=True).strip(),base_build=str(build),scope=__doc__,atomic_edge_hold=a.atomic_edge_hold,persistent_request_hold=a.persistent_request_hold,edge_only_ready=a.edge_only_ready,changed_pin_events=a.changed_pin_events,csi_buffer_contract=a.csi_buffer_contract,receiver_changes=False),indent=2)+'\n')
 print(binary)
