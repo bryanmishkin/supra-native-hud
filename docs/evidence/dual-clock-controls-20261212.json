@@ -107,5 +107,88 @@
       "no_native_reset_logged": true,
       "boot_or_application_qualification": false
     }
+  },
+  {
+    "run": 18,
+    "passed": false,
+    "steps": [
+      {
+        "name": "first-sustained",
+        "passed": true,
+        "posts": 999,
+        "events": 23,
+        "stage": null,
+        "normal_boot_guard": false
+      },
+      {
+        "name": "guarded",
+        "passed": false,
+        "posts": 67,
+        "events": 7,
+        "stage": null,
+        "normal_boot_guard": true
+      }
+    ],
+    "failure": {
+      "kind": "RuntimeError",
+      "message": "Visible/lifecycle qualification failed: guarded"
+    },
+    "boot_result": {
+      "returncode": 0,
+      "native_reset_requests": 0,
+      "capture_start_failures": 1,
+      "no_native_reset_logged": true,
+      "boot_or_application_qualification": false
+    }
+  },
+  {
+    "run": 19,
+    "passed": false,
+    "steps": [
+      {
+        "name": "first-sustained",
+        "passed": false,
+        "posts": 892,
+        "events": 7,
+        "stage": null,
+        "normal_boot_guard": false
+      }
+    ],
+    "failure": {
+      "kind": "RuntimeError",
+      "message": "Visible/lifecycle qualification failed: first-sustained"
+    },
+    "boot_result": {
+      "returncode": 0,
+      "native_reset_requests": 0,
+      "capture_start_failures": 1,
+      "no_native_reset_logged": true,
+      "boot_or_application_qualification": false
+    }
+  },
+  {
+    "run": 20,
+    "passed": false,
+    "steps": [
+      {
+        "name": "first-sustained",
+        "passed": false,
+        "posts": null,
+        "events": null,
+        "stage": "factory-baseline",
+        "normal_boot_guard": null
+      }
+    ],
+    "failure": {
+      "kind": "RuntimeError",
+      "message": "Visible/lifecycle qualification failed: first-sustained"
+    },
+    "boot_result": {
+      "returncode": 0,
+      "native_reset_requests": 0,
+      "capture_start_failures": 0,
+      "no_native_reset_logged": true,
+      "boot_or_application_qualification": false
+    }
   }
 ]

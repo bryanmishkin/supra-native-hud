@@ -19,6 +19,10 @@ static const struct Point {uint32_t pc; const char *name;} points[]={
  {0x13ced4,"factory-capture-control"},
  {0x18c738,"capture-start-enter"},{0x18c74c,"port-start-return"},
  {0x10e8f2,"capture-start-return"},{0x18c76a,"capture-stop-enter"},
+#ifdef SUPRA_TRACE_LIFECYCLE_ONLY
+ {0x10ec9c,"capture-stop-return"},{0x10c172,"stop-reset-return"},
+ {0x10c182,"stop-drain-return"}};
+#else
  {0x10ec9c,"capture-stop-return"},{0x10c816,"port-async-enter"},
  {0x10c81a,"port-async-return"},{0x10c16e,"stop-reset-enter"},
  {0x10c172,"stop-reset-return"},{0x10c17e,"stop-drain-enter"},
@@ -26,6 +30,7 @@ static const struct Point {uint32_t pc; const char *name;} points[]={
  {0x10c1ae,"port-stop-state-clear"},
  {0x408bdc5a,"kernel-async-enter"},{0x408bdd22,"kernel-async-state-check"},
  {0x408be08a,"kernel-async-return"},{0x408bd920,"kernel-activity-clear-enter"}};
+#endif
 static uint32_t reg(unsigned n) {
  g_byte_array_set_size(scratch,0);
  if(!registers[n] || !qemu_plugin_read_register(registers[n],scratch)||scratch->len!=4) abort();
@@ -38,6 +43,18 @@ static uint32_t word(uint32_t address) {
 static void event(unsigned cpu,void *data) {
  const struct Point *p=data;
  if(cpu!=0)return;
+#ifdef SUPRA_TRACE_LIFECYCLE_ONLY
+ {
+ /* No ordinary frame callbacks or object reads: correlate actual lifecycle
+  * returns with native FP source writes. Observed timing remains separate
+  * from untraced qualification and is not physical timing. */
+ if(++count>12000)return;
+ struct timespec ts;clock_gettime(CLOCK_MONOTONIC,&ts);
+ fprintf(out,"{\"kind\":\"%s\",\"pc\":%u,\"host_ns\":%llu,\"r\":[%u]}\n",
+ p->name,p->pc,(unsigned long long)ts.tv_sec*1000000000+ts.tv_nsec,reg(0));
+ return;
+ }
+#endif
  if(p->pc==0x18c738)phase=2;
  if(p->pc==0x18c76a)phase=3;
  /* Do not dump ordinary per-frame rearm. Keep shutdown and post-stop rearm

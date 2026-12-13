@@ -1,0 +1,14 @@
+{
+  "archive_sha256": "8dbb2fb6b5fa95a121a7b5b426b4c62a414139907207945bcedeed59944aa1b4",
+  "members_verified": 1749,
+  "source_files_verified": 2003,
+  "source_commit": "b7a7baacddbae8a52da8801d70ab95f32376dd1a",
+  "source_tar_exact_git_archive": true,
+  "drive_url": "https://drive.google.com/file/d/14I97TNr9XaZ3aTsQJvpxlsboUCF5J7W7/view",
+  "index_url": "https://drive.google.com/file/d/1vcvR1MdixjTWtfONxCQLZa_hKuo9w0GJ/view",
+  "index_readback": {
+    "bytes": 13845003,
+    "sha256": "0c36990780af8a1c126d22c87c2bc459b461b8b15d97b49d6314c2c22d216bb0",
+    "verified": true
+  }
+}

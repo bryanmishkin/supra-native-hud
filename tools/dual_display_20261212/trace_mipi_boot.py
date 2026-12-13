@@ -8,6 +8,7 @@ p.add_argument('--plugin',type=Path)
 p.add_argument('--fp-plugin',type=Path)
 p.add_argument('--observe-link-edges',action='store_true')
 p.add_argument('--observe-capture',action='store_true',help='Bounded IPU capture-register/frame observation; may perturb timing')
+p.add_argument('--observe-timer-config',action='store_true',help='Existing QEMU clock-frequency tracepoints only; timer reads/writes and per-tick tracing are excluded')
 p.add_argument('--link-live-from-reset',action='store_true',help='Peripheral control: deliver actual GPIO events from reset instead of replaying them after the model default four-second delay')
 p.add_argument('--hold-link-edges',action='store_true',help='Isolated peripheral experiment: use existing one-edge/pending-interrupt hold mechanism; not a qualified Supra hardware behavior')
 p.add_argument('--adaptive-fp-clock',action='store_true',help='Use QEMU adaptive instruction timing for FP; original firmware and graphics clock unchanged')
@@ -20,6 +21,10 @@ assert sum((a.adaptive_fp_clock,a.host_fp_clock,a.aligned_fp_clock))<=1, 'Choose
 assert not a.shared_clock or not any((a.adaptive_fp_clock,a.host_fp_clock,a.aligned_fp_clock,a.instruction_clock)),'Shared clock uses the original FP instruction clock'
 repo=Path(__file__).resolve().parents[2];qemu=a.qemu.resolve();plugin=a.plugin.resolve() if a.plugin else None
 extra=[]
+if a.observe_timer_config:
+ events=out/'timer-events.txt'
+ events.write_text('imx_gpt_set_freq\nimx_epit_get_freq\nimx6_ccm_get_clock_frequency\n')
+ extra+=['-trace','events='+str(events)+',file='+str(out/'timer-config.log')]
 if plugin:extra+=['-plugin',str(plugin)+',out='+str(out/'plugin-events.jsonl')]
 if a.instruction_clock:extra+=['-icount','shift=2,sleep=on']
 fp_extra=['-plugin',str(a.fp_plugin.resolve())+',out='+str(out/'fp-plugin-events.jsonl')] if a.fp_plugin else []
