@@ -1,0 +1,29 @@
+{
+  "archive": {
+    "filename": "Supra-Dual-Display-M26-Native-IRQ.zip",
+    "bytes": 57004841,
+    "sha256": "c42a720f9f856e66298d3fce8d276132a1b02605b7a4ead45eae9f7dde6fed5f",
+    "source_commit": "bba2effec107bec47ea7dc97c33c8d2f9a8f5ce0",
+    "members": 202,
+    "manifest_sha256": "cc294f69e7ccf7658746bb1ea1fd1f21a9eb29e361e656faebf9c7c58124c4c2"
+  },
+  "verification": {
+    "archive_sha256": "c42a720f9f856e66298d3fce8d276132a1b02605b7a4ead45eae9f7dde6fed5f",
+    "archive_bytes": 57004841,
+    "manifest_entries": 201,
+    "all_members_verified": true,
+    "nested_source_exact_git_archive": true,
+    "source_commit": "bba2effec107bec47ea7dc97c33c8d2f9a8f5ce0"
+  },
+  "archive_url": "https://drive.google.com/file/d/1G1i55eOOxSKLAaogpowfDBrF4barrQQH/view",
+  "index": {
+    "bytes": 16229099,
+    "sha256": "38b1c371d4b5f751d6e4160d4a10115aece0836c7f01e031f0ade4378a942188",
+    "downloaded_bytes_match": true,
+    "archive_count": 26
+  },
+  "index_url": "https://drive.google.com/file/d/1m2szMKzNqwOt7SuNzTUAFqiPJT1K50Xh/view",
+  "scope": "Closed failed replication and native IRQ observation/tests/models; run34 remains separate",
+  "installation_ready": false,
+  "stationary_trial_ready": false
+}

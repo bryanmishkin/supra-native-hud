@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "repeated_fresh_boot": false,
+  "measurements": [
+    {
+      "phase": "first-sustained",
+      "posts": 999,
+      "visible_samples": 267,
+      "maximum_observed_unchanged_seconds": 1.0134504580055363,
+      "hold": {
+        "requested_seconds": 90,
+        "observed_seconds": 90.0571802080085,
+        "posts": 828
+      }
+    },
+    {
+      "phase": "guarded",
+      "posts": 1065,
+      "visible_samples": 316,
+      "maximum_observed_unchanged_seconds": 1.0359995829930995,
+      "guard": {
+        "schema": 1,
+        "elapsed_ms": 120075,
+        "limit_seconds": 120,
+        "grace_ms": 8000,
+        "wait_status": 0,
+        "owned_session": true,
+        "forced_exit": false,
+        "process_group_gone": true,
+        "native_cleanup_recorded": true,
+        "evidence_complete": true,
+        "automatic_restore": false,
+        "physical_display_clear_verified": false,
+        "permanent_enable_modified": false,
+        "request_consumed": true
+      }
+    },
+    {
+      "phase": "restart-sustained",
+      "posts": 993,
+      "visible_samples": 253,
+      "maximum_observed_unchanged_seconds": 1.07337029199698,
+      "hold": {
+        "requested_seconds": 90,
+        "observed_seconds": 90.00891116599087,
+        "posts": 828
+      }
+    }
+  ],
+  "spi_wait_209": 0,
+  "evidence": {
+    "paired/boot/exit.json": "34fd5a98c73baef2c2aa7d7e2359f87dfcd4f49f8b3b7fd5c1aa60cb15ebfce6",
+    "result.json": "5a05c19ad76c79b93181a922eef0114bd847e75c3480f391210d86b1f50cd807",
+    "paired/identity.json": "48e9c97da6cc33f4a1577d95db4142925dd45daa2824b0c891b838a19f3bde1f",
+    "paired/boot/supra-mid/run/q_ser0.txt": "238f91832997b8b3380f7497592a3a61238088899137b47a1f1819a1b1aa66fc",
+    "baseline/00-baseline-hud.png": "cc2b82cf6e0fbec7d43416b4063453171d07d8443ee349b6619eb20367e24fa7",
+    "baseline/00-baseline-cluster.png": "555b7a8d2accc8eafd2b1192d9d692f0fb16fa3df18875c87d4094707590adb2",
+    "first-sustained/result.json": "3e98d2304e5ca2583aa8fe1b5b0cf10b15ec79066196a7ab0b1472273b78cfcf",
+    "first-sustained/identities.json": "131634af94c2334b7623b61698572a64514b16801d5d99a456d052100a434d91",
+    "first-sustained/hold-visible-progress.jsonl": "7fb219ef749f4585fe841aa62c75c31b7813cb857e55420eea313eb95c7bc35b",
+    "first-sustained/endurance.json": "6044013b72f9b5e612c7c2a60e268926b5c2b6d206687922a6672bdd373938e0",
+    "first-sustained/13-final-hud.png": "cc2b82cf6e0fbec7d43416b4063453171d07d8443ee349b6619eb20367e24fa7",
+    "first-sustained/13-final-cluster.png": "555b7a8d2accc8eafd2b1192d9d692f0fb16fa3df18875c87d4094707590adb2",
+    "guarded/result.json": "e1e10598950faadf1864f8928eea76e33734dea3fde6e76e7a609cc2437acfef",
+    "guarded/identities.json": "0259441d6855298049aeb851b71767df9f686bf795961b99048df6c01a7242c6",
+    "guarded/guard-visible-progress.jsonl": "fe94700b6e75613c8a6c317574f4184f91c647e5c16e75c8cc629ea17b79db7c",
+    "guarded/retained/state/normal-boot-trial/result.json": "db305a57247502cd80618e1bba17484fe2a84ff62e0a36b0ca00a5b91b1a06e5",
+    "guarded/guard-deadline-clean-hud.png": "cc2b82cf6e0fbec7d43416b4063453171d07d8443ee349b6619eb20367e24fa7",
+    "guarded/guard-deadline-clean-cluster.png": "555b7a8d2accc8eafd2b1192d9d692f0fb16fa3df18875c87d4094707590adb2",
+    "restart-sustained/result.json": "1aa41621381b97e18f2725f193c3531b4e887717af1b9bdfebcf454b21462100",
+    "restart-sustained/identities.json": "131634af94c2334b7623b61698572a64514b16801d5d99a456d052100a434d91",
+    "restart-sustained/hold-visible-progress.jsonl": "55dc071fb32f4927b802d6950158a9d3d173c53265f764c885102379de13281b",
+    "restart-sustained/endurance.json": "54a835417c4850aca58d2c142d7a39872ed206285d3f47ccdab8519bd9047e5c",
+    "restart-sustained/13-final-hud.png": "cc2b82cf6e0fbec7d43416b4063453171d07d8443ee349b6619eb20367e24fa7",
+    "restart-sustained/13-final-cluster.png": "555b7a8d2accc8eafd2b1192d9d692f0fb16fa3df18875c87d4094707590adb2"
+  },
+  "scope": "First full serial run after native IRQ alias correction; not a fresh-boot replication",
+  "stationary_trial_ready": false
+}

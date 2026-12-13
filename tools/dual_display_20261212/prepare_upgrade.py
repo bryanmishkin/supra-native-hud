@@ -21,6 +21,14 @@ for folder,side,hashes in [('', 'candidate/menu',MENU),('rollback','rollback/2.2
 for n in ('sync-tool.json','support/sync-qnx'):copy(a.horizontal/'hud-upgrade'/n,out/'hud-upgrade'/n)
 manifest=dict(format=FORMAT,baseline_version='2.4.6-rpm-display',candidate_version='dual-display-qualification',public_baseline='2.2.0',public_candidate='unreleased-dual-candidate',v1=h,paths=paths,v2=PAIR,
  helper=dict(name=HELPER,sha256=HELPER_HASH,baseline='absent'),installation_ready=False,qualification='offline transaction preparation; closed receiver qualification and target admission review still required',settings_preserved=True,permanent_startup_preserved=True,normal_boot_trial=dict(seconds=120,grace_ms=8000,one_shot=True,automatic_restore=False,startup_files_changed=False))
+# Include the already-built inventory used by the handoff. It is a separate
+# qualification tool, never an installed/runtime component or automatic step.
+inventory='qualification/screen-inventory-qnx'
+inventory_hash='c222d1b204aecbe41ee1ef7c83b0ead10d167844f39568c1cfeb18b8ba4e1d30'
+copy(a.review/inventory,out/inventory,inventory_hash)
+manifest['qualification_tools']={inventory:dict(sha256=inventory_hash,scope='Own-context Screen inventory; no window creation or posting',automatic_execution=False,installed=False)}
+for name in ('target-audit.json','normal-boot-resident-audit.json','native-screen.json','native-menu.json'):
+ copy(a.review/'evidence'/name,out/'evidence'/name)
 if a.stationary_qualification:
  validate_receipt(json.loads(a.stationary_qualification.read_text()),manifest,MENU)
  copy(a.stationary_qualification,out/'hud-upgrade/stationary-qualification.json')
