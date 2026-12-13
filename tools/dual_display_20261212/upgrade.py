@@ -88,6 +88,18 @@ class Upgrade(Previous):
   for n in TRIAL_NAMES:
    p=ROOT+'/'+n
    if self.b.exists(p):need(self.b.regular(p)==TRIAL_TOKEN,'Unknown trial marker; preserve '+n)
+ def trial_cleanup(self):
+  self.trial_markers()
+  if not self.b.exists(ROOT+'/dual-trial-consumed'):return
+  # A pre-upgrade STOPPED file cannot certify a later consumed trial.
+  path=STATE+'/normal-boot-trial/result.json'
+  need(self.b.exists(path),'Consumed trial has no completion record; preserve state')
+  try:r=json.loads(self.b.regular(path))
+  except (ValueError,TypeError):raise ValueError('Invalid trial completion record; preserve state')
+  need(isinstance(r,dict) and r.get('schema')==1 and r.get('limit_seconds')==120 and r.get('grace_ms')==8000 and
+       all(r.get(k) is True for k in ('owned_session','process_group_gone','native_cleanup_recorded','evidence_complete','request_consumed')) and
+       r.get('forced_exit') is False and r.get('wait_status')==0 and r.get('permanent_enable_modified') is False,
+       'Trial did not establish owned cleanup; no automatic rollback')
  def activate_trial(self,companion=None):
   # Same original normal-boot gates, with an opt-in bound in our own resident.
   # Establish the durable request before removing the transaction inhibition.
@@ -106,7 +118,7 @@ class Upgrade(Previous):
   return dict(r,normal_boot_trial=True,limit_seconds=120,automatic_restore=False)
  def restore(self,companion=None):
   need(companion is not None and companion.u is self,'Restore exact 2.2 menu first')
-  self.trial_markers()
+  self.trial_cleanup()
   self.disabled();companion.runtime();companion.original(DEST)
   need(b'rdonly' in self.b.run('df -g /fs/sda0'),'Restore menu read-only protection first')
   Settings(self).rollback();return super().restore()
@@ -116,7 +128,7 @@ class MenuUpgrade(PreviousMenu):
  def baseline(self):return MENU_BASELINE
  def clean(self):need(self.b.read(ROOT+'/last-resident.status')==b'STOPPED\ncleanup_proven=true\n','Uncertain process cleanup; do not change the active menu')
  def activate(self):self.clean();return super().activate()
- def rollback(self):self.clean();self.u.trial_markers();return super().rollback()
+ def rollback(self):self.clean();self.u.trial_cleanup();return super().rollback()
  def load(self,package):
   m=json.loads((package/'menu-install.json').read_text())
   need(m.get('format')=='supra-dual-menu-upgrade-1' and m.get('destination')==DEST,'Wrong dual menu destination')

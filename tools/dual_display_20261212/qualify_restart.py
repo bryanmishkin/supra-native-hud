@@ -13,6 +13,7 @@ p.add_argument('--fp-plugin',type=Path)
 p.add_argument('--fp-clock',choices=('host','original','adaptive'),default='host',help='Explicit FP timing control; original retains the existing shift=2 instruction clock')
 p.add_argument('--baseline-timeout',type=int,default=70,choices=(70,120),help='Initialization only; retained emulator notes require at least80seconds for retry-dependent startup')
 p.add_argument('--observe-capture',action='store_true')
+p.add_argument('--link-live-from-reset',action='store_true')
 a=p.parse_args();out=a.output.resolve();out.mkdir(exist_ok=False);repo=Path(__file__).resolve().parents[2]
 def save(name,v):(out/name).write_text(json.dumps(v,indent=2)+'\n')
 def execute(command,name,timeout):
@@ -31,6 +32,7 @@ boot=out/'paired';cmd=[sys.executable,str(repo/'tools/dual_display_20261212/trac
 if a.fp_clock=='host':cmd+=['--host-fp-clock']
 if a.fp_clock=='adaptive':cmd+=['--adaptive-fp-clock']
 if a.observe_capture:cmd+=['--observe-capture']
+if a.link_live_from_reset:cmd+=['--link-live-from-reset']
 if a.plugin:cmd+=['--plugin',str(a.plugin.resolve())]
 if a.fp_plugin:cmd+=['--fp-plugin',str(a.fp_plugin.resolve())]
 save('identity.json',dict(scope=__doc__,argv=sys.argv,boot_command=cmd,source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),receiver_modified=False))
