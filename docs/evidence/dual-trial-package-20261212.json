@@ -1,0 +1,800 @@
+{
+  "schema": 1,
+  "package": "upgrade-kit-09",
+  "package_source_commit": "80607298ac8f50fbd913b6f0fc6155820cf76ba3",
+  "package_sha256": "7fceb7c246b1128593f58dd6c3262911b254b4a55ee44ab798eb717b71afabc0",
+  "package_bytes": 964973,
+  "stationary_trial_ready": true,
+  "permanent_install_ready": false,
+  "physical_transport_verified": false,
+  "offline_cli_phases": 12,
+  "checksum_manifests": [
+    {
+      "manifest": "SHA256SUMS",
+      "verified_entries": 64
+    },
+    {
+      "manifest": "hud-upgrade/SHA256SUMS",
+      "verified_entries": 46
+    },
+    {
+      "manifest": "menu-upgrade/SHA256SUMS",
+      "verified_entries": 11
+    }
+  ],
+  "trial_interruption_cases": [
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 1,
+      "failure": "modeled interruption before put",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 2,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 3,
+      "failure": "modeled interruption before put",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 4,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 5,
+      "failure": "modeled interruption before replace",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 6,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 7,
+      "failure": "modeled interruption before put",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 8,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 9,
+      "failure": "modeled interruption before put",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 10,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 11,
+      "failure": "modeled interruption before replace",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 12,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 13,
+      "failure": "modeled interruption before put",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 14,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 15,
+      "failure": "modeled interruption before replace",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 16,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 17,
+      "failure": "modeled interruption before move_absent",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 18,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 19,
+      "failure": "modeled interruption before move_absent",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 20,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 21,
+      "failure": "modeled interruption before put",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 22,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 23,
+      "failure": "modeled interruption before replace",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 24,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 25,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 26,
+      "failure": "modeled interruption before remove",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "before",
+      "cut": 27,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 1,
+      "failure": "modeled lost reply after put",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 2,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 3,
+      "failure": "modeled lost reply after put",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 4,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 5,
+      "failure": "modeled lost reply after replace",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 6,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 7,
+      "failure": "modeled lost reply after put",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 8,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 9,
+      "failure": "modeled lost reply after put",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 10,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 11,
+      "failure": "modeled lost reply after replace",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 12,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 13,
+      "failure": "modeled lost reply after put",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 14,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 15,
+      "failure": "modeled lost reply after replace",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 16,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 17,
+      "failure": "modeled lost reply after move_absent",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 18,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 19,
+      "failure": "modeled lost reply after move_absent",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 20,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 21,
+      "failure": "modeled lost reply after put",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 22,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 23,
+      "failure": "modeled lost reply after replace",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 24,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 25,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 26,
+      "failure": "modeled lost reply after remove",
+      "retry_passed": true
+    },
+    {
+      "direction": "forward",
+      "when": "after",
+      "cut": 27,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 1,
+      "failure": "modeled interruption before move_absent",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 2,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 3,
+      "failure": "modeled interruption before move_absent",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 4,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 5,
+      "failure": "modeled interruption before put",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 6,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 7,
+      "failure": "modeled interruption before put",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 8,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 9,
+      "failure": "modeled interruption before replace",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 10,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 11,
+      "failure": "modeled interruption before remove",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 12,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 13,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 14,
+      "failure": "modeled interruption before put",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 15,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 16,
+      "failure": "modeled interruption before replace",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 17,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 18,
+      "failure": "modeled interruption before put",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 19,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 20,
+      "failure": "modeled interruption before replace",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 21,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 22,
+      "failure": "modeled interruption before remove",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 23,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 24,
+      "failure": "modeled interruption before remove",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 25,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 26,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 27,
+      "failure": "modeled interruption before remove",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "before",
+      "cut": 28,
+      "failure": "modeled interruption before sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 1,
+      "failure": "modeled lost reply after move_absent",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 2,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 3,
+      "failure": "modeled lost reply after move_absent",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 4,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 5,
+      "failure": "modeled lost reply after put",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 6,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 7,
+      "failure": "modeled lost reply after put",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 8,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 9,
+      "failure": "modeled lost reply after replace",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 10,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 11,
+      "failure": "modeled lost reply after remove",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 12,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 13,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 14,
+      "failure": "modeled lost reply after put",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 15,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 16,
+      "failure": "modeled lost reply after replace",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 17,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 18,
+      "failure": "modeled lost reply after put",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 19,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 20,
+      "failure": "modeled lost reply after replace",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 21,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 22,
+      "failure": "modeled lost reply after remove",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 23,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 24,
+      "failure": "modeled lost reply after remove",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 25,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 26,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 27,
+      "failure": "modeled lost reply after remove",
+      "retry_passed": true
+    },
+    {
+      "direction": "rollback",
+      "when": "after",
+      "cut": 28,
+      "failure": "modeled lost reply after sync",
+      "retry_passed": true
+    }
+  ],
+  "notes": "Exact package host-filesystem rehearsal; health, stop and mount boundaries are modeled. No vehicle access.",
+  "refusal_cases": 14,
+  "rehearsal_passed": true
+}
