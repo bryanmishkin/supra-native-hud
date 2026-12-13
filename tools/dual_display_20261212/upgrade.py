@@ -14,6 +14,7 @@ from v22_menu_install import MenuTarget,DEST,FILES
 from v23_menu_upgrade import MenuUpgrade as PreviousMenu
 from organized_menu_upgrade import CANDIDATE as MENU_BASELINE
 from run_v1_validation import Remote
+from dual_display_20261212.trial_qualification import require_execution_ready
 FORMAT='supra-dual-display-upgrade-1'
 PAIR={'supra-resident-qnx':'b2b87963093f61a741ecf2ac6e4aabfc805f01bf68b9d09553d5acdb185a9eb1',
       'supra-standalone-parked-qnx':'6973786c55788afa37c364f4554e071b273aa1204458f660ea4f113a696a760a'}
@@ -143,7 +144,7 @@ def main():
  p.add_argument('--kit',type=Path,required=True);p.add_argument('--execute',action='store_true');p.add_argument('--output',type=Path);p.add_argument('--ssh-socket',type=Path);p.add_argument('--head',default='169.254.199.119');p.add_argument('--writable-plugin-storage-reviewed',action='store_true')
  a=p.parse_args();hud=a.kit/'hud-upgrade';menu=a.kit/'menu-upgrade';m=load(hud)
  if not a.execute:print(json.dumps(dict(phase=a.phase,offline=True,normal_restart_required=True,permanent_enable_preserved=True,firmware_change=False,startup_configuration_change=False,installation_ready=m.get('installation_ready',False))));return
- need(m.get('installation_ready') is True,'Package qualification is incomplete; do not execute')
+ require_execution_ready(hud,m,MENU,a.phase)
  need(a.output and not a.output.exists() and a.ssh_socket,'New evidence output and existing authenticated connection required')
  if a.phase in ('menu-stage','menu-activate','menu-rollback'):need(a.writable_plugin_storage_reviewed,'Fresh mount/permission review required; tool never remounts')
  body=sync_support(hud);need(body is not None,'Pinned target sync helper required')

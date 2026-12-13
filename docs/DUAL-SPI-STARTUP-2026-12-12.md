@@ -186,3 +186,48 @@ and its [23-archive index](https://drive.google.com/file/d/1CvIp8-PLV7W2oVArRvxR
 passed downloaded readback, all249 manifest entries and exact nested Git source
 at`51203194030d27da3d8320a399b0e10190dfeff4`. Runs28 onward are later evidence.
 [Readback receipt](evidence/dual-spi-receive-private-recovery-20261212.json).
+
+## Complete serial success and failed fresh-boot repetition
+
+Run30, using the receive-event correction with the shared virtual-clock control,
+passed all three sequences without a native observation plugin:
+
+| Phase | States / posts | Measured completion |
+| --- | --- | --- |
+| First sustained |23 /993 |90.030 s hold /829 posts; exact final displays |
+| Actual normal-boot guard |9 /1,052 |120.112 s; no forced exit, owned group gone, cleanup recorded; exact final displays |
+| Restarted sustained |23 /1,040 |90.088 s hold /814 posts; exact final displays |
+
+The boot contains no native reset or capture-start failure. Its actual receiver
+images and the failed predecessors are retained separately. Host telemetry,
+Screen forwarding and factory-broker inputs remain fixtures. The shared clock
+is an emulator change, not a physical clock-rate or optical-latency claim.
+
+Run31 repeats that exact configuration from a new boot and **fails the factory
+baseline**, without starting custom drawing. Its matched transfer logs contain
+only the initial one-byte acknowledgment and no further ACK for152.026 GP seconds.
+This prevents treating run30 as a reproducible startup repair. Run32 enables the
+already unit-tested bounded ready-edge queue, now with the corrected RX event.
+It remains an active qualification, not an approved deployment configuration.
+
+The new stationary qualification checker requires two closed successful boots
+with the same emulator configuration, the exact tested host application hashes,
+both90-second holds, continuous pixel progress, actual120-second ownership
+cleanup, and independently compared complete final displays. Failed retained
+runs23/28/29 are refused. A single successful run does not enable the package.
+
+The application/menu transaction gate now distinguishes a bounded stationary
+trial from permanent activation. An intact, component-matched offline receipt
+may enable only trial/recovery phases; it cannot enable permanent activation.
+Five grouped gate tests pass, including every required-check omission, changed
+components, missing/changed/symlinked receipts and unsupported claims. The
+unqualified prototype package passes all12 offline CLI phases and110 interrupted
+trial/rollback cases plus14 refusals. No target binaries were rebuilt or deployed.
+The initial rehearsal used an incomplete baseline package and failed before the
+transaction; its corrected run uses the complete retained horizontal baseline.
+
+[M24 closed runs28/29 and shared-clock build](https://drive.google.com/file/d/1xiUCcnAYIIiBZNuRca_PcI8hmJxIXKBy/view)
+and its [24-archive index](https://drive.google.com/file/d/1c65XTImdU8OeF6gPoUymUsImHyBbaiWi/view)
+passed downloaded readback:649 manifest entries and exact nested source at
+`861295e9b1a95139017883804c49fb30d8e41dc7`. Runs30 onward and the new package gates
+postdate that archive. [Readback receipt](evidence/dual-receive-followup-private-recovery-20261212.json).

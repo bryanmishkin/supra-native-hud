@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "run30": {
+    "schema": 1,
+    "scope": "offline-stationary-trial",
+    "checks": {
+      "closed_serial_receiver_run": true,
+      "three_complete_sequences": true,
+      "both_90_second_holds": true,
+      "continuous_visible_progress": true,
+      "actual_120_second_guard": true,
+      "exact_two_display_restoration": true,
+      "original_inputs_preserved": true,
+      "no_native_capture_or_supervision_failure": true,
+      "repeated_fresh_boot": false
+    },
+    "runtime": {
+      "supra-resident-qnx": "b2b87963093f61a741ecf2ac6e4aabfc805f01bf68b9d09553d5acdb185a9eb1",
+      "supra-standalone-parked-qnx": "6973786c55788afa37c364f4554e071b273aa1204458f660ea4f113a696a760a",
+      "supra-cluster-producer-qnx": "96ea16a2b3cdcdd992252b24e51bfa21171d20fa4f98f28c18574a619b04c5c8"
+    },
+    "menu": {
+      "libSupraV22Settings.so": "6de9f4b15f33a1e1cb9949e02a9a66d33f4f459c320d01a6c2658fa0656afb17",
+      "SupraV22Settings_ALL_Texts.zip": "209db69617036b11fccdf577cdc176268114ccddb810cf525e4a7ced095346b3",
+      "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+      "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+      "SupraV22Settings.xml": "a48853eab10f7e3b06665ab1ceb9f38fdae22a5d233deed06d9749ffc601d034"
+    },
+    "evidence": {
+      "paired/boot/exit.json": "34fd5a98c73baef2c2aa7d7e2359f87dfcd4f49f8b3b7fd5c1aa60cb15ebfce6",
+      "result.json": "8f31eadf75485356cb948fb5c3734912ed5f39042838b153a7d4b5f4005af08e",
+      "paired/identity.json": "e33b69d14920d69df74d434e58a390530a27a03aadc5161de337072c8c86f471",
+      "paired/boot/supra-mid/run/q_ser0.txt": "e805106ebdd558ecd9e72b5852fb487e85c1499bc2666f7e034227ea33ef816f",
+      "baseline/00-baseline-hud.png": "cc2b82cf6e0fbec7d43416b4063453171d07d8443ee349b6619eb20367e24fa7",
+      "baseline/00-baseline-cluster.png": "555b7a8d2accc8eafd2b1192d9d692f0fb16fa3df18875c87d4094707590adb2",
+      "first-sustained/result.json": "1aa41621381b97e18f2725f193c3531b4e887717af1b9bdfebcf454b21462100",
+      "first-sustained/identities.json": "131634af94c2334b7623b61698572a64514b16801d5d99a456d052100a434d91",
+      "first-sustained/hold-visible-progress.jsonl": "6795f6167138afe69b574fe4d5df9315a7035fd4cdb6d4ab404e71cba17b55eb",
+      "first-sustained/endurance.json": "088458a000773471b3d0e35a92f645c215d9e1613f98dae23ada05a2454ec164",
+      "first-sustained/13-final-hud.png": "cc2b82cf6e0fbec7d43416b4063453171d07d8443ee349b6619eb20367e24fa7",
+      "first-sustained/13-final-cluster.png": "555b7a8d2accc8eafd2b1192d9d692f0fb16fa3df18875c87d4094707590adb2",
+      "guarded/result.json": "6bf9b5755dc077f8c8ac6e5913aa47e853263eba09288a5e40d57cd945423480",
+      "guarded/identities.json": "0259441d6855298049aeb851b71767df9f686bf795961b99048df6c01a7242c6",
+      "guarded/guard-visible-progress.jsonl": "dd615663f4485f9ce50599f1afc0ec2d45a1a026239d715f87c44fcf9013d4b8",
+      "guarded/retained/state/normal-boot-trial/result.json": "9eb3cf6d1ba2653222e456eb91ab0d38f2b7c1469f443363a7cf5cf65af7f53b",
+      "guarded/guard-deadline-clean-hud.png": "cc2b82cf6e0fbec7d43416b4063453171d07d8443ee349b6619eb20367e24fa7",
+      "guarded/guard-deadline-clean-cluster.png": "555b7a8d2accc8eafd2b1192d9d692f0fb16fa3df18875c87d4094707590adb2",
+      "restart-sustained/result.json": "5386ae64010397c7a925866fc307de77ba8c852ed6427294ea2e59dc03f7b266",
+      "restart-sustained/identities.json": "131634af94c2334b7623b61698572a64514b16801d5d99a456d052100a434d91",
+      "restart-sustained/hold-visible-progress.jsonl": "e77b6004222d79e7c9344a6c1260b85858a201d69d437daf230d40247826ed03",
+      "restart-sustained/endurance.json": "c45adbffafa18a0244a6ba7dcffdd741275cc6092b42ce27e957938ae74bb427",
+      "restart-sustained/13-final-hud.png": "cc2b82cf6e0fbec7d43416b4063453171d07d8443ee349b6619eb20367e24fa7",
+      "restart-sustained/13-final-cluster.png": "555b7a8d2accc8eafd2b1192d9d692f0fb16fa3df18875c87d4094707590adb2"
+    },
+    "measurements": [
+      {
+        "phase": "first-sustained",
+        "posts": 993,
+        "visible_samples": 269,
+        "maximum_observed_unchanged_seconds": 1.3511887500062585,
+        "hold": {
+          "requested_seconds": 90,
+          "observed_seconds": 90.02954941699863,
+          "posts": 829
+        }
+      },
+      {
+        "phase": "guarded",
+        "posts": 1052,
+        "visible_samples": 336,
+        "maximum_observed_unchanged_seconds": 1.4160203330102377,
+        "guard": {
+          "schema": 1,
+          "elapsed_ms": 120112,
+          "limit_seconds": 120,
+          "grace_ms": 8000,
+          "wait_status": 0,
+          "owned_session": true,
+          "forced_exit": false,
+          "process_group_gone": true,
+          "native_cleanup_recorded": true,
+          "evidence_complete": true,
+          "automatic_restore": false,
+          "physical_display_clear_verified": false,
+          "permanent_enable_modified": false,
+          "request_consumed": true
+        }
+      },
+      {
+        "phase": "restart-sustained",
+        "posts": 1040,
+        "visible_samples": 251,
+        "maximum_observed_unchanged_seconds": 2.547012374998303,
+        "hold": {
+          "requested_seconds": 90,
+          "observed_seconds": 90.0879765409918,
+          "posts": 814
+        }
+      }
+    ],
+    "physical_transport_verified": false,
+    "emulator_configuration": {
+      "edge_hold_experiment": false,
+      "shared_clock": true,
+      "link_live_from_reset": true,
+      "link_initial_delay_ms": 0,
+      "adaptive_fp_clock": false,
+      "aligned_fp_clock": false,
+      "host_fp_clock": false,
+      "qemu_sha256": [
+        "0528b0e8d764fe168282987fa5d5388928900723bb863da8f7a661477a5ed998"
+      ]
+    },
+    "permanent_install_qualified": false,
+    "spi_wait_209": 1,
+    "limitations": "Require a closed, complete receiver run before preparing a bounded car trial.\n\nHost Screen, telemetry and factory-broker boundaries remain fixtures. This is\nnot physical transport, all-warning, optical-latency or permanent acceptance.\n"
+  },
+  "run31": {
+    "passed": false,
+    "steps": [
+      {
+        "name": "first-sustained",
+        "returncode": 1,
+        "result": {
+          "passed": false,
+          "stage": "factory-baseline",
+          "error": "condition deadline",
+          "drawing_started": false,
+          "scope": "Real resident, worker and producer with original paired receiver graphics.\n\nHost Screen and telemetry are explicit fixtures. Factory PRE/request/ACK events\nare injected into the existing SUPRA_TEST broker, not a vehicle or native factory\nproducer. Posted pixels alone feed the emulator video port. No receiver debugger.\n"
+        }
+      }
+    ],
+    "failure": {
+      "kind": "RuntimeError",
+      "message": "Visible/lifecycle qualification failed: first-sustained"
+    },
+    "boot_result": {
+      "returncode": 0,
+      "native_reset_requests": 0,
+      "capture_start_failures": 0,
+      "no_native_reset_logged": true,
+      "boot_or_application_qualification": false
+    },
+    "installation_ready": false,
+    "physical_transport_verified": false
+  },
+  "queue_receive_control": {
+    "control": {
+      "waiting_after_first": 1,
+      "finished": 0,
+      "irq_before_clear": 0,
+      "level_before_clear": 0,
+      "rx_words": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "b6348d05f7a964d1d42c4a2ae1d187d45e4fb6487517d10937033b376bca9744"
+    },
+    "candidate": {
+      "waiting_after_first": 0,
+      "finished": 1,
+      "irq_before_clear": 0,
+      "level_before_clear": 0,
+      "rx_words": [
+        3869426816,
+        4155757969,
+        1848265736,
+        2134596889
+      ],
+      "ordered_edges": [
+        1,
+        0,
+        1
+      ],
+      "source_sha256": "011b4b115150f70434fbcd71ed9bcef81ca4fb90039dca098d31625cef218005"
+    },
+    "passed": true,
+    "bounded_overflow_refuses": true,
+    "scope": "Execute generated native peripheral link_poll, with inert IRQ/SPI boundaries.\n\nThis reproduces host-model head-of-line blocking. It does not execute firmware\nor establish that this fault caused every retained receiver failure.\n"
+  },
+  "scope": "One complete serial success, failed fresh-boot replication, and composed peripheral control. No physical execution or qualification."
+}

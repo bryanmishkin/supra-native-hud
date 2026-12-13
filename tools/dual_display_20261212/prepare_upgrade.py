@@ -5,8 +5,10 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from dual_display_20261212.upgrade import FORMAT,PAIR,HELPER,HELPER_HASH,MENU,MENU_BASELINE,DEST,NAMES,installed_contract,load,MenuUpgrade
 from prepare_v2_upgrade import package_controller
+from dual_display_20261212.trial_qualification import validate_receipt
 p=argparse.ArgumentParser(description=__doc__)
 for n in ('review','horizontal','output'):p.add_argument('--'+n,type=Path,required=True)
+p.add_argument('--stationary-qualification',type=Path,help='Exact closed offline receiver qualification; enables only the bounded stationary-trial phases')
 a=p.parse_args();out=a.output.resolve();out.mkdir(exist_ok=False);h,paths=installed_contract()
 def copy(src,dst,h=None):
  b=src.read_bytes();assert not src.is_symlink()
@@ -19,12 +21,17 @@ for folder,side,hashes in [('', 'candidate/menu',MENU),('rollback','rollback/2.2
 for n in ('sync-tool.json','support/sync-qnx'):copy(a.horizontal/'hud-upgrade'/n,out/'hud-upgrade'/n)
 manifest=dict(format=FORMAT,baseline_version='2.4.6-rpm-display',candidate_version='dual-display-qualification',public_baseline='2.2.0',public_candidate='unreleased-dual-candidate',v1=h,paths=paths,v2=PAIR,
  helper=dict(name=HELPER,sha256=HELPER_HASH,baseline='absent'),installation_ready=False,qualification='offline transaction preparation; closed receiver qualification and target admission review still required',settings_preserved=True,permanent_startup_preserved=True,normal_boot_trial=dict(seconds=120,grace_ms=8000,one_shot=True,automatic_restore=False,startup_files_changed=False))
+if a.stationary_qualification:
+ validate_receipt(json.loads(a.stationary_qualification.read_text()),manifest,MENU)
+ copy(a.stationary_qualification,out/'hud-upgrade/stationary-qualification.json')
+ manifest.update(stationary_trial_ready=True,stationary_qualification_sha256=hashlib.sha256(a.stationary_qualification.read_bytes()).hexdigest(),qualification='offline stationary trial only; physical routing and permanent acceptance remain required')
 (out/'hud-upgrade/manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 (out/'menu-upgrade/menu-install.json').write_text(json.dumps(dict(format='supra-dual-menu-upgrade-1',destination=DEST,baseline=MENU_BASELINE,sha256=MENU,instrumented=False),indent=2)+'\n')
 load(out/'hud-upgrade');MenuUpgrade.__new__(MenuUpgrade).load(out/'menu-upgrade')
 repo=Path(__file__).resolve().parents[2];hud=out/'hud-upgrade'
 package_controller(hud)
 copy(Path(__file__).with_name('upgrade.py'),hud/'tools/dual_display_20261212/upgrade.py')
+copy(Path(__file__).with_name('trial_qualification.py'),hud/'tools/dual_display_20261212/trial_qualification.py')
 for dest in (out/'README.md',hud/'README.md'):copy(repo/'docs/DUAL-NEXT-CAR-2026-12-12.md',dest)
 proof=dict(source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip(),installation_ready=False,offline_phases=[])
 with tempfile.TemporaryDirectory() as cwd:

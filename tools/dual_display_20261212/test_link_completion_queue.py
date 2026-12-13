@@ -17,7 +17,7 @@ prefix=r'''
 #include <assert.h>
 #include <time.h>
 #define QEMU_CLOCK_VIRTUAL 0
-struct Spi {unsigned rx[64];int nrx;};
+struct Spi {unsigned rx[64];int nrx,rxnew;};
 typedef struct {struct {FILE *in,*out;char *fin;long pos;void*t;int wait,n,nk,k[16],req,reqport,reqbit,rdy,rdylv;long long wait0;}link;struct Spi spi[1];int log;unsigned char reg[0x620010];} MiniKss;
 static unsigned pending;static int irq_count,finished,kss_linku;
 static uint32_t reg32(MiniKss*s,uint32_t a){(void)s;(void)a;return pending;}
@@ -51,7 +51,7 @@ int main(int argc,char**argv){
  link_poll(&s);
  printf("{\"waiting_after_first\":%d,\"finished\":%d,\"irq_before_clear\":%d,\"level_before_clear\":%d,\"rx_words\":[%u,%u,%u,%u]",s.link.wait,finished,irq_count,s.link.rdylv,s.spi[0].rx[0],s.spi[0].rx[1],s.spi[0].rx[2],s.spi[0].rx[3]);
  if(!s.link.wait){
-  assert(finished==1&&irq_count==0&&s.link.rdylv==0&&s.spi[0].nrx==4);
+  assert(finished==1&&irq_count==0&&s.link.rdylv==0&&s.spi[0].nrx==4&&s.spi[0].rxnew==1);
   const int want[]={1,0,1};
   for(int i=0;i<3;i++){pending=0;link_poll(&s);assert(s.link.rdylv==want[i]);assert(irq_count==i+1);}
   pending=0;link_poll(&s);assert(irq_count==3&&finished==1);

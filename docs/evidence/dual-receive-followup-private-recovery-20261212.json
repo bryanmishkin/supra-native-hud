@@ -1,0 +1,19 @@
+{
+  "filename": "Supra-Dual-Display-M24-Receive-Lifecycle.zip",
+  "bytes": 32417581,
+  "sha256": "9c978fae2e9c833d7f3abfaef3cb7ee575aa3410293c61a3c3de791235e1230b",
+  "source_commit": "861295e9b1a95139017883804c49fb30d8e41dc7",
+  "members": 650,
+  "manifest_sha256": "12b6987c1e3a693cf6b15d185df38c14a0c563948fc7970ee88aa9516af3edb3",
+  "download_readback_verified": true,
+  "all_manifest_entries_verified": 649,
+  "nested_source_exact_git_archive": true,
+  "drive_url": "https://drive.google.com/file/d/1xiUCcnAYIIiBZNuRca_PcI8hmJxIXKBy/view",
+  "index_url": "https://drive.google.com/file/d/1c65XTImdU8OeF6gPoUymUsImHyBbaiWi/view",
+  "index_readback": {
+    "bytes": 14941979,
+    "sha256": "8dbc88ca508ef6c8e5c1e3ea36f6b9fb798978375af6b9ea6d66c6e8e2f50361",
+    "download_readback_verified": true,
+    "archive_count": 24
+  }
+}
