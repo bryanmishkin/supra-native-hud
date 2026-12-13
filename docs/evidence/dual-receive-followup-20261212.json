@@ -1,0 +1,393 @@
+{
+  "schema": 1,
+  "source_commit": "51203194030d27da3d8320a399b0e10190dfeff4",
+  "scope": "Closed paired runs after the external SPI receive-event correction. Original receiver application and installed vehicle are unchanged.",
+  "runs": [
+    {
+      "run": "restart-qualification-28",
+      "result": {
+        "passed": false,
+        "events": 7,
+        "posts": 890,
+        "errors": [],
+        "native_reset_requests": 0,
+        "guard_deadline_test": false,
+        "normal_boot_guard": false,
+        "originals_unchanged": true,
+        "scope": "Real resident, worker and producer with original paired receiver graphics.\n\nHost Screen and telemetry are explicit fixtures. Factory PRE/request/ACK events\nare injected into the existing SUPRA_TEST broker, not a vehicle or native factory\nproducer. Posted pixels alone feed the emulator video port. No receiver debugger.\n"
+      },
+      "hold": {
+        "requested_seconds": 90,
+        "observed_seconds": 90.07835341701866,
+        "posts": 827
+      },
+      "visible_progress": {
+        "samples": 265,
+        "maximum_observed_unchanged_seconds": 1.3292942089901771,
+        "scope": "Changing fixture pixels; not per-frame optical latency"
+      },
+      "spi_wait_209": 0,
+      "native_reset_requests": 0,
+      "capture_start_failures": 1,
+      "inputs": {
+        "restart-qualification-28/first-sustained/result.json": "c6218d8c68eeee1352d101c6d2d05fcb14f4db2e083fd4bd95891a4934640d52",
+        "restart-qualification-28/first-sustained/endurance.json": "5dcb3acbc354ace7a4bcb411d06ff3ff827ab1db66ee18778862514c2c43f85d",
+        "restart-qualification-28/first-sustained/hold-visible-progress.jsonl": "8e856d3dd9008a819c0f0a149d47652ed5b6881c0c6d0c695979150f7eaea666",
+        "restart-qualification-28/paired/boot/exit.json": "34fd5a98c73baef2c2aa7d7e2359f87dfcd4f49f8b3b7fd5c1aa60cb15ebfce6"
+      }
+    },
+    {
+      "run": "restart-qualification-29",
+      "result": {
+        "passed": false,
+        "events": 10,
+        "posts": 912,
+        "errors": [],
+        "native_reset_requests": 0,
+        "guard_deadline_test": false,
+        "normal_boot_guard": false,
+        "originals_unchanged": true,
+        "scope": "Real resident, worker and producer with original paired receiver graphics.\n\nHost Screen and telemetry are explicit fixtures. Factory PRE/request/ACK events\nare injected into the existing SUPRA_TEST broker, not a vehicle or native factory\nproducer. Posted pixels alone feed the emulator video port. No receiver debugger.\n"
+      },
+      "hold": {
+        "requested_seconds": 90,
+        "observed_seconds": 90.06834962501307,
+        "posts": 828
+      },
+      "visible_progress": {
+        "samples": 266,
+        "maximum_observed_unchanged_seconds": 1.012992417003261,
+        "scope": "Changing fixture pixels; not per-frame optical latency"
+      },
+      "spi_wait_209": 1,
+      "native_reset_requests": 0,
+      "capture_start_failures": 1,
+      "inputs": {
+        "restart-qualification-29/first-sustained/result.json": "66466b52a5a8bae48ec63f7e7102ed53a4a4f181a6dd5f414addc66424c428d3",
+        "restart-qualification-29/first-sustained/endurance.json": "854c586313c8aeb1ff7374b146ba363c969b42476be4e2edfce522bb0164e5d1",
+        "restart-qualification-29/first-sustained/hold-visible-progress.jsonl": "d9c70e8f03a8dd3f854f75c86148e987d91137df594e76f8b4b13772397aa32d",
+        "restart-qualification-29/paired/boot/exit.json": "34fd5a98c73baef2c2aa7d7e2359f87dfcd4f49f8b3b7fd5c1aa60cb15ebfce6"
+      }
+    }
+  ],
+  "lifecycle": {
+    "scope": "Correlate read-only GP lifecycle observations with FP MIPI writes.\n\nBoth files use C CLOCK_MONOTONIC nanoseconds. Missing/multiple native boundaries\nare reported explicitly; this never invents ordering from serial log lines.\n",
+    "controls": [
+      16,
+      17,
+      16,
+      17,
+      16,
+      17,
+      16,
+      17,
+      17
+    ],
+    "stop_cycles": [
+      {
+        "control_host_ns": 226576153502000,
+        "next_control_host_ns": 226577264709000,
+        "source_writes": [
+          {
+            "value": 0,
+            "after_control_ms": 26.641,
+            "fp_ns": 62136180732
+          },
+          {
+            "value": 393216,
+            "after_control_ms": 30.657,
+            "fp_ns": 62141237164
+          }
+        ],
+        "capture-stop-enter": [
+          {
+            "result": 61127528,
+            "after_control_ms": 994.794
+          }
+        ],
+        "stop-reset-return": [
+          {
+            "result": 0,
+            "after_control_ms": 995.051
+          }
+        ],
+        "stop-drain-return": [
+          {
+            "result": 209,
+            "after_control_ms": 1097.77
+          }
+        ],
+        "capture-stop-return": [
+          {
+            "result": 0,
+            "after_control_ms": 1098.0
+          }
+        ],
+        "source_off_minus_activity_clear_ms": -968.41,
+        "all_boundaries_unique": true
+      },
+      {
+        "control_host_ns": 226671274634000,
+        "next_control_host_ns": 226672392871000,
+        "source_writes": [],
+        "capture-stop-enter": [
+          {
+            "result": 61127528,
+            "after_control_ms": 1095.644
+          }
+        ],
+        "stop-reset-return": [
+          {
+            "result": 0,
+            "after_control_ms": 1095.681
+          }
+        ],
+        "stop-drain-return": [
+          {
+            "result": 0,
+            "after_control_ms": 1105.957
+          }
+        ],
+        "capture-stop-return": [
+          {
+            "result": 0,
+            "after_control_ms": 1106.077
+          }
+        ],
+        "all_boundaries_unique": false
+      },
+      {
+        "control_host_ns": 226673040135000,
+        "next_control_host_ns": 226674685542000,
+        "source_writes": [],
+        "capture-stop-enter": [
+          {
+            "result": 61127528,
+            "after_control_ms": 1254.746
+          }
+        ],
+        "stop-reset-return": [
+          {
+            "result": 0,
+            "after_control_ms": 1254.778
+          }
+        ],
+        "stop-drain-return": [
+          {
+            "result": 0,
+            "after_control_ms": 1272.261
+          }
+        ],
+        "capture-stop-return": [
+          {
+            "result": 0,
+            "after_control_ms": 1272.304
+          }
+        ],
+        "all_boundaries_unique": false
+      },
+      {
+        "control_host_ns": 226675986400000,
+        "next_control_host_ns": 226679261785000,
+        "source_writes": [],
+        "capture-stop-enter": [
+          {
+            "result": 61127528,
+            "after_control_ms": 1105.442
+          }
+        ],
+        "stop-reset-return": [
+          {
+            "result": 74,
+            "after_control_ms": 1105.48
+          }
+        ],
+        "stop-drain-return": [
+          {
+            "result": 0,
+            "after_control_ms": 1123.61
+          }
+        ],
+        "capture-stop-return": [
+          {
+            "result": 0,
+            "after_control_ms": 1123.662
+          }
+        ],
+        "all_boundaries_unique": false
+      },
+      {
+        "control_host_ns": 226679261785000,
+        "next_control_host_ns": null,
+        "source_writes": [],
+        "capture-stop-enter": [],
+        "stop-reset-return": [],
+        "stop-drain-return": [],
+        "capture-stop-return": [],
+        "all_boundaries_unique": false
+      }
+    ],
+    "start_results": [
+      0,
+      0,
+      0,
+      0,
+      59
+    ],
+    "inputs": {
+      "restart-qualification-29/paired/plugin-events.jsonl": "c16340f79dfabce071a7f51ae1dfba96adf81e8aea2b4ef285cf727362084e1b",
+      "restart-qualification-29/paired/gdc.jsonl": "6fa29c475080812ac94756281ea55fba82b17146b3c826de230c9f14ca5d8223"
+    },
+    "physical_timing_claim": false,
+    "qualification": {
+      "returncode": 0,
+      "native_reset_requests": 0,
+      "capture_start_failures": 1,
+      "no_native_reset_logged": true,
+      "boot_or_application_qualification": false
+    }
+  },
+  "spi": {
+    "transfer_counts": [
+      62381,
+      62381
+    ],
+    "transfer_lengths_match": true,
+    "mismatch_indices": [],
+    "physical_capture": false,
+    "acknowledgments": 12002,
+    "acknowledgment_values": {
+      "00/00": 1,
+      "d0/d0": 12000,
+      "e1/d0": 1
+    },
+    "slave_padding_zero": true,
+    "last_ack": {
+      "index": 61791,
+      "time_ms": 144986,
+      "master": "d0",
+      "slave": "d0",
+      "slave_padding_zero": true
+    },
+    "last_transfer_ms": 161489,
+    "tail_transfers_after_last_ack": 589,
+    "tail_ms_after_last_ack": 16503,
+    "fixed_four_transfer_groups": 12593,
+    "crc_valid_groups": [
+      12207,
+      12207
+    ],
+    "final_groups": [
+      {
+        "index": 62351,
+        "time_ms": 160237,
+        "crc_valid": [
+          false,
+          false
+        ],
+        "headers": [
+          "ffffff",
+          "ffffff"
+        ]
+      },
+      {
+        "index": 62355,
+        "time_ms": 160388,
+        "crc_valid": [
+          false,
+          false
+        ],
+        "headers": [
+          "ffffff",
+          "ffffff"
+        ]
+      },
+      {
+        "index": 62359,
+        "time_ms": 160567,
+        "crc_valid": [
+          false,
+          false
+        ],
+        "headers": [
+          "ffffff",
+          "ffffff"
+        ]
+      },
+      {
+        "index": 62363,
+        "time_ms": 160752,
+        "crc_valid": [
+          false,
+          false
+        ],
+        "headers": [
+          "ffffff",
+          "ffffff"
+        ]
+      },
+      {
+        "index": 62367,
+        "time_ms": 160931,
+        "crc_valid": [
+          false,
+          false
+        ],
+        "headers": [
+          "ffffff",
+          "ffffff"
+        ]
+      },
+      {
+        "index": 62371,
+        "time_ms": 161117,
+        "crc_valid": [
+          false,
+          false
+        ],
+        "headers": [
+          "ffffff",
+          "ffffff"
+        ]
+      },
+      {
+        "index": 62375,
+        "time_ms": 161303,
+        "crc_valid": [
+          false,
+          false
+        ],
+        "headers": [
+          "ffffff",
+          "ffffff"
+        ]
+      },
+      {
+        "index": 62379,
+        "time_ms": 161487,
+        "crc_valid": [
+          false,
+          false
+        ],
+        "headers": [
+          "ffffff",
+          "ffffff"
+        ]
+      }
+    ],
+    "incomplete_final_group_transfers": 1,
+    "limitation": "Fixed transfer grouping; CRC rejection is not a claim of physical corruption. No missing ACK is fabricated.",
+    "inputs": {
+      "restart-qualification-29/paired/boot/supra-mid/run/link.in": {
+        "bytes": 2685900,
+        "sha256": "f6162a9ea687117ab6c9b92d9c4b310e0386bae3c4b934eedb6045fc80c0f249"
+      },
+      "restart-qualification-29/paired/boot/supra-mid/run/link.out": {
+        "bytes": 4133515,
+        "sha256": "30bd10287f522750acae89ce326adf26a788370afbdbdee21ed41ace85b69615"
+      }
+    },
+    "scope": "Audit closed emulator SPI records without inferring absent acknowledgments.\n\nThe retained peripheral contract is four 16-byte transfers per packet, then a\none-byte master acknowledgment (the slave trace pads that byte to four bytes).\nCRC checks below classify those fixed transfer groups; a rejected group is not\nproof of corrupt physical traffic. These are emulator logs, not vehicle captures.\n"
+  },
+  "installation_ready": false
+}

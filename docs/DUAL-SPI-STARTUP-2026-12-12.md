@@ -121,8 +121,40 @@ EEPROM-address field; the second lacked the output stream needed by the existing
 one-byte handshake. Both failures are retained. The corrected third test passes.
 This proves a model inconsistency, not the cause of every retained receiver
 failure or a vehicle defect. Model21 adds only this receive-event correction to
-model20. Run28 is the full paired test; it retains native supervision and all
+model20. The following paired runs retain native supervision and all
 pixel/withdrawal requirements.
+
+## Closed receive-event follow-up
+
+| Run | Measured result |
+| --- | --- |
+| 28, no native observer | Factory baseline established; 90.078 s hold /827 posts. 265 pixel-progress samples, maximum observed unchanged span1.329 s. No SPI wait209 or native reset; later capture-start failure, seven completed states/890 total posts. |
+| 29, reduced read-only native observer | Factory baseline established; 90.068 s hold /828 posts. 266 pixel-progress samples, maximum observed unchanged span1.013 s. One SPI wait209, no native reset; later capture-start failure, ten completed states/912 total posts. |
+
+The observed spans are for the alternating test input, not production response
+or source-to-photon latency. Neither passing hold qualifies the later lifecycle.
+
+Run29's exact transfer counts match in both directions:62,381. It records12,002
+one-byte master acknowledgments, then589 transfers over16.503 GP seconds without
+another acknowledgment. The last valid exchange is followed by retransmissions;
+the audit retains the actual bytes and does not manufacture an ACK. Missing
+later application delivery cannot be repaired by declaring a posted frame ready.
+
+The first native stop records an FP source-off write968.410 ms before the
+activity-clear return and succeeds. Later stop windows have **no source-off
+write**, not a measured negative delay. One such stop returns74 from activity
+clear, then reports stop success; the next start returns59. This is a reproduced
+failure after link progress stopped. It does not establish which processor's
+native decision first lost progress or that physical hardware has this defect.
+
+Run30 reuses the separately executed shared-clock control with model21's receive
+fix. The older shared-clock run27 lacked that fix and never established the
+factory baseline. This new control therefore addresses a changed prerequisite;
+it does not retest an unchanged failed setup. No receiver instruction or
+application success result is replaced. Its complete serial result remains
+required before acceptance.
+
+[Closed follow-up receipt](evidence/dual-receive-followup-20261212.json).
 
 ## Visible progress requirement
 
@@ -135,7 +167,7 @@ input and refusal to overwrite evidence. This five-second qualification bound
 is not a production RPM-freshness policy or physical latency guarantee. Earlier
 run23 did not execute this new detector; its exact copied harness is retained.
 
-Next: complete run28, retain its actual outcome, and continue only from supported
+Next: complete run30, retain its actual outcome, and continue only from supported
 remaining model/lifecycle evidence. Do not release the package on a passing hold,
 positive ACK, successful compile or one clean guard alone. No vehicle action is
 authorized by this work.
@@ -148,3 +180,9 @@ and [artifact index](https://drive.google.com/file/d/1NmnVUrIPd97ktE_7LKLqw6oCeO
 The downloaded archive matched all 1,257 manifest entries, including the exact
 source archive at `9a67ace46a44a0c4aed408ba2f6d8effbf7e2fbc`. Later experiments
 are not covered by that checkpoint.
+
+[M23 SPI implementation and closed runs24–27](https://drive.google.com/file/d/1mGIix64uBKSR1Xgfx7D4ufa6gQwgYu0I/view)
+and its [23-archive index](https://drive.google.com/file/d/1CvIp8-PLV7W2oVArRvxRvPIBuUiZjhDI/view)
+passed downloaded readback, all249 manifest entries and exact nested Git source
+at`51203194030d27da3d8320a399b0e10190dfeff4`. Runs28 onward are later evidence.
+[Readback receipt](evidence/dual-spi-receive-private-recovery-20261212.json).
