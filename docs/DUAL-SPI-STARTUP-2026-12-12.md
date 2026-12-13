@@ -231,3 +231,52 @@ and its [24-archive index](https://drive.google.com/file/d/1c65XTImdU8OeF6gPoUym
 passed downloaded readback:649 manifest entries and exact nested source at
 `861295e9b1a95139017883804c49fb30d8e41dc7`. Runs30 onward and the new package gates
 postdate that archive. [Readback receipt](evidence/dual-receive-followup-private-recovery-20261212.json).
+
+## Queued-edge replication
+
+Run32 combines the corrected receive event, shared virtual clock and ordered
+ready-edge queue. All55 states pass over3,109 posts. Its guard stops at120.116s;
+all three complete HUD/cluster restorations match the original baseline. Both
+90-second changing-input holds pass. No native reset or capture-start failure is
+logged. This is a complete serial success with unchanged receiver inputs.
+
+Run33 is a fresh boot with the same configuration. It fails before the factory
+baseline and before custom drawing. Both directions contain4,434 corresponding
+transfers;104 acknowledgments are followed by3,916 transfers over107.920GPseconds
+without another acknowledgment. This repetition fails startup qualification.
+The package remains blocked; run32 is not silently substituted for repeatability.
+
+A bounded peripheral observer now records native FP external-interrupt setup,
+ready-edge delivery and IRQ97 entry without changing receiver code or register
+values. Its first trace exhausts the4096-record budget on unrelated periodic bit9
+clears before the relevant setup. That failed observation is retained. A revised
+observer retains every ready-bit clear and changed configuration write while
+excluding repeated unrelated clears. This is diagnostic instrumentation, not a
+peripheral-behavior correction or proof of physical firmware failure.
+
+[Closed replication evidence](evidence/dual-queued-clock-replication-20261212.json)
+· [M25 downloaded readback](evidence/dual-serial-trial-private-recovery-20261212.json).
+
+## Native external-interrupt enable control
+
+The filtered observation records the actual ready-bit activation: native code
+clears pending bit28 via`B0620010`, then writes bit28 to`B0620004`. The model
+keeps`B0620000` at zero. Native query routine`1058D8E` reads that latter register;
+activation is`1058D68`, disable`1058D54`. The existing model also asserts external
+interrupts from pending flags without an enable mask.
+
+`test_fp_external_irq.py` executes those exact retained Thumb routines against
+compiled, extracted MMIO blocks from the original and corrected models. Only
+interrupt lock/unlock calls are inert. The old model returns0 after activation
+and asserts the interrupt while disabled. The correction returns1 after enable
+and0 after disable; a pending flag survives masking, enabling reasserts it, and
+W1C releases it. It updates the native set/clear aliases and gates external IRQ
+output on the resulting enable mask. It does not alter a receiver instruction,
+force an acknowledgment or implement unqualified polarity/filter modes.
+
+This is a reproducible model inconsistency. It does not establish the initiating
+cause of every prior failure. Model24/shared-clock07 is its isolated paired
+control, run34. The unchanged native application must still complete every
+rendering/withdrawal assertion and a fresh repeat before trial qualification.
+
+[Executed native/MMIO control](evidence/dual-fp-external-irq-20261212.json).

@@ -119,3 +119,11 @@ The goal remains active. Native ARM64 host runtime now passes its pipe and initi
 Run23 closes the actual embedded120second deadline in one paired boot:1,033posts, nine states, child exit0, exact full-display restoration, unchanged permanent enable and no forced termination. First sequence991posts/23states passed. A later capture start failed after the restarted90second hold, so the complete test remains rejected. Runs20–22 are failed factory baselines, not graphics tests.
 
 A new transfer audit retains original acknowledgment evidence and refuses missing/truncated alignment. The actual paired SPI register implementation also demonstrably retains interrupt state across disable, unlike the retained upstream QEMU soft-reset contract. The optional correction passes focused generated-C controls; run24 tests its paired effect separately. Pixel-progress checks now distinguish continued helper posts from a frozen receiver image and avoid the one-second source/sample alias. [Report and scope](DUAL-SPI-STARTUP-2026-12-12.md). No vehicle work or installation selection occurred.
+
+
+### Serial completion and fresh-boot mismatch
+
+- Run32 passes55states/3,109posts, both90s update holds, actual120.116s guard and exact restoration of both full displays. Identical fresh boot33 fails before custom drawing, after104 acknowledgments. Both outcomes are retained; the stationary gate remains closed.
+- M25 was uploaded and downloaded back:2,331 manifest entries, both61-file upgrade packages and exact source9c19b4c verified. The25-archive index matches downloaded bytes.
+- Consolidated the current next-car handoff, separating120-second trial qualification from permanent activation and documenting both candidate and rollback restarts. No vehicle operation occurred.
+- Read-only native FP IRQ observations exposed missing enable-set/clear alias behavior in the peripheral model. An actual Thumb-driver/extracted-C test reproduces the old bad query/masking and verifies the corrected aliases/pending ownership. Model24 changes only that emulator behavior; run34 is the first complete paired control. The original noisy trace and all failed boot evidence remain retained.

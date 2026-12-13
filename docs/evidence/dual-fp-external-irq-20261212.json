@@ -1,0 +1,84 @@
+{
+  "control": {
+    "native_enabled_query": 0,
+    "native_disabled_query": 0,
+    "masked_initial": false,
+    "edge_enabled": true,
+    "masked_pending": false,
+    "pending_preserved": true,
+    "pending_reasserts": true,
+    "clear_drops": true,
+    "lock_boundaries": [
+      "0x1033974",
+      "0x1033978"
+    ],
+    "native_writes": [
+      {
+        "address": "0xb0620010",
+        "value": 268435456,
+        "size": 4
+      },
+      {
+        "address": "0xb0620004",
+        "value": 268435456,
+        "size": 4
+      },
+      {
+        "address": "0xb0620008",
+        "value": 268435456,
+        "size": 4
+      }
+    ]
+  },
+  "candidate": {
+    "native_enabled_query": 1,
+    "native_disabled_query": 0,
+    "masked_initial": true,
+    "edge_enabled": true,
+    "masked_pending": true,
+    "pending_preserved": true,
+    "pending_reasserts": true,
+    "clear_drops": true,
+    "lock_boundaries": [
+      "0x1033974",
+      "0x1033978"
+    ],
+    "native_writes": [
+      {
+        "address": "0xb0620010",
+        "value": 268435456,
+        "size": 4
+      },
+      {
+        "address": "0xb0620004",
+        "value": 268435456,
+        "size": 4
+      },
+      {
+        "address": "0xb0620008",
+        "value": 268435456,
+        "size": 4
+      }
+    ],
+    "subword_aliases_and_unrelated_enable_preserved": true
+  },
+  "passed": true,
+  "scope": "Execute native FP enable/query/disable against extracted emulator MMIO code.\n\nExact retained Thumb driver code runs in Unicorn. Its interrupt-lock/unlock\nboundaries are inert fixtures. The C register block and ready assertion are\nextracted from each real model source. No vehicle I/O or firmware mutation.\n",
+  "source_sha256": "011b4b115150f70434fbcd71ed9bcef81ca4fb90039dca098d31625cef218005",
+  "firmware_sha256": "e319c4f78caed328d040f6ea47ed4b9294f8a8be9d31b938954aa80bffb66ce5",
+  "native_boundaries_modeled": [
+    "Interrupt lock/unlock only"
+  ],
+  "physical_timing_verified": false,
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "artifacts": {
+    "candidate.c": "de3fe488531d4ad683c520ade4973b99efa45e32570f541bb3e5a901ff51eedf",
+    "candidate-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "control-command.json": "94251cbbe999f62d54575ceb296b3cacaca73c25e531b9a9dd38a4dfaf7e8aae",
+    "control.c": "939f2fba94ca0bbef7b46fb4ef465f072a204281e920bbd9c119230ee88457fd",
+    "candidate.dylib": "9db8791bd4ea5d141789144ea2a2c784792c2e88f506cf0a5df15f94c3926263",
+    "control-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidate-command.json": "045378625752081778226d75ebb8e5b3b7612a884031ec55c50fd0739cdd8adc",
+    "control.dylib": "fb30751ba6481ad715b8ed7de1302a21bd398b01000710e43aad37d561554125"
+  }
+}

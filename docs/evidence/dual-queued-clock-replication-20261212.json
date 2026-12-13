@@ -1,0 +1,141 @@
+{
+  "run32": {
+    "schema": 1,
+    "scope": "offline-stationary-trial",
+    "checks": {
+      "closed_serial_receiver_run": true,
+      "three_complete_sequences": true,
+      "both_90_second_holds": true,
+      "continuous_visible_progress": true,
+      "actual_120_second_guard": true,
+      "exact_two_display_restoration": true,
+      "original_inputs_preserved": true,
+      "no_native_capture_or_supervision_failure": true,
+      "repeated_fresh_boot": false
+    },
+    "runtime": {
+      "supra-resident-qnx": "b2b87963093f61a741ecf2ac6e4aabfc805f01bf68b9d09553d5acdb185a9eb1",
+      "supra-standalone-parked-qnx": "6973786c55788afa37c364f4554e071b273aa1204458f660ea4f113a696a760a",
+      "supra-cluster-producer-qnx": "96ea16a2b3cdcdd992252b24e51bfa21171d20fa4f98f28c18574a619b04c5c8"
+    },
+    "menu": {
+      "libSupraV22Settings.so": "6de9f4b15f33a1e1cb9949e02a9a66d33f4f459c320d01a6c2658fa0656afb17",
+      "SupraV22Settings_ALL_Texts.zip": "209db69617036b11fccdf577cdc176268114ccddb810cf525e4a7ced095346b3",
+      "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+      "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+      "SupraV22Settings.xml": "a48853eab10f7e3b06665ab1ceb9f38fdae22a5d233deed06d9749ffc601d034"
+    },
+    "evidence": {
+      "paired/boot/exit.json": "34fd5a98c73baef2c2aa7d7e2359f87dfcd4f49f8b3b7fd5c1aa60cb15ebfce6",
+      "result.json": "f88ac578e6dac87a7eca7840b49a4e4c8d98de5c8cfe9d42db633e5749f10627",
+      "paired/identity.json": "274600a886642cebb3e4bef8f932e41f8d91b1d4e653185a023290543dff5dbd",
+      "paired/boot/supra-mid/run/q_ser0.txt": "ff00963804ec2eb1e2bdf58e996f4ee8aa1436948e542c89431dd303bc7d1230",
+      "baseline/00-baseline-hud.png": "cc2b82cf6e0fbec7d43416b4063453171d07d8443ee349b6619eb20367e24fa7",
+      "baseline/00-baseline-cluster.png": "555b7a8d2accc8eafd2b1192d9d692f0fb16fa3df18875c87d4094707590adb2",
+      "first-sustained/result.json": "4140b94b325de75d645ed772e8be5cf64b8c237cb880e9c726cddcb6a2c39443",
+      "first-sustained/identities.json": "131634af94c2334b7623b61698572a64514b16801d5d99a456d052100a434d91",
+      "first-sustained/hold-visible-progress.jsonl": "b6ac53cffca1966eac076003f5e2792e41f41e6104250da6e5fc58e9f3e45335",
+      "first-sustained/endurance.json": "c62f933f84d53952b4f3a192ac3c5df3054079171b34b129da02e183ac58f5d2",
+      "first-sustained/13-final-hud.png": "cc2b82cf6e0fbec7d43416b4063453171d07d8443ee349b6619eb20367e24fa7",
+      "first-sustained/13-final-cluster.png": "555b7a8d2accc8eafd2b1192d9d692f0fb16fa3df18875c87d4094707590adb2",
+      "guarded/result.json": "971cc7fd3ad684e5494c9c467ebb43903738624920e4344fc7b20ce9b919294e",
+      "guarded/identities.json": "0259441d6855298049aeb851b71767df9f686bf795961b99048df6c01a7242c6",
+      "guarded/guard-visible-progress.jsonl": "5f7f172ffc06bf2d1cd6eb180fc65db75d8529094fb3acfa788d49608d2c502e",
+      "guarded/retained/state/normal-boot-trial/result.json": "fdcb66aadd743a535bc9661a5808c4d95c9be3c32f37575218cce9be15e5f0eb",
+      "guarded/guard-deadline-clean-hud.png": "cc2b82cf6e0fbec7d43416b4063453171d07d8443ee349b6619eb20367e24fa7",
+      "guarded/guard-deadline-clean-cluster.png": "555b7a8d2accc8eafd2b1192d9d692f0fb16fa3df18875c87d4094707590adb2",
+      "restart-sustained/result.json": "ce0c179c800fad20fa5d6705eff2d9b4de35fb9d3210ada4e155a8507d1b6455",
+      "restart-sustained/identities.json": "131634af94c2334b7623b61698572a64514b16801d5d99a456d052100a434d91",
+      "restart-sustained/hold-visible-progress.jsonl": "5e40ec49bd14ce96b5797a15ebdf0560c0a95de1ac317cd33597aae22b8a7d17",
+      "restart-sustained/endurance.json": "0e46cf40c49c77fadf705f4a8b20d71ddf3932641ad2a2a0c844aa3a1349db74",
+      "restart-sustained/13-final-hud.png": "cc2b82cf6e0fbec7d43416b4063453171d07d8443ee349b6619eb20367e24fa7",
+      "restart-sustained/13-final-cluster.png": "555b7a8d2accc8eafd2b1192d9d692f0fb16fa3df18875c87d4094707590adb2"
+    },
+    "measurements": [
+      {
+        "phase": "first-sustained",
+        "posts": 1051,
+        "visible_samples": 295,
+        "maximum_observed_unchanged_seconds": 2.50747783400584,
+        "hold": {
+          "requested_seconds": 90,
+          "observed_seconds": 90.00513795798179,
+          "posts": 811
+        }
+      },
+      {
+        "phase": "guarded",
+        "posts": 1013,
+        "visible_samples": 330,
+        "maximum_observed_unchanged_seconds": 1.5746924999984913,
+        "guard": {
+          "schema": 1,
+          "elapsed_ms": 120116,
+          "limit_seconds": 120,
+          "grace_ms": 8000,
+          "wait_status": 0,
+          "owned_session": true,
+          "forced_exit": false,
+          "process_group_gone": true,
+          "native_cleanup_recorded": true,
+          "evidence_complete": true,
+          "automatic_restore": false,
+          "physical_display_clear_verified": false,
+          "permanent_enable_modified": false,
+          "request_consumed": true
+        }
+      },
+      {
+        "phase": "restart-sustained",
+        "posts": 1045,
+        "visible_samples": 261,
+        "maximum_observed_unchanged_seconds": 1.3558289170032367,
+        "hold": {
+          "requested_seconds": 90,
+          "observed_seconds": 90.12142479099566,
+          "posts": 814
+        }
+      }
+    ],
+    "physical_transport_verified": false,
+    "emulator_configuration": {
+      "edge_hold_experiment": true,
+      "shared_clock": true,
+      "link_live_from_reset": true,
+      "link_initial_delay_ms": 0,
+      "adaptive_fp_clock": false,
+      "aligned_fp_clock": false,
+      "host_fp_clock": false,
+      "qemu_sha256": [
+        "0528b0e8d764fe168282987fa5d5388928900723bb863da8f7a661477a5ed998"
+      ]
+    },
+    "permanent_install_qualified": false,
+    "spi_wait_209": 0,
+    "limitations": "Require a closed, complete receiver run before preparing a bounded car trial.\n\nHost Screen, telemetry and factory-broker boundaries remain fixtures. This is\nnot physical transport, all-warning, optical-latency or permanent acceptance.\n"
+  },
+  "run33": {
+    "passed": false,
+    "failure": {
+      "kind": "RuntimeError",
+      "message": "Visible/lifecycle qualification failed: first-sustained"
+    },
+    "steps": 1,
+    "native_reset_requests": 0,
+    "capture_start_failures": 0,
+    "spi_audit": {
+      "transfer_counts": [
+        4434,
+        4434
+      ],
+      "transfer_lengths_match": true,
+      "acknowledgments": 104,
+      "tail_transfers_after_last_ack": 3916,
+      "tail_ms_after_last_ack": 107920,
+      "physical_capture": false,
+      "limitation": "Fixed transfer grouping; CRC rejection is not a claim of physical corruption. No missing ACK is fabricated."
+    }
+  },
+  "stationary_trial_ready": false,
+  "vehicle_changed": false
+}

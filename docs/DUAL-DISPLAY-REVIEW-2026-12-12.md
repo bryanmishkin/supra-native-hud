@@ -6,9 +6,9 @@ Branch: `feature/dual-display-20261212`, based on `d629253413567299cd4ea94ad08f1
 
 ## Latest qualification result
 
-The newer [next-car preparation report](DUAL-NEXT-CAR-2026-12-12.md) closes target guard execution and exact transaction preparation: native QNX clean/failure/hang cases, 94 interrupted transaction cases, five refusals and a self-contained offline controller pass. The receiver gate remains open: a later serial run fails native supervision, while two fresh controls fail before dashboard admission. A verified request-hold model correction does not solve initialization. The transaction limitation below is historical; the capture and physical routing limits remain current.
+Use [the current trial/recovery handoff](DUAL-NEXT-CAR-2026-12-12.md) for the package gate. Two separate configurations each complete the full55-state serial lifecycle, including the actual120-second guard and exact full-display cleanup; both fail a fresh-boot repetition before custom drawing. The next isolated control corrects the native external-interrupt enable aliases in the FP peripheral model after an executed native-driver/MMIO comparison proved the discrepancy. It is not yet a qualified startup fix.
 
-The actual supervisor integration passed five complete 23-state sequences. Helper diagnostics previously contaminated the worker result and caused quarantine; child stdout is now redirected to stderr, with the strict cleanup parser preserved. Corrected QNX build-runtime-05 and target audit06 pass. Longer paired operation still logs native SPI wait errors and watchdog reset requests. A 90-second run containing those requests is rejected, even if its final images restore. The clock/edge controls did not establish sustained qualification. Atomic edge handling passed a complete sequence but the next sustained phase failed native supervision. See [the current qualification report](DUAL-EMULATOR-QUALIFICATION-2026-12-12.md) for exact results, preserved failures and hashes. Review-kit-03 supersedes the compiled artifacts in the original review kit; neither is an installer.
+The exact guarded QNX artifacts and transaction kit are prepared.110 interrupted trial/rollback controls and14 refusals pass. The package requires a repeatable receiver qualification receipt for bounded stationary use and separately refuses permanent activation. Physical Screen routing and target runtime acceptance still require the separately authorized car trial after that offline gate. Historical failures below remain causal/evidence context, not separate demands to rerun closed experiments.
 
 ## What runs
 
@@ -85,7 +85,7 @@ The first useful physical experiment, **after gates1/3 and separate authorizatio
 
 No SDK, licensed runtime libraries, receiver firmware, profile bytes or credentials are included. Unchanged profile/startup/handoff identities refer to the existing private recovery inputs. The exact previous menu is restored before the corresponding worker/supervisor; preserve permanent enable and all existing settings/absences. Rollback to2.2 retains the existing policy for an unsupported style9 selection. Remove the new helper only after confirmed stopped ownership and exact identity. These are transaction requirements, not a claim that installation has been tested.
 
-`installation_ready=false`. There is no automatic installer in this review kit and it is not a public release. Existing production packages and installation selection remain unchanged. This is the supported stopping point: substantial working emulator functionality and target-compiled artifacts, with explicit capture/transport/transaction gates still open.
+`installation_ready=false`. There is no automatic installer in this review kit and it is not a public release. Existing production packages and installation selection remain unchanged. Car-readiness work remains active; this review is not a completion claim.
 
 ## Evidence locations
 

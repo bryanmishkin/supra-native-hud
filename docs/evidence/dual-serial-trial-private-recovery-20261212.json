@@ -1,0 +1,41 @@
+{
+  "archive": {
+    "filename": "Supra-Dual-Display-M25-Serial-Trial.zip",
+    "bytes": 45693678,
+    "sha256": "183b4c34c5c60443e43ac58a2b5024f50d306a667f16d4d077bbc2c15d0908e0",
+    "source_commit": "9c19b4c57abd7f8f92c5cc9ca6cdc1fcac4f25b5",
+    "members": 2332,
+    "manifest_sha256": "1f74ad5e27514a2ad5b940f9c69750547dd6d1d48f33ba37b04daa67076ceb11"
+  },
+  "verification": {
+    "archive_sha256": "183b4c34c5c60443e43ac58a2b5024f50d306a667f16d4d077bbc2c15d0908e0",
+    "archive_bytes": 45693678,
+    "manifest_entries": 2331,
+    "all_members_verified": true,
+    "nested_source_exact_git_archive": true,
+    "nested_packages": [
+      {
+        "archive": "upgrade-kit-06",
+        "members": 61,
+        "all_bytes_and_manifests_verified": true
+      },
+      {
+        "archive": "upgrade-kit-07",
+        "members": 61,
+        "all_bytes_and_manifests_verified": true
+      }
+    ],
+    "source_commit": "9c19b4c57abd7f8f92c5cc9ca6cdc1fcac4f25b5"
+  },
+  "archive_url": "https://drive.google.com/file/d/1IhL1rw1mLs0K1H_IwIuW_-hfH1qas98H/view",
+  "index": {
+    "bytes": 16131792,
+    "sha256": "f226c0da0c098a954cb7d8dd038700d852c9b1df3a60bc4362c66dd8130286de",
+    "downloaded_bytes_match": true,
+    "archive_count": 25
+  },
+  "index_url": "https://drive.google.com/file/d/1-GNQ58vBwHYVKDCaw5O0nVYhQ6ZTZbD9/view",
+  "scope": "Closed runs30/31/32 and trial-gate source/packages; not run33 or later observations",
+  "installation_ready": false,
+  "stationary_trial_ready": false
+}
