@@ -22,8 +22,8 @@
         {
           "name": "first-sustained",
           "passed": false,
-          "posts": null,
-          "states": 0
+          "posts": 981,
+          "states": 19
         }
       ]
     },
@@ -47,7 +47,7 @@
           "name": "first-sustained",
           "passed": false,
           "posts": null,
-          "states": 0
+          "states": null
         }
       ]
     },
@@ -70,8 +70,8 @@
         {
           "name": "first-sustained",
           "passed": false,
-          "posts": null,
-          "states": 0
+          "posts": 90,
+          "states": 1
         }
       ]
     },
@@ -94,20 +94,20 @@
         {
           "name": "first-sustained",
           "passed": true,
-          "posts": null,
-          "states": 0
+          "posts": 993,
+          "states": 23
         },
         {
           "name": "guarded",
           "passed": true,
-          "posts": null,
-          "states": 0
+          "posts": 234,
+          "states": 9
         },
         {
           "name": "restart-sustained",
           "passed": false,
-          "posts": null,
-          "states": 0
+          "posts": 89,
+          "states": 1
         }
       ]
     }
