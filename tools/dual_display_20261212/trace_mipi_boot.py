@@ -21,6 +21,7 @@ env=dict(os.environ,SUPRA_MIPI_LINK=str(out/'mipi-link'),SUPRA_GDC_LOG=str(out/'
 if a.observe_link_edges:
  env['SUPRA_LINK_EDGE_LOG']=str(out/'link-edges.jsonl')
  env['SUPRA_LINK_REQUEST_LOG']=str(out/'link-requests.jsonl')
+ env['SUPRA_SPI_READY_LOG']=str(out/'spi-ready.jsonl')
 if a.hold_link_edges:env.update(MINIKSS_LINKEDGE='1',MINIKSS_LINKHOLD='1')
 cmd=[sys.executable,str(repo/'tools/cluster_hud_coexistence_008/boot.py'),'--prepared',str(root/'outputs/hud-full-emulator-008/supra-mid'),'--hmiemu',str(root/'work/hmiemu-reference'),'--qemu',str(w),'--lab',str(out/'boot'),'--seconds','900']
 (out/'identity.json').write_text(json.dumps(dict(scope=__doc__,argv=cmd,extra_graphics_arguments=extra,edge_observation=a.observe_link_edges,edge_hold_experiment=a.hold_link_edges,adaptive_fp_clock=a.adaptive_fp_clock,host_fp_clock=a.host_fp_clock,sha256={str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in [Path(__file__),qemu]+([plugin] if plugin else [])},debugger=False,receiver_patch=False),indent=2)+'\n')

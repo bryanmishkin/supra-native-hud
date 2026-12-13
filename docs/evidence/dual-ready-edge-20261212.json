@@ -1,0 +1,57 @@
+{
+  "scope": "Original receiver images; isolated peripheral-only correction",
+  "installation_ready": false,
+  "ready_edge_contract": {
+    "control": {
+      "source_sha256": "3f129a2c69553c12c630263848410c6b8620b73b9f3b1cc295d5d2dfa22fb4e1",
+      "cases": {
+        "same_level_preserves_pending": false,
+        "real_edge_releases": true,
+        "other_pin_preserves_pending": true,
+        "initial_level_delivered": true
+      }
+    },
+    "candidate": {
+      "source_sha256": "6d46b89bd98e30fbac32113442a2f1cb042ef6d188f62808f3d327a5f5fac886",
+      "cases": {
+        "same_level_preserves_pending": true,
+        "real_edge_releases": true,
+        "other_pin_preserves_pending": true,
+        "initial_level_delivered": true
+      }
+    },
+    "passed": true,
+    "scope": "Execute generated emulator link_pin code with inert GPIO/timer boundaries.\n\nThis checks the peripheral edge contract, not receiver firmware or car timing.\nThe unchanged-level case must fail on the old source and pass on the candidate.\n"
+  },
+  "paired_run": {
+    "passed": false,
+    "steps": [
+      {
+        "name": "first-sustained",
+        "returncode": 1,
+        "result": {
+          "passed": false,
+          "stage": "factory-baseline",
+          "error": "condition deadline",
+          "drawing_started": false,
+          "scope": "Real resident, worker and producer with original paired receiver graphics.\n\nHost Screen and telemetry are explicit fixtures. Factory PRE/request/ACK events\nare injected into the existing SUPRA_TEST broker, not a vehicle or native factory\nproducer. Posted pixels alone feed the emulator video port. No receiver debugger.\n"
+        }
+      }
+    ],
+    "failure": {
+      "kind": "RuntimeError",
+      "message": "Visible/lifecycle qualification failed: first-sustained"
+    },
+    "boot_result": {
+      "returncode": 0,
+      "native_reset_requests": 0,
+      "capture_start_failures": 0,
+      "no_native_reset_logged": true,
+      "boot_or_application_qualification": false
+    },
+    "installation_ready": false,
+    "physical_transport_verified": false
+  },
+  "ready_events_sha256": "eb7360b3fd5fe0ce8abce54fed327de55872124f5edae15ccb37594219fac6aa",
+  "native_host_build": "in progress; original Intel build preserved"
+}

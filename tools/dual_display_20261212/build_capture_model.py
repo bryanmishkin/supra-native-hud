@@ -11,14 +11,36 @@ from pathlib import Path
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--workspace',type=Path,required=True)
 p.add_argument('--output',type=Path,required=True)
+p.add_argument('--base-build',type=Path,help='Already built matching QEMU source tree; permits native-host control without replacing the retained Intel build')
 p.add_argument('--atomic-edge-hold',action='store_true',help='Test deferring both mapped GPIO level and interrupt together while the previous edge is pending')
 p.add_argument('--persistent-request-hold',action='store_true',help='Preserve the existing 300 us request-level hold across wake-pipe callbacks, not only timer callbacks')
+p.add_argument('--edge-only-ready',action='store_true',help='Do not count repeated writes of an unchanged ready level as an acknowledgment edge')
 a=p.parse_args();root=a.workspace.resolve();out=a.output.resolve();out.mkdir(exist_ok=False)
-q=root/'outputs/hud-full-emulator-008/tools/qemu-11.1.3';build=q/'build-x86'
+q=root/'outputs/hud-full-emulator-008/tools/qemu-11.1.3';build=a.base_build.resolve() if a.base_build else q/'build-x86'
 original=q/'hw/arm/minidig.c';sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
 assert sha(original)=='fff5537c5ba837da50d7c5d044d9cf508bdf0dd3fe9b9f49659173f486f2035a'
 before={str(f):sha(f) for f in (original,build/'qemu-system-arm',build/'libsystem_arm.a.p/hw_arm_minidig.c.o')}
 s=original.read_text()
+ready_decl='static int64_t link_rdy_ns, link_gap; static int link_rdypin = -1;'
+assert s.count(ready_decl)==1
+s=s.replace(ready_decl,'static int link_rdylevel = -1;\n'+ready_decl)
+ready_body='''    if (n == link_rdypin) { link_rdy_ns = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL); if (link_waitrdy) { link_waitrdy = 0; timer_mod_ns(s->link, link_rdy_ns + link_gap); } }'''
+assert s.count(ready_body)==1
+ready_replacement='''    if (n == link_rdypin) {
+        int changed = level != link_rdylevel;
+        if (link_waitrdy && !changed && getenv("SUPRA_SPI_READY_LOG")) {
+            static FILE *f; static unsigned count;
+            if (!f) { f=fopen(getenv("SUPRA_SPI_READY_LOG"),"wx"); if(!f) abort(); setvbuf(f,NULL,_IOLBF,0); }
+            if (++count<=20000) fprintf(f,"{\\"kind\\":\\"same-level-while-waiting\\",\\"ns\\":%lld,\\"level\\":%d,\\"exchange_ns\\":%lld}\\n",(long long)qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL),level,(long long)link_x_ns);
+            else if(count==20001) fprintf(f,"{\\"truncated\\":true}\\n");
+        }
+        if (READY_EDGE_CONDITION) {
+            link_rdy_ns=qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
+            if (link_waitrdy) { link_waitrdy=0; timer_mod_ns(s->link,link_rdy_ns+link_gap); }
+        }
+        link_rdylevel=level;
+    }'''.replace('READY_EDGE_CONDITION','changed' if a.edge_only_ready else '1')
+s=s.replace(ready_body,ready_replacement)
 request_decl='static int64_t link_x_ns; static int link_waitrdy;'
 assert s.count(request_decl)==1
 s=s.replace(request_decl,request_decl+'\nstatic int64_t link_request_not_before;')
@@ -137,7 +159,10 @@ for target in ('libsystem_arm.a.p/hw_arm_minidig.c.o','libsystem_arm.a.p/hw_arm_
     cmd=shlex.split(lines[-1])
     if target.endswith('.o'):
         chosen,objectfile=(ksource,kobj) if 'minikss' in target else (source,obj)
-        cmd=[str(chosen) if x=='../hw/arm/'+chosen.name else str(objectfile) if x==target else str(objectfile.with_suffix('.d')) if x==target+'.d' else x for x in cmd]
+        source_args=[i for i,x in enumerate(cmd) if x.endswith('/hw/arm/'+chosen.name) and (build/x).resolve()==(q/'hw/arm'/chosen.name).resolve()]
+        assert len(source_args)==1, 'Expected one exact original peripheral source argument'
+        cmd[source_args[0]]=str(chosen)
+        cmd=[str(objectfile) if x==target else str(objectfile.with_suffix('.d')) if x==target+'.d' else x for x in cmd]
     else:
         cmd=[str(obj) if x=='libsystem_arm.a.p/hw_arm_minidig.c.o' else str(kobj) if x=='libsystem_arm.a.p/hw_arm_minikss.c.o' else str(binary) if x=='qemu-system-arm-unsigned' else x for x in cmd]
     assert cmd[cmd.index('-o')+1] in (str(obj),str(kobj),str(binary)),cmd[:5]
@@ -145,9 +170,16 @@ for target in ('libsystem_arm.a.p/hw_arm_minidig.c.o','libsystem_arm.a.p/hw_arm_
     with (out/(str(len(commands))+'.stdout')).open('w') as stdout,(out/(str(len(commands))+'.stderr')).open('w') as stderr:
         r=subprocess.run(cmd,cwd=build,stdout=stdout,stderr=stderr)
     (out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n');r.check_returncode()
-subprocess.run(['codesign','--force','--sign','-',str(binary)],check=True,capture_output=True)
+sign=['codesign','--force','--sign','-']
+entitlements=subprocess.run(['codesign','-d','--entitlements',':-',str(build/'qemu-system-arm')],capture_output=True)
+if entitlements.returncode==0 and entitlements.stdout.strip():
+    # Native Apple Silicon TCG needs the same JIT entitlement as its base
+    # build. Retain that existing local executable contract, not broader rights.
+    entitlement_file=out/'base-entitlements.plist';entitlement_file.write_bytes(entitlements.stdout)
+    sign+=['--entitlements',str(entitlement_file)]
+subprocess.run(sign+[str(binary)],check=True,capture_output=True)
 assert all(sha(Path(f))==h for f,h in before.items())
 (out/'identity.json').write_text(json.dumps(dict(originals_unchanged=before,source_sha256=sha(source),
     sources={f.name:sha(f) for f in (source,ksource)},objects={f.name:sha(f) for f in (obj,kobj)},
-    qemu_sha256=sha(binary),scope=__doc__,atomic_edge_hold=a.atomic_edge_hold,persistent_request_hold=a.persistent_request_hold,receiver_changes=False),indent=2)+'\n')
+    qemu_sha256=sha(binary),host_binary_format=subprocess.check_output(['file',str(binary)],text=True).strip(),base_build=str(build),scope=__doc__,atomic_edge_hold=a.atomic_edge_hold,persistent_request_hold=a.persistent_request_hold,edge_only_ready=a.edge_only_ready,receiver_changes=False),indent=2)+'\n')
 print(binary)
