@@ -6,9 +6,9 @@ Branch: `feature/dual-display-20261212`, based on `d629253413567299cd4ea94ad08f1
 
 ## Latest qualification result
 
-Use [the current trial/recovery handoff](DUAL-NEXT-CAR-2026-12-12.md) for the package gate. Two separate configurations each complete the full55-state serial lifecycle, including the actual120-second guard and exact full-display cleanup; both fail a fresh-boot repetition before custom drawing. The next isolated control corrects the native external-interrupt enable aliases in the FP peripheral model after an executed native-driver/MMIO comparison proved the discrepancy. It is not yet a qualified startup fix.
+Use [the current trial/recovery handoff](DUAL-NEXT-CAR-2026-12-12.md). Runs 34 and 35 now qualify the complete lifecycle on identical fresh boots: 110 states, 6,112 posts, four 90-second visible-update holds, actual automatic stops at 120.075 and 120.068 seconds, and all 12 complete-display restorations. Neither run records a native capture-start, SPI-wait or supervision failure. The native external-interrupt enable/mask correction is confined to the disposable peripheral model; receiver application/firmware inputs are unchanged.
 
-The exact guarded QNX artifacts and transaction kit are prepared.110 interrupted trial/rollback controls and14 refusals pass. The package requires a repeatable receiver qualification receipt for bounded stationary use and separately refuses permanent activation. Physical Screen routing and target runtime acceptance still require the separately authorized car trial after that offline gate. Historical failures below remain causal/evidence context, not separate demands to rerun closed experiments.
+The machine-checked receipt admits the exact package for a bounded stationary trial only. Permanent activation remains refused. Exact QNX artifacts, independent Screen inventory, menu and 2.2 rollback are packaged. Physical Screen routing and target runtime acceptance are the remaining trial questions. Earlier failures below remain evidence of the diagnosis, not outstanding demands to repeat eliminated configurations. [Measurements and limits](evidence/dual-repeated-stationary-20261212.json).
 
 ## What runs
 

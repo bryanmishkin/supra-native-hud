@@ -1,6 +1,6 @@
 # Dual-display stationary-trial handoff — 12 December 2026
 
-**Current decision: not yet ready for the car.** The compiled application and exact rollback exist. Run32 passes the entire serial receiver lifecycle, but the identical fresh boot33 fails factory initialization before custom drawing. An interrupt-setup observation is investigating this specific emulator prerequisite. The package requires a verified repeat before it can permit a bounded trial. Installed2.2, settings and permanent startup remain unchanged.
+**Current decision: ready for review and a separately authorized 120-second stationary car trial.** Runs 34 and 35 pass the complete lifecycle on two fresh boots with identical emulator configuration. The exact compiled application, native menus and 2.2 rollback exist. Physical secondary Screen routing and head-unit runtime acceptance are the next evidence, not established results. Permanent installation remains disabled. Installed 2.2, settings and permanent startup are unchanged.
 
 This is the current handoff. Earlier versions of this file are historical evidence, not additional instructions. Detailed successful and failed controls remain in [the SPI/startup report](DUAL-SPI-STARTUP-2026-12-12.md) and [development ledger](DUAL-DISPLAY-2026-12-12.md).
 
@@ -23,11 +23,13 @@ The retained QNX6.5 GCC4.4.2 build is ARM32 little-endian EABI5 with interpreter
 
 ## Package and qualification gate
 
-The latest review transaction package is`upgrade-kit-07`, source`9c19b4c57abd7f8f92c5cc9ca6cdc1fcac4f25b5`, ZIP SHA-256`b34d1ceb3b67025b02edbe460c796a8a3462e2da7de6b2099b0a8d2475607739`. It contains exact candidate/menu and2.2 rollback bytes, the pinned sync utility and self-contained controller dependencies. All twelve CLI phases run offline outside the checkout; every archive byte and nested checksum manifest was verified. This package remains unqualified for target use.
+The selected bounded-trial package is `upgrade-kit-09`. Its final source commit, ZIP identity and verification receipt are recorded separately in `DUAL-NEXT-TRIAL.json`; use those identities, not earlier review kits. It contains exact candidate/menu and 2.2 rollback bytes, the pinned sync utility, self-contained controller dependencies, the closed runs 34/35 qualification receipt and the separate Screen inventory tool. All twelve CLI phases are inspected offline outside the checkout. The inventory is not installed or automatically started.
+
+The inventory SHA-256 is `c222d1b204aecbe41ee1ef7c83b0ead10d167844f39568c1cfeb18b8ba4e1d30`. It inspects and releases its own Screen context without creating or posting a window. Retained target/import and native Screen/menu audit receipts are packaged alongside it.
 
 `installation_ready` remains false for a bounded trial. A separate`stationary_trial_ready` receipt must match every packaged artifact and establish two successful fresh boots with identical emulator configuration. Each boot must pass both90-second visible-update sequences, the actual120-second supervisor guard, every handoff/restart, exact restoration of both complete displays and native-error checks. Source/posted-frame acknowledgments cannot substitute for pixels.
 
-The controller checks the receipt before constructing a target connection. A valid bounded-trial receipt permits trial/recovery phases only; permanent`activate` remains refused. The current unqualified package refuses all target phases. A candidate's successful compilation or one passing boot does not alter this gate.
+The controller checks the receipt before constructing a target connection. A valid bounded-trial receipt permits trial/recovery phases only; permanent`activate` remains refused. The selected package carries the verified repeat receipt; older unqualified review packages still refuse every target phase. A candidate's successful compilation or one passing boot does not alter this gate.
 
 For offline inspection only:
 
@@ -59,8 +61,15 @@ The guard never automatically restores2.2. Permanent enable is preserved through
 
 ## Evidence and remaining boundary
 
-Run32:55states/3,109posts; guard stop120.116s; exact complete HUD/cluster restoration for all three phases; zero native reset/capture-start failures. Run33:factory initialization failed,104 acknowledgments then107.920GPseconds without another; no custom application drawing. These are separate outcomes, not a qualified repeat.
+| Closed receiver boot | Full states / posts | Automatic stop | Complete-display restoration |
+| --- | --- | --- | --- |
+| 34 | 55 / 3,057 | 120.075 seconds; clean owned exit | All six images match baseline |
+| 35, identical fresh boot | 55 / 3,055 | 120.068 seconds; clean owned exit | All six images match baseline |
 
-[M25 source, successful/failed serial evidence and packages](https://drive.google.com/file/d/1IhL1rw1mLs0K1H_IwIuW_-hfH1qas98H/view) passed downloaded readback:2,331 manifest entries, both nested61-file packages and the exact Git source archive. [25-archive index](https://drive.google.com/file/d/1-GNQ58vBwHYVKDCaw5O0nVYhQ6ZTZbD9/view) also matches downloaded bytes. Run33 and later observations are newer local evidence pending their next verified checkpoint.
+Each boot includes two 90-second visible-update holds, factory handoffs, mode transitions and a restarted sequence. Both have zero native capture-start/supervision errors and zero SPI-wait209 records. The visible-progress maximum unchanged observation was 1.359 seconds for the deliberately slow-changing test source; this is not a refresh-rate, RPM-age or optical-latency measurement. Earlier matched host shift tests remain separate: maximum 24 ms for dual rendering and 21 ms with a delayed optional post.
 
-The immediate remaining offline requirement is reproducible native factory startup and repeated visible lifecycle with the same emulator model. Physical Screen routing remains a separate stationary-trial question after that gate; no firmware modification, new diagnostic owner or vehicle action is authorized by this handoff.
+The successful change fixes native external-interrupt enable/set/clear and pending-mask behavior in a disposable emulator peripheral model. It does not modify receiver firmware, force native callbacks or manufacture acknowledgments. Original receiver inputs match their hashes. The earlier failed boots and exact native-driver control remain retained; the accepted runs use no debugger or native instruction-observation plugin.
+
+[M26 native IRQ investigation and failed controls](https://drive.google.com/file/d/1G1i55eOOxSKLAaogpowfDBrF4barrQQH/view) and its [26-archive index](https://drive.google.com/file/d/1m2szMKzNqwOt7SuNzTUAFqiPJT1K50Xh/view) passed downloaded readback. The final trial selection records the subsequent private archive/readback containing both passing boots and the exact package.
+
+No further emulator replay is required solely to repeat these passing checks. The next useful step is the separately authorized stationary trial above. The candidate requires no receiver firmware change or starter-file edit. It still requires temporary application/menu replacement and two normal restarts including restoration. A missing physical secondary output, loader failure or uncertain cleanup ends the trial at that concrete boundary; none authorizes changing factory routing or bypassing recovery checks.

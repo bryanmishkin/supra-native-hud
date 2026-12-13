@@ -280,3 +280,9 @@ control, run34. The unchanged native application must still complete every
 rendering/withdrawal assertion and a fresh repeat before trial qualification.
 
 [Executed native/MMIO control](evidence/dual-fp-external-irq-20261212.json).
+
+## Repeated native lifecycle qualification completed
+
+The external-interrupt correction passes runs 34 and 35, two fresh boots using the same model24/shared-clock07 binary. Together they complete 110 states and 6,112 posts, four 90-second changing-image holds, two actual guard deadlines (120.075 / 120.068 seconds), factory handoffs and restart. All 12 complete HUD/cluster cleanup images match the original baseline. There are zero native capture-start, SPI-wait209 or supervision errors; no receiver patch, debugger or forced callback is used. Original inputs are unchanged.
+
+`qualify_stationary.py` independently verifies both closed runs, exact application identities, identical model/configuration, visible progress, deadline/result ownership and pixel restoration. All nine checks pass. The resulting receipt qualifies only the bounded stationary-trial/recovery controller, not permanent activation or physical routing. Earlier successes without a passing repeat and all failed controls remain retained. [Current handoff](DUAL-NEXT-CAR-2026-12-12.md) · [Sanitized measurements](evidence/dual-repeated-stationary-20261212.json).

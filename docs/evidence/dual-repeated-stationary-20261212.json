@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "scope": "offline-stationary-trial",
+  "checks": {
+    "closed_serial_receiver_run": true,
+    "three_complete_sequences": true,
+    "both_90_second_holds": true,
+    "continuous_visible_progress": true,
+    "actual_120_second_guard": true,
+    "exact_two_display_restoration": true,
+    "original_inputs_preserved": true,
+    "no_native_capture_or_supervision_failure": true,
+    "repeated_fresh_boot": true
+  },
+  "runtime": {
+    "supra-resident-qnx": "b2b87963093f61a741ecf2ac6e4aabfc805f01bf68b9d09553d5acdb185a9eb1",
+    "supra-standalone-parked-qnx": "6973786c55788afa37c364f4554e071b273aa1204458f660ea4f113a696a760a",
+    "supra-cluster-producer-qnx": "96ea16a2b3cdcdd992252b24e51bfa21171d20fa4f98f28c18574a619b04c5c8"
+  },
+  "menu": {
+    "libSupraV22Settings.so": "6de9f4b15f33a1e1cb9949e02a9a66d33f4f459c320d01a6c2658fa0656afb17",
+    "SupraV22Settings_ALL_Texts.zip": "209db69617036b11fccdf577cdc176268114ccddb810cf525e4a7ced095346b3",
+    "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+    "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+    "SupraV22Settings.xml": "a48853eab10f7e3b06665ab1ceb9f38fdae22a5d233deed06d9749ffc601d034"
+  },
+  "measurements": [
+    {
+      "phase": "first-sustained",
+      "posts": 999,
+      "visible_samples": 267,
+      "maximum_observed_unchanged_seconds": 1.0134504580055363,
+      "hold": {
+        "requested_seconds": 90,
+        "observed_seconds": 90.0571802080085,
+        "posts": 828
+      }
+    },
+    {
+      "phase": "guarded",
+      "posts": 1065,
+      "visible_samples": 316,
+      "maximum_observed_unchanged_seconds": 1.0359995829930995,
+      "guard": {
+        "schema": 1,
+        "elapsed_ms": 120075,
+        "limit_seconds": 120,
+        "grace_ms": 8000,
+        "wait_status": 0,
+        "owned_session": true,
+        "forced_exit": false,
+        "process_group_gone": true,
+        "native_cleanup_recorded": true,
+        "evidence_complete": true,
+        "automatic_restore": false,
+        "physical_display_clear_verified": false,
+        "permanent_enable_modified": false,
+        "request_consumed": true
+      }
+    },
+    {
+      "phase": "restart-sustained",
+      "posts": 993,
+      "visible_samples": 253,
+      "maximum_observed_unchanged_seconds": 1.07337029199698,
+      "hold": {
+        "requested_seconds": 90,
+        "observed_seconds": 90.00891116599087,
+        "posts": 828
+      }
+    }
+  ],
+  "replication": {
+    "run": "restart-qualification-35",
+    "measurements": [
+      {
+        "phase": "first-sustained",
+        "posts": 997,
+        "visible_samples": 264,
+        "maximum_observed_unchanged_seconds": 1.3588622499955818,
+        "hold": {
+          "requested_seconds": 90,
+          "observed_seconds": 90.00846304098377,
+          "posts": 827
+        }
+      },
+      {
+        "phase": "guarded",
+        "posts": 1063,
+        "visible_samples": 310,
+        "maximum_observed_unchanged_seconds": 1.0609468749898952,
+        "guard": {
+          "schema": 1,
+          "elapsed_ms": 120068,
+          "limit_seconds": 120,
+          "grace_ms": 8000,
+          "wait_status": 0,
+          "owned_session": true,
+          "forced_exit": false,
+          "process_group_gone": true,
+          "native_cleanup_recorded": true,
+          "evidence_complete": true,
+          "automatic_restore": false,
+          "physical_display_clear_verified": false,
+          "permanent_enable_modified": false,
+          "request_consumed": true
+        }
+      },
+      {
+        "phase": "restart-sustained",
+        "posts": 995,
+        "visible_samples": 247,
+        "maximum_observed_unchanged_seconds": 0.3939699170005042,
+        "hold": {
+          "requested_seconds": 90,
+          "observed_seconds": 90.09368308298872,
+          "posts": 827
+        }
+      }
+    ],
+    "spi_wait_209": 0
+  },
+  "emulator_configuration": {
+    "edge_hold_experiment": true,
+    "shared_clock": true,
+    "link_live_from_reset": true,
+    "link_initial_delay_ms": 0,
+    "adaptive_fp_clock": false,
+    "aligned_fp_clock": false,
+    "host_fp_clock": false,
+    "qemu_sha256": [
+      "6abe92927382879d464d534127375d5ac8dfe66b0ceff56fc3d9c9470b2c966d"
+    ]
+  },
+  "physical_transport_verified": false,
+  "permanent_install_qualified": false,
+  "spi_wait_209": 0,
+  "qualification_sha256": "fa25cdbfc5c17f9254b8b39fce64da8134077bfc0f4035e9a1a82c7f30d0f544",
+  "runs": [
+    "restart-qualification-34",
+    "restart-qualification-35"
+  ],
+  "total_states": 110,
+  "total_posts": 6112,
+  "complete_display_comparisons": 12,
+  "limitations": [
+    "Host Screen forwarding, telemetry and factory-event boundaries are fixtures.",
+    "Physical Screen-to-receiver routing and target runtime remain unverified.",
+    "Observed image progress is not RPM or optical latency.",
+    "HUD-on/cluster-FactoryOnly is unavailable."
+  ]
+}
