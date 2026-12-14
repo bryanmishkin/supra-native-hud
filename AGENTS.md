@@ -1,5 +1,7 @@
 # Agent entry point
 
+**14 December dual-display update:** the physical trial candidate is suspended after two unexpected iDrive restarts. Exact public 2.2 and its menu/settings/permanent startup were restored, with the owner confirming the final normal restart. Read `docs/DUAL-CAR-TRIAL-2026-12-14.md` before any further dual-display work. Do not rearm `upgrade-kit-09` from its superseded offline qualification.
+
 **Current public 2.2.0 = installed internal 2.4.6-rpm-display.** Read [APP-STATUS](APP-STATUS.md), [the development guide](docs/HUD-DEVELOPMENT-GUIDE.md), and the relevant dated evidence before acting. The exact current pair passed native head-unit checks and one normal restart, with all eight settings and permanent startup preserved. SSH is closed; work offline unless the current request authorizes a new car session.
 
 ## Current identities and scope

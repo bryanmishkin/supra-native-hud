@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "source_commit": "23fd472fb4985df2a5e5c5cd5751cd452f3ff250",
+  "package": "upgrade-kit-09",
+  "candidate_suspended": true,
+  "reason": "Two owner-reported unexpected iDrive restarts during bounded trials; independent physical panel not established",
+  "log_collection": {
+    "reads": 173,
+    "bytes": 11031733,
+    "missing": 22,
+    "read_failures": 0
+  },
+  "native_inventory": {
+    "displays": [
+      [
+        1280,
+        480
+      ],
+      [
+        800,
+        480
+      ]
+    ],
+    "private_context_released": true,
+    "no_window_created": true
+  },
+  "trials": [
+    {
+      "run": 1,
+      "owner_report": "Mirror appeared; selected Independent; custom graphics disappeared and iDrive restarted",
+      "last_persistent_worker_exit": "cluster_configuration_changed",
+      "exit_snapshot_ms": 48200,
+      "latest_rpm_receipt_ms": 48198,
+      "guard_result_available": false
+    },
+    {
+      "run": 2,
+      "owner_report": "Mirror appeared; iDrive restarted without another selection",
+      "last_persistent_worker_exit": "diagnostic_transport:reply stuck",
+      "diagnostic_reply_deadline_ms": 56308,
+      "worker_exit_snapshot_ms": 59354,
+      "latest_rpm_receipt_ms": 59353,
+      "guard_result_available": false
+    }
+  ],
+  "monitor": {
+    "implemented": true,
+    "connected_during_repeat": false,
+    "reason": "Head-unit restart occurred before authenticated monitoring was established",
+    "full_crash_trace": false
+  },
+  "physical_independent_rendering_demonstrated": false,
+  "reboot_root_cause_proven": false,
+  "cleanup": {
+    "prior_trial_native_cleanup_proven": false,
+    "recovery_basis": "Owner-confirmed head-unit restart; consumed trial refused in fresh boot; no application workers/helper/runtime ownership files; empty secondary Screen output",
+    "exact_public22_restored": true,
+    "original_menu_restored": true,
+    "settings_preserved": true,
+    "permanent_startup_preserved": true,
+    "menu_storage_readonly": true,
+    "owner_confirmed_normal_restart": true,
+    "connection_closed": true
+  },
+  "evidence": {
+    "logs-before/manifest.json": "b86812a5b095d61cff9d564d93f837e34e0f137faa48da5f9795584636933566",
+    "boot-evidence/trip-6.start.json": "99d0429d3da294bf8aca89c414d0b088583731bfb7f5eec523be9154028f45e1",
+    "boot-evidence/trip-6.critical.jsonl": "22af5134746226fe76b1212dc9d0074024249005b3d0f6a580379de75e829d07",
+    "boot-evidence/trip-7.start.json": "9d9b548487f2b91789eb52072b151fd4349639fdab93ecc9b9b19a7fefa735ba",
+    "boot-evidence/trip-7.critical.jsonl": "70e5a878b1e9298612d055fc169fbdfc6363b9f00fa97e0efcac624ddf30e0a9",
+    "reviewed-reboot-rollback/review.json": "351c4f95a68bba5b94a1678ae1be3e94a45352ef797823023429657d0b7fcd4c",
+    "reviewed-reboot-rollback/result.json": "359c6db9c3355e66ba9679c1ec72c496d8724789b45b9832540388fb331f44e5",
+    "car-session-closed.json": "ca1c4590d98607df37a6abb52d503f73f70efb02d276ee2eb6b3e5dc205223d3"
+  }
+}

@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "branch": "feature/dual-display-20261212",
-  "scope": "separately authorized 120-second stationary trial only",
+  "scope": "historical failed stationary trial; retain package for reviewed exact recovery only",
   "package": {
     "schema": 1,
     "package": "upgrade-kit-09",
     "package_source_commit": "80607298ac8f50fbd913b6f0fc6155820cf76ba3",
     "package_sha256": "7fceb7c246b1128593f58dd6c3262911b254b4a55ee44ab798eb717b71afabc0",
     "package_bytes": 964973,
-    "stationary_trial_ready": true,
+    "stationary_trial_ready": false,
     "permanent_install_ready": false,
     "physical_transport_verified": false,
     "offline_cli_phases": 12,
@@ -801,7 +801,8 @@
     "notes": "Exact package host-filesystem rehearsal; health, stop and mount boundaries are modeled. No vehicle access.",
     "refusal_cases": 14,
     "rehearsal_passed": true,
-    "trial_interruption_case_count": 110
+    "trial_interruption_case_count": 110,
+    "offline_trial_qualification_before_vehicle_test": true
   },
   "qualification_sha256": "fa25cdbfc5c17f9254b8b39fce64da8134077bfc0f4035e9a1a82c7f30d0f544",
   "qualification": "docs/evidence/dual-repeated-stationary-20261212.json",
@@ -819,5 +820,9 @@
     "archive_url": "https://drive.google.com/file/d/1d9Kxs_fqczFz0juYGGZqBwigHPVn3QOv/view",
     "artifact_index_url": "https://drive.google.com/file/d/1m24DFAwSIQ8E4vcVhIh8p1rz5umfzzU0/view",
     "downloaded_bytes_and_manifests_verified": true
-  }
+  },
+  "current_decision": "suspended-after-two-physical-head-unit-restarts",
+  "stationary_trial_ready": false,
+  "report": "DUAL-CAR-TRIAL-2026-12-14.md",
+  "historical_offline_package_qualification_preserved": true
 }

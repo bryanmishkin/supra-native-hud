@@ -1,3 +1,5 @@
+> **Superseded 14 December:** this exact candidate is suspended after two unexpected physical head-unit restarts. Restore/recovery history is preserved; do not execute another trial from this handoff. [Current decision](DUAL-CAR-TRIAL-2026-12-14.md).
+
 # Dual-display stationary-trial handoff — 12 December 2026
 
 **Current decision: ready for review and a separately authorized 120-second stationary car trial.** Runs 34 and 35 pass the complete lifecycle on two fresh boots with identical emulator configuration. The exact compiled application, native menus and 2.2 rollback exist. Physical secondary Screen routing and head-unit runtime acceptance are the next evidence, not established results. Permanent installation remains disabled. Installed 2.2, settings and permanent startup are unchanged.
