@@ -129,3 +129,21 @@ fixture traces, compilation commands/audits, timing and transaction results.
 Original firmware, profiles, configuration originals, runtime/SDK files and
 credentials remain outside public Git. The verified private recovery receipt is
 added after upload and downloaded readback.
+
+## Verified private recovery
+
+Engineering commit `f57912ed6e88bbac0f097bef57c4136b29d361f9` is pushed.
+The M30 archive's downloaded SHA-256 is
+`6368288f49a0f94e5223e6a9efffe680410379b3317bdac8593d8b170c5f06cf`.
+All 818 entries and nested archive/source contents were checked. The cumulative
+index contains 30 archives and 31,520 entries; its downloaded bytes also match.
+
+[Private evidence and permitted package members](https://drive.google.com/file/d/1DGL7DWzp7_CTvguzJl864RXbgcNYNRoM/view)
+· [Private cumulative artifact index](https://drive.google.com/file/d/16b1wbaI5NZckKuAvd8Jvi_A5KiblKReg/view)
+· [Verification receipt](evidence/22-stability-private-recovery-20261214.json).
+
+The complete installation/rollback ZIP is verified and retained locally. Private
+Drive contains its permitted members and exact hashes of omitted original
+profile/configuration and licensed support files. It is an evidence archive,
+not a replacement standalone install ZIP. Original inputs and licensed SDK remain
+local; M28/M29 retain the original vehicle evidence and preceding analysis.
