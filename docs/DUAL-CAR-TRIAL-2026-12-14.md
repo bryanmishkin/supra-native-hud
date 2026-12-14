@@ -45,3 +45,10 @@ The user performed the restoration restart and confirmed normal 2.2 and factory 
 The existing kit is retained for exact recovery and historical reproduction, not another car trial. No full-area HUD or independent physical cluster acceptance was added by this session.
 
 [Sanitized evidence identities](evidence/dual-car-trial-20261214.json)
+
+
+## Verified private retention
+
+M28 contains 2,996 manifest entries, including the permitted original trial/recovery evidence and exact Git source snapshot at `5ce1dfb9c45d1a3d95840e47f7e6fa9136a0d66e`. The 35,713,467-byte archive was downloaded back; every member size/hash and the nested Git archive matched. Restricted original binaries/libraries and profiles remain local. The cumulative 28-archive/30,317-member index also matches downloaded bytes and marks this candidate suspended.
+
+[Private evidence archive](https://drive.google.com/file/d/1qBC03V9fj2RLNem2wV3gsRgkww-AoTrn/view) · [Private artifact index](https://drive.google.com/file/d/1hzM8mh8CxWDfBjuHTXdHmXuZkvrwmDS_/view) · [Verification receipt](evidence/dual-car-private-recovery-20261214.json). Access remains private.

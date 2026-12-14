@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "source_commit": "5ce1dfb9c45d1a3d95840e47f7e6fa9136a0d66e",
+  "archive": {
+    "filename": "Supra-Dual-Display-M28-Car-Trial-and-Restoration-20261214.zip",
+    "bytes": 35713467,
+    "sha256": "47a2da5465f6a4d82e1dd757f9cf0adbd5a78d5a43eef851c379d1fd6c742f1f",
+    "source_commit": "5ce1dfb9c45d1a3d95840e47f7e6fa9136a0d66e",
+    "manifest_entries": 2996,
+    "excluded_local_files": 267,
+    "manifest_sha256": "340913235f9b2635d27ec7a593f1711f61ae04a4d8e1f3a0ea2cf0c25f3f01b6",
+    "download_readback_verified": true,
+    "all_archive_entries_verified": true,
+    "drive_url": "https://drive.google.com/file/d/1qBC03V9fj2RLNem2wV3gsRgkww-AoTrn/view",
+    "drive_id": "1qBC03V9fj2RLNem2wV3gsRgkww-AoTrn"
+  },
+  "index": {
+    "filename": "artifact-index-M28.json",
+    "bytes": 18818604,
+    "sha256": "1cadaebc330c2b7a0fd7c8a355c7813abf2e504170cd838f9a68d5fe13ed7a98",
+    "archives": 28,
+    "members": 30317,
+    "source_commit": "5ce1dfb9c45d1a3d95840e47f7e6fa9136a0d66e",
+    "nested_source_exact_git_archive": true,
+    "download_readback_verified": true,
+    "drive_url": "https://drive.google.com/file/d/1hzM8mh8CxWDfBjuHTXdHmXuZkvrwmDS_/view",
+    "drive_id": "1hzM8mh8CxWDfBjuHTXdHmXuZkvrwmDS_"
+  },
+  "nested_source_exact_git_archive": true,
+  "stationary_trial_ready": false,
+  "permanent_install_qualified": false,
+  "independent_physical_rendering_demonstrated": false,
+  "installed_22_restored": true,
+  "owner_confirmed_restoration_restart": true,
+  "continuous_live_crash_trace_obtained": false,
+  "original_restricted_inputs_retained_locally": true,
+  "scope": "Private evidence and restoration backup. No new execution or vehicle action."
+}

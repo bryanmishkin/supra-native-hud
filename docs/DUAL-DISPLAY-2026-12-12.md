@@ -141,3 +141,5 @@ M27 is retained privately and verified after download: all2,301 manifest entries
 ## Physical trial — 14 December 2026
 
 Two authorized normal-boot trials showed Mirror but ended in owner-reported unexpected iDrive restarts. The repeat failed without an Independent selection. Original persistent trip generations 38/39 and failed observation attempts are retained. RAM guard completions were lost; no automatic clean-stop claim is made. Reviewed post-reboot recovery restored exact 2.2/menu/settings/permanent enable, and the owner confirmed the restoration restart. The candidate is suspended pending a reboot-resilient trace and native exit/recovery diagnosis. [Full report](DUAL-CAR-TRIAL-2026-12-14.md).
+
+M28 private recovery is verified by downloaded readback: all 2,996 manifest entries and the exact committed source archive match. The cumulative 28-archive index is verified and marks the candidate suspended. [Receipt](evidence/dual-car-private-recovery-20261214.json). No further vehicle action occurred after confirmed 2.2 restoration.

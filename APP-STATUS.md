@@ -2,6 +2,8 @@
 
 **Candidate suspended after two unexpected iDrive restarts. Exact public 2.2 and its original menu are restored, with settings and permanent startup preserved; the owner confirmed a normal restoration restart. Work is offline.** Independent physical rendering was not demonstrated. The repeat restarted in Mirror without another selection. Persistent journals were saved, but the reboot erased both RAM-based guard results before live monitoring could connect. Do not repeat `upgrade-kit-09` on the car or infer successful timed cleanup. Read the [trial and exact recovery report](docs/DUAL-CAR-TRIAL-2026-12-14.md) and [evidence summary](docs/evidence/dual-car-trial-20261214.json). The earlier readiness decision below is historical and superseded.
 
+[M28 private evidence and index verification](docs/evidence/dual-car-private-recovery-20261214.json) is complete. Original trial/recovery files and source are preserved; the candidate remains suspended.
+
 ## Isolated dual-display development — 12 December 2026
 
 **Ready for a separately authorized, bounded stationary qualification run.** The corrected peripheral model now passes two consecutive fresh boots with the same configuration: 110 states and 6,112 posts, four changing-image 90-second holds, two actual 120-second automatic stops, and all 12 complete HUD/cluster baseline comparisons. Neither boot records native capture-start, SPI-wait or supervision errors. This qualifies the offline lifecycle; it does not establish physical secondary-output routing or permanent installation.
