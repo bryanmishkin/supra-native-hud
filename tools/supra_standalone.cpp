@@ -208,6 +208,11 @@ fflush(log);
 #endif
    }
    if(drain){note("read_query_resynchronized","",0);throw ReadReplyRecovered();}
+   // A validated sub-deadline call can still age a rendered frame past300ms.
+   // Preserve its method/sequence/byte progress; success does not prove speed.
+#ifdef SUPRA_V22
+   if(!cleaning&&now()-callStarted>=100)note("slow_call","",0);
+#endif
    return result;
   }fail("cookie bound");
   }catch(const ReadReplyRecovered&){throw;}
@@ -529,7 +534,23 @@ static int workerMain(int argc,char** argv){
 #ifdef SUPRA_DUAL_DISPLAY
    if(dual.independent()&&!cluster.publish(dual.cluster,dualSamples,now()))fail("cluster snapshot publication");
 #endif
-   if(upload){rpmStage="inactive_upload";if(ric.check(next,DRAW_ACK_MS))fail("next bitmap in use");checkpoint(ric);owned[next-0x01000008]=true;ric.empty(3,bitmapBody(next,image,wide?230:150),DRAW_ACK_MS);if(!ric.check(next,DRAW_ACK_MS))fail("upload absent");fresh(stamp);checkpoint(ric);
+   if(upload){rpmStage="inactive_presence";if(ric.check(next,DRAW_ACK_MS))fail("next bitmap in use");checkpoint(ric);
+#if defined(SUPRA_V22) && defined(SUPRA_FACTORY_RPM)
+   // The presence query is read-only and has completed with an exact reply.
+   // If it aged an UNSENT frame, rebuild from an actual newer source receipt.
+   // Never relabel old pixels with a new timestamp, extend freshness, or retry
+   // an uncertain upload. All post-upload/selection freshness gates remain.
+   if(wide&&now()>=stamp&&now()-stamp>100){
+    Sample latest=latestFactoryRpm();uint64_t at=now();
+    if(latest.valid&&latest.at>stamp&&at>=latest.at&&at-latest.at<=300){
+     uint64_t oldStamp=stamp;stamp=latest.at;rpm=latest.value;
+     rpmStage="refresh_before_upload";if(combined)boost=asyncBoost.snapshot();
+     image=frame(rpm,stamp,v2,(boostMode||combined)?&boost:0,ric.log,wide,sport);fresh(stamp);checkpoint(ric);
+     if(ric.log)fprintf(ric.log,"{\"frame_refresh_after_precheck\":true,\"old_sample_ms\":%llu,\"new_sample_ms\":%llu,\"at_ms\":%llu}\n",(unsigned long long)oldStamp,(unsigned long long)stamp,(unsigned long long)now());
+    }
+   }
+#endif
+   if(wide)fresh(stamp);rpmStage="inactive_upload";owned[next-0x01000008]=true;ric.empty(3,bitmapBody(next,image,wide?230:150),DRAW_ACK_MS);rpmStage="uploaded_presence";if(!ric.check(next,DRAW_ACK_MS))fail("upload absent");fresh(stamp);checkpoint(ric);
    rpmStage="selection_ack";Bytes road=profile.setup[4].body;set32(road,32,next);ric.empty(14,road,DRAW_ACK_MS);
 #ifdef SUPRA_V24
    metricOutcome(ric.log,"selection_ack");
