@@ -2,6 +2,8 @@
 
 The [new investigation](docs/DUAL-CRASH-AND-22-STABILITY-2026-12-14.md) verifies the trial journals and nine retained 2.2 generations. Seven stale-frame exits had fresh RPM caches. A delayed inactive-slot query is reproduced and corrected by rerendering an unsent frame from a newer real receipt; post-upload freshness and ownership checks remain strict. All 44 modeled shift crossings passed, maximum 18.344 ms. The worker compiles for QNX and passes static checks, but is not installed or release-qualified. The two iDrive reboot causes remain unresolved: neither trial retained a parent-confirmed worker exit or system crash record. Existing persistent dump contents were not collected. Dual `upgrade-kit-09` stays suspended; no car connection or change occurred.
 
+[M29 source, evidence and private index](docs/evidence/dual-stability-private-recovery-20261214.json) are downloaded and hash-verified: 385 new manifest entries; the dual candidate remains suspended.
+
 ## Dual-display physical trial — 14 December 2026
 
 **Candidate suspended after two unexpected iDrive restarts. Exact public 2.2 and its original menu are restored, with settings and permanent startup preserved; the owner confirmed a normal restoration restart. Work is offline.** Independent physical rendering was not demonstrated. The repeat restarted in Mirror without another selection. Persistent journals were saved, but the reboot erased both RAM-based guard results before live monitoring could connect. Do not repeat `upgrade-kit-09` on the car or infer successful timed cleanup. Read the [trial and exact recovery report](docs/DUAL-CAR-TRIAL-2026-12-14.md) and [evidence summary](docs/evidence/dual-car-trial-20261214.json). The earlier readiness decision below is historical and superseded.

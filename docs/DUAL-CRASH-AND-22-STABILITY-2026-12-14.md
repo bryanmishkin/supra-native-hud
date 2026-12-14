@@ -163,3 +163,15 @@ prior horizontal-layout work; it is not a drop-in release or approved trial kit.
 Installed 2.2 and its exact rollback remain unchanged. Do not rearm the failed
 dual package, publish this as a reboot fix, or require another risky trial merely
 to recover the already-existing system records.
+
+## Verified private retention
+
+Implementation commit dc468a33ba87b5b24d37a4d421d9b4509cb03c09 is pushed. M29 preserves
+385 permitted evidence/source entries, including failed controls and the compiled
+worker. The downloaded archive matches SHA-256
+50df5951d295877f8992ce4ae46bd02255aabe735235ccbaa91d562d1a585023; every member and the nested Git source archive
+were verified. Original vehicle evidence remains in linked M28. Firmware, profiles,
+SDK/runtime libraries and credentials remain excluded. The cumulative index now
+contains 29 archives and 30,702 members; its downloaded bytes match.
+
+[Private M29 evidence](https://drive.google.com/file/d/11Vr_4ETUcnwekRnqgIzlsLk1CIo9RAqX/view?usp=drivesdk) · [Private artifact index](https://drive.google.com/file/d/16RsD2Dw--GPMF7Cqdt9yRCBeXb8d6CHq/view?usp=drivesdk) · [Verification receipt](evidence/dual-stability-private-recovery-20261214.json).
