@@ -82,6 +82,8 @@ def run(a,case):
             assert server.injected and server.reply_at>=server.fault_at+.5
             notes=[r for r in critical() if r.get('display_io')]
             assert any(r['display_io']=='read_query_resynchronized' for r in notes),notes
+            if case=='display-removal':
+                assert any(r['display_io']=='resource_removal_confirmed_late' for r in notes),notes
         elif case=='frame-age':
             assert snap['stage']=='inactive_upload',snap
             assert snap['snapshot_ms']-snap['frame_sample_ms']>300

@@ -1,0 +1,28 @@
+{
+  "archive": {
+    "filename": "Supra-Dual-Display-M29-Crash-Analysis-and-Stability-20261214.zip",
+    "bytes": 11299140,
+    "sha256": "50df5951d295877f8992ce4ae46bd02255aabe735235ccbaa91d562d1a585023",
+    "source_commit": "dc468a33ba87b5b24d37a4d421d9b4509cb03c09",
+    "manifest_entries": 385,
+    "manifest_sha256": "63626cc5d9da5c6915bb16c2e4d2cc5b6822468bd9255ac70397132191df4c33",
+    "local_all_members_verified": true,
+    "nested_source_exact_git_archive": true,
+    "drive_id": "11Vr_4ETUcnwekRnqgIzlsLk1CIo9RAqX",
+    "drive_url": "https://drive.google.com/file/d/11Vr_4ETUcnwekRnqgIzlsLk1CIo9RAqX/view?usp=drivesdk",
+    "download_readback_verified": true,
+    "all_archive_entries_verified": true
+  },
+  "index": {
+    "filename": "artifact-index-M29.json",
+    "bytes": 19018972,
+    "sha256": "48f7165133f87e44b8006f1de3ab629fcd25f924eebf23eef775b7f2e73ff8ba",
+    "archives": 29,
+    "members": 30702,
+    "drive_id": "16RsD2Dw--GPMF7Cqdt9yRCBeXb8d6CHq",
+    "drive_url": "https://drive.google.com/file/d/16RsD2Dw--GPMF7Cqdt9yRCBeXb8d6CHq/view?usp=drivesdk",
+    "download_readback_verified": true
+  },
+  "car_changed": false,
+  "trial_suspended": true
+}

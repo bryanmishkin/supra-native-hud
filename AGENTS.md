@@ -1,5 +1,16 @@
 # Agent entry point
 
+**14 December next-session selection: 2.2 stabilization only.** Worktree/branch
+`fix/22-frame-stability-20261214` starts from released 2.2, preserves the restored
+car and excludes the failed dual trial. Read [candidate qualification](docs/22-STABILITY-UPGRADE-2026-12-14.md),
+[exact selection](docs/NEXT-DEPLOYMENT.json) and [logs-first handoff](docs/NEXT-22-STABILITY-UPGRADE-2026-12-14.md).
+Only `upgrade-kit-final` is selected; the initial package is superseded evidence.
+No car work is currently authorized. Save surviving HUD/system crash logs first
+at the next authorized session. Preserve all eight fresh settings and permanent
+enable; exact 2.2 rollback is packaged. Do not rearm the dual trial, merge unrelated
+feed changes, or claim this fixes the unexplained iDrive reboots. Candidate QNX
+execution and one normal restart remain pending.
+
 **Current public 2.2.0 = installed internal 2.4.6-rpm-display.** Read [APP-STATUS](APP-STATUS.md), [the development guide](docs/HUD-DEVELOPMENT-GUIDE.md), and the relevant dated evidence before acting. The exact current pair passed native head-unit checks and one normal restart, with all eight settings and permanent startup preserved. SSH is closed; work offline unless the current request authorizes a new car session.
 
 ## Current identities and scope

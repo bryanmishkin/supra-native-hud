@@ -134,7 +134,8 @@ static Bytes receive(int fd,unsigned count,uint64_t deadline,Monitor* m){if(coun
 // Only a fully validated late reply raises this outcome. It is not permission
 // to reconnect, resend, discard bytes, or treat an unknown mutation as complete.
 struct ReadReplyRecovered:std::runtime_error {
- ReadReplyRecovered():std::runtime_error("display_transport:read reply recovered"){}
+ unsigned resource;bool present;
+ ReadReplyRecovered(unsigned id,bool exists):std::runtime_error("display_transport:read reply recovered"),resource(id),present(exists){}
 };
 struct Ric {
  Fd connection;Monitor monitor;unsigned sequence;bool uncertain,cleaning;FILE* log;
@@ -202,7 +203,12 @@ fflush(log);
 fflush(log);
 #endif
    }
-   if(drain){note("read_query_resynchronized","",0);throw ReadReplyRecovered();}
+   if(drain){note("read_query_resynchronized","",0);throw ReadReplyRecovered(read32(body,4),result[0]!=0);}
+   // A validated sub-deadline call can still age a rendered frame past300ms.
+   // Preserve its method/sequence/byte progress; success does not prove speed.
+#ifdef SUPRA_V22
+   if(!cleaning&&now()-callStarted>=100)note("slow_call","",0);
+#endif
    return result;
   }fail("cookie bound");
   }catch(const ReadReplyRecovered&){throw;}
@@ -434,7 +440,7 @@ static int workerMain(int argc,char** argv){
  bool continuous=v2Continuous||(argc==9&&!strcmp(argv[1],"--continuous-parked-guidance-stopped"));
  if(argc!=9 || (!continuous && !v2 && strcmp(argv[1],"--parked-guidance-stopped"))){fprintf(stderr,"No connections made. Parked candidate only:\n%s --parked-guidance-stopped PROFILE LOCAL_IP GATEWAY_IP CLUSTER_IP MONITOR_INTERFACE SECONDS NEW_JOURNAL\nV2 layout: 1..120 seconds; explicit boost candidate: 1..30 seconds.\nNo autostart; navigation activity stops writes without canceling factory state.\n",argv[0]);return 64;}
  char* end=0;long seconds=strtol(argv[7],&end,10);if(!end||*end||(continuous?seconds!=0:(seconds<1||seconds>((v2&&!boostMode&&!sport)?120:30))))return 64;
- signal(SIGINT,stop);signal(SIGTERM,stop);signal(SIGPIPE,SIG_IGN);Ric ric;AsyncBoost asyncBoost;Profile profile;bool graph=false,owned[2]={false,false},clean=true;unsigned visible=0x01000009,frames=0;std::string reason="duration_complete";uint64_t stamp=0;const char* rpmStage="initialization";
+ signal(SIGINT,stop);signal(SIGTERM,stop);signal(SIGPIPE,SIG_IGN);Ric ric;AsyncBoost asyncBoost;Profile profile;bool graph=false,owned[2]={false,false},clean=true;unsigned visible=0x01000009,frames=0,removalPending=0;std::string reason="duration_complete";uint64_t stamp=0;const char* rpmStage="initialization";
  try{
   if(disabled())fail("disabled");profile=readProfile(argv[2]);int logfd=::open(argv[8],O_WRONLY|O_CREAT|O_EXCL,0600);if(logfd<0)fail("new journal required");ric.log=fdopen(logfd,"w");if(!ric.log){close(logfd);fail("journal");}
   #ifdef SUPRA_TEST
@@ -470,7 +476,23 @@ static int workerMain(int argc,char** argv){
    // changed pixels (including expiry/flash) bypass the500ms refresh limit.
    // V1 and narrow V2 retain their original upload behavior.
    const bool upload=!wide||image!=lastImage||cycleStart-lastUpload>=500;
-   if(upload){rpmStage="inactive_upload";if(ric.check(next,DRAW_ACK_MS))fail("next bitmap in use");checkpoint(ric);owned[next-0x01000008]=true;ric.empty(3,bitmapBody(next,image,wide?230:150),DRAW_ACK_MS);if(!ric.check(next,DRAW_ACK_MS))fail("upload absent");fresh(stamp);checkpoint(ric);
+   if(upload){rpmStage="inactive_presence";if(ric.check(next,DRAW_ACK_MS))fail("next bitmap in use");checkpoint(ric);
+#if defined(SUPRA_V22) && defined(SUPRA_FACTORY_RPM)
+   // The presence query is read-only and has completed with an exact reply.
+   // If it aged an UNSENT frame, rebuild from an actual newer source receipt.
+   // Never relabel old pixels with a new timestamp, extend freshness, or retry
+   // an uncertain upload. All post-upload/selection freshness gates remain.
+   if(wide&&now()>=stamp&&now()-stamp>100){
+    Sample latest=latestFactoryRpm();uint64_t at=now();
+    if(latest.valid&&latest.at>stamp&&at>=latest.at&&at-latest.at<=300){
+     uint64_t oldStamp=stamp;stamp=latest.at;rpm=latest.value;
+     rpmStage="refresh_before_upload";if(combined)boost=asyncBoost.snapshot();
+     image=frame(rpm,stamp,v2,(boostMode||combined)?&boost:0,ric.log,wide,sport);fresh(stamp);checkpoint(ric);
+     if(ric.log)fprintf(ric.log,"{\"frame_refresh_after_precheck\":true,\"old_sample_ms\":%llu,\"new_sample_ms\":%llu,\"at_ms\":%llu}\n",(unsigned long long)oldStamp,(unsigned long long)stamp,(unsigned long long)now());
+    }
+   }
+#endif
+   if(wide)fresh(stamp);rpmStage="inactive_upload";owned[next-0x01000008]=true;ric.empty(3,bitmapBody(next,image,wide?230:150),DRAW_ACK_MS);rpmStage="uploaded_presence";if(!ric.check(next,DRAW_ACK_MS))fail("upload absent");fresh(stamp);checkpoint(ric);
    rpmStage="selection_ack";Bytes road=profile.setup[4].body;set32(road,32,next);ric.empty(14,road,DRAW_ACK_MS);
 #ifdef SUPRA_V24
    metricOutcome(ric.log,"selection_ack");
@@ -478,7 +500,7 @@ static int workerMain(int argc,char** argv){
 #ifdef SUPRA_V22
    if(ric.log){const uint64_t ackAt=now();fprintf(ric.log,"{\"frame_selected\":true,\"sample_ms\":%llu,\"ack_ms\":%llu,\"source_to_ack_ms\":%llu}\n",(unsigned long long)stamp,(unsigned long long)ackAt,(unsigned long long)(ackAt-stamp));}
 #endif
-   fresh(stamp);rpmStage="old_resource_removal";ric.empty(8,removeBody(visible),DRAW_ACK_MS);if(ric.check(visible,DRAW_ACK_MS))fail("old image retained");owned[visible-0x01000008]=false;visible=next;++frames;lastImage=image;lastUpload=now();}
+   fresh(stamp);rpmStage="old_resource_removal";ric.empty(8,removeBody(visible),DRAW_ACK_MS);removalPending=visible;if(ric.check(visible,DRAW_ACK_MS))fail("old image retained");owned[visible-0x01000008]=false;removalPending=0;visible=next;++frames;lastImage=image;lastUpload=now();}
    #ifdef SUPRA_V24
    if(!upload)metricOutcome(ric.log,"unchanged_not_uploaded");
 #endif
@@ -503,7 +525,12 @@ fflush(ric.log);
    }
   }
   if(disabled())reason="disabled";else if(stopped)reason="signal";else if(ric.monitor.yield)reason="factory_navigation_request";
- }catch(const ReadReplyRecovered& e){reason=disabled()?"disabled":stopped?"signal":ric.monitor.yield?"factory_navigation_request":e.what();}
+ }catch(const ReadReplyRecovered& e){
+  // A successful removal ACK followed by an exactly validated ABSENT reply
+  // completes ownership release even when that read crossed its deadline.
+  // Do not issue a second removal, and never infer this from an uncertain write.
+  if(removalPending>=0x01000008&&removalPending<=0x01000009&&e.resource==removalPending&&!e.present){owned[removalPending-0x01000008]=false;ric.note("resource_removal_confirmed_late","",0);}
+  reason=disabled()?"disabled":stopped?"signal":ric.monitor.yield?"factory_navigation_request":e.what();}
  catch(const std::exception& e){reason=e.what();}
 #if defined(SUPRA_V22) && defined(SUPRA_FACTORY_RPM)
  // Snapshot before flushing journals or joining telemetry: neither may move

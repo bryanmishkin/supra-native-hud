@@ -12,10 +12,11 @@ from v241_menu_verify import UnchangedMenu
 from v24_menu_upgrade import DEST,FILES
 from stability_upgrade_contract import FORMAT
 from rpm_display_upgrade_contract import FORMAT as RPM_DISPLAY_FORMAT
+from frame_stability_upgrade_contract import FORMAT as FRAME_FORMAT
 
 def run(kit,out,preferences):
-    m=load(kit);assert m['format'] in (FORMAT,RPM_DISPLAY_FORMAT)
-    if m['format']==RPM_DISPLAY_FORMAT:
+    m=load(kit);assert m['format'] in (FORMAT,RPM_DISPLAY_FORMAT,FRAME_FORMAT)
+    if m['format'] in (RPM_DISPLAY_FORMAT,FRAME_FORMAT):
         from recovery_menu_verify import UnchangedMenu as Companion
     else:Companion=UnchangedMenu
     out.mkdir(parents=True,exist_ok=False);base=out/'baseline';b=Disk(base)
@@ -31,7 +32,7 @@ def run(kit,out,preferences):
     def pair(d):
         u=Upgrade(d,kit);menu=Companion(d,kit/'unchanged-menu',u);menu.runtime=lambda:None
         return u,menu
-    protected=[p for n,p in m['paths'].items() if n not in NAMES]+[ROOT+'/enabled']+[ROOT+'/'+n for n,v in prefs.items() if v is not None]+[DEST+'/'+n for n in FILES]
+    protected=[p for n,p in m['paths'].items() if n not in NAMES or m['v1'][n]==m['v2'].get(n)]+[ROOT+'/enabled']+[ROOT+'/'+n for n,v in prefs.items() if v is not None]+[DEST+'/'+n for n in FILES]
     b.protect(protected);u,menu=pair(b);u.stage_files();u.freeze()
     def forward(u,menu):u.switch('v2');u.activate(menu)
     def backward(u,menu):u.restore(menu)
@@ -59,6 +60,19 @@ def run(kit,out,preferences):
                     for n,v in prefs.items():
                         if v is None:assert not d.exists(ROOT+'/'+n)
                     result['cases'].append(dict(branch=branch,when=when,cut=cut,interruption=interruption,recovered=True))
+    # A later rollback must preserve choices made AFTER the upgrade, including
+    # newly created settings that were absent in the installation snapshot.
+    later={'dashboard-mode':b'off\n','shift-mode':b'steady\n','shift-rpm':b'6800\n',
+           'shift-light-enabled':b'off\n','dashboard-style':b'8\n','tach-color':b'9\n',
+           'display-profile-v21':b'SUPRA-DISPLAY-21\ncolor=8\nslots=9,8,7,6,4\nwarnings=3,5,6\n',
+           'minimal-display':b'SUPRA-MINIMAL-1\nbrightness=75\ncolors=6,12,6\nlimit_mph=75\nhalf_ms=1000\npulses=3\n'}
+    with tempfile.TemporaryDirectory(dir=out) as tmp:
+        target=Path(tmp)/'live';shutil.copytree(base,target);d=Disk(target);u,menu=pair(d);forward(u,menu)
+        for name,data in later.items():d.p(ROOT+'/'+name).write_bytes(data)
+        d.protect(list(set(protected+[ROOT+'/'+name for name in later])));u.freeze();backward(u,menu)
+        u.verify('v1');menu.original(DEST);d.check_protected()
+        assert all(d.read(ROOT+'/'+name)==data for name,data in later.items())
+        assert d.read(ROOT+'/enabled')==TOKENS['enabled'] and not d.exists(ROOT+'/armed')
     refusals=[]
     for name in NAMES+('libsupra-navigation-handoff-experimental.so',):
         with tempfile.TemporaryDirectory(dir=out) as tmp:
@@ -76,7 +90,7 @@ def run(kit,out,preferences):
     plans=[]
     for phase in ('preflight','activate','rollback'):
         c=subprocess.run([sys.executable,str(kit/'tools/v2_upgrade.py'),phase,'--kit',str(kit),'--menu-package',str(kit/'unchanged-menu')],cwd=out,capture_output=True,text=True,check=True);plans.append(c.stdout)
-    result.update(passed=True,interruption_cases=len(result['cases']),protected_files=len(protected),unknown_baseline_refusals=refusals,foreign_fault_refused=True,packaged_offline_plans=plans,vehicle_connected=False)
+    result.update(passed=True,interruption_cases=len(result['cases']),protected_files=len(protected),later_owner_settings_preserved=list(later),unknown_baseline_refusals=refusals,foreign_fault_refused=True,packaged_offline_plans=plans,vehicle_connected=False)
     (out/'verification.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k!='cases'}))
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)

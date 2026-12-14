@@ -1,4 +1,32 @@
-# Current HUD status — 11 December 2026
+# Current HUD status — 14 December 2026
+
+## Prepared worker-only stabilization upgrade
+
+Installed public **2.2.0 / internal 2.4.6-rpm-display** was restored after the
+failed dual-display trial; the owner confirmed a normal restart. It remains
+unchanged. The two iDrive reboots remain unexplained and the trial is suspended.
+[Incident/2.2 log analysis](docs/DUAL-CRASH-AND-22-STABILITY-2026-12-14.md).
+
+The isolated `fix/22-frame-stability-20261214` branch contains **2.2.1-candidate /
+2.4.6-frame-stability** directly on released 2.2. It corrects stale unsent frames
+after delayed presence queries and duplicate removal after a validated late
+absence confirmation, and adds slow-call evidence. Menus, supervisor, telemetry
+cadence, startup and all eight settings are preserved.
+
+Four original-receiver runs restore both full displays exactly; eight frame
+interleavings and four supervisor recovery cases pass. Forty-four host shift
+crossings had no misses, maximum 20.009 ms modeled delay. Thirty-eight interrupted
+package transactions preserve 27 files; later changes to all eight settings survive
+rollback. QNX static audit passes; staged target checks, one restart and road
+endurance are still pending. These are not physical-latency or reboot-fix claims.
+
+The next authorized car session is **logs and surviving crash records first**, then
+the exact worker correction and one normal restart. No full reinstall, five-minute
+trial or dual-display retry. [Qualification](docs/22-STABILITY-UPGRADE-2026-12-14.md)
+· [Next-car handoff](docs/NEXT-22-STABILITY-UPGRADE-2026-12-14.md)
+· [Exact candidate/rollback identities](docs/NEXT-DEPLOYMENT.json).
+
+## Preserved installed release record
 
 **Public 2.2.0 is the exact installed internal 2.4.6-rpm-display build.** No binary is rebuilt for publication, and no vehicle file or setting changes for the public version label. [Release](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.2.0) · [Release notes](docs/RELEASE-2.2.md) · [Upgrade requirements](docs/UPGRADE-2.2.md).
 

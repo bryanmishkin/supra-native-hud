@@ -35,7 +35,7 @@ int main(){
   std::string kind=cases[i];bool recovered=false,failed=false;uint64_t start=now();
   if(kind=="cleanup")r.cleaning=true;
   try{if(kind=="write")r.empty(8,removeBody(0x01000008),500);else assert(!r.check(0x01000008,500));}
-  catch(const ReadReplyRecovered&){recovered=true;}
+  catch(const ReadReplyRecovered& e){assert(e.resource==0x01000008&&!e.present);recovered=true;}
   catch(const std::exception&){failed=true;}
   uint64_t elapsed=now()-start;
   bool expect=kind=="header"||kind=="partial-header"||kind=="partial-body"||kind=="cookie";
