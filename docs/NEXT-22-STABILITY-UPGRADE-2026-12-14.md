@@ -17,6 +17,15 @@ byte-exact 2.2 rollback. This is a worker correction, not a full reinstall.
 
 ## First: preserve logs before any change or restart
 
+**15 December addition:** include the newly reported battery/electronics-shutdown
+warning in the evidence review. Preserve its exact text/details and displayed
+identifier, warning/parking/start times and parked ENET/OBD accessory state before
+any restart. Do not clear warnings or fault history. The existing collector saves
+HUD/system context; it does not qualify a vehicle energy-management diagnostic
+read or an undisturbed electrical-sleep test. Read the
+[battery power-lifecycle review](BATTERY-SHUTDOWN-REVIEW-2026-12-15.md).
+The selected package remains byte-identical and is not a battery-warning fix.
+
 Only on a separately authorized, parked-car session with the existing verified
 connection, run the packaged collector. It defaults to an offline plan. The
 actual command requires the current verified SSH socket and address, not guessed

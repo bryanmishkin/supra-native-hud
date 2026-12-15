@@ -1,4 +1,17 @@
-# Current HUD status — 14 December 2026
+# Current HUD status — 15 December 2026
+
+## Battery-warning investigation
+
+The owner reports a new battery warning since 2.2 mentioning electronics not
+stopping properly. Offline testing confirms that valid zero RPM does not stop
+the released worker's telemetry requests; there is no qualified vehicle-sleep
+gate. This behavior predates 2.2, whose recovery changes could alter activity
+duration. Explicit stop cleaned up in all three host cases. Actual warning-time
+power/sleep evidence is missing, so battery causation remains unproven.
+[Source review, tests and evidence gap](docs/BATTERY-SHUTDOWN-REVIEW-2026-12-15.md).
+Preserve the warning and surviving logs before the next restart. Installed 2.2
+and the prepared display correction remain unchanged; that correction is not a
+battery fix.
 
 ## Prepared worker-only stabilization upgrade
 

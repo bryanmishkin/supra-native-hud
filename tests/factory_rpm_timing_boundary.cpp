@@ -35,6 +35,9 @@ void reply(unsigned function,uint64_t request,uint64_t sampled){
   // independently limits source updates, without changing reply timestamps.
   uint64_t generation=(sampled-state->started)/13;
   rpm=((sampled-state->started)/337)%2?6600+generation%70:6200+generation%70;
+  // Host-only power-lifecycle characterization: zero RPM is a valid engine
+  // value, not an invented ignition-off or vehicle-sleep message.
+  if(control()=="zero-rpm\n")rpm=0;
   m.data.push_back((rpm*4)>>8);m.data.push_back((rpm*4)&255);
  }else if(function==0xc1f){m.data.assign(12,0);m.data[9]=m.data[10]=2;}
  else if(function==0xc7a){m.data.assign(8,0);m.data[0]=4;m.data[1]=5;}
