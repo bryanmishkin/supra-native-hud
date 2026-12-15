@@ -1,0 +1,26 @@
+{
+  "filename": "Supra-Battery-Shutdown-M31-20261215.zip",
+  "bytes": 7210530,
+  "sha256": "4f69ab8f7372b7884cb2b5050540c3dbe1b61e028de20b317fb0ea28e3881b26",
+  "source_commit": "5275cce5e7446997afc654ef9d281b18e6dd2f3d",
+  "manifest_entries": 36,
+  "manifest_sha256": "579fe18faf7f9d58a171a39e263f5f0002cef5735b0a9c68b58c21a32939119e",
+  "local_all_members_verified": true,
+  "nested_source_exact_git_archive": true,
+  "source_members": 1995,
+  "car_changed": false,
+  "selected_kit_changed": false,
+  "drive_id": "1lwQ0C6sEyP5JcM3yVtZeJrONsVACRYUJ",
+  "drive_url": "https://drive.google.com/file/d/1lwQ0C6sEyP5JcM3yVtZeJrONsVACRYUJ/view?usp=drivesdk",
+  "download_readback_verified": true,
+  "all_archive_entries_verified": true,
+  "artifact_index": {
+    "sha256": "6cb407ddecbdfad2a83917fa80171176a17502108dc694824ba61dbfe4aadc97",
+    "bytes": 19456311,
+    "archives": 31,
+    "members": 31556,
+    "download_readback_verified": true,
+    "drive_id": "1NYFplLOA-YiLe2h3AY3uM889WEcdEiTd",
+    "drive_url": "https://drive.google.com/file/d/1NYFplLOA-YiLe2h3AY3uM889WEcdEiTd/view?usp=drivesdk"
+  }
+}

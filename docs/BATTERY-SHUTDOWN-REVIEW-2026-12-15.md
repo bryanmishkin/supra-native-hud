@@ -146,3 +146,8 @@ actual warning and surviving shutdown/power history. Do not silently add an
 RPM-zero timer, weaken diagnostic ownership, alter startup or claim the prepared
 display correction fixes this warning. Installed software and the selected upgrade
 package remain unchanged.
+
+Source/tests are committed at `5275cce5e7446997afc654ef9d281b18e6dd2f3d`.
+The private M31 archive and cumulative artifact index were uploaded and downloaded
+again; the archive hash and all 36 member hashes match. The source snapshot also
+matches that exact Git commit. [Recovery verification and private links](evidence/battery-shutdown-private-recovery-20261215.json).
