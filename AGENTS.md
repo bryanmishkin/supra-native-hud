@@ -1,5 +1,15 @@
 # Agent entry point
 
+**16 December offline correction:** read
+[crash/power findings](docs/STABILITY-POWER-FINDINGS-2026-12-16.md) and
+[prepared recovery-record handoff](docs/NEXT-RECOVERY-RECORDS-2026-12-16.md).
+Branch `fix/power-stability-20261216` contains a new pair, internal
+2.4.6-recovery-records, built/audited and host-tested only. Installed
+2.4.6-frame-stability remains unchanged. The dual supervisor core corroborates
+an abort in reaping/stream initialization; whole-HU reboot cause and battery
+sleep remain unproved. Do not call optional-demand reduction send isolation or
+a sleep fix. Do not deploy/reconnect without new authorization.
+
 **16 December installed correction: internal 2.4.6-frame-stability.** Read
 [APP-STATUS](APP-STATUS.md), [installation evidence](docs/FRAME-STABILITY-INSTALLED-2026-12-16.md)
 and [battery review](docs/BATTERY-SHUTDOWN-REVIEW-2026-12-15.md). Native checks and

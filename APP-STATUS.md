@@ -1,5 +1,22 @@
 # Current HUD status — 16 December 2026
 
+## Offline crash analysis and prepared recovery correction
+
+Read [new findings](docs/STABILITY-POWER-FINDINGS-2026-12-16.md) and
+[candidate handoff](docs/NEXT-RECOVERY-RECORDS-2026-12-16.md). The retained dual
+trial supervisor core corroborates an abort in stream construction during
+worker reaping. The new pair removes that dependency from recovery and boost
+logging, bounds complete result admission, and requests HP/TQ only when visible
+fields need them. Final host recovery, settings/rollback and fast-shift checks
+pass; QNX artifacts compile and pass static import checks. Target execution and
+road endurance remain pending. The dual trial stays suspended.
+
+The battery warning is **not resolved**. A native lifecycle-information
+registration is confirmed, but state meanings/subscription delivery and natural
+vehicle shutdown are not qualified. No guessed zero-RPM sleep gate was added.
+Installed 2.4.6-frame-stability, all settings/startup, firmware and other worktrees
+remain unchanged. New internal 2.4.6-recovery-records is offline only.
+
 ## Installed correction, offline investigation next
 
 Internal **2.4.6-frame-stability** (prepared public **2.2.1-candidate**, unpublished)

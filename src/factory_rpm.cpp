@@ -20,14 +20,14 @@ using namespace nbt;using namespace nbt::most;
 namespace {
 uint64_t clockMs(){timespec t;if(clock_gettime(CLOCK_MONOTONIC,&t))return 0;return uint64_t(t.tv_sec)*1000+t.tv_nsec/1000000;}
 struct Feed {
- pthread_mutex_t lock,sendLock;DsiClient client;uint32_t id;uint16_t self;bool registered,registry,subscribed;uint64_t lastRequest;Sample sample,gear;bool sport;uint64_t lastSport,lastUnits;FactorySportReadout readout;FactoryRpmStatus timing;
+ pthread_mutex_t lock,sendLock;DsiClient client;uint32_t id;uint16_t self;bool registered,registry,subscribed;uint64_t lastRequest;Sample sample,gear;bool sport,sportDemand;uint64_t lastSport,lastUnits;FactorySportReadout readout;FactoryRpmStatus timing;
 #ifdef SUPRA_FACTORY_DIAGNOSTICS
  FactoryDiagnosticState diagnostics;
 #endif
 #ifdef SUPRA_FACTORY_RPM_FAST
  pthread_cond_t updated;bool wakeReady,pendingRpm;uint64_t retryAfter;
 #endif
- Feed():id(0),self(0),registered(false),registry(false),subscribed(false),lastRequest(0),sport(false),lastSport(0),lastUnits(0){pthread_mutex_init(&lock,0);pthread_mutexattr_t a;pthread_mutexattr_init(&a);pthread_mutexattr_settype(&a,PTHREAD_MUTEX_RECURSIVE);pthread_mutex_init(&sendLock,&a);pthread_mutexattr_destroy(&a);
+ Feed():id(0),self(0),registered(false),registry(false),subscribed(false),lastRequest(0),sport(false),sportDemand(true),lastSport(0),lastUnits(0){pthread_mutex_init(&lock,0);pthread_mutexattr_t a;pthread_mutexattr_init(&a);pthread_mutexattr_settype(&a,PTHREAD_MUTEX_RECURSIVE);pthread_mutex_init(&sendLock,&a);pthread_mutexattr_destroy(&a);
 #ifdef SUPRA_FACTORY_RPM_FAST
   pendingRpm=false;retryAfter=0;wakeReady=false;
 #ifdef __APPLE__
@@ -135,7 +135,7 @@ struct Feed {
    // Additional GETs exist only after explicit sport opt-in. One percent pair
    // per100 ms and unit/scale refresh per second; no SET or diagnostic service.
    pthread_mutex_lock(&f.lock);
-   t=clockMs();const bool sportReady=f.sport&&f.registered&&f.registry&&f.subscribed;
+   t=clockMs();const bool sportReady=f.sport&&f.sportDemand&&f.registered&&f.registry&&f.subscribed;
    const bool configDue=sportReady&&t>=f.lastUnits&&t-f.lastUnits>=1000;
    const bool valuesDue=sportReady&&t>=f.lastSport&&t-f.lastSport>=100;
    if(configDue)f.lastUnits=t;if(valuesDue)f.lastSport=t;
@@ -186,7 +186,8 @@ bool startFactoryRpm(){if(feed)return true;feed=new Feed;
  if(!feed->wakeReady)return false;
 #endif
  feed->client.setQuiet(true);feed->client.setQuietTx(true);feed->client.setCallbacks(Feed::attached,Feed::data,feed);feed->client.setDetachCallback(Feed::detached);if(!feed->client.open(kServerInterface,kServerRole,kInterfaceMajor,kInterfaceMinor))return false;pthread_t t;if(pthread_create(&t,0,Feed::poll,feed))return false;pthread_detach(t);return true;}
-bool startFactorySport(){if(!startFactoryRpm())return false;pthread_mutex_lock(&feed->lock);feed->sport=true;feed->readout.reset();feed->gear=Sample();feed->lastSport=feed->lastUnits=0;pthread_mutex_unlock(&feed->lock);return true;}
+bool startFactorySport(bool demanded){if(!startFactoryRpm())return false;pthread_mutex_lock(&feed->lock);feed->sport=true;feed->sportDemand=demanded;feed->readout.reset();feed->gear=Sample();feed->lastSport=feed->lastUnits=0;pthread_mutex_unlock(&feed->lock);return true;}
+void setFactorySportDemand(bool demanded){if(!feed)return;pthread_mutex_lock(&feed->lock);feed->sportDemand=demanded;pthread_mutex_unlock(&feed->lock);}
 FactorySportReadings latestFactorySport(){if(!feed)return FactorySportReadings();pthread_mutex_lock(&feed->lock);FactorySportReadings r=feed->readout.readings(clockMs());pthread_mutex_unlock(&feed->lock);return r;}
 Sample latestFactoryGear(){if(!feed)return Sample();pthread_mutex_lock(&feed->lock);Sample s=feed->gear;pthread_mutex_unlock(&feed->lock);return s;}
 #ifdef SUPRA_FACTORY_DIAGNOSTICS

@@ -14,9 +14,11 @@ from stability_upgrade_contract import FORMAT
 from rpm_display_upgrade_contract import FORMAT as RPM_DISPLAY_FORMAT
 from frame_stability_upgrade_contract import FORMAT as FRAME_FORMAT
 
+from recovery_records_upgrade_contract import FORMAT as RECORD_FORMAT
+
 def run(kit,out,preferences):
-    m=load(kit);assert m['format'] in (FORMAT,RPM_DISPLAY_FORMAT,FRAME_FORMAT)
-    if m['format'] in (RPM_DISPLAY_FORMAT,FRAME_FORMAT):
+    m=load(kit);assert m['format'] in (FORMAT,RPM_DISPLAY_FORMAT,FRAME_FORMAT,RECORD_FORMAT)
+    if m['format'] in (RPM_DISPLAY_FORMAT,FRAME_FORMAT,RECORD_FORMAT):
         from recovery_menu_verify import UnchangedMenu as Companion
     else:Companion=UnchangedMenu
     out.mkdir(parents=True,exist_ok=False);base=out/'baseline';b=Disk(base)

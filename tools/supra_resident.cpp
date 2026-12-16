@@ -57,19 +57,22 @@ struct Resident {
   uint64_t stamp=now();WorkerOutcome observed=workerOutcome(recordTail(state+"/worker.result",16384));
   std::string key=std::string(event)+"|"+lease.reason()+"|"+observed.reason;
   if(!force&&lastEvidence&&key==lastEvidenceKey&&stamp-lastEvidence<30000)return;
-  std::ostringstream b;b<<"{\"schema\":1,\"event\":"<<jsonString(event)<<",\"wall_epoch\":"<<(long long)time(0)<<",\"monotonic_ms\":"<<(unsigned long long)stamp<<",\"worker_starts\":"<<starts<<",\"wait_status\":"<<lastWaitStatus<<",\"cleanup_proven\":"<<(cleanupProven?"true":"false")<<",\"fault\":"<<jsonString(lease.reason());
-  b<<",\"coverage_failure\":"<<jsonString(lease.coverageFailure)<<",\"uncovered_observed_bytes\":"<<lease.uncoveredObserved.size()<<",\"uncovered_presend_bytes\":"<<lease.uncoveredPresend.size();
+  std::string b="{\"schema\":1,\"event\":"+jsonString(event)+",\"wall_epoch\":"+boostSigned(time(0))+",\"monotonic_ms\":"+boostUnsigned(stamp)+",\"worker_starts\":"+boostUnsigned(starts)+",\"wait_status\":"+boostSigned(lastWaitStatus)+",\"cleanup_proven\":"+(cleanupProven?"true":"false")+",\"fault\":"+jsonString(lease.reason());
+  b+=",\"coverage_failure\":"+jsonString(lease.coverageFailure)+",\"uncovered_observed_bytes\":"+boostUnsigned(lease.uncoveredObserved.size())+",\"uncovered_presend_bytes\":"+boostUnsigned(lease.uncoveredPresend.size());
   const char* names[]={"worker.result","worker.stderr","active.jsonl","previous.jsonl","admission.json","acceptance.json"};
-  for(unsigned i=0;i<6;++i)b<<","<<jsonString(names[i])<<":"<<jsonString(recordTail(state+"/"+names[i],i<2?16384:65536));
-  b<<",\"failed_request_bytes\":"<<jsonString(std::string(lease.failedRequest.begin(),lease.failedRequest.end()))<<",\"failed_reply_bytes\":"<<jsonString(std::string(lease.failedReply.begin(),lease.failedReply.end()))<<"}\n";
+  for(unsigned i=0;i<6;++i)b+=","+jsonString(names[i])+":"+jsonString(recordTail(state+"/"+names[i],i<2?16384:65536));
+  b+=",\"failed_request_bytes\":"+jsonString(std::string(lease.failedRequest.begin(),lease.failedRequest.end()))+",\"failed_reply_bytes\":"+jsonString(std::string(lease.failedReply.begin(),lease.failedReply.end()))+"}\n";
   bool ok=true;std::string first=root+"/fault-first.json";
-  if(access(first.c_str(),F_OK))ok=durableRecord(first,b.str());
+  if(access(first.c_str(),F_OK))ok=durableRecord(first,b);
   char name[32];snprintf(name,sizeof(name),"/fault-recent-%u.json",evidenceSlot++%4);
-  if(!durableRecord(root+name,b.str()))ok=false;
+  if(!durableRecord(root+name,b))ok=false;
   if(!ok){fprintf(stderr,"persistent fault evidence write failed; automatic resume blocked\n");lease.fault("persistent fault evidence unavailable");retryAfter=~uint64_t(0);}
   lastEvidence=stamp;lastEvidenceKey=key;
  }
- void reap(){if(!child)return;int status=0;pid_t got=waitpid(child,&status,WNOHANG);if(got<=0)return;child=0;std::ifstream f((state+"/worker.result").c_str());std::string text((std::istreambuf_iterator<char>(f)),std::istreambuf_iterator<char>());
+ void reap(){if(!child)return;int status=0;pid_t got=waitpid(child,&status,WNOHANG);if(got<=0)return;child=0;std::string text;
+  // Missing/oversized/unreadable results remain invalid and cannot authorize
+  // recovery. Evidence collection may retain a tail, but admission may not.
+  if(!readRecord(state+"/worker.result",16384,false,text))fprintf(stderr,"worker result unavailable or exceeds bound; cleanup remains unverified\n");
   lastWaitStatus=status;WorkerOutcome outcome=workerOutcome(text);
 #ifdef SUPRA_V22
   trip.event(workerExitFields(outcome,text,recordTail(state+"/worker.stderr",1024),status,starts),now());

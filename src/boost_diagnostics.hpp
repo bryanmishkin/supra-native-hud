@@ -40,8 +40,8 @@ public:
  }
  void flush(uint64_t at,FILE* ram,bool final=false){
   if(pending_.empty()||disabled_||(!final&&at<next_))return;
-  std::ostringstream b;b<<"{"<<pending_<<",\"persistent_coalesced_events\":"<<boostUnsigned(suppressed_)<<",\"journal_rotations_this_worker\":"<<boostUnsigned(rotations_)<<"}\n";
-  if(!append(b.str())){++errors_;disabled_=true;fprintf(stderr,"boost diagnostic retention unavailable; pressure/RPM operation continues\n");if(ram){fprintf(ram,"{\"boost_log_error\":true,\"monotonic_ms\":%llu,\"persistent_disabled\":true}\n",(unsigned long long)at);fflush(ram);}}
+  std::string b="{"+pending_+",\"persistent_coalesced_events\":"+boostUnsigned(suppressed_)+",\"journal_rotations_this_worker\":"+boostUnsigned(rotations_)+"}\n";
+  if(!append(b)){++errors_;disabled_=true;fprintf(stderr,"boost diagnostic retention unavailable; pressure/RPM operation continues\n");if(ram){fprintf(ram,"{\"boost_log_error\":true,\"monotonic_ms\":%llu,\"persistent_disabled\":true}\n",(unsigned long long)at);fflush(ram);}}
   else{suppressed_=0;next_=at+1000;}pending_.clear();
  }
 };
@@ -62,15 +62,15 @@ struct PressureTrace {
  }
  void payload(const unsigned char* p,unsigned n){static const char* h="0123456789abcdef";hex.clear();for(unsigned i=0;i<n&&i<64;++i){hex+=h[p[i]>>4];hex+=h[p[i]&15];}}
  std::string fields(uint64_t t)const{
-  std::ostringstream b;b<<"\"did\":"<<boostUnsigned(did)<<",\"stage\":"<<jsonString(stage)<<",\"reason\":"<<jsonString(reason)<<",\"system_errno\":"<<boostSigned(error)<<",\"system_error_name\":"<<jsonString(errorName())
-   <<",\"requested_ms\":"<<boostUnsigned(requested)<<",\"elapsed_ms\":"<<boostUnsigned(t>=requested?t-requested:0)
-   <<",\"request_service\":"<<boostUnsigned(service)<<",\"request_pid\":"<<boostUnsigned(pid)<<",\"diagnostic_transport\":"<<jsonString(transport)
-   <<",\"enet_kind\":"<<boostUnsigned(kind)<<",\"enet_length\":"<<boostUnsigned(length)<<",\"source\":"<<boostUnsigned(source)<<",\"destination\":"<<boostUnsigned(destination)
-   <<",\"frames_seen\":"<<boostUnsigned(frames)<<",\"pending_responses\":"<<boostUnsigned(pending)<<",\"header_hex\":"<<jsonString(headerHex)
-   <<",\"connection_generation\":"<<boostUnsigned(connectionGeneration)<<",\"connection_reused\":"<<(connectionReused?"true":"false")
-   <<",\"shared_recovery_failures\":"<<boostUnsigned(recoveryFailures)<<",\"shared_retry_at_ms\":"<<boostUnsigned(recoveryUntil)
-   <<",\"factory_queued_ms\":"<<boostUnsigned(factoryQueuedMs)<<",\"factory_dispatch_ms\":"<<boostUnsigned(factoryDispatchMs)<<",\"callback_received_ms\":"<<boostUnsigned(receivedMs)<<",\"caller_returned_ms\":"<<boostUnsigned(returnedMs)<<",\"factory_outcome\":"<<jsonString(factoryOutcome)<<",\"rejected_replies\":"<<boostUnsigned(rejectedReplies)
-   <<",\"payload_hex\":"<<jsonString(hex)<<",\"payload_truncated\":"<<(length>66?"true":"false");return b.str();
+  return std::string("\"did\":"+boostUnsigned(did)+",\"stage\":"+jsonString(stage)+",\"reason\":"+jsonString(reason)+",\"system_errno\":"+boostSigned(error)+",\"system_error_name\":"+jsonString(errorName())
+   +",\"requested_ms\":"+boostUnsigned(requested)+",\"elapsed_ms\":"+boostUnsigned(t>=requested?t-requested:0)
+   +",\"request_service\":"+boostUnsigned(service)+",\"request_pid\":"+boostUnsigned(pid)+",\"diagnostic_transport\":"+jsonString(transport)
+   +",\"enet_kind\":"+boostUnsigned(kind)+",\"enet_length\":"+boostUnsigned(length)+",\"source\":"+boostUnsigned(source)+",\"destination\":"+boostUnsigned(destination)
+   +",\"frames_seen\":"+boostUnsigned(frames)+",\"pending_responses\":"+boostUnsigned(pending)+",\"header_hex\":"+jsonString(headerHex)
+   +",\"connection_generation\":"+boostUnsigned(connectionGeneration)+",\"connection_reused\":"+(connectionReused?"true":"false")
+   +",\"shared_recovery_failures\":"+boostUnsigned(recoveryFailures)+",\"shared_retry_at_ms\":"+boostUnsigned(recoveryUntil)
+   +",\"factory_queued_ms\":"+boostUnsigned(factoryQueuedMs)+",\"factory_dispatch_ms\":"+boostUnsigned(factoryDispatchMs)+",\"callback_received_ms\":"+boostUnsigned(receivedMs)+",\"caller_returned_ms\":"+boostUnsigned(returnedMs)+",\"factory_outcome\":"+jsonString(factoryOutcome)+",\"rejected_replies\":"+boostUnsigned(rejectedReplies)
+   +",\"payload_hex\":"+jsonString(hex)+",\"payload_truncated\":"+(length>66?"true":"false"));
  }
 };
 }

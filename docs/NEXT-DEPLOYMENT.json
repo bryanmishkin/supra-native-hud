@@ -53,5 +53,23 @@
   "preferences_require_fresh_readback_at_install": true,
   "released": false,
   "current_installed_internal": "2.4.6-frame-stability",
-  "current_installed_public_label": "2.2.1-candidate (unpublished)"
+  "current_installed_public_label": "2.2.1-candidate (unpublished)",
+  "prepared_offline_candidate": {
+    "branch": "fix/power-stability-20261216",
+    "internal_version": "2.4.6-recovery-records",
+    "status": "offline_tests_and_target_static_audit_passed_target_execution_pending",
+    "kit": "outputs/stability-shutdown-20261216/recovery-upgrade-kit-final",
+    "archive_sha256": "ac7102dc3851cee646cdedc7aa7b905dbc5221d57764e46afc110a8782776155",
+    "candidate_binaries": {
+      "supra-resident-qnx": "45e938cf5627737920c42dd7fd0d0b78bc8a7c1e330caeacc00decc3d03ec4b9",
+      "supra-standalone-parked-qnx": "b0bc71bb756fae467c128fb233f42ffef6ab800756a34a12d40ff2d3d5cbca1f"
+    },
+    "rollback_binaries": {
+      "supra-resident-qnx": "6f7b5ee088ba77a5099eb0115a6b1f69abeabdafdd30549d7a73289bc5046b0b",
+      "supra-standalone-parked-qnx": "c800d660d5fb695ebfd4f0784e61d9b6ba909359a1310b689464af34e410a9eb"
+    },
+    "hand_off": "docs/NEXT-RECOVERY-RECORDS-2026-12-16.md",
+    "battery_fix_claimed": false,
+    "deployment_authorized": false
+  }
 }

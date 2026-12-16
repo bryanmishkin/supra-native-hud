@@ -28,6 +28,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ('worker', 'profile', 'out'):
         parser.add_argument('--' + key, type=lambda x: Path(x).resolve(), required=True)
+    parser.add_argument('--demand-gated', action='store_true',
+                        help='Expect no HP/TQ Gets in minimal layouts; not a sleep gate')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     summary = {
@@ -72,7 +74,11 @@ def main():
             sport = [e for e in requests if e['function'] in (0xc1f, 0xc7a, 0xc7b)]
             replies = [e for e in events if e['event'] == 'reply' and e['function'] == 0xcd0]
             diagnostic = [e for e in events if e['event'] == 'diagnostic_request']
-            assert len(rpm) > 50 and len(sport) > 5 and replies
+            assert len(rpm) > 50 and replies
+            if args.demand_gated and style != 1:
+                assert not sport, 'hidden HP/TQ must not be polled'
+            else:
+                assert len(sport) > 5
             assert all(e['rpm'] == 0 for e in replies)
             assert rpm[-1]['at_ms'] - rpm[0]['at_ms'] >= 2500
             assert bool(diagnostic) == (style != 5), (name, len(diagnostic))
