@@ -19,7 +19,7 @@ for v,side,hashes in [('v1','rollback/current/runtime',{n:h[n] for n in NAMES}),
 for folder,side,hashes in [('', 'candidate/menu',MENU),('rollback','rollback/current/menu',MENU_BASELINE)]:
  for n,d in hashes.items():copy(a.review/side/n,out/'menu-upgrade'/folder/n,d)
 for n in ('sync-tool.json','support/sync-qnx'):copy(a.horizontal/'hud-upgrade'/n,out/'hud-upgrade'/n)
-manifest=dict(format=FORMAT,baseline_version='2.4.6-frame-stability',candidate_version='dual-recovery-20261216',public_baseline='installed-frame-stability',public_candidate='unreleased-dual-candidate',v1=h,paths=paths,v2=PAIR,
+manifest=dict(format=FORMAT,baseline_version='2.4.6-frame-stability',candidate_version='dual-recovery-20261216',public_baseline='installed-frame-stability',public_candidate='unreleased-dual-candidate',v1=h,paths=paths,v2=PAIR,stationary_trial_ready=False,
  helper=dict(name=HELPER,sha256=HELPER_HASH,baseline='absent'),installation_ready=False,qualification='offline transaction preparation; closed receiver qualification and target admission review still required',settings_preserved=True,permanent_startup_preserved=True,normal_boot_trial=dict(seconds=120,grace_ms=8000,one_shot=True,automatic_restore=False,startup_files_changed=False))
 # Include the already-built inventory used by the handoff. It is a separate
 # qualification tool, never an installed/runtime component or automatic step.

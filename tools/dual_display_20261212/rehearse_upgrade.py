@@ -93,11 +93,12 @@ for mode in ('foreign-helper','partial-helper','missing-menu','uncertain-stop','
   else:raise AssertionError('Expected refusal: '+mode)
   assert b.writes==before and b.read(ROOT+'/enabled')==TOKENS['enabled'],(mode,b.writes,before)
 if a.bounded_trial:
- for mode in ('unknown-request','unknown-consumed','unknown-partial','consumed-repeat','permanent-with-request','unknown-rollback','missing-trial-result','forced-trial-result','incomplete-trial-result'):
+ for mode in ('unknown-request','unknown-consumed','unknown-partial','consumed-repeat','permanent-with-request','unknown-rollback','missing-trial-result','forced-trial-result','incomplete-trial-result','stale-evidence'):
   with tempfile.TemporaryDirectory(dir=out) as tmp:
    from dual_display_20261212.upgrade import TRIAL_TOKEN
    tree=Path(tmp)/'live';shutil.copytree(base,tree);b=Disk(tree);u,c=pair(b);u.switch('v2');c.activate()
    result_case=mode.endswith('trial-result')
+   if mode=='stale-evidence':b.p(ROOT+'/dual-trial-evidence').mkdir()
    name='dual-trial-request.new' if mode=='unknown-partial' else 'dual-trial-consumed' if mode in ('unknown-consumed','consumed-repeat') or result_case else 'dual-trial-request'
    b.p(ROOT+'/'+name).write_bytes(TRIAL_TOKEN if mode in ('consumed-repeat','permanent-with-request') or result_case else b'foreign')
    if result_case and mode!='missing-trial-result':
@@ -105,7 +106,9 @@ if a.bounded_trial:
     completion.write_text(json.dumps(dict(schema=1,limit_seconds=120,grace_ms=8000,owned_session=True,process_group_gone=True,native_cleanup_recorded=False,evidence_complete=mode!='incomplete-trial-result',request_consumed=True,forced_exit=mode=='forced-trial-result',wait_status=9,permanent_enable_modified=False)))
    before=b.writes
    try:
-    if mode=='permanent-with-request':u.activate(c)
+    if mode=='stale-evidence':
+     b.p(ROOT+'/'+name).unlink();u.activate_trial(c)
+    elif mode=='permanent-with-request':u.activate(c)
     elif mode=='unknown-rollback' or result_case:c.rollback()
     else:u.activate_trial(c)
    except ValueError as exc:refusals.append(dict(case=mode,error=str(exc)))

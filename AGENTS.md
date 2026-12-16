@@ -1,4 +1,4 @@
-**16 December dual recovery integration:** isolated branch `fix/dual-recovery-integration-20261216` combines the supervisor record fix with producer-exit-gated cleanup and persistent trial evidence. [Current handoff](docs/DUAL-RECOVERY-TRIAL-2026-12-16.md). Qualification is in progress; old dual trial receipts are not reusable. Installed 2.4.6-frame-stability is unchanged.
+**16 December dual recovery integration:** supervisor fix, producer-exit-gated cleanup and persistent trial evidence are implemented on `fix/dual-recovery-integration-20261216`. QNX recovery/guard, host regressions and one complete 55-state receiver run passed. Two fresh boots then failed factory initialization before the app launched. **Car trial remains blocked; review package cannot activate without a new repeated-run receipt.** [Evidence and handoff](docs/DUAL-RECOVERY-TRIAL-2026-12-16.md). Installed 2.4.6-frame-stability is unchanged; do not reuse old dual trial receipts.
 
 # Agent entry point
 

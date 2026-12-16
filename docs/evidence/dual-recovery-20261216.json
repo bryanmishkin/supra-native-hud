@@ -1,0 +1,685 @@
+{
+  "schema": 1,
+  "date": "2026-12-16",
+  "runtime_source_commit": "4110ebf4020ec4d208b50e08bbf6bf33daf7fb49",
+  "branch": "fix/dual-recovery-integration-20261216",
+  "installed_unchanged": true,
+  "vehicle_connected": false,
+  "stationary_trial_ready": false,
+  "installation_ready": false,
+  "blocker": "Two new fresh boots failed factory baseline before custom application launch; repeat qualification refused.",
+  "reference": {
+    "repository": "ryseek/Supra-iDrive6-Android-Auto",
+    "commit": "a0242e1c30d17b138845c18d6bf86ae0cd99ead6",
+    "scope": "G30 precursor cluster success; not this dual Supra application"
+  },
+  "runtime": {
+    "source_commit": "4110ebf4020ec4d208b50e08bbf6bf33daf7fb49",
+    "byte_identical": true,
+    "artifacts": [
+      {
+        "path": "supra-cluster-producer-qnx",
+        "sha256": "017f13dad0586979a678a12b49fe9522fe646a215855e885468a3359b2f20b78"
+      },
+      {
+        "path": "sdk-image-id.txt",
+        "sha256": "af2e448bbe0ed73fdd5d984cd1f9c26e2011ce075b7a94089ec41f3fe04a37a2"
+      },
+      {
+        "path": "compiler.txt",
+        "sha256": "9a9b0f474e4f87d3943b569e4cd95118e55757402ae5fd7ef8f9a85872368f22"
+      },
+      {
+        "path": "supra-resident-qnx",
+        "sha256": "22c663b9d272690962fa69e666fc3809adf57eb3d24e9cc51f6f4fa5277163ba"
+      },
+      {
+        "path": "supra-standalone-parked-qnx",
+        "sha256": "8955aa21b2cb372a3f8f81fb37416952ddd67cfa898d43859c653bc42cede18d"
+      },
+      {
+        "path": "rehearsal/libSupraV22Settings.so",
+        "sha256": "5bc6c153a6379451d707224f945d0efb869be46c9ab07c2ba957bb7a43475398"
+      },
+      {
+        "path": "production/libSupraV22Settings.so",
+        "sha256": "6de9f4b15f33a1e1cb9949e02a9a66d33f4f459c320d01a6c2658fa0656afb17"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "name": "restart-01",
+      "result": {
+        "passed": true,
+        "steps": [
+          {
+            "name": "first-sustained",
+            "returncode": 0,
+            "result": {
+              "passed": true,
+              "events": 23,
+              "posts": 1023,
+              "errors": [],
+              "native_reset_requests": 0,
+              "guard_deadline_test": false,
+              "normal_boot_guard": false,
+              "originals_unchanged": true,
+              "scope": "Real resident, worker and producer with original paired receiver graphics.\n\nHost Screen and telemetry are explicit fixtures. Factory PRE/request/ACK events\nare injected into the existing SUPRA_TEST broker, not a vehicle or native factory\nproducer. Posted pixels alone feed the emulator video port. No receiver debugger.\n"
+            }
+          },
+          {
+            "name": "guarded",
+            "returncode": 0,
+            "result": {
+              "passed": true,
+              "events": 9,
+              "posts": 1101,
+              "errors": [],
+              "native_reset_requests": 0,
+              "guard_deadline_test": true,
+              "normal_boot_guard": true,
+              "originals_unchanged": true,
+              "scope": "Real resident, worker and producer with original paired receiver graphics.\n\nHost Screen and telemetry are explicit fixtures. Factory PRE/request/ACK events\nare injected into the existing SUPRA_TEST broker, not a vehicle or native factory\nproducer. Posted pixels alone feed the emulator video port. No receiver debugger.\n"
+            }
+          },
+          {
+            "name": "restart-sustained",
+            "returncode": 0,
+            "result": {
+              "passed": true,
+              "events": 23,
+              "posts": 1019,
+              "errors": [],
+              "native_reset_requests": 0,
+              "guard_deadline_test": false,
+              "normal_boot_guard": false,
+              "originals_unchanged": true,
+              "scope": "Real resident, worker and producer with original paired receiver graphics.\n\nHost Screen and telemetry are explicit fixtures. Factory PRE/request/ACK events\nare injected into the existing SUPRA_TEST broker, not a vehicle or native factory\nproducer. Posted pixels alone feed the emulator video port. No receiver debugger.\n"
+            }
+          }
+        ],
+        "failure": null,
+        "boot_result": {
+          "returncode": 0,
+          "native_reset_requests": 0,
+          "capture_start_failures": 0,
+          "no_native_reset_logged": true,
+          "boot_or_application_qualification": false
+        },
+        "installation_ready": false,
+        "physical_transport_verified": false
+      },
+      "spi_audit": {
+        "transfer_counts": [
+          184153,
+          184152
+        ],
+        "transfer_lengths_match": false,
+        "mismatch_indices": [],
+        "physical_capture": false,
+        "interpretation": "No cross-direction correlation after unmatched records",
+        "scope": "Audit closed emulator SPI records without inferring absent acknowledgments.\n\nThe retained peripheral contract is four 16-byte transfers per packet, then a\none-byte master acknowledgment (the slave trace pads that byte to four bytes).\nCRC checks below classify those fixed transfer groups; a rejected group is not\nproof of corrupt physical traffic. These are emulator logs, not vehicle captures.\n"
+      },
+      "kss_status_retries": 0
+    },
+    {
+      "name": "restart-02",
+      "result": {
+        "passed": false,
+        "steps": [
+          {
+            "name": "first-sustained",
+            "returncode": 1,
+            "result": {
+              "passed": false,
+              "stage": "factory-baseline",
+              "error": "condition deadline",
+              "drawing_started": false,
+              "scope": "Real resident, worker and producer with original paired receiver graphics.\n\nHost Screen and telemetry are explicit fixtures. Factory PRE/request/ACK events\nare injected into the existing SUPRA_TEST broker, not a vehicle or native factory\nproducer. Posted pixels alone feed the emulator video port. No receiver debugger.\n"
+            }
+          }
+        ],
+        "failure": {
+          "kind": "RuntimeError",
+          "message": "Visible/lifecycle qualification failed: first-sustained"
+        },
+        "boot_result": {
+          "returncode": 0,
+          "native_reset_requests": 0,
+          "capture_start_failures": 0,
+          "no_native_reset_logged": true,
+          "boot_or_application_qualification": false
+        },
+        "installation_ready": false,
+        "physical_transport_verified": false
+      },
+      "spi_audit": {
+        "transfer_counts": [
+          4595,
+          4595
+        ],
+        "transfer_lengths_match": true,
+        "mismatch_indices": [],
+        "physical_capture": false,
+        "acknowledgments": 1,
+        "acknowledgment_values": {
+          "00/00": 1
+        },
+        "slave_padding_zero": true,
+        "last_ack": {
+          "index": 0,
+          "time_ms": 98,
+          "master": "00",
+          "slave": "00",
+          "slave_padding_zero": true
+        },
+        "last_transfer_ms": 136276,
+        "tail_transfers_after_last_ack": 4594,
+        "tail_ms_after_last_ack": 136178,
+        "fixed_four_transfer_groups": 1148,
+        "crc_valid_groups": [
+          51,
+          50
+        ],
+        "final_groups": [
+          {
+            "index": 4564,
+            "time_ms": 135391,
+            "crc_valid": [
+              false,
+              false
+            ],
+            "headers": [
+              "ffffff",
+              "ffffff"
+            ]
+          },
+          {
+            "index": 4568,
+            "time_ms": 135502,
+            "crc_valid": [
+              false,
+              false
+            ],
+            "headers": [
+              "ffffff",
+              "ffffff"
+            ]
+          },
+          {
+            "index": 4572,
+            "time_ms": 135608,
+            "crc_valid": [
+              false,
+              false
+            ],
+            "headers": [
+              "ffffff",
+              "ffffff"
+            ]
+          },
+          {
+            "index": 4576,
+            "time_ms": 135718,
+            "crc_valid": [
+              false,
+              false
+            ],
+            "headers": [
+              "ffffff",
+              "ffffff"
+            ]
+          },
+          {
+            "index": 4580,
+            "time_ms": 135828,
+            "crc_valid": [
+              false,
+              false
+            ],
+            "headers": [
+              "ffffff",
+              "ffffff"
+            ]
+          },
+          {
+            "index": 4584,
+            "time_ms": 135942,
+            "crc_valid": [
+              false,
+              false
+            ],
+            "headers": [
+              "ffffff",
+              "ffffff"
+            ]
+          },
+          {
+            "index": 4588,
+            "time_ms": 136158,
+            "crc_valid": [
+              false,
+              false
+            ],
+            "headers": [
+              "ffffff",
+              "ffffff"
+            ]
+          },
+          {
+            "index": 4592,
+            "time_ms": 136270,
+            "crc_valid": [
+              false,
+              false
+            ],
+            "headers": [
+              "ffffff",
+              "ffffff"
+            ]
+          }
+        ],
+        "incomplete_final_group_transfers": 2,
+        "limitation": "Fixed transfer grouping; CRC rejection is not a claim of physical corruption. No missing ACK is fabricated.",
+        "scope": "Audit closed emulator SPI records without inferring absent acknowledgments.\n\nThe retained peripheral contract is four 16-byte transfers per packet, then a\none-byte master acknowledgment (the slave trace pads that byte to four bytes).\nCRC checks below classify those fixed transfer groups; a rejected group is not\nproof of corrupt physical traffic. These are emulator logs, not vehicle captures.\n"
+      },
+      "kss_status_retries": 175
+    },
+    {
+      "name": "restart-03",
+      "result": {
+        "passed": false,
+        "steps": [
+          {
+            "name": "first-sustained",
+            "returncode": 1,
+            "result": {
+              "passed": false,
+              "stage": "factory-baseline",
+              "error": "condition deadline",
+              "drawing_started": false,
+              "scope": "Real resident, worker and producer with original paired receiver graphics.\n\nHost Screen and telemetry are explicit fixtures. Factory PRE/request/ACK events\nare injected into the existing SUPRA_TEST broker, not a vehicle or native factory\nproducer. Posted pixels alone feed the emulator video port. No receiver debugger.\n"
+            }
+          }
+        ],
+        "failure": {
+          "kind": "RuntimeError",
+          "message": "Visible/lifecycle qualification failed: first-sustained"
+        },
+        "boot_result": {
+          "returncode": 0,
+          "native_reset_requests": 0,
+          "capture_start_failures": 0,
+          "no_native_reset_logged": true,
+          "boot_or_application_qualification": false
+        },
+        "installation_ready": false,
+        "physical_transport_verified": false
+      },
+      "spi_audit": {
+        "transfer_counts": [
+          4761,
+          4761
+        ],
+        "transfer_lengths_match": true,
+        "mismatch_indices": [],
+        "physical_capture": false,
+        "acknowledgments": 1,
+        "acknowledgment_values": {
+          "00/00": 1
+        },
+        "slave_padding_zero": true,
+        "last_ack": {
+          "index": 0,
+          "time_ms": 99,
+          "master": "00",
+          "slave": "00",
+          "slave_padding_zero": true
+        },
+        "last_transfer_ms": 141795,
+        "tail_transfers_after_last_ack": 4760,
+        "tail_ms_after_last_ack": 141696,
+        "fixed_four_transfer_groups": 1190,
+        "crc_valid_groups": [
+          713,
+          710
+        ],
+        "final_groups": [
+          {
+            "index": 4732,
+            "time_ms": 141025,
+            "crc_valid": [
+              true,
+              true
+            ],
+            "headers": [
+              "000007",
+              "000023"
+            ]
+          },
+          {
+            "index": 4736,
+            "time_ms": 141134,
+            "crc_valid": [
+              true,
+              true
+            ],
+            "headers": [
+              "000007",
+              "000023"
+            ]
+          },
+          {
+            "index": 4740,
+            "time_ms": 141245,
+            "crc_valid": [
+              true,
+              true
+            ],
+            "headers": [
+              "000007",
+              "000026"
+            ]
+          },
+          {
+            "index": 4744,
+            "time_ms": 141355,
+            "crc_valid": [
+              true,
+              true
+            ],
+            "headers": [
+              "000007",
+              "000026"
+            ]
+          },
+          {
+            "index": 4748,
+            "time_ms": 141465,
+            "crc_valid": [
+              true,
+              true
+            ],
+            "headers": [
+              "000007",
+              "000026"
+            ]
+          },
+          {
+            "index": 4752,
+            "time_ms": 141574,
+            "crc_valid": [
+              true,
+              true
+            ],
+            "headers": [
+              "000007",
+              "000026"
+            ]
+          },
+          {
+            "index": 4756,
+            "time_ms": 141680,
+            "crc_valid": [
+              true,
+              true
+            ],
+            "headers": [
+              "000007",
+              "000026"
+            ]
+          },
+          {
+            "index": 4760,
+            "time_ms": 141795,
+            "crc_valid": [
+              true,
+              true
+            ],
+            "headers": [
+              "000007",
+              "000026"
+            ]
+          }
+        ],
+        "incomplete_final_group_transfers": 0,
+        "limitation": "Fixed transfer grouping; CRC rejection is not a claim of physical corruption. No missing ACK is fabricated.",
+        "scope": "Audit closed emulator SPI records without inferring absent acknowledgments.\n\nThe retained peripheral contract is four 16-byte transfers per packet, then a\none-byte master acknowledgment (the slave trace pads that byte to four bytes).\nCRC checks below classify those fixed transfer groups; a rejected group is not\nproof of corrupt physical traffic. These are emulator logs, not vehicle captures.\n"
+      },
+      "kss_status_retries": 182
+    }
+  ],
+  "timing": {
+    "steady": [
+      {
+        "mode": "responsive",
+        "poll_ms": 10,
+        "duration": 5,
+        "frames": 353,
+        "repetition": 1,
+        "shift_mode": "steady",
+        "processing_delay_per_rpc_ms": 0,
+        "source_cache_ms": 0,
+        "service_ms": 3,
+        "worker_cpu_seconds": 0.25770299999999996,
+        "rpm_requests": 354,
+        "sport_requests": 51,
+        "rpm_replies": 353,
+        "distinct_source_epochs": 353,
+        "max_queued": 4,
+        "rpm_reply_rtt_ms": {
+          "n": 353,
+          "min": 3,
+          "median": 4,
+          "p95": 5,
+          "max": 7
+        },
+        "receive_to_selection_request_ms": {
+          "n": 352,
+          "min": 0.8209999799728394,
+          "median": 1.7605000138282776,
+          "p95": 2.9169999957084656,
+          "max": 3.9490000009536743
+        },
+        "source_age_at_selection_ms": {
+          "n": 352,
+          "min": 4.162000000476837,
+          "median": 5.414000004529953,
+          "p95": 6.5450000166893005,
+          "max": 7.875999987125397
+        },
+        "threshold_crossing_to_selection_ms": {
+          "n": 7,
+          "min": 4.485000014305115,
+          "median": 13.087999999523163,
+          "p95": 19.337999999523163,
+          "max": 19.337999999523163
+        },
+        "complete_on_windows": 7,
+        "missed_on_windows": 0,
+        "first_frame_off": 0,
+        "target_25ms_p95_50ms_max_pass": true,
+        "complete_rpm_pixel_matches": 352,
+        "cleanup": true,
+        "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
+      }
+    ],
+    "flash": [
+      {
+        "mode": "responsive",
+        "poll_ms": 10,
+        "duration": 5,
+        "frames": 364,
+        "repetition": 1,
+        "shift_mode": "flash",
+        "processing_delay_per_rpc_ms": 0,
+        "source_cache_ms": 0,
+        "service_ms": 3,
+        "worker_cpu_seconds": 0.290002,
+        "rpm_requests": 356,
+        "sport_requests": 51,
+        "rpm_replies": 355,
+        "distinct_source_epochs": 355,
+        "max_queued": 4,
+        "rpm_reply_rtt_ms": {
+          "n": 355,
+          "min": 3,
+          "median": 4,
+          "p95": 5,
+          "max": 9
+        },
+        "receive_to_selection_request_ms": {
+          "n": 363,
+          "min": 0.8849999904632568,
+          "median": 2.005999982357025,
+          "p95": 3.112999975681305,
+          "max": 16.435000002384186
+        },
+        "source_age_at_selection_ms": {
+          "n": 363,
+          "min": 3.912999987602234,
+          "median": 5.65200001001358,
+          "p95": 6.685000002384186,
+          "max": 20.435000002384186
+        },
+        "threshold_crossing_to_selection_ms": {
+          "n": 7,
+          "min": 6.4670000076293945,
+          "median": 9.739000022411346,
+          "p95": 17.981000006198883,
+          "max": 17.981000006198883
+        },
+        "complete_on_windows": 7,
+        "missed_on_windows": 0,
+        "first_frame_off": 0,
+        "target_25ms_p95_50ms_max_pass": true,
+        "complete_rpm_pixel_matches": 363,
+        "cleanup": true,
+        "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
+      }
+    ]
+  },
+  "evidence": {
+    "committed-rebuild.json": {
+      "bytes": 1075,
+      "sha256": "d727e7285ff72f7374d1613d61c1d303eef9cead152ca94ca5b6c15759011665"
+    },
+    "target-audit-final.json": {
+      "bytes": 28360,
+      "sha256": "b2ef332ace955ae0054a420d9148983eb0ce11593cafe820dd333677028624d9"
+    },
+    "focused/result.json": {
+      "bytes": 3434,
+      "sha256": "9b3aae438b32b0da690e17b4b71a3e6920e7aa58aa60411a843f14681378d35e"
+    },
+    "worker-regressions.json": {
+      "bytes": 4704,
+      "sha256": "e29e9d7328cac7cdd885a3916bb821896cde6fa85dde07657c2815dacc3f171b"
+    },
+    "upgrade-rehearsal-final/result.json": {
+      "bytes": 19978,
+      "sha256": "9525231eeed6103c373f5b14ba8089fe167e3ccbb8e6094b54ea92495f5f25aa"
+    },
+    "guard-pass/result.json": {
+      "bytes": 8980,
+      "sha256": "d19045a33205f41de1202d508afa86c1c86e292416d82947955451d6dd78b0d4"
+    },
+    "qualification-refusal.json": {
+      "bytes": 921,
+      "sha256": "35280e8b32607fb514b2195f08bfbe3bfd0391f31815152b2a5bf1c4e60c0b5c"
+    },
+    "restart-01/result.json": {
+      "bytes": 2346,
+      "sha256": "43f78c5c7abbd8cc50363f974749d37c38347899ccbfb679ccaf80af514fea03"
+    },
+    "restart-02/result.json": {
+      "bytes": 999,
+      "sha256": "fef86b5c11b0cb3a3687c7ef476956693074d1b9c53ff3de4315b6fe2a1b0271"
+    },
+    "restart-03/result.json": {
+      "bytes": 999,
+      "sha256": "fef86b5c11b0cb3a3687c7ef476956693074d1b9c53ff3de4315b6fe2a1b0271"
+    }
+  },
+  "reap-qnx/result.json": {
+    "native_execution": true,
+    "complete": true,
+    "observations": [
+      "DUAL_RECOVERY_BEGIN",
+      "Real resident evidence: first preserved, changed reason immediate, repeat throttled, RAM deletion/restart survival, failed storage blocks resume",
+      "DUAL_RECOVERY_END passed=1"
+    ],
+    "launcher_exit": 0,
+    "scope": "Actual combined QNX supervisor reap and evidence paths with inert children; no native factory service or capture",
+    "passed": true,
+    "originals_unchanged": true
+  },
+  "guard-qnx/result.json": {
+    "native_execution": true,
+    "complete": true,
+    "observations": [
+      "DUAL_BOOT_TRIAL_BEGIN native_QNX=1 inert_child=1",
+      "DUAL_BOOT_TRIAL_CHILD_READY pid=167957",
+      "DUAL_BOOT_TRIAL_CASE mode=clean passed=1 elapsed_ms=120237 status=0",
+      "DUAL_BOOT_TRIAL_CASE mode=exit passed=1 elapsed_ms=146 status=512",
+      "DUAL_BOOT_TRIAL_CHILD_READY pid=233492",
+      "DUAL_BOOT_TRIAL_CASE mode=hang passed=1 elapsed_ms=128129 status=512",
+      "DUAL_BOOT_TRIAL_END passed=1 physical_execution=0 native_graphics=0"
+    ],
+    "launcher_exit": 0,
+    "scope": "Actual QNX normal-boot guard source with inert child logic; not the compiled application or native factory startup",
+    "passed": true,
+    "originals_unchanged": true
+  },
+  "cleanup-ownership/result.json": [
+    {
+      "case": "normal",
+      "outcome": {
+        "reason": "duration_complete",
+        "frames": 3,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "cluster_resource_retained": false,
+      "requests": 42,
+      "passed": true
+    },
+    {
+      "case": "hang",
+      "outcome": {
+        "reason": "duration_complete",
+        "frames": 3,
+        "cleanup_verified": false,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "cluster_resource_retained": true,
+      "requests": 40,
+      "passed": true
+    }
+  ],
+  "menu-regression/result.json": [
+    {
+      "name": "cluster_native_settings",
+      "returncode": 0,
+      "stdout": "PASS: cluster mode/layout/40 metric selections, native callback focus ownership, persisted reconstruction, failed atomic save, malformed refusal, all eight HUD settings unchanged. Host framework fixture; not QNX menu execution.\n"
+    },
+    {
+      "name": "cluster_dashboard",
+      "returncode": 0,
+      "stdout": "{\"component_checks\":\"passed\",\"render_count\":1000,\"cpu_ms_per_frame\":0.031533,\"scope\":\"host component only; no native menu or telemetry acquisition\"}\n"
+    }
+  ],
+  "transaction": {
+    "passed": true,
+    "interruption_cases": 110,
+    "refusals": 15,
+    "scope": "Exact binary/menu transaction on host files; stop, health and mounts modeled."
+  }
+}
