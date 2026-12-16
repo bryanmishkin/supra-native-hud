@@ -21,6 +21,9 @@ transitions still need qualification. No production lifecycle subscriber or new
 installation package is enabled. Installed 2.4.6-frame-stability and the earlier
 prepared 2.4.6-recovery-records pair remain unchanged, as do the car, all settings,
 permanent startup, firmware and separate worktrees.
+[Verified M34 backup](docs/LIFECYCLE-BACKUP-2026-12-16.md) preserves the source,
+own test binaries and successful/failed results; downloaded archive and index
+hashes plus every archive member were verified.
 
 ## Offline crash analysis and prepared recovery correction
 

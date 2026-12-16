@@ -195,3 +195,5 @@ Native input SHA-256:
 Original OEM binaries, native disassembly, private profiles and licensed SDK files
 remain local. Sanitized results and project-owned sources/builds are retained
 through the verified private recovery workflow. [Machine-readable summary](evidence/factory-lifecycle-20261216.json).
+[Verified GitHub/Drive retention](LIFECYCLE-BACKUP-2026-12-16.md) records the
+engineering commit, downloaded archive/index hashes and complete member checks.
