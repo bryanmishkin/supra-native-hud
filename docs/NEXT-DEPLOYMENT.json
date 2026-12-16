@@ -4,7 +4,7 @@
   "branch": "fix/22-frame-stability-20261214",
   "version": "2.4.6-frame-stability",
   "public_version": "2.2.1-candidate",
-  "status": "offline_qualified_pending_staged_target_checks_and_one_restart",
+  "status": "installed_native_checks_and_one_restart_passed_road_endurance_pending",
   "installed_baseline": "2.4.6-rpm-display",
   "installed_public_version": "2.2.0",
   "installed_baseline_revision": "rpm-display-20261211",
@@ -35,10 +35,10 @@
   "settings_preserved_by_transaction": true,
   "normal_upgrade_preserves_enable": true,
   "temporary_trial": false,
-  "deployment_executed": false,
-  "physical_restart_owner_confirmed": false,
-  "current_car_action": "None authorized now. Next authorized session: logs and surviving crash records first; exact worker-only correction; activate permanent startup; one normal owner restart and short verification.",
-  "current_report": "docs/22-STABILITY-UPGRADE-2026-12-14.md",
+  "deployment_executed": true,
+  "physical_restart_owner_confirmed": true,
+  "current_car_action": "Completed 16 December; owned connections closed. Work offline on retained crash/stability and battery-shutdown evidence. Do not rerun this baseline upgrade.",
+  "current_report": "docs/FRAME-STABILITY-INSTALLED-2026-12-16.md",
   "qualification": "docs/evidence/22-stability-upgrade-20261214.json",
   "next_car_session": "docs/NEXT-22-STABILITY-UPGRADE-2026-12-14.md",
   "previous_selection": "b08d6790df767f5eedc36ea5464c42c1e6f2ceb9:docs/NEXT-DEPLOYMENT.json",
@@ -51,5 +51,7 @@
     "bytes": 929551
   },
   "preferences_require_fresh_readback_at_install": true,
-  "released": false
+  "released": false,
+  "current_installed_internal": "2.4.6-frame-stability",
+  "current_installed_public_label": "2.2.1-candidate (unpublished)"
 }

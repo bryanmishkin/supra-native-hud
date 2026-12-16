@@ -1,5 +1,11 @@
 # Next car session: logs first, then the 2.2 stabilization worker
 
+**Completed 16 December:** this is now the exact transaction/rollback handoff.
+Do not repeat its baseline upgrade against the installed correction. Native
+checks, permanent startup, eight settings and one normal restart passed.
+[Current installation record](FRAME-STABILITY-INSTALLED-2026-12-16.md).
+The instructions below preserve the reviewed original procedure.
+
 Prepared offline on `fix/22-frame-stability-20261214`. Installed public 2.2.0 /
 internal 2.4.6-rpm-display remains unchanged. The candidate is public
 2.2.1-candidate / internal 2.4.6-frame-stability. This is the narrow preupload

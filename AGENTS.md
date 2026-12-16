@@ -1,26 +1,28 @@
 # Agent entry point
 
-**14 December next-session selection: 2.2 stabilization only.** Worktree/branch
-`fix/22-frame-stability-20261214` starts from released 2.2, preserves the restored
-car and excludes the failed dual trial. Read [candidate qualification](docs/22-STABILITY-UPGRADE-2026-12-14.md),
-[exact selection](docs/NEXT-DEPLOYMENT.json) and [logs-first handoff](docs/NEXT-22-STABILITY-UPGRADE-2026-12-14.md).
-Only `upgrade-kit-final` is selected; the initial package is superseded evidence.
-No car work is currently authorized. Save surviving HUD/system crash logs first
-at the next authorized session. Preserve all eight fresh settings and permanent
-enable; exact 2.2 rollback is packaged. Do not rearm the dual trial, merge unrelated
-feed changes, or claim this fixes the unexplained iDrive reboots. Candidate QNX
-execution and one normal restart remain pending.
+**16 December installed correction: internal 2.4.6-frame-stability.** Read
+[APP-STATUS](APP-STATUS.md), [installation evidence](docs/FRAME-STABILITY-INSTALLED-2026-12-16.md)
+and [battery review](docs/BATTERY-SHUTDOWN-REVIEW-2026-12-15.md). Native checks and
+one normal owner restart passed; worker 1 was healthy. All eight settings,
+permanent startup, original supervisor/menu and firmware are preserved. Connections
+are closed and the owner is back inside. Current work is offline analysis and
+supported stability/shutdown fixes using the fresh logs, watchdog records and cores.
 
-**Current public 2.2.0 = installed internal 2.4.6-rpm-display.** Read [APP-STATUS](APP-STATUS.md), [the development guide](docs/HUD-DEVELOPMENT-GUIDE.md), and the relevant dated evidence before acting. The exact current pair passed native head-unit checks and one normal restart, with all eight settings and permanent startup preserved. SSH is closed; work offline unless the current request authorizes a new car session.
+The `fix/22-frame-stability-20261214` worktree contains the installed correction.
+The public label 2.2.1-candidate remains unpublished; public 2.2.0 is exact rollback.
+`upgrade-kit-final` is a completed transaction/rollback record, not an upgrade to
+rerun against the new baseline. Preserve its bytes and the separate V4/feed work.
+Do not rearm the failed dual trial or claim this correction fixes battery sleep or
+the unexplained iDrive reboots. No new vehicle action is authorized now.
 
 ## Current identities and scope
 
-- The installed pair is supervisor `6f7b5ee…`, worker `ba0eb7a…`; organized My Vehicle menu `fecc518…` / XML `575e4ee…`; handoff hook `e8190ab…`. Full hashes are in current status and the release manifest. Compiled pair source is `e04b746409422de748e760219607b7271c5044c9`; menu source is `95d0267a17299fc936ae07e3e0569d4c76bd9d0a`. No publication rebuild or reinstall.
+- The installed pair is supervisor `6f7b5ee…`, worker `c800d66…`; organized My Vehicle menu `fecc518…` / XML `575e4ee…`; handoff hook `e8190ab…`. Full hashes are in current status and the release manifest. Worker correction source is `f57912ed6e88bbac0f097bef57c4136b29d361f9`; preserved supervisor source is `e04b746409422de748e760219607b7271c5044c9`; menu source is `95d0267a17299fc936ae07e3e0569d4c76bd9d0a`. No publication rebuild or reinstall.
 - Use tag `v2.2.0` and its per-component provenance for the release. `v2-ux` is active engineering; `main` is maintained landing documentation over historical source. Do not merge unrelated research to update the page. V4 has its own branch and owner.
 - Preserve newer commits, unpublished `tools/v22_settings_ux/`, menu research, separate factory-feed/V4 work, originals and private rollback. Inspect HEAD, status and worktrees first.
 - The 2.4.5→2.4.6 kit is now a completed transaction and exact rollback record. Do not redeploy it against 2.4.6 or feed public 2.1.1 into its exact-baseline checks. Existing candidate labels in historical contracts are intentional. [Upgrade requirements](docs/UPGRADE-2.2.md).
 - Keep the four-entry My Vehicle root, explicit view scopes, page-focus ownership and style6 gear scheduler. Brightness applies only to four minimal modes. Full-dashboard field preferences survive view changes. Shift cue alone is intentionally dark below threshold.
-- Fresh-cache and late-read recovery are installed; a lost/malformed reply or ambiguous write is not proven recoverable. Retain original timestamps, stale shift suppression, factory priority and exact owned-resource cleanup. The latest check saw worker 2 healthy; do not claim uninterrupted or proven road endurance.
+- Fresh-cache and late-read recovery are installed; a lost/malformed reply or ambiguous write is not proven recoverable. Retain original timestamps, stale shift suppression, factory priority and exact owned-resource cleanup. The 16 December check saw worker 1 healthy; do not claim uninterrupted or proven road endurance.
 - Keep the fast RPM path and first-on flash behavior. Separate schedules do not prove optional send isolation. Factory notification research is not in the released binaries. Do not merge an unqualified replacement feed as a documentation change.
 - Public 2.1.1 is historical. Faulty 2.1.0/2.0.x compiled releases remain withdrawn; retain immutable source and private recovery. Do not require installing a withdrawn intermediate.
 - V3, early-start capture and runtime-loader investigations remain separate/paused. The modified full-area emulator is not a deployable stock interface.

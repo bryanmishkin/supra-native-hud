@@ -1,4 +1,25 @@
-# Current HUD status — 15 December 2026
+# Current HUD status — 16 December 2026
+
+## Installed correction, offline investigation next
+
+Internal **2.4.6-frame-stability** (prepared public **2.2.1-candidate**, unpublished)
+is installed. Native checks, clean stop and one owner-confirmed normal restart
+passed. Worker 1 was healthy afterward with advancing RPM/heartbeat, all eight
+settings unchanged and permanent startup intact. Exact public 2.2 rollback is
+retained. Supervisor, menu, firmware and startup configuration are unchanged.
+Both owned connections are closed; the owner is back inside and requests offline
+stability and battery-shutdown work. [Installation record](docs/FRAME-STABILITY-INSTALLED-2026-12-16.md).
+
+Logs were saved first: 173 HUD records and 114 restart/persistence files, with
+1,060 original stdout/stderr hashes verified. Watchdog and core files now provide
+new evidence to analyze. The battery warning appeared on entry and disappeared
+after engine start; its exact text and cause remain unknown. No road-endurance,
+electrical-sleep or dual-reboot fix is claimed. Public 2.2.0 has not changed.
+
+## Historical 15 December qualification and release record
+
+The sections below preserve the pre-installation baseline. Current installed
+worker identity is in the 16 December report above; do not rerun the old kit.
 
 ## Battery-warning investigation
 
