@@ -16,6 +16,9 @@ registration is confirmed, but state meanings/subscription delivery and natural
 vehicle shutdown are not qualified. No guessed zero-RPM sleep gate was added.
 Installed 2.4.6-frame-stability, all settings/startup, firmware and other worktrees
 remain unchanged. New internal 2.4.6-recovery-records is offline only.
+[Verified private recovery](docs/RECOVERY-POWER-BACKUP-2026-12-16.md) includes
+the source, own binaries, exact rollback and successful/failed evidence; all
+downloaded archive members and the cumulative index match their hashes.
 
 ## Installed correction, offline investigation next
 
