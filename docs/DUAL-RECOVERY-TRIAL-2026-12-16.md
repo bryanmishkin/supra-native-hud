@@ -153,3 +153,5 @@ The physical Screen-to-receiver route, absence of another whole-HU reboot,
 all-warning coexistence, optical latency and road endurance are not established
 by host or receiver-emulator results. The battery observer remains a separate
 prepared task; this integration does not claim to repair vehicle sleep.
+
+[Verified GitHub/Drive recovery](DUAL-RECOVERY-BACKUP-2026-12-16.md) retains both successful and failed evidence plus the disabled review package.

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "implementation_commit": "4110ebf4020ec4d208b50e08bbf6bf33daf7fb49",
+  "qualification_source_commit": "d8172cbb38e2a21b2479241b4ebe0a5e56d45a85",
+  "branch": "fix/dual-recovery-integration-20261216",
+  "archives": [
+    {
+      "filename": "Supra-Dual-Recovery-M36-20261216.zip",
+      "bytes": 24584499,
+      "sha256": "1e28efb624fe657895ace5c25c7879e3fbec7f379ecb426e0f43be7b5c43ccad",
+      "source_commit": "4110ebf4020ec4d208b50e08bbf6bf33daf7fb49",
+      "entries": 1254,
+      "archive_readback": true,
+      "drive_id": "1rI6Rv1L_Wkq7Rtnww43EJ9j86QVKjgXg",
+      "drive_url": "https://drive.google.com/file/d/1rI6Rv1L_Wkq7Rtnww43EJ9j86QVKjgXg/view",
+      "download_readback_verified": true
+    },
+    {
+      "filename": "Supra-Dual-Recovery-M37-20261216.zip",
+      "bytes": 32117734,
+      "sha256": "91ac1d9a4c1f32e40327fb56b9090dbddd2d069d29705059826d906a5123705a",
+      "source_commit": "d8172cbb38e2a21b2479241b4ebe0a5e56d45a85",
+      "manifest_entries": 2011,
+      "manifest_sha256": "04c1e50ce03fb5d4b3755f38b324786df725869d800586346caa41dba3f977e5",
+      "source_entries_verified": 2083,
+      "local_archive_verified": true,
+      "stationary_trial_ready": false,
+      "installation_ready": false,
+      "drive_id": "1Kgr9SoT8Y1WJTGnH4OBf9Ridl81VI5jn",
+      "drive_url": "https://drive.google.com/file/d/1Kgr9SoT8Y1WJTGnH4OBf9Ridl81VI5jn/view",
+      "download_readback_verified": true,
+      "all_archive_entries_verified": true,
+      "private_owner_only": true,
+      "scope": "Dual recovery integration; one complete paired run passed, two repeat boots failed factory baseline. Review package disabled; installed HUD unchanged."
+    }
+  ],
+  "cumulative_index": {
+    "filename": "artifact-index-M37.json",
+    "bytes": 22742150,
+    "sha256": "cdb9dd0972969c500578062e243817ccac7339bad6d07b05ab61d3ecd02bfd0d",
+    "drive_id": "1AyGjdgTrItnFWBtegCmiBvpfFBWNR67p",
+    "drive_url": "https://drive.google.com/file/d/1AyGjdgTrItnFWBtegCmiBvpfFBWNR67p/view",
+    "download_readback_verified": true,
+    "archives": 37,
+    "members": 38568
+  },
+  "installed_unchanged": true,
+  "stationary_trial_ready": false,
+  "installation_ready": false,
+  "local_originals_preserved": true,
+  "owned_emulators_closed": true
+}
