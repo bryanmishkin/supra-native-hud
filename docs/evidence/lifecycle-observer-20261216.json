@@ -325,51 +325,51 @@
       "mode": "responsive",
       "poll_ms": 10,
       "duration": 4,
-      "frames": 283,
+      "frames": 282,
       "repetition": 1,
       "shift_mode": "steady",
       "processing_delay_per_rpc_ms": 0,
       "source_cache_ms": 0,
       "service_ms": 3,
-      "worker_cpu_seconds": 0.21189999999999998,
-      "rpm_requests": 284,
+      "worker_cpu_seconds": 0.24836599999999998,
+      "rpm_requests": 283,
       "sport_requests": 41,
-      "rpm_replies": 283,
-      "distinct_source_epochs": 283,
+      "rpm_replies": 282,
+      "distinct_source_epochs": 282,
       "max_queued": 4,
       "rpm_reply_rtt_ms": {
-        "n": 283,
+        "n": 282,
         "min": 3,
-        "median": 4,
+        "median": 4.0,
         "p95": 5,
         "max": 12
       },
       "receive_to_selection_request_ms": {
-        "n": 282,
-        "min": 0.8650000095367432,
-        "median": 1.835999995470047,
-        "p95": 2.4359999895095825,
-        "max": 2.9929999709129333
+        "n": 281,
+        "min": 0.8309999704360962,
+        "median": 2.050000011920929,
+        "p95": 2.8790000081062317,
+        "max": 3.2519999742507935
       },
       "source_age_at_selection_ms": {
-        "n": 282,
-        "min": 4.4549999833106995,
-        "median": 5.493000000715256,
-        "p95": 6.1230000257492065,
-        "max": 6.8889999985694885
+        "n": 281,
+        "min": 4.282000005245209,
+        "median": 5.64300000667572,
+        "p95": 6.415000021457672,
+        "max": 7.246999979019165
       },
       "threshold_crossing_to_selection_ms": {
         "n": 5,
-        "min": 5.563000023365021,
-        "median": 8.712999999523163,
-        "p95": 15.736000001430511,
-        "max": 15.736000001430511
+        "min": 7.08899998664856,
+        "median": 12.830999970436096,
+        "p95": 18.62900000810623,
+        "max": 18.62900000810623
       },
       "complete_on_windows": 5,
       "missed_on_windows": 0,
       "first_frame_off": 0,
       "target_25ms_p95_50ms_max_pass": true,
-      "complete_rpm_pixel_matches": 282,
+      "complete_rpm_pixel_matches": 281,
       "cleanup": true,
       "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
     },
@@ -377,13 +377,13 @@
       "mode": "responsive",
       "poll_ms": 10,
       "duration": 4,
-      "frames": 292,
+      "frames": 289,
       "repetition": 1,
       "shift_mode": "flash",
       "processing_delay_per_rpc_ms": 0,
       "source_cache_ms": 0,
       "service_ms": 3,
-      "worker_cpu_seconds": 0.23799700000000001,
+      "worker_cpu_seconds": 0.247642,
       "rpm_requests": 283,
       "sport_requests": 41,
       "rpm_replies": 283,
@@ -394,34 +394,34 @@
         "min": 3,
         "median": 4,
         "p95": 5,
-        "max": 14
+        "max": 10
       },
       "receive_to_selection_request_ms": {
-        "n": 291,
-        "min": 0.8669999837875366,
-        "median": 2.069000005722046,
-        "p95": 3.203000009059906,
-        "max": 17.128000020980835
+        "n": 288,
+        "min": 0.9139999747276306,
+        "median": 2.0564999878406525,
+        "p95": 2.966000020503998,
+        "max": 16.16100001335144
       },
       "source_age_at_selection_ms": {
-        "n": 291,
-        "min": 4.021000027656555,
-        "median": 5.728999972343445,
-        "p95": 6.912000000476837,
-        "max": 20.135999977588654
+        "n": 288,
+        "min": 4.694999992847443,
+        "median": 5.6780000030994415,
+        "p95": 6.837000012397766,
+        "max": 20.16100001335144
       },
       "threshold_crossing_to_selection_ms": {
         "n": 5,
-        "min": 7.9390000104904175,
-        "median": 15.352999985218048,
-        "p95": 16.875,
-        "max": 16.875
+        "min": 5.9829999804496765,
+        "median": 9.848999977111816,
+        "p95": 12.225000023841858,
+        "max": 12.225000023841858
       },
       "complete_on_windows": 5,
       "missed_on_windows": 0,
       "first_frame_off": 0,
       "target_25ms_p95_50ms_max_pass": true,
-      "complete_rpm_pixel_matches": 291,
+      "complete_rpm_pixel_matches": 288,
       "cleanup": true,
       "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
     }
@@ -451,9 +451,9 @@
       "sha256": "5d1d7e61d0369f1e30c72bf32433829a3c7ce4fc7d771e8623dfe02d6894e060"
     },
     {
-      "path": "timing-coexistence-summary.json",
-      "bytes": 3164,
-      "sha256": "1c8e54db7f1ef61d556a064bd6145929118bff3122fee2a75b3e8bc1a8c80ce4"
+      "path": "timing-delivery-summary.json",
+      "bytes": 3181,
+      "sha256": "d24fae37ed640b47a4f68df3b255761a81fee5032733991cc2255c0aa0aa313f"
     },
     {
       "path": "target-command-delivery.json",
@@ -512,5 +512,6 @@
       "bytes": 389,
       "sha256": "a532acda2f5dbbf3881faebddb2fc49aafc570b5c1159d32162cbbc13a6dd370"
     }
-  ]
+  ],
+  "coexistence_observer_source": "final delivery build; blocked subscription; independent process"
 }

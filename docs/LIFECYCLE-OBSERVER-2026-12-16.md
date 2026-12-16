@@ -92,7 +92,7 @@ a compiled DSI fixture, not the running factory service.
 A separate test ran the existing fast HUD worker while the observer's own
 subscription was deliberately blocked. Five crossings per mode had no missed
 shift cue or initially dark flash frame. Worst source-fixture-to-selected-pixel
-latency was **15.736 ms steady** and **16.875 ms flashing**. This is host coexistence
+latency was **18.629 ms steady** and **12.225 ms flashing**. This is host coexistence
 and isolation evidence, not physical ECU/optical latency or measured target CPU
 impact. No production RPM/shift code or cadence changed. The later idle-check CLI
 addition does not alter either timing path.

@@ -6,8 +6,8 @@
 built and statically audited. It subscribes only to the existing local lifecycle
 information attribute. Six additional native callback cases and 14 real-process
 host cases passed. With its separate subscription deliberately blocked, the
-unchanged fast worker retained measured shift maximums of 15.736 ms steady and
-16.875 ms flashing in the host fixture, with no missed crossings.
+unchanged fast worker retained measured shift maximums of 18.629 ms steady and
+12.225 ms flashing in the host fixture, with no missed crossings.
 
 [Next-car plan](docs/NEXT-LIFECYCLE-OBSERVER-2026-12-16.md): logs first, read-only
 identity/settings checks, temporary tool loader check, brief actual subscription
