@@ -136,3 +136,5 @@ material is redistributed. `prepare.py` requires successful target static audit,
 14 passing tests and the dynamic binding audit, then makes a new, hash-verified
 observation kit. `decode.py` reads original retrieved files without opening a
 connection. [Sanitized evidence](evidence/lifecycle-observer-20261216.json).
+
+[Verified private M35 archive and cumulative index](LIFECYCLE-OBSERVER-BACKUP-2026-12-16.md) retain the final kit, source and offline evidence.

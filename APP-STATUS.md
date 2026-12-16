@@ -1,5 +1,7 @@
 # Current HUD status — 16 December 2026
 
+[Verified observer M35 backup](docs/LIFECYCLE-OBSERVER-BACKUP-2026-12-16.md) includes the actual target kit, source, test evidence and downloaded hash-verified recovery index.
+
 ## Prepared separate lifecycle observation kit
 
 [The actual QNX observer](docs/LIFECYCLE-OBSERVER-2026-12-16.md) is implemented,
