@@ -1,5 +1,15 @@
 # Agent entry point
 
+**16 December prepared lifecycle observer:** read
+[observer qualification](docs/LIFECYCLE-OBSERVER-2026-12-16.md) and
+[next-car observation procedure](docs/NEXT-LIFECYCLE-OBSERVER-2026-12-16.md).
+The separate QNX information subscriber is built/static-audited; 14 host process
+cases and six native callback cases pass. No target service connection or sleep
+claim yet. Logs first, then a brief actual subscription check before the bounded
+natural-shutdown capture. No HUD install/stop, startup edits or automatic boot
+observer. Full HU poweroff ends the observer; a later manual launch is a separate
+current-state observation. Installed HUD and all existing kits remain unchanged.
+
 **16 December lifecycle qualification:** read
 [factory lifecycle evidence](docs/FACTORY-LIFECYCLE-QUALIFICATION-2026-12-16.md).
 Native information subscription/state/cache/consumer and CDSI framing boundaries

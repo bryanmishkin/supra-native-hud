@@ -1,5 +1,22 @@
 # Current HUD status — 16 December 2026
 
+## Prepared separate lifecycle observation kit
+
+[The actual QNX observer](docs/LIFECYCLE-OBSERVER-2026-12-16.md) is implemented,
+built and statically audited. It subscribes only to the existing local lifecycle
+information attribute. Six additional native callback cases and 14 real-process
+host cases passed. With its separate subscription deliberately blocked, the
+unchanged fast worker retained measured shift maximums of 15.736 ms steady and
+16.875 ms flashing in the host fixture, with no missed crossings.
+
+[Next-car plan](docs/NEXT-LIFECYCLE-OBSERVER-2026-12-16.md): logs first, read-only
+identity/settings checks, temporary tool loader check, brief actual subscription
+qualification, then a bounded disconnected observation. Target execution and
+natural shutdown/wake are pending. No HUD files/settings/startup are changed; no
+production sleep gate is enabled. Persistent evidence survives only as filesystem
+durability permits. A full HU poweroff ends the observer and cannot be relabeled
+as a captured wake on a later manual launch. Battery causation is unresolved.
+
 ## Offline lifecycle shutdown and wake qualification
 
 [New native evidence and process tests](docs/FACTORY-LIFECYCLE-QUALIFICATION-2026-12-16.md)

@@ -1,0 +1,516 @@
+{
+  "schema": 1,
+  "date": "2026-12-16",
+  "branch": "feature/lifecycle-observer-20261216",
+  "baseline_commit": "643b835a4097dbc2e6566162742fbef949d24166",
+  "observer_ready_for_target_qualification": true,
+  "target_executed": false,
+  "car_changed": false,
+  "production_rpm_code_changed": false,
+  "factory_subscription_role": "PowerStateController.DSYSNBTLifecycleInfo",
+  "version": [
+    3,
+    4
+  ],
+  "attribute": 3221225472,
+  "native_callback_cases": 6,
+  "native_scope": "Original complete native finalize/detach functions; disclosed broker, registration, OS, trace and storage boundaries",
+  "host_cases": [
+    {
+      "case": "normal",
+      "passed": true,
+      "completion": {
+        "schema": 1,
+        "run": "3d298f8a5be94db7bf244e64390fd378",
+        "reason": "duration",
+        "end_mono_ns": 529763839436000,
+        "end_utc_ns": 1797435977806723000,
+        "child_reaped": true,
+        "child_wait_status": 15,
+        "kill_escalated": false,
+        "attempted": 17,
+        "pipe_dropped": 0,
+        "records": 17,
+        "valid_modes": 8,
+        "invalid_notifications": 0,
+        "payloads_truncated": 0,
+        "framing_errors": 0,
+        "unwritten": 0,
+        "output_errors": 0,
+        "native_prefilter_rejections": null,
+        "complete_shutdown_history": false,
+        "electrical_sleep_proven": false,
+        "server_listener_release_verified": false
+      }
+    },
+    {
+      "case": "malformed",
+      "passed": true,
+      "completion": {
+        "schema": 1,
+        "run": "ebd0a2cc380a48269386c67985ba43fd",
+        "reason": "duration",
+        "end_mono_ns": 529765171944000,
+        "end_utc_ns": 1797435979139231000,
+        "child_reaped": true,
+        "child_wait_status": 15,
+        "kill_escalated": false,
+        "attempted": 21,
+        "pipe_dropped": 0,
+        "records": 21,
+        "valid_modes": 8,
+        "invalid_notifications": 4,
+        "payloads_truncated": 1,
+        "framing_errors": 0,
+        "unwritten": 0,
+        "output_errors": 0,
+        "native_prefilter_rejections": null,
+        "complete_shutdown_history": false,
+        "electrical_sleep_proven": false,
+        "server_listener_release_verified": false
+      }
+    },
+    {
+      "case": "no-attach",
+      "passed": true,
+      "completion": {
+        "schema": 1,
+        "run": "97d5aa6d27d348e492e482570443cf42",
+        "reason": "no_valid_notification",
+        "end_mono_ns": 529785335390000,
+        "end_utc_ns": 1797435999302677000,
+        "child_reaped": true,
+        "child_wait_status": 15,
+        "kill_escalated": false,
+        "attempted": 2,
+        "pipe_dropped": 0,
+        "records": 2,
+        "valid_modes": 0,
+        "invalid_notifications": 0,
+        "payloads_truncated": 0,
+        "framing_errors": 0,
+        "unwritten": 0,
+        "output_errors": 0,
+        "native_prefilter_rejections": null,
+        "complete_shutdown_history": false,
+        "electrical_sleep_proven": false,
+        "server_listener_release_verified": false
+      }
+    },
+    {
+      "case": "blocked-subscribe",
+      "passed": true,
+      "completion": {
+        "schema": 1,
+        "run": "aeeaf9ed74294c9ead431186e2982f5d",
+        "reason": "duration",
+        "end_mono_ns": 529786469451000,
+        "end_utc_ns": 1797436000436739000,
+        "child_reaped": true,
+        "child_wait_status": 15,
+        "kill_escalated": false,
+        "attempted": 4,
+        "pipe_dropped": 0,
+        "records": 4,
+        "valid_modes": 0,
+        "invalid_notifications": 0,
+        "payloads_truncated": 0,
+        "framing_errors": 0,
+        "unwritten": 0,
+        "output_errors": 0,
+        "native_prefilter_rejections": null,
+        "complete_shutdown_history": false,
+        "electrical_sleep_proven": false,
+        "server_listener_release_verified": false
+      }
+    },
+    {
+      "case": "open-failure",
+      "passed": true,
+      "completion": {
+        "schema": 1,
+        "run": "af7f53b3ef864d5f8b6d27f66851a1bf",
+        "reason": "child_exit",
+        "end_mono_ns": 529786591195000,
+        "end_utc_ns": 1797436000558482000,
+        "child_reaped": true,
+        "child_wait_status": 768,
+        "kill_escalated": false,
+        "attempted": 2,
+        "pipe_dropped": 0,
+        "records": 2,
+        "valid_modes": 0,
+        "invalid_notifications": 0,
+        "payloads_truncated": 0,
+        "framing_errors": 0,
+        "unwritten": 0,
+        "output_errors": 0,
+        "native_prefilter_rejections": null,
+        "complete_shutdown_history": false,
+        "electrical_sleep_proven": false,
+        "server_listener_release_verified": false
+      }
+    },
+    {
+      "case": "child-crash",
+      "passed": true,
+      "completion": {
+        "schema": 1,
+        "run": "7fc3102112554ab59ff7dd9b9a48c626",
+        "reason": "child_exit",
+        "end_mono_ns": 529787153343000,
+        "end_utc_ns": 1797436001120630000,
+        "child_reaped": true,
+        "child_wait_status": 2304,
+        "kill_escalated": false,
+        "attempted": 17,
+        "pipe_dropped": 0,
+        "records": 17,
+        "valid_modes": 8,
+        "invalid_notifications": 0,
+        "payloads_truncated": 0,
+        "framing_errors": 0,
+        "unwritten": 0,
+        "output_errors": 0,
+        "native_prefilter_rejections": null,
+        "complete_shutdown_history": false,
+        "electrical_sleep_proven": false,
+        "server_listener_release_verified": false
+      }
+    },
+    {
+      "case": "short-writes",
+      "passed": true,
+      "completion": {
+        "schema": 1,
+        "run": "1e83bbb66a8741959c7336fa5e5011c6",
+        "reason": "duration",
+        "end_mono_ns": 529788450836000,
+        "end_utc_ns": 1797436002418123000,
+        "child_reaped": true,
+        "child_wait_status": 15,
+        "kill_escalated": false,
+        "attempted": 17,
+        "pipe_dropped": 0,
+        "records": 17,
+        "valid_modes": 8,
+        "invalid_notifications": 0,
+        "payloads_truncated": 0,
+        "framing_errors": 0,
+        "unwritten": 0,
+        "output_errors": 0,
+        "native_prefilter_rejections": null,
+        "complete_shutdown_history": false,
+        "electrical_sleep_proven": false,
+        "server_listener_release_verified": false
+      }
+    },
+    {
+      "case": "write-failure",
+      "passed": true,
+      "completion": null
+    },
+    {
+      "case": "reserve-failure",
+      "passed": true,
+      "completion": {
+        "schema": 1,
+        "run": "e32bed8e568a4d089a34731508984ef5",
+        "reason": "output_limit_or_error",
+        "end_mono_ns": 529788795313000,
+        "end_utc_ns": 1797436002762600000,
+        "child_reaped": true,
+        "child_wait_status": 15,
+        "kill_escalated": false,
+        "attempted": 6,
+        "pipe_dropped": 0,
+        "records": 2,
+        "valid_modes": 0,
+        "invalid_notifications": 0,
+        "payloads_truncated": 0,
+        "framing_errors": 0,
+        "unwritten": 4,
+        "output_errors": 1,
+        "native_prefilter_rejections": null,
+        "complete_shutdown_history": false,
+        "electrical_sleep_proven": false,
+        "server_listener_release_verified": false
+      }
+    },
+    {
+      "case": "bounded-flood",
+      "passed": true,
+      "completion": {
+        "schema": 1,
+        "run": "ebc62f16d41841ec9129f3a6e913f374",
+        "reason": "output_limit_or_error",
+        "end_mono_ns": 529789368568000,
+        "end_utc_ns": 1797436003335855000,
+        "child_reaped": true,
+        "child_wait_status": 15,
+        "kill_escalated": false,
+        "attempted": 4034,
+        "pipe_dropped": 3208,
+        "records": 47,
+        "valid_modes": 38,
+        "invalid_notifications": 0,
+        "payloads_truncated": 0,
+        "framing_errors": 0,
+        "unwritten": 779,
+        "output_errors": 1,
+        "native_prefilter_rejections": null,
+        "complete_shutdown_history": false,
+        "electrical_sleep_proven": false,
+        "server_listener_release_verified": false
+      }
+    },
+    {
+      "case": "background-stop-ownership-no-overwrite",
+      "passed": true,
+      "completion": {
+        "schema": 1,
+        "run": "a3a62d3613e44a2383ee446afd017b4a",
+        "reason": "requested_stop",
+        "end_mono_ns": 529789596203000,
+        "end_utc_ns": 1797436003563490000,
+        "child_reaped": true,
+        "child_wait_status": 15,
+        "kill_escalated": false,
+        "attempted": 8,
+        "pipe_dropped": 0,
+        "records": 8,
+        "valid_modes": 3,
+        "invalid_notifications": 0,
+        "payloads_truncated": 0,
+        "framing_errors": 0,
+        "unwritten": 0,
+        "output_errors": 0,
+        "native_prefilter_rejections": null,
+        "complete_shutdown_history": false,
+        "electrical_sleep_proven": false,
+        "server_listener_release_verified": false
+      }
+    },
+    {
+      "case": "abrupt-stop-keeps-evidence",
+      "passed": true,
+      "events": 6
+    },
+    {
+      "case": "guardian-loss-child-deadline",
+      "passed": true,
+      "completion_missing": true
+    },
+    {
+      "case": "unsafe-path-and-invalid-run-refused",
+      "passed": true
+    }
+  ],
+  "target": {
+    "sha256": "8b3802dd0fba5db6378cd3c7b70a371b41a94b7d229157272110211fa72d5583",
+    "bytes": 30410,
+    "machine": "EM_ARM",
+    "bits": 32,
+    "interpreter": "/usr/lib/ldqnx.so.2",
+    "needed": [
+      "libsocket.so.3",
+      "libstdc++.so.6",
+      "libm.so.2",
+      "libc.so.3"
+    ],
+    "static_audit": true
+  },
+  "blocked_observer_coexistence": [
+    {
+      "mode": "responsive",
+      "poll_ms": 10,
+      "duration": 4,
+      "frames": 283,
+      "repetition": 1,
+      "shift_mode": "steady",
+      "processing_delay_per_rpc_ms": 0,
+      "source_cache_ms": 0,
+      "service_ms": 3,
+      "worker_cpu_seconds": 0.21189999999999998,
+      "rpm_requests": 284,
+      "sport_requests": 41,
+      "rpm_replies": 283,
+      "distinct_source_epochs": 283,
+      "max_queued": 4,
+      "rpm_reply_rtt_ms": {
+        "n": 283,
+        "min": 3,
+        "median": 4,
+        "p95": 5,
+        "max": 12
+      },
+      "receive_to_selection_request_ms": {
+        "n": 282,
+        "min": 0.8650000095367432,
+        "median": 1.835999995470047,
+        "p95": 2.4359999895095825,
+        "max": 2.9929999709129333
+      },
+      "source_age_at_selection_ms": {
+        "n": 282,
+        "min": 4.4549999833106995,
+        "median": 5.493000000715256,
+        "p95": 6.1230000257492065,
+        "max": 6.8889999985694885
+      },
+      "threshold_crossing_to_selection_ms": {
+        "n": 5,
+        "min": 5.563000023365021,
+        "median": 8.712999999523163,
+        "p95": 15.736000001430511,
+        "max": 15.736000001430511
+      },
+      "complete_on_windows": 5,
+      "missed_on_windows": 0,
+      "first_frame_off": 0,
+      "target_25ms_p95_50ms_max_pass": true,
+      "complete_rpm_pixel_matches": 282,
+      "cleanup": true,
+      "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
+    },
+    {
+      "mode": "responsive",
+      "poll_ms": 10,
+      "duration": 4,
+      "frames": 292,
+      "repetition": 1,
+      "shift_mode": "flash",
+      "processing_delay_per_rpc_ms": 0,
+      "source_cache_ms": 0,
+      "service_ms": 3,
+      "worker_cpu_seconds": 0.23799700000000001,
+      "rpm_requests": 283,
+      "sport_requests": 41,
+      "rpm_replies": 283,
+      "distinct_source_epochs": 283,
+      "max_queued": 4,
+      "rpm_reply_rtt_ms": {
+        "n": 283,
+        "min": 3,
+        "median": 4,
+        "p95": 5,
+        "max": 14
+      },
+      "receive_to_selection_request_ms": {
+        "n": 291,
+        "min": 0.8669999837875366,
+        "median": 2.069000005722046,
+        "p95": 3.203000009059906,
+        "max": 17.128000020980835
+      },
+      "source_age_at_selection_ms": {
+        "n": 291,
+        "min": 4.021000027656555,
+        "median": 5.728999972343445,
+        "p95": 6.912000000476837,
+        "max": 20.135999977588654
+      },
+      "threshold_crossing_to_selection_ms": {
+        "n": 5,
+        "min": 7.9390000104904175,
+        "median": 15.352999985218048,
+        "p95": 16.875,
+        "max": 16.875
+      },
+      "complete_on_windows": 5,
+      "missed_on_windows": 0,
+      "first_frame_off": 0,
+      "target_25ms_p95_50ms_max_pass": true,
+      "complete_rpm_pixel_matches": 291,
+      "cleanup": true,
+      "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
+    }
+  ],
+  "physical_shutdown_wake_verified": false,
+  "electrical_sleep_proven": false,
+  "automatic_boot_observer": false,
+  "results": [
+    {
+      "path": "tests-delivery/summary.json",
+      "bytes": 8674,
+      "sha256": "1852422cefc49e6fcd4603006bd27992a395dac6da8082d7f5fed70dbaf3a37d"
+    },
+    {
+      "path": "target-delivery/audit.json",
+      "bytes": 6691,
+      "sha256": "49b40e487c86b6d5e154dfa6b005c8eb8fa477d8a90a9aa2467729e684667981"
+    },
+    {
+      "path": "native-callback-results.json",
+      "bytes": 1863,
+      "sha256": "cc3c73f4fea2f137d8dd31dbd6edbcd31c92b68de89cad00ccef8d875ca9c119"
+    },
+    {
+      "path": "dynamic-binding-audit.json",
+      "bytes": 2623,
+      "sha256": "5d1d7e61d0369f1e30c72bf32433829a3c7ce4fc7d771e8623dfe02d6894e060"
+    },
+    {
+      "path": "timing-coexistence-summary.json",
+      "bytes": 3164,
+      "sha256": "1c8e54db7f1ef61d556a064bd6145929118bff3122fee2a75b3e8bc1a8c80ce4"
+    },
+    {
+      "path": "target-command-delivery.json",
+      "bytes": 778,
+      "sha256": "28409f8fdb70943e8f715dd6c9bf288b3d9ef6e6791a0e00d436e4b2c378d316"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tools/lifecycle_observer/build.sh",
+      "bytes": 1212,
+      "sha256": "5ca7aec4567ebe613837b8c22c0e834a0af965ca6d7eb4e5da5a012f3d3a4bc5"
+    },
+    {
+      "path": "tools/lifecycle_observer/decode.py",
+      "bytes": 5119,
+      "sha256": "815904dad4d909291afa405d2d7d9a7d1c4452695b77d7559d81dbf331671d75"
+    },
+    {
+      "path": "tools/lifecycle_observer/fixture.cpp",
+      "bytes": 2027,
+      "sha256": "26a468319671eb6e98aa131f83a1c8680005284d6fc1db89078e197a482867f0"
+    },
+    {
+      "path": "tools/lifecycle_observer/observer.cpp",
+      "bytes": 15381,
+      "sha256": "3933f95a9973d8bc6ed0f71c95639158d549421a0b6c359eb6ce1f2ec4265c01"
+    },
+    {
+      "path": "tools/lifecycle_observer/prepare.py",
+      "bytes": 5927,
+      "sha256": "55a9744671ce170c0c65c0bf9aa69a2fef24dc568aca4c80e68fc7a236f51c43"
+    },
+    {
+      "path": "tools/lifecycle_observer/test_observer.py",
+      "bytes": 7601,
+      "sha256": "0195dc4b96af7bb3e7682b25c538f6647e27d25e2470aebf5e0fffd92ad85e7d"
+    },
+    {
+      "path": "tools/lifecycle_observer/verify_callbacks.py",
+      "bytes": 3148,
+      "sha256": "5665e07172241d906f1ac2e8e64906ccee35f5e20019f48a40f337fa7856cad7"
+    },
+    {
+      "path": "vendor/nbt/src/dsi_client.cpp",
+      "bytes": 10636,
+      "sha256": "ed38d3bccb44fb684e9935be6d7fd788816808ae503f515f118ede41fcd8d895"
+    },
+    {
+      "path": "vendor/nbt/src/dsi_client.hpp",
+      "bytes": 2771,
+      "sha256": "4afa05c5e0342e038ecc3e358ee9f7944377c0bdde123bc4046e1823b210c22e"
+    },
+    {
+      "path": "vendor/nbt/src/dsi_payload.hpp",
+      "bytes": 389,
+      "sha256": "a532acda2f5dbbf3881faebddb2fc49aafc570b5c1159d32162cbbc13a6dd370"
+    }
+  ]
+}
