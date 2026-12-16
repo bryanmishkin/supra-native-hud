@@ -126,7 +126,7 @@ bool DsiClient::sendRequest(uint32_t request,const std::vector<uint8_t>& payload
 #endif
  assert(m.op==kOpGet&&m.src==0x205e&&m.dst==0x5000&&m.fblock==5&&m.inst==0&&m.len==0);
  assert(m.fkt==0xcd0||m.fkt==0xc1f||m.fkt==0xc7a||m.fkt==0xc7b);
- if(m.fkt==0xc7b&&control()=="block-sport\n")usleep(650000);
+ if(m.fkt==0xc7b&&control()=="block-sport\n"){pthread_mutex_lock(&state->mutex);fprintf(state->log,"{\"event\":\"blocked_send_start\",\"at_ms\":%llu}\n",(unsigned long long)ms());fflush(state->log);pthread_mutex_unlock(&state->mutex);usleep(650000);}
  Pending p;p.function=m.fkt;p.requested=ms();p.due=0;pthread_mutex_lock(&state->mutex);state->queue.push_back(p);
  fprintf(state->log,"{\"event\":\"request\",\"function\":%u,\"at_ms\":%llu,\"queued\":%u}\n",p.function,(unsigned long long)p.requested,(unsigned)state->queue.size());fflush(state->log);pthread_mutex_unlock(&state->mutex);return true;
 }

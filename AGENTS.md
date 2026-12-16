@@ -1,5 +1,14 @@
 # Agent entry point
 
+**16 December lifecycle qualification:** read
+[factory lifecycle evidence](docs/FACTORY-LIFECYCLE-QUALIFICATION-2026-12-16.md).
+Native information subscription/state/cache/consumer and CDSI framing boundaries
+pass; 13 real-process host shutdown/wake cases pass with fast post-wake shift
+response. The adapter is **test-only**, not a production battery fix. Actual
+servicebroker attachment/detach, natural HU shutdown states and electrical sleep
+remain unqualified. Do not enable the experimental Application-only policy in an
+install package. Installed HUD and the prior recovery-records kit are unchanged.
+
 **16 December offline correction:** read
 [crash/power findings](docs/STABILITY-POWER-FINDINGS-2026-12-16.md) and
 [prepared recovery-record handoff](docs/NEXT-RECOVERY-RECORDS-2026-12-16.md).

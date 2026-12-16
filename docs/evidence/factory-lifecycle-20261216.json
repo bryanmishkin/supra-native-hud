@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "date": "2026-12-16",
+  "branch": "fix/factory-lifecycle-20261216",
+  "baseline_commit": "eff0f6fae09cde921c76f3146671f4eafc5f61a7",
+  "evidence_scope": "offline native decision/transport boundary execution and real host processes with synthetic lifecycle, DSI and display inputs",
+  "native_application": {
+    "cases": 57,
+    "passed": true,
+    "input_sha256": "8761d0e00068a55121ece9c872e02ffb84fe98099b3fd7941342ff788a645f7a",
+    "classification": "native decisions; modeled framework, registration, listener storage and send boundaries"
+  },
+  "native_cdsi": {
+    "cases": 13,
+    "passed": true,
+    "input_sha256": "adec5e17c4f4f4826de2eeee2aa2f3c5bf27de7e8edc3e107b79fa2ca6a88c10",
+    "classification": "native constructor-call arguments and IPC extraction; modeled OS/stream boundaries"
+  },
+  "process_cases": [
+    {
+      "case": "normal",
+      "passed": true,
+      "starts": 2,
+      "shutdown_ms": 24.199,
+      "traffic_stopped": true,
+      "fresh_wake": true,
+      "remaining_resources": 0
+    },
+    {
+      "case": "zero-rpm",
+      "passed": true,
+      "starts": 2,
+      "shutdown_ms": 17.689,
+      "traffic_stopped": true,
+      "fresh_wake": true,
+      "remaining_resources": 0
+    },
+    {
+      "case": "startup-stop",
+      "passed": true,
+      "starts": 2,
+      "shutdown_ms": 449.624,
+      "traffic_stopped": true,
+      "fresh_wake": true,
+      "remaining_resources": 0
+    },
+    {
+      "case": "provider-loss",
+      "passed": true,
+      "starts": 2,
+      "shutdown_ms": 24.654,
+      "traffic_stopped": true,
+      "fresh_wake": true,
+      "remaining_resources": 0
+    },
+    {
+      "case": "invalid",
+      "passed": true,
+      "starts": 2,
+      "shutdown_ms": 25.163,
+      "traffic_stopped": true,
+      "fresh_wake": true,
+      "remaining_resources": 0
+    },
+    {
+      "case": "unknown",
+      "passed": true,
+      "starts": 2,
+      "shutdown_ms": 25.548,
+      "traffic_stopped": true,
+      "fresh_wake": true,
+      "remaining_resources": 0
+    },
+    {
+      "case": "truncated",
+      "passed": true,
+      "starts": 2,
+      "shutdown_ms": 19.973,
+      "traffic_stopped": true,
+      "fresh_wake": true,
+      "remaining_resources": 0
+    },
+    {
+      "case": "factory-active",
+      "passed": true,
+      "starts": 2,
+      "shutdown_ms": 25.827,
+      "traffic_stopped": true,
+      "fresh_wake": true,
+      "remaining_resources": 0
+    },
+    {
+      "case": "blocked-send",
+      "passed": true,
+      "starts": 2,
+      "shutdown_ms": 13.146,
+      "traffic_stopped": true,
+      "fresh_wake": true,
+      "remaining_resources": 0
+    },
+    {
+      "case": "lost-diagnostic",
+      "passed": true,
+      "starts": 2,
+      "shutdown_ms": 19.842,
+      "traffic_stopped": true,
+      "fresh_wake": true,
+      "remaining_resources": 0
+    },
+    {
+      "case": "uncertain-cleanup",
+      "passed": true,
+      "restart_blocked": true,
+      "outcome": {
+        "cleanup": false,
+        "fault": "worker cleanup unverified"
+      }
+    },
+    {
+      "case": "timing-steady",
+      "passed": true,
+      "starts": 2,
+      "shutdown_ms": 19.757,
+      "traffic_stopped": true,
+      "fresh_wake": true,
+      "remaining_resources": 0,
+      "after_wake_shift_ms": {
+        "n": 5,
+        "min": 5.3730000257492065,
+        "median": 11.837999999523163,
+        "p95": 13.517000019550323,
+        "max": 13.517000019550323
+      },
+      "pixel_matches": 246,
+      "no_missed_or_initially_dark": true
+    },
+    {
+      "case": "timing-flash",
+      "passed": true,
+      "starts": 2,
+      "shutdown_ms": 18.334,
+      "traffic_stopped": true,
+      "fresh_wake": true,
+      "remaining_resources": 0,
+      "after_wake_shift_ms": {
+        "n": 5,
+        "min": 6.949999988079071,
+        "median": 10.22299998998642,
+        "p95": 17.05900001525879,
+        "max": 17.05900001525879
+      },
+      "pixel_matches": 245,
+      "no_missed_or_initially_dark": true
+    }
+  ],
+  "quiescence_checks": [
+    "no further fixture DSI traffic",
+    "no heartbeat byte or mtime changes",
+    "zero owned loopback display resources after proven clean exit",
+    "old provider and old factory lease cannot restart"
+  ],
+  "policy_target": {
+    "sha256": "089f15ad3a7d553ac312c78c6def141e43f96e323587e07461bf00bfd3bf2425",
+    "bytes": 10086,
+    "static_gate_passed": true,
+    "interpreter": "/usr/lib/ldqnx.so.2",
+    "needed": [
+      "libstdc++.so.6",
+      "libm.so.2",
+      "libc.so.3"
+    ],
+    "target_executed": false,
+    "scope": "policy self-check only"
+  },
+  "production_integration_enabled": false,
+  "car_modified": false,
+  "installed_build": "2.4.6-frame-stability",
+  "prepared_recovery_kit_changed": false,
+  "battery_causation_proven": false,
+  "remaining_boundaries": [
+    "actual lifecycle servicebroker attachment and publication",
+    "actual callback ownership and provider-loss/disconnect delivery",
+    "natural HU shutdown/wake ordering and deadlines",
+    "production allowed-state mapping",
+    "target supervisor capture/observer resource closure and native stop bound",
+    "electrical sleep and warning/energy evidence"
+  ],
+  "final_source_identities": [
+    {
+      "path": "src/lifecycle_gate.hpp",
+      "bytes": 1756,
+      "sha256": "b9d08e50b1b91c06d07e9feab7f13fd3d6b089b76a3ee5f2646bcc01dffd84e1"
+    },
+    {
+      "path": "tests/lifecycle_resident.cpp",
+      "bytes": 4118,
+      "sha256": "68b038ee2efb6d81407bca49b21002b14c393be53096fc5eddbcb2ad40307cdf"
+    },
+    {
+      "path": "tests/lifecycle_process_recovery.py",
+      "bytes": 10803,
+      "sha256": "7970161231e21d6c89673c9d82a860293ca6726f126f46dfd6a0d0aac637a2cc"
+    },
+    {
+      "path": "tests/test_lifecycle_gate.cpp",
+      "bytes": 1777,
+      "sha256": "6e214b6ff70a53cdd14ef03befd9f5724d3c110c8b4b86badc9f4a8a5d5b4df5"
+    },
+    {
+      "path": "tests/factory_rpm_timing_boundary.cpp",
+      "bytes": 9139,
+      "sha256": "77cb298e717c3237fe68068bdf931ca58b650ec8aed13623eb68bf2faafc8014"
+    },
+    {
+      "path": "tools/verify_power_lifecycle_native.py",
+      "bytes": 9855,
+      "sha256": "2f41345cbc890feb633de0d21d878f49e332e081ebbfcc7b4ff17955c18d79f3"
+    },
+    {
+      "path": "tools/verify_power_dsi_boundary.py",
+      "bytes": 4120,
+      "sha256": "ff919dc5eb08c9f4a2a57074278a7d1016eef0c85be562eeab96c4c015078ca8"
+    }
+  ],
+  "results": [
+    {
+      "path": "native-contract-complete.json",
+      "bytes": 10195,
+      "sha256": "0d84cb2b2ae962451be60eba50f1e47bf44fe309a583d476b17bbf26bdeacab0"
+    },
+    {
+      "path": "native-contract-report.json",
+      "bytes": 10286,
+      "sha256": "dcd718cdc63a3a27cd2671a6657020aeb5636d4a50dbe999e016c17c60caf81a"
+    },
+    {
+      "path": "native-dsi-report.json",
+      "bytes": 4033,
+      "sha256": "abd91c35e45882092a6969d9f25065d574f8dd0a6a02d2680dd3dcb4e4685962"
+    },
+    {
+      "path": "process-final/summary.json",
+      "bytes": 3350,
+      "sha256": "7d9d6edfb7e777cb04e28627d05b09e8dff66e1e440863759d932f6afa92ca4a"
+    },
+    {
+      "path": "timing-steady/summary.json",
+      "bytes": 1441,
+      "sha256": "83f828d9917d4820f8664c6830ea013e781dc1065acfc2a37f98a93b10ecaccc"
+    },
+    {
+      "path": "timing-flash/summary.json",
+      "bytes": 1435,
+      "sha256": "65fa763706ab2be98440541fa75b2a0447ac6fd930e5bc4b3f05646ad1da2aa5"
+    },
+    {
+      "path": "target/audit-captured-runtime.json",
+      "bytes": 2277,
+      "sha256": "648054bef9f5e233888ad11c993b74421ca979ede7efbc3a525316da463795c7"
+    },
+    {
+      "path": "source-identities-final.json",
+      "bytes": 1101,
+      "sha256": "61d04683e87160fee3c1cab0781c7e64a2d0cfb0ba69ff86716f9840e0d9d9d5"
+    },
+    {
+      "path": "argument-refusal.json",
+      "bytes": 1301,
+      "sha256": "bde1760d6b36377d488a6b6a874641d2bc6c461007fc9d26c5fb8f9e82241ef7"
+    }
+  ]
+}

@@ -1,5 +1,27 @@
 # Current HUD status — 16 December 2026
 
+## Offline lifecycle shutdown and wake qualification
+
+[New native evidence and process tests](docs/FACTORY-LIFECYCLE-QUALIFICATION-2026-12-16.md)
+establish the factory information attribute's subscription, state decoding,
+caching, forwarding and consuming decisions. Separate native CDSI tests establish
+compatible notification construction and IPC payload extraction at tested
+boundaries. They do not execute a complete broker/client/server session.
+
+All 13 final test-only shutdown/wake scenarios passed, including provider loss,
+startup overlap, blocked optional send, missing diagnostic reply and uncertain
+cleanup. The latter prevents restart. Fresh wake restores the actual host worker;
+steady/flash shift maximums were 13.517/17.059 ms in the modeled source-to-pixel
+fixture. Quiescence stops telemetry and heartbeat writes. QNX policy-only build
+and static imports pass; target execution is not established.
+
+Battery causation and actual HU sleep remain unresolved. Native names are not a
+qualified ignition mapping; actual service attachment/detach and natural shutdown
+transitions still need qualification. No production lifecycle subscriber or new
+installation package is enabled. Installed 2.4.6-frame-stability and the earlier
+prepared 2.4.6-recovery-records pair remain unchanged, as do the car, all settings,
+permanent startup, firmware and separate worktrees.
+
 ## Offline crash analysis and prepared recovery correction
 
 Read [new findings](docs/STABILITY-POWER-FINDINGS-2026-12-16.md) and
@@ -11,9 +33,10 @@ fields need them. Final host recovery, settings/rollback and fast-shift checks
 pass; QNX artifacts compile and pass static import checks. Target execution and
 road endurance remain pending. The dual trial stays suspended.
 
-The battery warning is **not resolved**. A native lifecycle-information
-registration is confirmed, but state meanings/subscription delivery and natural
-vehicle shutdown are not qualified. No guessed zero-RPM sleep gate was added.
+The battery warning is **not resolved**. Lifecycle state names and native
+subscription decisions are now qualified within the offline scope above, but
+actual service delivery and natural vehicle shutdown are not. No guessed
+zero-RPM sleep gate was added.
 Installed 2.4.6-frame-stability, all settings/startup, firmware and other worktrees
 remain unchanged. New internal 2.4.6-recovery-records is offline only.
 [Verified private recovery](docs/RECOVERY-POWER-BACKUP-2026-12-16.md) includes
