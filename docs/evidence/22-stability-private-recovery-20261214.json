@@ -1,0 +1,90 @@
+{
+  "filename": "Supra-22-Stabilization-M30-20261214.zip",
+  "bytes": 18485198,
+  "sha256": "6368288f49a0f94e5223e6a9efffe680410379b3317bdac8593d8b170c5f06cf",
+  "source_commit": "f57912ed6e88bbac0f097bef57c4136b29d361f9",
+  "manifest_entries": 818,
+  "manifest_sha256": "f15141d06342ff5cce85c274339066b61be213ad963feee9adedca465159ef50",
+  "local_all_members_verified": true,
+  "nested_source_exact_git_archive": true,
+  "source_members": 1870,
+  "nested_archives": [
+    {
+      "path": "evidence/upgrade-kit/unchanged-menu/SupraV22Settings_ALL_Images.zip",
+      "members": 1,
+      "crc_verified": true
+    },
+    {
+      "path": "evidence/upgrade-kit/unchanged-menu/SupraV22Settings_ALL_Texts.zip",
+      "members": 2,
+      "crc_verified": true
+    },
+    {
+      "path": "evidence/upgrade-kit-final/unchanged-menu/SupraV22Settings_ALL_Images.zip",
+      "members": 1,
+      "crc_verified": true
+    },
+    {
+      "path": "evidence/upgrade-kit-final/unchanged-menu/SupraV22Settings_ALL_Texts.zip",
+      "members": 2,
+      "crc_verified": true
+    },
+    {
+      "path": "evidence/upgrade-rehearsal/baseline/opt/hmi/ID5/data/ro/Plugins/SupraV22Settings/SupraV22Settings_ALL_Images.zip",
+      "members": 1,
+      "crc_verified": true
+    },
+    {
+      "path": "evidence/upgrade-rehearsal/baseline/opt/hmi/ID5/data/ro/Plugins/SupraV22Settings/SupraV22Settings_ALL_Texts.zip",
+      "members": 2,
+      "crc_verified": true
+    },
+    {
+      "path": "evidence/upgrade-rehearsal/rollback-start/opt/hmi/ID5/data/ro/Plugins/SupraV22Settings/SupraV22Settings_ALL_Images.zip",
+      "members": 1,
+      "crc_verified": true
+    },
+    {
+      "path": "evidence/upgrade-rehearsal/rollback-start/opt/hmi/ID5/data/ro/Plugins/SupraV22Settings/SupraV22Settings_ALL_Texts.zip",
+      "members": 2,
+      "crc_verified": true
+    },
+    {
+      "path": "evidence/upgrade-rehearsal-final/baseline/opt/hmi/ID5/data/ro/Plugins/SupraV22Settings/SupraV22Settings_ALL_Images.zip",
+      "members": 1,
+      "crc_verified": true
+    },
+    {
+      "path": "evidence/upgrade-rehearsal-final/baseline/opt/hmi/ID5/data/ro/Plugins/SupraV22Settings/SupraV22Settings_ALL_Texts.zip",
+      "members": 2,
+      "crc_verified": true
+    },
+    {
+      "path": "evidence/upgrade-rehearsal-final/rollback-start/opt/hmi/ID5/data/ro/Plugins/SupraV22Settings/SupraV22Settings_ALL_Images.zip",
+      "members": 1,
+      "crc_verified": true
+    },
+    {
+      "path": "evidence/upgrade-rehearsal-final/rollback-start/opt/hmi/ID5/data/ro/Plugins/SupraV22Settings/SupraV22Settings_ALL_Texts.zip",
+      "members": 2,
+      "crc_verified": true
+    }
+  ],
+  "local_only_originals": 50,
+  "complete_installation_zip_sha256": "eabf774d90fea31aed27c440dd3ea98465e5c595159a820fecdb3eea3e2e5716",
+  "drive_id": "1DGL7DWzp7_CTvguzJl864RXbgcNYNRoM",
+  "drive_url": "https://drive.google.com/file/d/1DGL7DWzp7_CTvguzJl864RXbgcNYNRoM/view?usp=drivesdk",
+  "download_readback_verified": true,
+  "all_archive_entries_verified": true,
+  "artifact_index": {
+    "sha256": "86d0c51e1d7c4e25db029ca990d241c8d31458c3920c9ca1e3f05725391f5438",
+    "bytes": 19436869,
+    "archives": 30,
+    "members": 31520,
+    "download_readback_verified": true,
+    "drive_id": "16b1wbaI5NZckKuAvd8Jvi_A5KiblKReg",
+    "drive_url": "https://drive.google.com/file/d/16b1wbaI5NZckKuAvd8Jvi_A5KiblKReg/view?usp=drivesdk"
+  },
+  "car_changed": false,
+  "full_kit_scope": "Complete exact install/rollback kit verified locally; Drive holds permitted kit members, excludes OEM/profile/config originals and licensed sync utility with hashes in the private manifest."
+}

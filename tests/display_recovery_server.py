@@ -17,6 +17,9 @@ class DisplayServer(V22Server):
      packet,self.pending=self.pending[:n],self.pending[n:]
      method=int.from_bytes(packet[2:4],'big')
      eligible=outer.uploads>=5 and method==(3 if outer.fault_case=='display-write' else 2)
+     if outer.fault_case=='display-removal':
+      previous=outer.requests[-2][0] if len(outer.requests)>1 else None
+      eligible=eligible and previous==8 and packet[16:]==b'\0'
      if outer.injected or not eligible:c.sendall(packet);continue
      outer.injected=True;outer.fault_at=time.monotonic()
      split=7 if outer.fault_case=='display-fragment' else 16 if outer.fault_case=='display-body' else 0

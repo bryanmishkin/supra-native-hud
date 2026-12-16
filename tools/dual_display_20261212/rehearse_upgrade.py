@@ -35,7 +35,7 @@ for branch in ('forward','rollback'):
   if a.bounded_trial:
    import os
    os.link(b.p(ROOT+'/dual-trial-request'),b.p(ROOT+'/dual-trial-consumed'))
-   completion=b.p(STATE+'/normal-boot-trial/result.json');completion.parent.mkdir()
+   completion=b.p(ROOT+'/dual-trial-evidence/result.json');completion.parent.mkdir()
    completion.write_text(json.dumps(dict(schema=1,limit_seconds=120,grace_ms=8000,owned_session=True,process_group_gone=True,native_cleanup_recorded=True,evidence_complete=True,request_consumed=True,forced_exit=False,wait_status=0,permanent_enable_modified=False)))
   # A real owner may choose the appended layout and change preferences before
   # rollback. Preserve those later choices except unsupported layout 9.
@@ -101,7 +101,7 @@ if a.bounded_trial:
    name='dual-trial-request.new' if mode=='unknown-partial' else 'dual-trial-consumed' if mode in ('unknown-consumed','consumed-repeat') or result_case else 'dual-trial-request'
    b.p(ROOT+'/'+name).write_bytes(TRIAL_TOKEN if mode in ('consumed-repeat','permanent-with-request') or result_case else b'foreign')
    if result_case and mode!='missing-trial-result':
-    completion=b.p(STATE+'/normal-boot-trial/result.json');completion.parent.mkdir()
+    completion=b.p(ROOT+'/dual-trial-evidence/result.json');completion.parent.mkdir()
     completion.write_text(json.dumps(dict(schema=1,limit_seconds=120,grace_ms=8000,owned_session=True,process_group_gone=True,native_cleanup_recorded=False,evidence_complete=mode!='incomplete-trial-result',request_consumed=True,forced_exit=mode=='forced-trial-result',wait_status=9,permanent_enable_modified=False)))
    before=b.writes
    try:

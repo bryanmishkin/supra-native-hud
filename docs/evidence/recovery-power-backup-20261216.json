@@ -1,0 +1,52 @@
+{
+  "M32": {
+    "bytes": 34498189,
+    "sha256": "f98c42164bbcd7b1825450870c3b3499d275ac2e9e2f11ce1cd4c00a5d5e603d",
+    "source_commit": "22e2a54d7414659e0629c1bbc6438987933ff30b",
+    "entries": 1097,
+    "local_members_verified": true,
+    "scope": "Verified installation and original HUD/system text evidence. Excluded originals remain local; not a full cloud copy of the collection.",
+    "excluded_local_only": [
+      "unsanitized process core memory",
+      "opaque persistence records including authentication state",
+      "OEM binaries/profile/startup originals",
+      "connection credentials and helpers"
+    ],
+    "drive_id": "1VAZk5aX64XXnHcgQ6b0QIK40k6urW6GU",
+    "drive_url": "https://drive.google.com/file/d/1VAZk5aX64XXnHcgQ6b0QIK40k6urW6GU/view",
+    "download_hash_verified": true,
+    "download_members_verified": 1097,
+    "private_owner_only": true
+  },
+  "M33": {
+    "filename": "Supra-Recovery-Power-M33-20261216.zip",
+    "bytes": 22755947,
+    "sha256": "1c7a853057ffb05b545d3cec78f6ba534ece7370ff30dffc550ad2e4175ed218",
+    "source_commit": "5799191a08ceaad389b6fbcccffb3255ef24366d",
+    "manifest_entries": 1322,
+    "manifest_sha256": "3f19fc3c1b05dfd75e021c37defe8d8ce38d0f8139a9ed4b6190d650c72a55b1",
+    "local_all_members_verified": true,
+    "nested_source_exact_git_archive": true,
+    "source_members": 1888,
+    "car_changed": false,
+    "local_only": [
+      "retained original cores and opaque persistence",
+      "captured OEM libraries/executables and raw native disassembly",
+      "vehicle connection credentials/helpers"
+    ],
+    "drive_id": "1jjMSZwcgwBjdxABVTPCWNAU2d5HgUI14",
+    "drive_url": "https://drive.google.com/file/d/1jjMSZwcgwBjdxABVTPCWNAU2d5HgUI14/view",
+    "download_readback_verified": true,
+    "all_archive_entries_verified": true,
+    "private_owner_only": true
+  },
+  "index": {
+    "sha256": "c8ea54449c89095b4015a00c1f51ce1626ad3b379250c6631e3b3c38f73d074d",
+    "bytes": 20609331,
+    "archives": 33,
+    "members": 33975,
+    "download_readback_verified": true,
+    "private_owner_only": true,
+    "drive_url": "https://drive.google.com/file/d/1-1wy0lJiTkCqGT5Uhih0M5Dz5my0SIJy/view"
+  }
+}

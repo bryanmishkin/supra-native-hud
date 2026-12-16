@@ -1,4 +1,13 @@
-# V2.3 deployment completed — permanent startup verified
+# Current handoff and historical deployment record
+
+**16 December:** internal 2.4.6-frame-stability is installed. The new
+[recovery-record candidate](NEXT-RECOVERY-RECORDS-2026-12-16.md) is built and
+offline-tested, with exact installed rollback; target checks remain pending.
+No vehicle action is authorized. The V2.3 text below is historical, not the
+current installation or next package. See [current status](../APP-STATUS.md)
+and [machine-readable state](NEXT-DEPLOYMENT.json).
+
+## Historical V2.3 permanent-startup record
 
 **8 December current installation:** [V2.3 permanent startup is restored and restart-verified](V2-3-PERMANENT-2026-12-08.md). The existing native enable helper saved the missing setting after exact installed/menu/rollback checks. The owner performed one normal iDrive restart and confirmed V2.3 updating with both displays normal; the short read-only health check passed with advancing RPM/heartbeat. SSH and owned forwards are disconnected. No reinstall, menu change, five-minute test or road-reliability claim. Exact V2.2 rollback, V4 and unpublished menu work remain preserved. No further car action without a new request.
 

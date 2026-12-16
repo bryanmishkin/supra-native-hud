@@ -14,7 +14,8 @@ int main(int argc,char**argv){
  if(!strcmp(mode,"slow"))usleep(400000);
  uint64_t end=supra::dualNow()+3000;
  while(supra::dualNow()<end){supra::ClusterMessage m;ssize_t n=recv(3,&m,sizeof(m),0);
-  if(n==sizeof(m)&&m.kind==m.Stop){r.state=r.Stopped;r.clean=strcmp(mode,"unclean")!=0;send(3,&r,sizeof(r),0);return 0;}
+  if(n==sizeof(m)&&m.kind==m.Stop){if(!strcmp(mode,"hang")){signal(SIGTERM,SIG_IGN);for(;;)usleep(10000);}
+   r.state=r.Stopped;r.clean=strcmp(mode,"unclean")!=0;send(3,&r,sizeof(r),0);return 0;}
   if(n==sizeof(m)){++r.posts;if(!m.valid(m.sentAt))return 67;}
   else if(n<0&&(errno==EAGAIN||errno==EWOULDBLOCK||errno==EINTR))usleep(1000);
   else return 68;

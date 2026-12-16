@@ -19,6 +19,7 @@
 #include "v2_shift_preference.hpp"
 #ifdef SUPRA_DUAL_DISPLAY
 #include "dual_display_process.hpp"
+#include "dual_trial_evidence.hpp"
 #endif
 #ifdef SUPRA_V22
 #include "shift_rpm_preference.hpp"
@@ -139,7 +140,8 @@ static Bytes receive(int fd,unsigned count,uint64_t deadline,Monitor* m){if(coun
 // Only a fully validated late reply raises this outcome. It is not permission
 // to reconnect, resend, discard bytes, or treat an unknown mutation as complete.
 struct ReadReplyRecovered:std::runtime_error {
- ReadReplyRecovered():std::runtime_error("display_transport:read reply recovered"){}
+ unsigned resource;bool present;
+ ReadReplyRecovered(unsigned id,bool exists):std::runtime_error("display_transport:read reply recovered"),resource(id),present(exists){}
 };
 struct Ric {
  Fd connection;Monitor monitor;unsigned sequence;bool uncertain,cleaning;FILE* log;
@@ -207,7 +209,7 @@ fflush(log);
 fflush(log);
 #endif
    }
-   if(drain){note("read_query_resynchronized","",0);throw ReadReplyRecovered();}
+   if(drain){note("read_query_resynchronized","",0);throw ReadReplyRecovered(read32(body,4),result[0]!=0);}
    // A validated sub-deadline call can still age a rendered frame past300ms.
    // Preserve its method/sequence/byte progress; success does not prove speed.
 #ifdef SUPRA_V22
@@ -306,6 +308,14 @@ static void collectCluster(double rpm,uint64_t stamp,const Frame& f,const V2Wide
 static Bytes frame(double rpm,uint64_t stamp,bool v2=false,const BoostCandidate* boost=0,FILE* log=0,bool wide=false,bool sport=false){Config c;c.maxRpm=7000;c.shiftRpm=6500;
 #ifdef SUPRA_V22
 static V22FramePreferences preferences;if(wide){preferences.refresh(now());c.shiftRpm=preferences.rpm;}
+#if defined(SUPRA_FACTORY_RPM) && defined(SUPRA_V24)
+if(wide&&sport){bool demand=preferences.needsFactorySport();
+#ifdef SUPRA_DUAL_DISPLAY
+ DualDisplayConfiguration current;current.read();demand=current.valid&&((current.hud&&demand)||(clusterMetricDemand(current.cluster)&((1U<<MetricPower)|(1U<<MetricTorque))));
+#endif
+ setFactorySportDemand(demand);}
+
+#endif
 bool shiftEnabled=!wide||preferences.enabled;
 #endif
 c.thresholdsValidated=true;c.boostValidated=boost!=0;if(boost&&boost->factoryDiagnostics)c.boostStaleMs=400;Input in;in.connected=in.ownershipConfirmed=in.overlayStateKnown=true;in.rpm.valid=true;in.rpm.value=rpm;in.rpm.at=stamp;if(boost)boost->apply(in);HudCore core(c);Update u=core.update(in,now());if(u.action!=Present)fail("invalid/stale RPM");
@@ -459,11 +469,14 @@ static int workerMain(int argc,char** argv){
  bool continuous=v2Continuous||(argc==9&&!strcmp(argv[1],"--continuous-parked-guidance-stopped"));
  if(argc!=9 || (!continuous && !v2 && strcmp(argv[1],"--parked-guidance-stopped"))){fprintf(stderr,"No connections made. Parked candidate only:\n%s --parked-guidance-stopped PROFILE LOCAL_IP GATEWAY_IP CLUSTER_IP MONITOR_INTERFACE SECONDS NEW_JOURNAL\nV2 layout: 1..120 seconds; explicit boost candidate: 1..30 seconds.\nNo autostart; navigation activity stops writes without canceling factory state.\n",argv[0]);return 64;}
  char* end=0;long seconds=strtol(argv[7],&end,10);if(!end||*end||(continuous?seconds!=0:(seconds<1||seconds>((v2&&!boostMode&&!sport)?120:30))))return 64;
- signal(SIGINT,stop);signal(SIGTERM,stop);signal(SIGPIPE,SIG_IGN);Ric ric;AsyncBoost asyncBoost;Profile profile;bool graph=false,owned[2]={false,false},clean=true;unsigned visible=0x01000009,frames=0;std::string reason="duration_complete";uint64_t stamp=0;const char* rpmStage="initialization";
+ signal(SIGINT,stop);signal(SIGTERM,stop);signal(SIGPIPE,SIG_IGN);Ric ric;AsyncBoost asyncBoost;Profile profile;bool graph=false,owned[2]={false,false},clean=true;unsigned visible=0x01000009,frames=0,removalPending=0;std::string reason="duration_complete";uint64_t stamp=0;const char* rpmStage="initialization";
 #ifdef SUPRA_DUAL_DISPLAY
  ClusterProcess cluster;DualDisplayConfiguration dual;bool clusterOwned=false;bool hudEnabled=true;uint64_t configAt=0;
 #endif
  try{
+#ifdef SUPRA_DUAL_DISPLAY
+  if(!dualTrialEvent("worker","begin"))fail("trial evidence unavailable");
+#endif
   if(disabled())fail("disabled");profile=readProfile(argv[2]);int logfd=::open(argv[8],O_WRONLY|O_CREAT|O_EXCL,0600);if(logfd<0)fail("new journal required");ric.log=fdopen(logfd,"w");if(!ric.log){close(logfd);fail("journal");}
   #ifdef SUPRA_TEST
   const char* beforeControl=getenv("SUPRA_TEST_BEFORE_CONTROL_US");if(beforeControl)usleep((unsigned)strtoul(beforeControl,0,10));
@@ -491,7 +504,15 @@ static int workerMain(int argc,char** argv){
   // Factory images in slots 0..7 do not grant or revoke model ownership.
   for(unsigned id=0x01000008;id<=0x01000009;++id)if(ric.check(id,2000)){fprintf(stderr,"occupied tach bitmap: 0x%08x; no images created\n",id);fail("bitmap pool in use");}
 #ifdef SUPRA_FACTORY_RPM
-  if(sport&&!startFactorySport())fail("sport_transport:factory feed unavailable");
+  bool sportDemand=true;
+#ifdef SUPRA_V24
+  if(wide){V22FramePreferences selected;selected.refresh(now());sportDemand=selected.needsFactorySport();
+#ifdef SUPRA_DUAL_DISPLAY
+ sportDemand=(dual.hud&&sportDemand)||(clusterMetricDemand(dual.cluster)&((1U<<MetricPower)|(1U<<MetricTorque)));
+#endif
+ }
+#endif
+  if(sport&&!startFactorySport(sportDemand))fail("sport_transport:factory feed unavailable");
 #endif
   BoostReader boostReader;BoostCandidate boost;if(combined)asyncBoost.start(argv[3],argv[4],argv[8]);if(boostMode)boost=boostReader.sample(argv[3],argv[4],ric.monitor,ric.log);
   rpmStage="initial_source_read";double rpm=rpmSample(argv[3],argv[4],stamp,ric.monitor);rpmStage="initial_render";if(combined)boost=asyncBoost.snapshot();Bytes image=frame(rpm,stamp,v2,(boostMode||combined)?&boost:0,ric.log,wide,sport);rpmStage="initial_upload";checkpoint(ric);
@@ -558,7 +579,7 @@ static int workerMain(int argc,char** argv){
 #ifdef SUPRA_V22
    if(ric.log){const uint64_t ackAt=now();fprintf(ric.log,"{\"frame_selected\":true,\"sample_ms\":%llu,\"ack_ms\":%llu,\"source_to_ack_ms\":%llu}\n",(unsigned long long)stamp,(unsigned long long)ackAt,(unsigned long long)(ackAt-stamp));}
 #endif
-   fresh(stamp);rpmStage="old_resource_removal";ric.empty(8,removeBody(visible),DRAW_ACK_MS);if(ric.check(visible,DRAW_ACK_MS))fail("old image retained");owned[visible-0x01000008]=false;visible=next;++frames;lastImage=image;lastUpload=now();}
+   fresh(stamp);rpmStage="old_resource_removal";ric.empty(8,removeBody(visible),DRAW_ACK_MS);removalPending=visible;if(ric.check(visible,DRAW_ACK_MS))fail("old image retained");owned[visible-0x01000008]=false;removalPending=0;visible=next;++frames;lastImage=image;lastUpload=now();}
    #ifdef SUPRA_V24
    if(!upload)metricOutcome(ric.log,"unchanged_not_uploaded");
 #endif
@@ -583,7 +604,12 @@ fflush(ric.log);
    }
   }
   if(disabled())reason="disabled";else if(stopped)reason="signal";else if(ric.monitor.yield)reason="factory_navigation_request";
- }catch(const ReadReplyRecovered& e){reason=disabled()?"disabled":stopped?"signal":ric.monitor.yield?"factory_navigation_request":e.what();}
+ }catch(const ReadReplyRecovered& e){
+  // A successful removal ACK followed by an exactly validated ABSENT reply
+  // completes ownership release even when that read crossed its deadline.
+  // Do not issue a second removal, and never infer this from an uncertain write.
+  if(removalPending>=0x01000008&&removalPending<=0x01000009&&e.resource==removalPending&&!e.present){owned[removalPending-0x01000008]=false;ric.note("resource_removal_confirmed_late","",0);}
+  reason=disabled()?"disabled":stopped?"signal":ric.monitor.yield?"factory_navigation_request":e.what();}
  catch(const std::exception& e){reason=e.what();}
 #if defined(SUPRA_V22) && defined(SUPRA_FACTORY_RPM)
  // Snapshot before flushing journals or joining telemetry: neither may move
@@ -615,10 +641,13 @@ fflush(ric.log);
  if(owned[0]||owned[1])clean=false;
 #ifdef SUPRA_DUAL_DISPLAY
  if(clusterOwned){
-  if(clean&&!ric.uncertain&&!ric.monitor.foreign&&!ric.monitor.unhealthy){try{ric.empty(8,clusterRemoval(),2000);if(ric.call(2,clusterPresence(),2000)[0])fail("cluster retained");clusterOwned=false;}catch(...){clean=false;}}
+  if(producerClean&&clean&&!ric.uncertain&&!ric.monitor.foreign&&!ric.monitor.unhealthy){try{ric.empty(8,clusterRemoval(),2000);if(ric.call(2,clusterPresence(),2000)[0])fail("cluster retained");clusterOwned=false;}catch(...){clean=false;}}
   else clean=false;
  }
  if(clusterOwned||!producerClean)clean=false;
+#endif
+#ifdef SUPRA_DUAL_DISPLAY
+ if(!dualTrialEvent("worker","cleanup",cluster.pid(),clean?1:0))clean=false;
 #endif
  ric.monitor.finishControl(clean);
 #ifdef SUPRA_TEST

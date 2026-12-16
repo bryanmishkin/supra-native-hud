@@ -14,12 +14,12 @@ def copy(src,dst,h=None):
  b=src.read_bytes();assert not src.is_symlink()
  if h:assert hashlib.sha256(b).hexdigest()==h
  dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst);assert dst.read_bytes()==b
-for v,side,hashes in [('v1','rollback/2.2.0/runtime',{n:h[n] for n in NAMES}),('v2','candidate/runtime',dict(PAIR,**{HELPER:HELPER_HASH}))]:
+for v,side,hashes in [('v1','rollback/current/runtime',{n:h[n] for n in NAMES}),('v2','candidate/runtime',dict(PAIR,**{HELPER:HELPER_HASH}))]:
  for n,d in hashes.items():copy(a.review/side/n,out/'hud-upgrade'/v/n,d)
-for folder,side,hashes in [('', 'candidate/menu',MENU),('rollback','rollback/2.2.0/menu',MENU_BASELINE)]:
+for folder,side,hashes in [('', 'candidate/menu',MENU),('rollback','rollback/current/menu',MENU_BASELINE)]:
  for n,d in hashes.items():copy(a.review/side/n,out/'menu-upgrade'/folder/n,d)
 for n in ('sync-tool.json','support/sync-qnx'):copy(a.horizontal/'hud-upgrade'/n,out/'hud-upgrade'/n)
-manifest=dict(format=FORMAT,baseline_version='2.4.6-rpm-display',candidate_version='dual-display-qualification',public_baseline='2.2.0',public_candidate='unreleased-dual-candidate',v1=h,paths=paths,v2=PAIR,
+manifest=dict(format=FORMAT,baseline_version='2.4.6-frame-stability',candidate_version='dual-recovery-20261216',public_baseline='installed-frame-stability',public_candidate='unreleased-dual-candidate',v1=h,paths=paths,v2=PAIR,
  helper=dict(name=HELPER,sha256=HELPER_HASH,baseline='absent'),installation_ready=False,qualification='offline transaction preparation; closed receiver qualification and target admission review still required',settings_preserved=True,permanent_startup_preserved=True,normal_boot_trial=dict(seconds=120,grace_ms=8000,one_shot=True,automatic_restore=False,startup_files_changed=False))
 # Include the already-built inventory used by the handoff. It is a separate
 # qualification tool, never an installed/runtime component or automatic step.
@@ -40,10 +40,10 @@ repo=Path(__file__).resolve().parents[2];hud=out/'hud-upgrade'
 package_controller(hud)
 copy(Path(__file__).with_name('upgrade.py'),hud/'tools/dual_display_20261212/upgrade.py')
 copy(Path(__file__).with_name('trial_qualification.py'),hud/'tools/dual_display_20261212/trial_qualification.py')
-for dest in (out/'README.md',hud/'README.md'):copy(repo/'docs/DUAL-NEXT-CAR-2026-12-12.md',dest)
+for dest in (out/'README.md',hud/'README.md'):copy(repo/'docs/DUAL-RECOVERY-TRIAL-2026-12-16.md',dest)
 proof=dict(source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip(),installation_ready=False,offline_phases=[])
 with tempfile.TemporaryDirectory() as cwd:
- for phase in ('preflight','collect','stage','freeze','switch','menu-stage','menu-activate','menu-rollback','activate','activate-trial','rollback','verify-candidate'):
+ for phase in ('preflight','collect','collect-trial','stage','freeze','switch','menu-stage','menu-activate','menu-rollback','activate','activate-trial','rollback','verify-candidate'):
   r=subprocess.run([sys.executable,'-I',str(hud/'tools/dual_display_20261212/upgrade.py'),phase,'--kit',str(out)],cwd=cwd,text=True,capture_output=True)
   assert r.returncode==0,(phase,r.stderr);answer=json.loads(r.stdout);assert answer['offline'] and not answer['installation_ready'];proof['offline_phases'].append(answer)
 (out/'package-validation.json').write_text(json.dumps(proof,indent=2)+'\n')

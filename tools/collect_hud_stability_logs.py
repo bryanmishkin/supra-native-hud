@@ -32,6 +32,11 @@ def identity_contract(baseline):
         from minimal_menu_upgrade import CANDIDATE as menu
         hashes, paths = installed()
         return hashes, paths, menu
+    if baseline == 'rpm-display-20261211':
+        from frame_stability_upgrade_contract import installed_contract as installed
+        from organized_menu_upgrade import CANDIDATE as menu
+        hashes, paths = installed()
+        return hashes, paths, menu
     raise ValueError('Unknown pinned collection baseline')
 
 
@@ -174,7 +179,7 @@ def main():
     p.add_argument('--ssh-socket', type=Path)
     p.add_argument('--head')
     p.add_argument('--output', type=Path)
-    p.add_argument('--baseline', choices=(REVISION, 'my-vehicle-20261210'), default=REVISION)
+    p.add_argument('--baseline', choices=(REVISION, 'my-vehicle-20261210', 'rpm-display-20261211'), default=REVISION)
     a = p.parse_args()
     if not a.execute:
         print(json.dumps(dict(offline=True, target_writes=False, baseline_revision=a.baseline,

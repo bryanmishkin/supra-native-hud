@@ -1,0 +1,1016 @@
+{
+  "schema": 1,
+  "date": "2026-12-16",
+  "scope": "offline only",
+  "installed_changed": false,
+  "current_installed": "2.4.6-frame-stability",
+  "candidate": "2.4.6-recovery-records",
+  "battery_sleep_fixed": false,
+  "whole_hu_reboot_cause_proven": false,
+  "dual_trial_suspended": true,
+  "core": {
+    "schema": 1,
+    "input_sha256": {
+      "core": "11b9de5bce396a930893545b0e22295c620806732a1a8d6f9662d409a7359ccc",
+      "resident": "b2b87963093f61a741ecf2ac6e4aabfc805f01bf68b9d09553d5acdb185a9eb1",
+      "libc": "7d1199d75bd1187dc3e1842fa89320e9eb82d7215ccf4ce251edcf033cf46baf",
+      "libstd": "57a95b3afd5df1d78e7f9fa9c96666501c540bfd04dd156a8dd14ae49d443f3c"
+    },
+    "pid": 237623,
+    "tid": 1,
+    "signal": 6,
+    "registers": {
+      "sp": "0xfe6cc",
+      "lr": "0x114729c",
+      "pc": "0x115556c"
+    },
+    "fault_location": {
+      "name": "SignalKill",
+      "entry": "0x38558",
+      "offset": 20
+    },
+    "captured_first_pages": {
+      "resident": {
+        "base": "0x100000",
+        "bytes": 4096,
+        "sha256": "c058dee6deed6e95633d6d53e4963f128a9f60bf4a252730961f42f804036ae9"
+      },
+      "libc": {
+        "base": "0x111d000",
+        "bytes": 4096,
+        "sha256": "085c416f4827f677c537615ea3ef6ae9ff6603cd9ec80d49d5ae9ccaaa514814"
+      },
+      "libstd": {
+        "base": "0x78189000",
+        "bytes": 4096,
+        "sha256": "46edbda83f31a3c6a9f1695ba0741107f558927fa2dd905acdb0b4d50616e630"
+      }
+    },
+    "stack_candidates": [
+      {
+        "object": "resident",
+        "address": "0x12f7c0",
+        "stack_locations": [
+          "0xfe7c4"
+        ],
+        "name": "_ZN8Resident4reapEv",
+        "entry": "0x12f754",
+        "offset": 108
+      },
+      {
+        "object": "libstd",
+        "address": "0x781dd724",
+        "stack_locations": [
+          "0xfe7bc"
+        ],
+        "name": "_ZNSt8ios_baseC2Ev",
+        "entry": "0x546a8",
+        "offset": 124
+      },
+      {
+        "object": "libstd",
+        "address": "0x781e2108",
+        "stack_locations": [
+          "0xfe7a4"
+        ],
+        "name": "_ZNSt6localeC1Ev",
+        "entry": "0x590e4",
+        "offset": 36
+      },
+      {
+        "object": "libstd",
+        "address": "0x7823bdb0",
+        "stack_locations": [
+          "0xfe71c"
+        ],
+        "name": "_ZN9__gnu_cxx27__verbose_terminate_handlerEv",
+        "entry": "0xb2c88",
+        "offset": 296
+      }
+    ],
+    "native_call": {
+      "address": "0x12f7bc",
+      "target": {
+        "name": "_ZNSt8ios_baseC2Ev",
+        "entry": "0x103300",
+        "offset": 0
+      },
+      "return_address": "0x12f7c0"
+    },
+    "full_backtrace": false,
+    "full_live_binary_hash": false,
+    "conclusion": "Supervisor abort corroborated in reaping/stream-construction path; underlying locale failure and whole-HU reboot cause remain unproved."
+  },
+  "native_power_registration": {
+    "input_sha256": "8761d0e00068a55121ece9c872e02ffb84fe98099b3fd7941342ff788a645f7a",
+    "native_entry": "0x121f08",
+    "stopped_before": "0x1dd178",
+    "imports": [
+      {
+        "name": "SpeechStarter.DSYSOnOff",
+        "index": 0,
+        "arg3": 1,
+        "arg4": 1,
+        "response_deserializer": "0x128334",
+        "event_serializer": "0x1282fc",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "HDDMgr.DSYSHDDMgr",
+        "index": 1,
+        "arg3": 1,
+        "arg4": 3,
+        "response_deserializer": "0x144cfc",
+        "event_serializer": "0x144cc4",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "NavigationStarter.DSYSOnOff",
+        "index": 2,
+        "arg3": 1,
+        "arg4": 1,
+        "response_deserializer": "0x128334",
+        "event_serializer": "0x1282fc",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "ConnectivityStarter.DSYSOnOff",
+        "index": 3,
+        "arg3": 1,
+        "arg4": 1,
+        "response_deserializer": "0x128334",
+        "event_serializer": "0x1282fc",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "HDDMgr.DSYSOnOff",
+        "index": 4,
+        "arg3": 1,
+        "arg4": 1,
+        "response_deserializer": "0x128334",
+        "event_serializer": "0x1282fc",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "MultimediaOnOffComponent.DSYSOnOff",
+        "index": 5,
+        "arg3": 1,
+        "arg4": 1,
+        "response_deserializer": "0x128334",
+        "event_serializer": "0x1282fc",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "Stage2Starter.DSYSOnOff",
+        "index": 6,
+        "arg3": 1,
+        "arg4": 1,
+        "response_deserializer": "0x128334",
+        "event_serializer": "0x1282fc",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "ConnectivityData.DSYSOnOff",
+        "index": 7,
+        "arg3": 1,
+        "arg4": 1,
+        "response_deserializer": "0x128334",
+        "event_serializer": "0x1282fc",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "PPathologyRoot.DSYSOnOff",
+        "index": 8,
+        "arg3": 1,
+        "arg4": 1,
+        "response_deserializer": "0x128334",
+        "event_serializer": "0x1282fc",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "MOSTSubSystem.DSYSMOSTServer",
+        "index": 9,
+        "arg3": 4,
+        "arg4": 4,
+        "response_deserializer": "0x12c788",
+        "event_serializer": "0x12c750",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "Persistency.DSYSPersistencyAdmin",
+        "index": 10,
+        "arg3": 2,
+        "arg4": 0,
+        "response_deserializer": "0x129ca4",
+        "event_serializer": "0x129c6c",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "OmapDiagOnOff.DSYSOnOff",
+        "index": 11,
+        "arg3": 1,
+        "arg4": 1,
+        "response_deserializer": "0x128334",
+        "event_serializer": "0x1282fc",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "V850OnOffIPC.DSYSOnOff",
+        "index": 12,
+        "arg3": 1,
+        "arg4": 1,
+        "response_deserializer": "0x128334",
+        "event_serializer": "0x1282fc",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "SiriusTunerStarter.DSYSOnOff",
+        "index": 13,
+        "arg3": 1,
+        "arg4": 1,
+        "response_deserializer": "0x128334",
+        "event_serializer": "0x1282fc",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "HDDMgr.DSYSHDDSafeModeAdmin",
+        "index": 14,
+        "arg3": 1,
+        "arg4": 1,
+        "response_deserializer": "0x143e58",
+        "event_serializer": "0x143e20",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "PersistencyJacinto.DSYSPersistencyAdmin",
+        "index": 15,
+        "arg3": 2,
+        "arg4": 0,
+        "response_deserializer": "0x129ca4",
+        "event_serializer": "0x129c6c",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "ConsoleController.DSYSOnOff",
+        "index": 16,
+        "arg3": 1,
+        "arg4": 1,
+        "response_deserializer": "0x128334",
+        "event_serializer": "0x1282fc",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "PowerStateControllerJacinto.DSYSNBTLifecycleInfo",
+        "index": 17,
+        "arg3": 3,
+        "arg4": 4,
+        "response_deserializer": "0x124c9c",
+        "event_serializer": "0x124c64",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "ConnectionMaster.DMMNBTLastSourceInfo",
+        "index": 18,
+        "arg3": 1,
+        "arg4": 0,
+        "response_deserializer": "0x14b704",
+        "event_serializer": "0x14b6cc",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "CarFunctionsStarter.DSYSOnOff",
+        "index": 19,
+        "arg3": 1,
+        "arg4": 1,
+        "response_deserializer": "0x128334",
+        "event_serializer": "0x1282fc",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "TunerStarter.DSYSOnOff",
+        "index": 20,
+        "arg3": 1,
+        "arg4": 1,
+        "response_deserializer": "0x128334",
+        "event_serializer": "0x1282fc",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "NavNBTPresentationController.DNAVNBTPresCtrl",
+        "index": 21,
+        "arg3": 4,
+        "arg4": 1,
+        "response_deserializer": "0x14db64",
+        "event_serializer": "0x14db2c",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "ErrorMemory.DSYSErrorMemoryApp",
+        "index": 22,
+        "arg3": 1,
+        "arg4": 1,
+        "response_deserializer": "0x13f1c0",
+        "event_serializer": "0x13f188",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "EthernetControlComponent.DCARNBTEthernetControl",
+        "index": 23,
+        "arg3": 1,
+        "arg4": 0,
+        "response_deserializer": "0x1db504",
+        "event_serializer": "0x1db4cc",
+        "constructor": "0x11cd98"
+      },
+      {
+        "name": "SysetPageProxy.DSYSSysetClientGet",
+        "index": 24,
+        "arg3": 1,
+        "arg4": 0,
+        "response_deserializer": "0x12c3f0",
+        "event_serializer": "0x12c3b8",
+        "constructor": "0x11cd98"
+      }
+    ],
+    "exports": [
+      {
+        "name": "PowerStateController.DSYSNBTLifecycleInfo",
+        "address_args": [
+          0,
+          4
+        ],
+        "arg4": 3,
+        "arg5": 4,
+        "callbacks": [
+          "0x124cc8",
+          "0x124c2c"
+        ],
+        "constructor": "0x11db08"
+      },
+      {
+        "name": "OnOffDebug.DSYSNBTLifecycleInfoDebug",
+        "address_args": [
+          0,
+          5
+        ],
+        "arg4": 1,
+        "arg5": 0,
+        "callbacks": [
+          "0x1248f8",
+          "0x1248c0"
+        ],
+        "constructor": "0x11db08"
+      },
+      {
+        "name": "OnOffRoot.DSYSOnOff",
+        "address_args": [
+          0,
+          6
+        ],
+        "arg4": 1,
+        "arg5": 1,
+        "callbacks": [
+          "0x128360",
+          "0x1282c4"
+        ],
+        "constructor": "0x11db08"
+      },
+      {
+        "name": "RequesterOmap.DSYSOnOff",
+        "address_args": [
+          0,
+          8
+        ],
+        "arg4": 1,
+        "arg5": 1,
+        "callbacks": [
+          "0x128360",
+          "0x1282c4"
+        ],
+        "constructor": "0x11db08"
+      },
+      {
+        "name": "ProfileManagerControl.DCARNBTPiaProfileControl",
+        "address_args": [
+          2,
+          22
+        ],
+        "arg4": 1,
+        "arg5": 2,
+        "callbacks": [
+          "0x1d9fe4",
+          "0x1d9fac"
+        ],
+        "constructor": "0x11db08"
+      },
+      {
+        "name": "OnOffStarterManager.DSYSOnOffCommonPackageAdminServer",
+        "address_args": [
+          4,
+          3
+        ],
+        "arg4": 0,
+        "arg5": 1,
+        "callbacks": [
+          "0x126438",
+          "0x126400"
+        ],
+        "constructor": "0x11db08"
+      },
+      {
+        "name": "OnOffStarterManager.DSYSOnOffStarterRegistryServer",
+        "address_args": [
+          4,
+          4
+        ],
+        "arg4": 0,
+        "arg5": 2,
+        "callbacks": [
+          "0x126a34",
+          "0x1269fc"
+        ],
+        "constructor": "0x11db08"
+      },
+      {
+        "name": "OnOffStarterManager.DSYSOnOffTemporaryPackageAdminServer",
+        "address_args": [
+          4,
+          5
+        ],
+        "arg4": 0,
+        "arg5": 1,
+        "callbacks": [
+          "0x125e58",
+          "0x125e20"
+        ],
+        "constructor": "0x11db08"
+      },
+      {
+        "name": "DebugStarterProxy.DCARNBTDebugStarter",
+        "address_args": [
+          4,
+          2
+        ],
+        "arg4": 0,
+        "arg5": 1,
+        "callbacks": [
+          "0x14316c",
+          "0x143134"
+        ],
+        "constructor": "0x11db08"
+      },
+      {
+        "name": "EthernetControlComponentSlave.DSYSErrorMemoryAppClient",
+        "address_args": [
+          6,
+          1
+        ],
+        "arg4": 1,
+        "arg5": 1,
+        "callbacks": [
+          "0x13ee08",
+          "0x13edd0"
+        ],
+        "constructor": "0x11db08"
+      }
+    ],
+    "lifecycle_info_imports": [
+      {
+        "name": "PowerStateControllerJacinto.DSYSNBTLifecycleInfo",
+        "index": 17,
+        "arg3": 3,
+        "arg4": 4,
+        "response_deserializer": "0x124c9c",
+        "event_serializer": "0x124c64",
+        "constructor": "0x11cd98"
+      }
+    ],
+    "fixtures": [
+      "application-manager initialization modeled, no service launch",
+      "CHBString construct/copy/destruct",
+      "component-address storage",
+      "bounded memcpy"
+    ],
+    "live_service_or_subscription_executed": false,
+    "limits": "Registration construction only; no state enum, delivery, sleep transition or HUD compatibility proved."
+  },
+  "candidate_binaries": {
+    "supra-resident-qnx": "45e938cf5627737920c42dd7fd0d0b78bc8a7c1e330caeacc00decc3d03ec4b9",
+    "supra-standalone-parked-qnx": "b0bc71bb756fae467c128fb233f42ffef6ab800756a34a12d40ff2d3d5cbca1f"
+  },
+  "rollback_binaries": {
+    "supra-resident-qnx": "6f7b5ee088ba77a5099eb0115a6b1f69abeabdafdd30549d7a73289bc5046b0b",
+    "supra-standalone-parked-qnx": "c800d660d5fb695ebfd4f0784e61d9b6ba909359a1310b689464af34e410a9eb"
+  },
+  "package": {
+    "archive_sha256": "ac7102dc3851cee646cdedc7aa7b905dbc5221d57764e46afc110a8782776155",
+    "archive_bytes": 914130,
+    "archive_readback_verified": true
+  },
+  "upgrade_interruption_cases": 54,
+  "rpm_recovery_cases": [
+    {
+      "case": "lost-reply",
+      "cleanup": true,
+      "starts": 2,
+      "snapshot": {
+        "monotonic_ms": 524724493,
+        "wall_epoch": 1797430938,
+        "pid": 59443,
+        "dropped_records": 0,
+        "rpm_exit_state": true,
+        "reason": "rpm_transport:factory feed stale",
+        "snapshot_ms": 524724488,
+        "stage": "source_read",
+        "frame_sample_ms": 524724188,
+        "latest_sample_ms": 524724188,
+        "latest_sample_valid": true,
+        "poll_send_function": 80,
+        "poll_send_fblock": 6,
+        "poll_send_wait_ms": 524724440,
+        "poll_send_start_ms": 524724440,
+        "poll_send_end_ms": 524724440,
+        "poll_send_waiting": false,
+        "poll_send_in_flight": false,
+        "poll_send_ok": true,
+        "poll_send_errors": 0,
+        "last_request_ms": 524724198,
+        "last_any_callback_ms": 524724443,
+        "last_valid_ms": 524724188,
+        "poll_ms": 524724488,
+        "send_start_ms": 524724198,
+        "send_end_ms": 524724198,
+        "registered": true,
+        "registry": true,
+        "subscribed": true,
+        "pending": true,
+        "send_in_flight": false,
+        "requests": 6,
+        "replies": 5,
+        "rejected": 0,
+        "send_errors": 0,
+        "resets": 0
+      },
+      "scheduled": {
+        "monotonic_ms": 524724506,
+        "wall_epoch": 1797430938,
+        "pid": 59441,
+        "dropped_records": 0,
+        "input_recovery_scheduled": true,
+        "reason": "rpm_transport:factory feed stale",
+        "attempt": 1,
+        "delay_ms": 250,
+        "not_before_ms": 524724756,
+        "requires_factory_admission": true
+      },
+      "restart_from_exit_snapshot_ms": 292
+    },
+    {
+      "case": "blocked-send",
+      "cleanup": true,
+      "starts": 2,
+      "snapshot": {
+        "monotonic_ms": 524725850,
+        "wall_epoch": 1797430939,
+        "pid": 59457,
+        "dropped_records": 0,
+        "rpm_exit_state": true,
+        "reason": "rpm_transport:factory feed stale",
+        "snapshot_ms": 524725846,
+        "stage": "source_read",
+        "frame_sample_ms": 524725546,
+        "latest_sample_ms": 524725546,
+        "latest_sample_valid": true,
+        "poll_send_function": 3195,
+        "poll_send_fblock": 5,
+        "poll_send_wait_ms": 524725543,
+        "poll_send_start_ms": 524725543,
+        "poll_send_end_ms": 0,
+        "poll_send_waiting": false,
+        "poll_send_in_flight": true,
+        "poll_send_ok": false,
+        "poll_send_errors": 0,
+        "last_request_ms": 524725542,
+        "last_any_callback_ms": 524725546,
+        "last_valid_ms": 524725546,
+        "poll_ms": 524725543,
+        "send_start_ms": 524725542,
+        "send_end_ms": 524725542,
+        "registered": true,
+        "registry": true,
+        "subscribed": true,
+        "pending": false,
+        "send_in_flight": false,
+        "requests": 8,
+        "replies": 8,
+        "rejected": 0,
+        "send_errors": 0,
+        "resets": 0
+      },
+      "scheduled": {
+        "monotonic_ms": 524725855,
+        "wall_epoch": 1797430939,
+        "pid": 59445,
+        "dropped_records": 0,
+        "input_recovery_scheduled": true,
+        "reason": "rpm_transport:factory feed stale",
+        "attempt": 1,
+        "delay_ms": 250,
+        "not_before_ms": 524726105,
+        "requires_factory_admission": true
+      },
+      "restart_from_exit_snapshot_ms": 281
+    },
+    {
+      "case": "factory-during-retry",
+      "cleanup": true,
+      "starts": 2,
+      "snapshot": {
+        "monotonic_ms": 524727157,
+        "wall_epoch": 1797430941,
+        "pid": 59463,
+        "dropped_records": 0,
+        "rpm_exit_state": true,
+        "reason": "rpm_transport:factory feed stale",
+        "snapshot_ms": 524727151,
+        "stage": "source_read",
+        "frame_sample_ms": 524726850,
+        "latest_sample_ms": 524726850,
+        "latest_sample_valid": true,
+        "poll_send_function": 80,
+        "poll_send_fblock": 6,
+        "poll_send_wait_ms": 524727105,
+        "poll_send_start_ms": 524727105,
+        "poll_send_end_ms": 524727105,
+        "poll_send_waiting": false,
+        "poll_send_in_flight": false,
+        "poll_send_ok": true,
+        "poll_send_errors": 0,
+        "last_request_ms": 524726860,
+        "last_any_callback_ms": 524727108,
+        "last_valid_ms": 524726850,
+        "poll_ms": 524727150,
+        "send_start_ms": 524726860,
+        "send_end_ms": 524726860,
+        "registered": true,
+        "registry": true,
+        "subscribed": true,
+        "pending": true,
+        "send_in_flight": false,
+        "requests": 6,
+        "replies": 5,
+        "rejected": 0,
+        "send_errors": 0,
+        "resets": 0
+      },
+      "scheduled": {
+        "monotonic_ms": 524727163,
+        "wall_epoch": 1797430941,
+        "pid": 59462,
+        "dropped_records": 0,
+        "input_recovery_scheduled": true,
+        "reason": "rpm_transport:factory feed stale",
+        "attempt": 1,
+        "delay_ms": 250,
+        "not_before_ms": 524727413,
+        "requires_factory_admission": true
+      },
+      "restart_from_exit_snapshot_ms": 1131
+    },
+    {
+      "case": "stop-during-retry",
+      "starts": 1,
+      "stopped": true,
+      "snapshot": {
+        "monotonic_ms": 524729342,
+        "wall_epoch": 1797430943,
+        "pid": 59466,
+        "dropped_records": 0,
+        "rpm_exit_state": true,
+        "reason": "rpm_transport:factory feed stale",
+        "snapshot_ms": 524729336,
+        "stage": "source_read",
+        "frame_sample_ms": 524729036,
+        "latest_sample_ms": 524729036,
+        "latest_sample_valid": true,
+        "poll_send_function": 80,
+        "poll_send_fblock": 6,
+        "poll_send_wait_ms": 524729294,
+        "poll_send_start_ms": 524729294,
+        "poll_send_end_ms": 524729294,
+        "poll_send_waiting": false,
+        "poll_send_in_flight": false,
+        "poll_send_ok": true,
+        "poll_send_errors": 0,
+        "last_request_ms": 524729046,
+        "last_any_callback_ms": 524729297,
+        "last_valid_ms": 524729036,
+        "poll_ms": 524729335,
+        "send_start_ms": 524729046,
+        "send_end_ms": 524729046,
+        "registered": true,
+        "registry": true,
+        "subscribed": true,
+        "pending": true,
+        "send_in_flight": false,
+        "requests": 6,
+        "replies": 5,
+        "rejected": 0,
+        "send_errors": 0,
+        "resets": 0
+      }
+    },
+    {
+      "case": "uncertain-cleanup",
+      "quarantine": true,
+      "starts": 1
+    },
+    {
+      "case": "display-header",
+      "cleanup": true,
+      "starts": 2,
+      "snapshot": {
+        "monotonic_ms": 524731895,
+        "wall_epoch": 1797430945,
+        "pid": 59470,
+        "dropped_records": 0,
+        "rpm_exit_state": true,
+        "reason": "display_transport:read reply recovered",
+        "snapshot_ms": 524731887,
+        "stage": "uploaded_presence",
+        "frame_sample_ms": 524731330,
+        "latest_sample_ms": 524731878,
+        "latest_sample_valid": true,
+        "poll_send_function": 80,
+        "poll_send_fblock": 6,
+        "poll_send_wait_ms": 524731883,
+        "poll_send_start_ms": 524731883,
+        "poll_send_end_ms": 524731884,
+        "poll_send_waiting": false,
+        "poll_send_in_flight": false,
+        "poll_send_ok": true,
+        "poll_send_errors": 0,
+        "last_request_ms": 524731873,
+        "last_any_callback_ms": 524731886,
+        "last_valid_ms": 524731878,
+        "poll_ms": 524731886,
+        "send_start_ms": 524731873,
+        "send_end_ms": 524731873,
+        "registered": true,
+        "registry": true,
+        "subscribed": true,
+        "pending": false,
+        "send_in_flight": false,
+        "requests": 44,
+        "replies": 44,
+        "rejected": 0,
+        "send_errors": 0,
+        "resets": 0
+      },
+      "scheduled": {
+        "monotonic_ms": 524731906,
+        "wall_epoch": 1797430945,
+        "pid": 59469,
+        "dropped_records": 0,
+        "display_read_recovery_scheduled": true,
+        "reason": "display_transport:read reply recovered",
+        "attempt": 1,
+        "delay_ms": 250,
+        "not_before_ms": 524732156,
+        "requires_factory_admission": true
+      },
+      "restart_from_exit_snapshot_ms": 285
+    },
+    {
+      "case": "display-body",
+      "cleanup": true,
+      "starts": 2,
+      "snapshot": {
+        "monotonic_ms": 524733448,
+        "wall_epoch": 1797430947,
+        "pid": 59473,
+        "dropped_records": 0,
+        "rpm_exit_state": true,
+        "reason": "display_transport:read reply recovered",
+        "snapshot_ms": 524733443,
+        "stage": "uploaded_presence",
+        "frame_sample_ms": 524732889,
+        "latest_sample_ms": 524733436,
+        "latest_sample_valid": true,
+        "poll_send_function": 3280,
+        "poll_send_fblock": 5,
+        "poll_send_wait_ms": 524733431,
+        "poll_send_start_ms": 524733431,
+        "poll_send_end_ms": 524733432,
+        "poll_send_waiting": false,
+        "poll_send_in_flight": false,
+        "poll_send_ok": true,
+        "poll_send_errors": 0,
+        "last_request_ms": 524733431,
+        "last_any_callback_ms": 524733436,
+        "last_valid_ms": 524733436,
+        "poll_ms": 524733443,
+        "send_start_ms": 524733431,
+        "send_end_ms": 524733432,
+        "registered": true,
+        "registry": true,
+        "subscribed": true,
+        "pending": false,
+        "send_in_flight": false,
+        "requests": 43,
+        "replies": 43,
+        "rejected": 0,
+        "send_errors": 0,
+        "resets": 0
+      },
+      "scheduled": {
+        "monotonic_ms": 524733461,
+        "wall_epoch": 1797430947,
+        "pid": 59472,
+        "dropped_records": 0,
+        "display_read_recovery_scheduled": true,
+        "reason": "display_transport:read reply recovered",
+        "attempt": 1,
+        "delay_ms": 250,
+        "not_before_ms": 524733711,
+        "requires_factory_admission": true
+      },
+      "restart_from_exit_snapshot_ms": 293
+    }
+  ],
+  "diagnostic_recovery_cases": [
+    {
+      "case": "lost-reply",
+      "passed": true,
+      "starts": 2,
+      "cleanup": true,
+      "uploads": 241
+    },
+    {
+      "case": "late-reply",
+      "passed": true,
+      "starts": 1,
+      "cleanup": true,
+      "uploads": 258
+    },
+    {
+      "case": "unselected",
+      "passed": true,
+      "starts": 1,
+      "cleanup": true,
+      "uploads": 26
+    },
+    {
+      "case": "stop-during-retry",
+      "stopped": true,
+      "starts": 1
+    },
+    {
+      "case": "uncertain-cleanup",
+      "quarantine": true,
+      "starts": 1
+    }
+  ],
+  "selected_demand": [
+    {
+      "style": 5,
+      "rpm_requests": 57,
+      "sport_requests": 0,
+      "saved_fields_unchanged": true
+    },
+    {
+      "style": 1,
+      "rpm_requests": 56,
+      "sport_requests": 10,
+      "saved_fields_unchanged": true
+    },
+    {
+      "style": 6,
+      "rpm_requests": 57,
+      "sport_requests": 0,
+      "saved_fields_unchanged": true
+    },
+    {
+      "style": 1,
+      "rpm_requests": 56,
+      "sport_requests": 10,
+      "saved_fields_unchanged": true
+    },
+    {
+      "style": 5,
+      "rpm_requests": 57,
+      "sport_requests": 0,
+      "saved_fields_unchanged": true
+    }
+  ],
+  "timing": [
+    {
+      "mode": "responsive",
+      "poll_ms": 10,
+      "duration": 4,
+      "frames": 282,
+      "repetition": 1,
+      "shift_mode": "steady",
+      "processing_delay_per_rpc_ms": 0,
+      "source_cache_ms": 0,
+      "service_ms": 3,
+      "worker_cpu_seconds": 0.227829,
+      "rpm_requests": 283,
+      "sport_requests": 41,
+      "rpm_replies": 283,
+      "distinct_source_epochs": 283,
+      "max_queued": 4,
+      "rpm_reply_rtt_ms": {
+        "n": 283,
+        "min": 3,
+        "median": 4,
+        "p95": 5,
+        "max": 12
+      },
+      "receive_to_selection_request_ms": {
+        "n": 281,
+        "min": 0.871999979019165,
+        "median": 1.8600000143051147,
+        "p95": 2.7480000257492065,
+        "max": 3.5789999961853027
+      },
+      "source_age_at_selection_ms": {
+        "n": 281,
+        "min": 4.028999984264374,
+        "median": 5.512000024318695,
+        "p95": 6.417999982833862,
+        "max": 7.211000025272369
+      },
+      "threshold_crossing_to_selection_ms": {
+        "n": 5,
+        "min": 5.995000004768372,
+        "median": 12.666999995708466,
+        "p95": 16.230000019073486,
+        "max": 16.230000019073486
+      },
+      "complete_on_windows": 5,
+      "missed_on_windows": 0,
+      "first_frame_off": 0,
+      "target_25ms_p95_50ms_max_pass": true,
+      "complete_rpm_pixel_matches": 281,
+      "cleanup": true,
+      "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
+    },
+    {
+      "mode": "responsive",
+      "poll_ms": 10,
+      "duration": 4,
+      "frames": 291,
+      "repetition": 1,
+      "shift_mode": "flash",
+      "processing_delay_per_rpc_ms": 0,
+      "source_cache_ms": 0,
+      "service_ms": 3,
+      "worker_cpu_seconds": 0.222076,
+      "rpm_requests": 284,
+      "sport_requests": 41,
+      "rpm_replies": 284,
+      "distinct_source_epochs": 284,
+      "max_queued": 4,
+      "rpm_reply_rtt_ms": {
+        "n": 284,
+        "min": 3,
+        "median": 4.0,
+        "p95": 5,
+        "max": 10
+      },
+      "receive_to_selection_request_ms": {
+        "n": 290,
+        "min": 0.9779999852180481,
+        "median": 1.9560000002384186,
+        "p95": 3.046999990940094,
+        "max": 16.762000024318695
+      },
+      "source_age_at_selection_ms": {
+        "n": 290,
+        "min": 4.343999981880188,
+        "median": 5.511500000953674,
+        "p95": 6.569000005722046,
+        "max": 19.980000019073486
+      },
+      "threshold_crossing_to_selection_ms": {
+        "n": 5,
+        "min": 5.450999975204468,
+        "median": 10.83899998664856,
+        "p95": 16.583000004291534,
+        "max": 16.583000004291534
+      },
+      "complete_on_windows": 5,
+      "missed_on_windows": 0,
+      "first_frame_off": 0,
+      "target_25ms_p95_50ms_max_pass": true,
+      "complete_rpm_pixel_matches": 290,
+      "cleanup": true,
+      "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
+    }
+  ],
+  "self_check": {
+    "sha256": "37f7aef1a5bfbe7df6ff51d15f88623fb64713c0a1cef9a5aee4c2d3487d2c4d",
+    "target_executed": false
+  }
+}

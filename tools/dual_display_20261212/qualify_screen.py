@@ -2,12 +2,12 @@
 """Execute the actual Screen inventory in a disposable QNX emulator, never a car."""
 import argparse,hashlib,json,os,re,shutil,socket,subprocess,time
 from pathlib import Path
-p=argparse.ArgumentParser();p.add_argument('--workspace',type=Path,required=True);p.add_argument('--rootfs',type=Path,required=True);p.add_argument('--binary',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--secondary-stock-config',action='store_true');p.add_argument('--guard-rehearsal',action='store_true');p.add_argument('--guard-binary',type=Path);p.add_argument('--normal-boot-trial',action='store_true');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--workspace',type=Path,required=True);p.add_argument('--rootfs',type=Path,required=True);p.add_argument('--binary',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--secondary-stock-config',action='store_true');p.add_argument('--guard-rehearsal',action='store_true');p.add_argument('--guard-binary',type=Path);p.add_argument('--normal-boot-trial',action='store_true');p.add_argument('--recovery-rehearsal',action='store_true');a=p.parse_args()
 assert not a.guard_binary or a.guard_rehearsal
 root=a.workspace.resolve();out=a.output.resolve();out.mkdir(exist_ok=False)
 origin=root/'outputs/v22-native-menus-20261207/emulator-source';base=root/'outputs/v22-native-hmi-20261207';source=out/'emulator-source';tree=out/'rootfs'
 for s,d in [(origin,source),(a.rootfs.resolve(),tree)]:subprocess.run(['cp','-cR',str(s),str(d)],check=True)
-if a.guard_rehearsal or a.normal_boot_trial:
+if a.guard_rehearsal or a.normal_boot_trial or a.recovery_rehearsal:
  # The minimal Screen rootfs omits /tmp. Supply an ordinary private-emulator
  # scratch directory; this is not the car's RAM mount or storage qualification.
  scratch=tree/'tmp';assert not scratch.exists() and not scratch.is_symlink()
@@ -55,7 +55,7 @@ with (out/'launch.stdout').open('w') as stdout,(out/'launch.stderr').open('w') a
   deadline=time.monotonic()+(540 if a.normal_boot_trial else 360)
   while time.monotonic()<deadline and proc.poll() is None:
    serial=out/'cache/runs/inventory/serial.log';text=serial.read_text(errors='replace') if serial.exists() else ''
-   if 'DUAL_SCREEN_INVENTORY_END' in text or 'DUAL_SCREEN_RENDER_END' in text or (a.guard_rehearsal and 'DUAL_TRIAL_GUARD_END' in text) or (a.normal_boot_trial and 'DUAL_BOOT_TRIAL_END' in text):
+   if (a.recovery_rehearsal and 'DUAL_RECOVERY_END' in text) or 'DUAL_SCREEN_INVENTORY_END' in text or 'DUAL_SCREEN_RENDER_END' in text or (a.guard_rehearsal and 'DUAL_TRIAL_GUARD_END' in text) or (a.normal_boot_trial and 'DUAL_BOOT_TRIAL_END' in text):
     result.update(native_execution=True,complete=True,observations=[line for line in text.splitlines() if any(x in line for x in ('DUAL_SCREEN','REFUSE_DISPLAY_COUNT','DISPLAY index='))]);break
    time.sleep(.5)
  finally:
@@ -72,5 +72,6 @@ result['native_execution']='DUAL_SCREEN_INVENTORY_BEGIN' in text or 'DUAL_SCREEN
 result['observations']=[line for line in text.splitlines() if any(x in line for x in ('DUAL_SCREEN','REFUSE_DISPLAY_COUNT','DISPLAY index=','SCREEN_', 'FIRST_POST','DUAL_TRIAL_GUARD'))]
 if a.guard_rehearsal:result.update(scope='Actual QNX guard with inert resident fixtures; no Screen or vehicle execution',passed='DUAL_TRIAL_GUARD_END passed=1' in text)
 if a.normal_boot_trial:result.update(native_execution='DUAL_BOOT_TRIAL_BEGIN' in text,scope='Actual QNX normal-boot guard source with inert child logic; not the compiled application or native factory startup',passed='DUAL_BOOT_TRIAL_END passed=1' in text,observations=[line for line in text.splitlines() if 'DUAL_BOOT_TRIAL' in line])
+if a.recovery_rehearsal:result.update(native_execution='DUAL_RECOVERY_BEGIN' in text,scope='Actual combined QNX supervisor reap and evidence paths with inert children; no native factory service or capture',passed='DUAL_RECOVERY_END passed=1' in text,observations=[line for line in text.splitlines() if 'DUAL_RECOVERY' in line or 'Real resident evidence' in line])
 result['originals_unchanged']=all(sha(Path(p))==h for p,h in originals.items());assert result['originals_unchanged']
 (out/'result.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))

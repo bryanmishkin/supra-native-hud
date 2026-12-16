@@ -53,12 +53,12 @@ for mode in ['clean','noload','exit','noready','consumed','missing-artifact']:
  else:assert j['role'] is None
  if mode in ['clean','noready']:
   end=time.monotonic()+4
-  while not (state/'normal-boot-trial/result.json').stat().st_size and time.monotonic()<end:time.sleep(.02)
-  guard=json.loads((state/'normal-boot-trial/result.json').read_text());assert guard['native_cleanup_recorded']
+  while not (root/'dual-trial-evidence/result.json').stat().st_size and time.monotonic()<end:time.sleep(.02)
+  guard=json.loads((root/'dual-trial-evidence/result.json').read_text());assert guard['native_cleanup_recorded']
   assert not (state/'factory.sock').exists()
  after=(root/'enabled').stat();assert (root/'enabled').read_bytes()==b'SUPRA-PERSISTENT-1\n' and (enabled.st_ino,enabled.st_mtime_ns)==(after.st_ino,after.st_mtime_ns)
  case=dict(mode=mode,passed=True,elapsed_seconds=elapsed,factory=j,root=str(root));cases.append(case)
  d=out/mode;d.mkdir();(d/'result.json').write_text(json.dumps(case,indent=2));(d/'stderr').write_bytes(stderr)
- for f in [root/'last-gate-nav.status',state/'original-interface',state/'normal-boot-trial/result.json']:
+ for f in [root/'last-gate-nav.status',state/'original-interface',root/'dual-trial-evidence/result.json']:
   if f.is_file():(d/f.name).write_bytes(f.read_bytes())
 (out/'result.json').write_text(json.dumps(dict(passed=True,scope=__doc__,cases=cases,gate_source_sha256=hashlib.sha256((repo/'tools/persistent_boot_gate.c').read_bytes()).hexdigest()),indent=2)+'\n');print(json.dumps(dict(passed=True,cases=len(cases))))

@@ -5,6 +5,7 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
+#include <sys/statvfs.h>
 #include <sys/select.h>
 #include <unistd.h>
 #include <fcntl.h>
@@ -12,6 +13,7 @@
 #include <errno.h>
 #include <time.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <string>
 #include "worker_outcome.hpp"
@@ -28,7 +30,7 @@ static std::string read(const std::string&p){
  char b[1024];ssize_t n;std::string out;while((n=::read(f,b,sizeof(b)))>0){out.append(b,n);if(out.size()>16384){out.clear();break;}}close(f);return n<0?"":out;
 }
 static bool writeall(int f,const char*p,size_t n){while(n){ssize_t k=write(f,p,n);if(k<0&&errno==EINTR)continue;if(k<=0)return false;p+=k;n-=k;}return true;}
-static bool event(int f,const char*name,pid_t child){char b[256];int n=snprintf(b,sizeof(b),"{\"event\":\"%s\",\"monotonic_ms\":%llu,\"guard_pid\":%ld,\"child_pid\":%ld}\n",name,tick(),(long)getpid(),(long)child);return n>0&&n<(int)sizeof(b)&&writeall(f,b,n);}
+static bool event(int f,const char*name,pid_t child){char b[256];int n=snprintf(b,sizeof(b),"{\"event\":\"%s\",\"monotonic_ms\":%llu,\"guard_pid\":%ld,\"child_pid\":%ld}\n",name,tick(),(long)getpid(),(long)child);return n>0&&n<(int)sizeof(b)&&writeall(f,b,n)&&!fsync(f);}
 static int enter(int argc,char**argv,int(*resident)(int,char**)){
  if(argc!=4)return resident(argc,argv);
  std::string root=argv[1],state=argv[2],request=root+"/dual-trial-request",consumed=root+"/dual-trial-consumed";
@@ -45,11 +47,17 @@ static int enter(int argc,char**argv,int(*resident)(int,char**)){
  const std::string token="SUPRA-DUAL-BOOT-TRIAL-1\n120\n";
  if(!directory(root)||!directory(state)||!absent(consumed)||read(request)!=token||
     !absent(state+"/resident.lock")||!absent(state+"/ready")||!absent(state+"/factory.sock"))return 65;
+ std::string dir=root+"/dual-trial-evidence";
+ // Retain prior evidence; refuse before consuming a new token. Reserve includes
+ // the three bounded role logs and guard records, not a promise about later I/O.
+ struct statvfs space;
+ if(!absent(dir)||statvfs(root.c_str(),&space)||
+    (unsigned long long)space.f_bavail*space.f_frsize<2*1024*1024)return 65;
  // Atomic persistent claim: another boot cannot repeat an unreviewed trial.
  // Existing factory gates retain their bounded readiness wait and fallback.
  if(link(request.c_str(),consumed.c_str()))return 65;
  int claim=open(consumed.c_str(),O_RDONLY);if(claim<0)return 74;bool durable=!fsync(claim);close(claim);if(!durable)return 74;sync();
- std::string dir=state+"/normal-boot-trial";if(mkdir(dir.c_str(),0700))return 65;
+ if(mkdir(dir.c_str(),0700))return 65;
  int events=open((dir+"/events.jsonl").c_str(),O_WRONLY|O_CREAT|O_EXCL,0600),result=open((dir+"/result.json").c_str(),O_WRONLY|O_CREAT|O_EXCL,0600);
  if(events<0||result<0)return 74;
  int p[2];if(pipe(p))return 74;long maxfd=sysconf(_SC_OPEN_MAX);if(maxfd<4||maxfd>1048576)return 74;
@@ -57,6 +65,7 @@ static int enter(int argc,char**argv,int(*resident)(int,char**)){
  unsigned long long start=tick();if(!start)return 74;
  pid_t child=fork();if(child<0)return 74;
  if(!child){
+  if(setenv("SUPRA_DUAL_EVIDENCE_DIR",dir.c_str(),1))_exit(126);
   close(p[0]);if(setsid()!=getpid())_exit(126);if(!writeall(p[1],"S",1))_exit(126);close(p[1]);
   for(int f=3;f<maxfd;++f)close(f);
   signal(SIGTERM,SIG_DFL);signal(SIGINT,SIG_DFL);signal(SIGHUP,SIG_DFL);
@@ -73,6 +82,7 @@ static int enter(int argc,char**argv,int(*resident)(int,char**)){
    unsigned long long end=tick()+2000;while(tick()<end){got=waitpid(child,&status,WNOHANG);if(got==child){done=true;break;}if(got<0&&errno!=EINTR)break;usleep(10000);}break;}
   usleep(10000);
  }
+ evidence=event(events,done?"resident_reaped":"resident_wait_unknown",child)&&evidence;
  close(p[0]);bool groupGone=session&&kill(-child,0)<0&&errno==ESRCH;
  bool clean=done&&!forced&&session&&WIFEXITED(status)&&WEXITSTATUS(status)==0&&groupGone&&
   read(root+"/last-resident.status")=="STOPPED\ncleanup_proven=true\n"&&read(state+"/resident.status")=="STOPPED\n"&&

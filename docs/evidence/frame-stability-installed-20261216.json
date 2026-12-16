@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "date_local": "2026-12-16",
+  "timezone": "America/Chicago",
+  "baseline_public": "2.2.0",
+  "baseline_internal": "2.4.6-rpm-display",
+  "installed_internal": "2.4.6-frame-stability",
+  "candidate_public_label": "2.2.1-candidate",
+  "published_release_changed": false,
+  "engineering_commit": "f57912ed6e88bbac0f097bef57c4136b29d361f9",
+  "review_checkpoint": "91c2f043dff168e59603d109ad1761a9a8dde1b7",
+  "candidate_worker_sha256": "c800d660d5fb695ebfd4f0784e61d9b6ba909359a1310b689464af34e410a9eb",
+  "rollback_worker_sha256": "ba0eb7a7d5331a8a81a9f2f59ac6c7dcf520dfc04b2662a326b677fc3a8add0a",
+  "supervisor_sha256": "6f7b5ee088ba77a5099eb0115a6b1f69abeabdafdd30549d7a73289bc5046b0b",
+  "logs": {
+    "hud_records": 173,
+    "hud_present": 159,
+    "hud_missing_observations": 14,
+    "hud_bytes": 10315376,
+    "hud_raw_hashes_verified": 346,
+    "hud_elapsed_seconds": 9.071475500008091,
+    "restart_files": 114,
+    "restart_command_records": 357,
+    "restart_bytes": 2634684,
+    "restart_raw_hashes_verified": 714,
+    "restart_elapsed_seconds": 15.628058750007767,
+    "bounded_collections_complete": true,
+    "hud_manifest_sha256": "155e40e56253eaf9c227471f5b5b317e9b21a0a61bfd253662e36b353a54b464",
+    "restart_manifest_sha256": "fedf35c4baa59bdf9cc781925ff81a96bc19c7acb745c53b8dc8f567e112cbc9"
+  },
+  "native_checks": {
+    "self_check": true,
+    "boost_log_format_check": true,
+    "vehicle_io_during_checks": false
+  },
+  "machine_cleanup_verified": true,
+  "owner_cleanup_confirmed": true,
+  "settings_preserved": 8,
+  "permanent_startup_preserved": true,
+  "menus_unchanged": true,
+  "supervisor_unchanged": true,
+  "firmware_changed": false,
+  "startup_config_changed": false,
+  "owner_normal_restart_confirmed": true,
+  "owner_hud_updating_factory_normal": true,
+  "post_restart_machine_health": {
+    "worker_starts": 1,
+    "worker_running": true,
+    "available": true,
+    "quarantined": false,
+    "samples_ms": [
+      121769,
+      123091
+    ],
+    "heartbeat_ms": [
+      121836,
+      123155
+    ]
+  },
+  "rollback_ready": true,
+  "owned_connections_closed": true,
+  "maintenance_service_disabled": false,
+  "battery_warning_observation": "Owner reports warning on entry, disappearing after engine start; exact text/identifier unavailable.",
+  "battery_warning_cause_established": false,
+  "reboot_cause_established": false,
+  "road_endurance_established": false,
+  "limitations": [
+    "The correction is not a battery/sleep fix.",
+    "Retained crash files and watchdog logs are uncorrelated with individual incidents until offline analysis.",
+    "No additional factory arbitration trial, electrical-sleep test or extended road test was performed."
+  ]
+}

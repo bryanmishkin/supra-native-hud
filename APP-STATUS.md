@@ -1,31 +1,90 @@
-## Offline crash analysis and 2.2 correction — 14 December 2026
+**16 December dual recovery integration:** isolated branch `fix/dual-recovery-integration-20261216` combines the supervisor record fix with producer-exit-gated cleanup and persistent trial evidence. [Current handoff](docs/DUAL-RECOVERY-TRIAL-2026-12-16.md). Qualification is in progress; old dual trial receipts are not reusable. Installed 2.4.6-frame-stability is unchanged.
 
-The [new investigation](docs/DUAL-CRASH-AND-22-STABILITY-2026-12-14.md) verifies the trial journals and nine retained 2.2 generations. Seven stale-frame exits had fresh RPM caches. A delayed inactive-slot query is reproduced and corrected by rerendering an unsent frame from a newer real receipt; post-upload freshness and ownership checks remain strict. All 44 modeled shift crossings passed, maximum 18.344 ms. The worker compiles for QNX and passes static checks, but is not installed or release-qualified. The two iDrive reboot causes remain unresolved: neither trial retained a parent-confirmed worker exit or system crash record. Existing persistent dump contents were not collected. Dual `upgrade-kit-09` stays suspended; no car connection or change occurred.
+# Current HUD status — 16 December 2026
 
-[M29 source, evidence and private index](docs/evidence/dual-stability-private-recovery-20261214.json) are downloaded and hash-verified: 385 new manifest entries; the dual candidate remains suspended.
+## Offline crash analysis and prepared recovery correction
 
-## Dual-display physical trial — 14 December 2026
+Read [new findings](docs/STABILITY-POWER-FINDINGS-2026-12-16.md) and
+[candidate handoff](docs/NEXT-RECOVERY-RECORDS-2026-12-16.md). The retained dual
+trial supervisor core corroborates an abort in stream construction during
+worker reaping. The new pair removes that dependency from recovery and boost
+logging, bounds complete result admission, and requests HP/TQ only when visible
+fields need them. Final host recovery, settings/rollback and fast-shift checks
+pass; QNX artifacts compile and pass static import checks. Target execution and
+road endurance remain pending. The dual trial stays suspended.
 
-**Candidate suspended after two unexpected iDrive restarts. Exact public 2.2 and its original menu are restored, with settings and permanent startup preserved; the owner confirmed a normal restoration restart. Work is offline.** Independent physical rendering was not demonstrated. The repeat restarted in Mirror without another selection. Persistent journals were saved, but the reboot erased both RAM-based guard results before live monitoring could connect. Do not repeat `upgrade-kit-09` on the car or infer successful timed cleanup. Read the [trial and exact recovery report](docs/DUAL-CAR-TRIAL-2026-12-14.md) and [evidence summary](docs/evidence/dual-car-trial-20261214.json). The earlier readiness decision below is historical and superseded.
+The battery warning is **not resolved**. A native lifecycle-information
+registration is confirmed, but state meanings/subscription delivery and natural
+vehicle shutdown are not qualified. No guessed zero-RPM sleep gate was added.
+Installed 2.4.6-frame-stability, all settings/startup, firmware and other worktrees
+remain unchanged. New internal 2.4.6-recovery-records is offline only.
+[Verified private recovery](docs/RECOVERY-POWER-BACKUP-2026-12-16.md) includes
+the source, own binaries, exact rollback and successful/failed evidence; all
+downloaded archive members and the cumulative index match their hashes.
 
-[M28 private evidence and index verification](docs/evidence/dual-car-private-recovery-20261214.json) is complete. Original trial/recovery files and source are preserved; the candidate remains suspended.
+## Installed correction, offline investigation next
 
-## Isolated dual-display development — 12 December 2026
+Internal **2.4.6-frame-stability** (prepared public **2.2.1-candidate**, unpublished)
+is installed. Native checks, clean stop and one owner-confirmed normal restart
+passed. Worker 1 was healthy afterward with advancing RPM/heartbeat, all eight
+settings unchanged and permanent startup intact. Exact public 2.2 rollback is
+retained. Supervisor, menu, firmware and startup configuration are unchanged.
+Both owned connections are closed; the owner is back inside and requests offline
+stability and battery-shutdown work. [Installation record](docs/FRAME-STABILITY-INSTALLED-2026-12-16.md).
 
-**Ready for a separately authorized, bounded stationary qualification run.** The corrected peripheral model now passes two consecutive fresh boots with the same configuration: 110 states and 6,112 posts, four changing-image 90-second holds, two actual 120-second automatic stops, and all 12 complete HUD/cluster baseline comparisons. Neither boot records native capture-start, SPI-wait or supervision errors. This qualifies the offline lifecycle; it does not establish physical secondary-output routing or permanent installation.
+Logs were saved first: 173 HUD records and 114 restart/persistence files, with
+1,060 original stdout/stderr hashes verified. Watchdog and core files now provide
+new evidence to analyze. The battery warning appeared on entry and disappeared
+after engine start; its exact text and cause remain unknown. No road-endurance,
+electrical-sleep or dual-reboot fix is claimed. Public 2.2.0 has not changed.
 
-Branch: `feature/dual-display-20261212`. The exact QNX application/menu artifacts and 2.2 rollback are prepared. A machine-checked receipt permits only the 120-second trial and recovery phases; permanent activation remains refused. The actual-package transaction has passed 110 interrupted trial/rollback cases and 14 refusals on a host filesystem. Target ABI/import checks and QNX guard-source process tests remain distinct from head-unit execution. Installed 2.2, settings, permanent startup, original inputs, V4 and the separate horizontal package remain unchanged.
+## Historical 15 December qualification and release record
 
-Demonstrated capabilities are Mirror, Independent Performance/Health/Custom, cluster-only operation, native My Vehicle persistence and factory-handoff controls. HUD-on/cluster-FactoryOnly remains unavailable. The cluster source is 460×237 with 414×219 measured visible change; the HUD stays 230×36. Fast RPM/shift logic and the single diagnostic owner are preserved. Host Screen, telemetry and factory-event boundaries are disclosed fixtures.
+The sections below preserve the pre-installation baseline. Current installed
+worker identity is in the 16 December report above; do not rerun the old kit.
 
-[Current trial and exact recovery handoff](docs/DUAL-NEXT-CAR-2026-12-12.md) · [Repeated qualification](docs/evidence/dual-repeated-stationary-20261212.json) · [SPI/startup findings](docs/DUAL-SPI-STARTUP-2026-12-12.md) · [Capabilities and physical limits](docs/DUAL-DISPLAY-REVIEW-2026-12-12.md). Earlier failed boots remain retained. The production installation selection is not changed by this trial. [Exact trial package selection](docs/DUAL-NEXT-TRIAL.json) and [verified M27 private recovery](docs/evidence/dual-final-trial-private-recovery-20261212.json) record the final kit, 110 interruption/14 refusal checks and downloaded archive/index verification.
+## Battery-warning investigation
 
-# Current HUD status — 11 December 2026
+The owner reports a new battery warning since 2.2 mentioning electronics not
+stopping properly. Offline testing confirms that valid zero RPM does not stop
+the released worker's telemetry requests; there is no qualified vehicle-sleep
+gate. This behavior predates 2.2, whose recovery changes could alter activity
+duration. Explicit stop cleaned up in all three host cases. Actual warning-time
+power/sleep evidence is missing, so battery causation remains unproven.
+[Source review, tests and evidence gap](docs/BATTERY-SHUTDOWN-REVIEW-2026-12-15.md).
+Preserve the warning and surviving logs before the next restart. Installed 2.2
+and the prepared display correction remain unchanged; that correction is not a
+battery fix.
+
+## Prepared worker-only stabilization upgrade
+
+Installed public **2.2.0 / internal 2.4.6-rpm-display** was restored after the
+failed dual-display trial; the owner confirmed a normal restart. It remains
+unchanged. The two iDrive reboots remain unexplained and the trial is suspended.
+[Incident/2.2 log analysis](docs/DUAL-CRASH-AND-22-STABILITY-2026-12-14.md).
+
+The isolated `fix/22-frame-stability-20261214` branch contains **2.2.1-candidate /
+2.4.6-frame-stability** directly on released 2.2. It corrects stale unsent frames
+after delayed presence queries and duplicate removal after a validated late
+absence confirmation, and adds slow-call evidence. Menus, supervisor, telemetry
+cadence, startup and all eight settings are preserved.
+
+Four original-receiver runs restore both full displays exactly; eight frame
+interleavings and four supervisor recovery cases pass. Forty-four host shift
+crossings had no misses, maximum 20.009 ms modeled delay. Thirty-eight interrupted
+package transactions preserve 27 files; later changes to all eight settings survive
+rollback. QNX static audit passes; staged target checks, one restart and road
+endurance are still pending. These are not physical-latency or reboot-fix claims.
+
+The next authorized car session is **logs and surviving crash records first**, then
+the exact worker correction and one normal restart. No full reinstall, five-minute
+trial or dual-display retry. [Qualification](docs/22-STABILITY-UPGRADE-2026-12-14.md)
+· [Next-car handoff](docs/NEXT-22-STABILITY-UPGRADE-2026-12-14.md)
+· [Exact candidate/rollback identities](docs/NEXT-DEPLOYMENT.json).
+
+## Preserved installed release record
 
 **Public 2.2.0 is the exact installed internal 2.4.6-rpm-display build.** No binary is rebuilt for publication, and no vehicle file or setting changes for the public version label. [Release](https://github.com/bryanmishkin/supra-native-hud/releases/tag/v2.2.0) · [Release notes](docs/RELEASE-2.2.md) · [Upgrade requirements](docs/UPGRADE-2.2.md).
-
-
-**Next prepared build: public 2.3.0-candidate / internal 2.4.7-horizontal.** Horizontal bar + gear is integrated on the installed 2.2.0 stability baseline, with the same supervisor, unchanged recovery sources, 406 identical approved previews, 128 interrupted transaction checks and exact 2.2.0 menu/worker rollback. It is prepared offline, **not installed or publicly released**. [Integration evidence](docs/HORIZONTAL-BAR-RELEASE-2026-12-11.md) · [Installation handoff](docs/NEXT-HORIZONTAL-UPGRADE-2026-12-11.md) · [Selected package](docs/NEXT-DEPLOYMENT.json). [Private recovery verified](docs/evidence/horizontal-private-recovery-20261211.json): 1,835 archive members matched after download; source integration `9aea580`.
 
 ## Installed and released identity
 

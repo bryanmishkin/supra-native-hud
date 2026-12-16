@@ -1,5 +1,6 @@
 // Owned secondary-display producer. No telemetry requests or Guidance owner.
 #include "dual_display_process.hpp"
+#include "dual_trial_evidence.hpp"
 #include "native_screen.hpp"
 #include "displaysink_runtime.hpp"
 #include <sys/stat.h>
@@ -33,7 +34,7 @@ int main(int argc,char** argv){
  // Ownership is the private context/channel, not an arbitrary PID caption.
  const char* identity="268444457";
  kombi::pip::corrected_screen::ScreenOutput screen={0,0,0,0,identity,1,0x0f000004};
- bool ok=outputEmpty();const char* reason=ok?"startup":"secondary-display-occupied-or-unqualified";
+ bool ok=supra::dualTrialEvent("producer","begin")&&outputEmpty();const char* reason=ok?"startup":"secondary-display-occupied-or-unqualified";
  unsigned sinkPort=30503,sdPort=30490;
 #ifdef SUPRA_DUAL_HOST_TEST
  if(strcmp(argv[3],"127.0.0.1")||strcmp(argv[4],"127.0.0.1"))return 64;
@@ -75,6 +76,7 @@ int main(int argc,char** argv){
  // Screen destruction alone is not receiver PiP withdrawal. Parent separately
  // empties its owned model/removes the resource before acknowledging CLEAN.
  bool closed=screen.close(),released=sink.close();bool clean=closed&&released;
+ if(!supra::dualTrialEvent("producer","cleanup",parent,clean?1:0))clean=false;
  bool delivered=reply(requested||ending?supra::ClusterReply::Stopped:supra::ClusterReply::Failed,clean,posts);
  printf("CLUSTER_PRODUCER_END reason=%s posts=%u max_post_ms=%llu screen_released=%u unsubscribe_sent=%u terminal_delivered=%u\n",reason,posts,(unsigned long long)maxPost,unsigned(closed),unsigned(released),unsigned(delivered));
  return clean&&delivered?(requested||ending?0:2):3;

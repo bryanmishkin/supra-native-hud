@@ -1,0 +1,509 @@
+{
+  "schema": 1,
+  "date": "2026-12-14",
+  "branch": "fix/22-frame-stability-20261214",
+  "baseline_commit": "b08d6790df767f5eedc36ea5464c42c1e6f2ceb9",
+  "compiled_baseline_commit": "e04b746409422de748e760219607b7271c5044c9",
+  "candidate_version": "2.4.6-frame-stability",
+  "public_candidate": "2.2.1-candidate",
+  "installed_public_version": "2.2.0",
+  "vehicle_connected": false,
+  "installed_changed": false,
+  "dual_trial_suspended": true,
+  "reboot_cause_established": false,
+  "worker_sha256": "c800d660d5fb695ebfd4f0784e61d9b6ba909359a1310b689464af34e410a9eb",
+  "worker_bytes": 389343,
+  "source_files": {
+    "tools/supra_standalone.cpp": "f46142d34c4d4f1364b17ec9708599da92ec64e2596779ab2a606dff91fc7e21",
+    "src/factory_rpm.cpp": "c6cea11e9b08d1ce5fb0d98c1466f70f35c26312fba3f3f0310855befaba34eb",
+    "tools/supra_resident.cpp": "998077cb0fd15c978d551be155bb9c88017f4019c183a82ceb6e3bd7ace60838",
+    "vendor/nbt/src/dsi_client.cpp": "ed38d3bccb44fb684e9935be6d7fd788816808ae503f515f118ede41fcd8d895",
+    "src/worker_outcome.hpp": "856d922cd587cc08a0d053605a57c3334f8314f6169820f540e90bb6c2bb7e8e"
+  },
+  "static_checks": [
+    {
+      "check": "ARM32 little endian",
+      "pass": true
+    },
+    {
+      "check": "dynamic executable with interpreter",
+      "pass": true
+    },
+    {
+      "check": "captured dependency names",
+      "pass": true
+    },
+    {
+      "check": "strong imported symbol names",
+      "pass": true
+    }
+  ],
+  "qnx_execution": false,
+  "native_receiver": {
+    "cases": [
+      {
+        "mode": "read-header",
+        "worker": {
+          "reason": "display_transport:read reply recovered",
+          "frames": 119,
+          "cleanup_verified": true,
+          "factory_activity": false,
+          "monitor_unknown": false,
+          "automatic_resume": false,
+          "shared_instance_preserved": true
+        },
+        "matched_complete_frame_observations": 131,
+        "distinct_matched_frames": 11,
+        "both_displays_exactly_restored": true
+      },
+      {
+        "mode": "read-body",
+        "worker": {
+          "reason": "display_transport:read reply recovered",
+          "frames": 135,
+          "cleanup_verified": true,
+          "factory_activity": false,
+          "monitor_unknown": false,
+          "automatic_resume": false,
+          "shared_instance_preserved": true
+        },
+        "matched_complete_frame_observations": 177,
+        "distinct_matched_frames": 7,
+        "both_displays_exactly_restored": true
+      },
+      {
+        "mode": "steady",
+        "worker": {
+          "reason": "duration_complete",
+          "frames": 406,
+          "cleanup_verified": true,
+          "factory_activity": false,
+          "monitor_unknown": false,
+          "automatic_resume": false,
+          "shared_instance_preserved": true
+        },
+        "matched_complete_frame_observations": 463,
+        "distinct_matched_frames": 17,
+        "both_displays_exactly_restored": true
+      },
+      {
+        "mode": "flash",
+        "worker": {
+          "reason": "duration_complete",
+          "frames": 438,
+          "cleanup_verified": true,
+          "factory_activity": false,
+          "monitor_unknown": false,
+          "automatic_resume": false,
+          "shared_instance_preserved": true
+        },
+        "matched_complete_frame_observations": 458,
+        "distinct_matched_frames": 42,
+        "both_displays_exactly_restored": true
+      }
+    ],
+    "unchanged_receiver_inputs": true,
+    "physical_timing_proven": false,
+    "scope": "Native paired008 frame matches under fast host worker; modeled source/ignition/diagnostics/admission; PNG observations are not scanout timing"
+  },
+  "frame_interleavings": [
+    {
+      "case": "normal",
+      "reason": "duration_complete",
+      "cleanup": true,
+      "delay_ms": 0
+    },
+    {
+      "case": "precheck",
+      "reason": "duration_complete",
+      "cleanup": true,
+      "delay_ms": 353.953
+    },
+    {
+      "case": "postupload",
+      "reason": "RPM stale",
+      "cleanup": true,
+      "delay_ms": 352.856
+    },
+    {
+      "case": "selection",
+      "reason": "RPM stale",
+      "cleanup": true,
+      "delay_ms": 353.656
+    },
+    {
+      "case": "precheck-source-loss",
+      "reason": "RPM stale",
+      "cleanup": true,
+      "delay_ms": 355.027
+    },
+    {
+      "case": "removal",
+      "reason": "display_transport:read reply recovered",
+      "cleanup": true,
+      "delay_ms": 554.372
+    },
+    {
+      "case": "removal-stop",
+      "reason": "signal",
+      "cleanup": true,
+      "delay_ms": 555.012
+    },
+    {
+      "case": "removal-yield",
+      "reason": "factory_navigation_request",
+      "cleanup": true,
+      "delay_ms": 550.254
+    }
+  ],
+  "read_parser_cases": 14,
+  "display_controls": [
+    {
+      "case": "yield",
+      "worker": {
+        "reason": "factory_navigation_request",
+        "frames": 4,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "display_io": [
+        {
+          "display_io": "read_query_timeout",
+          "method": 2,
+          "request": 35,
+          "phase": "reply_header",
+          "started_ms": 361013762,
+          "deadline_ms": 361014262,
+          "observed_ms": 361014262,
+          "tx_expected": 25,
+          "tx_sent": 25,
+          "rx_header": 0,
+          "rx_body": 0,
+          "rx_expected": 0,
+          "cookies": 0,
+          "read_only_drain": false,
+          "errno": 0,
+          "error": "I/O deadline"
+        },
+        {
+          "display_io": "read_query_resynchronized",
+          "method": 2,
+          "request": 35,
+          "phase": "validate",
+          "started_ms": 361013762,
+          "deadline_ms": 361014262,
+          "observed_ms": 361014317,
+          "tx_expected": 25,
+          "tx_sent": 25,
+          "rx_header": 16,
+          "rx_body": 1,
+          "rx_expected": 1,
+          "cookies": 0,
+          "read_only_drain": true,
+          "errno": 0,
+          "error": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "stop",
+      "worker": {
+        "reason": "signal",
+        "frames": 4,
+        "cleanup_verified": true,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "display_io": [
+        {
+          "display_io": "read_query_timeout",
+          "method": 2,
+          "request": 35,
+          "phase": "reply_header",
+          "started_ms": 361015449,
+          "deadline_ms": 361015949,
+          "observed_ms": 361015951,
+          "tx_expected": 25,
+          "tx_sent": 25,
+          "rx_header": 0,
+          "rx_body": 0,
+          "rx_expected": 0,
+          "cookies": 0,
+          "read_only_drain": false,
+          "errno": 0,
+          "error": "I/O deadline"
+        },
+        {
+          "display_io": "read_query_resynchronized",
+          "method": 2,
+          "request": 35,
+          "phase": "validate",
+          "started_ms": 361015449,
+          "deadline_ms": 361015949,
+          "observed_ms": 361016003,
+          "tx_expected": 25,
+          "tx_sent": 25,
+          "rx_header": 16,
+          "rx_body": 1,
+          "rx_expected": 1,
+          "cookies": 0,
+          "read_only_drain": true,
+          "errno": 0,
+          "error": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "display-lost",
+      "worker": {
+        "reason": "I/O deadline",
+        "frames": 4,
+        "cleanup_verified": false,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "display_io": [
+        {
+          "display_io": "read_query_timeout",
+          "method": 2,
+          "request": 35,
+          "phase": "reply_header",
+          "started_ms": 361017139,
+          "deadline_ms": 361017639,
+          "observed_ms": 361017640,
+          "tx_expected": 25,
+          "tx_sent": 25,
+          "rx_header": 0,
+          "rx_body": 0,
+          "rx_expected": 0,
+          "cookies": 0,
+          "read_only_drain": false,
+          "errno": 0,
+          "error": "I/O deadline"
+        },
+        {
+          "display_io": "failure",
+          "method": 2,
+          "request": 35,
+          "phase": "reply_header",
+          "started_ms": 361017139,
+          "deadline_ms": 361017639,
+          "observed_ms": 361017889,
+          "tx_expected": 25,
+          "tx_sent": 25,
+          "rx_header": 0,
+          "rx_body": 0,
+          "rx_expected": 0,
+          "cookies": 0,
+          "read_only_drain": true,
+          "errno": 2,
+          "error": "I/O deadline"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "display-bad",
+      "worker": {
+        "reason": "Invalid bounded wire/profile data",
+        "frames": 4,
+        "cleanup_verified": false,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "display_io": [
+        {
+          "display_io": "read_query_timeout",
+          "method": 2,
+          "request": 35,
+          "phase": "reply_header",
+          "started_ms": 361019031,
+          "deadline_ms": 361019531,
+          "observed_ms": 361019531,
+          "tx_expected": 25,
+          "tx_sent": 25,
+          "rx_header": 0,
+          "rx_body": 0,
+          "rx_expected": 0,
+          "cookies": 0,
+          "read_only_drain": false,
+          "errno": 0,
+          "error": "I/O deadline"
+        },
+        {
+          "display_io": "failure",
+          "method": 2,
+          "request": 35,
+          "phase": "validate",
+          "started_ms": 361019031,
+          "deadline_ms": 361019531,
+          "observed_ms": 361019582,
+          "tx_expected": 25,
+          "tx_sent": 25,
+          "rx_header": 16,
+          "rx_body": 1,
+          "rx_expected": 1,
+          "cookies": 0,
+          "read_only_drain": true,
+          "errno": 2,
+          "error": "Invalid bounded wire/profile data"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "display-write",
+      "worker": {
+        "reason": "I/O deadline",
+        "frames": 4,
+        "cleanup_verified": false,
+        "factory_activity": false,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "display_io": [
+        {
+          "display_io": "failure",
+          "method": 3,
+          "request": 34,
+          "phase": "reply_header",
+          "started_ms": 361020723,
+          "deadline_ms": 361021223,
+          "observed_ms": 361021223,
+          "tx_expected": 7262,
+          "tx_sent": 7262,
+          "rx_header": 0,
+          "rx_body": 0,
+          "rx_expected": 0,
+          "cookies": 0,
+          "read_only_drain": false,
+          "errno": 2,
+          "error": "I/O deadline"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "display-factory",
+      "worker": {
+        "reason": "factory_activity_quiesced",
+        "frames": 4,
+        "cleanup_verified": false,
+        "factory_activity": true,
+        "monitor_unknown": false,
+        "automatic_resume": false,
+        "shared_instance_preserved": true
+      },
+      "display_io": [
+        {
+          "display_io": "failure",
+          "method": 2,
+          "request": 35,
+          "phase": "reply_header",
+          "started_ms": 361022341,
+          "deadline_ms": 361022841,
+          "observed_ms": 361022353,
+          "tx_expected": 25,
+          "tx_sent": 25,
+          "rx_header": 0,
+          "rx_body": 0,
+          "rx_expected": 0,
+          "cookies": 0,
+          "read_only_drain": false,
+          "errno": 35,
+          "error": "factory_activity_quiesced"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "supervisor": [
+    {
+      "case": "display-removal",
+      "cleanup": true,
+      "starts": 2,
+      "restart_from_exit_snapshot_ms": 283
+    },
+    {
+      "case": "display-factory-during-retry",
+      "cleanup": true,
+      "starts": 2,
+      "restart_from_exit_snapshot_ms": 1130
+    },
+    {
+      "case": "display-stop-during-retry",
+      "starts": 1,
+      "stopped": true
+    },
+    {
+      "case": "uncertain-cleanup",
+      "quarantine": true,
+      "starts": 1
+    }
+  ],
+  "fast_timing": {
+    "crossings": 44,
+    "missed": 0,
+    "first_frame_off": 0,
+    "max_crossing_to_selection_ms": 20.00900000333786,
+    "max_receive_to_selection_ms": 17.48199999332428,
+    "all_targets_pass": true,
+    "scope": "host production feed/worker; modeled DSI cache/service; loopback selected RPM/shift pixels, not native receiver or physical scanout"
+  },
+  "package": {
+    "archive_sha256": "eabf774d90fea31aed27c440dd3ea98465e5c595159a820fecdb3eea3e2e5716",
+    "archive_bytes": 929551,
+    "archive_readback_verified": true
+  },
+  "transaction": {
+    "scope": "Pinned paired upgrade/rollback on real host files; no vehicle I/O.\n\nProcess stop/health, runtime library identity and mount status are modeled.\nProduction package validation, file transactions and preservation checks execute.\n",
+    "manifest_sha256": "cdb292cf95b3a08e3d600042523047d65c298e4b95ceecec66a97bbae0a8f563",
+    "passed": true,
+    "interruption_cases": 38,
+    "protected_files": 27,
+    "later_owner_settings_preserved": [
+      "dashboard-mode",
+      "shift-mode",
+      "shift-rpm",
+      "shift-light-enabled",
+      "dashboard-style",
+      "tach-color",
+      "display-profile-v21",
+      "minimal-display"
+    ],
+    "unknown_baseline_refusals": [
+      "supra-resident-qnx",
+      "supra-standalone-parked-qnx",
+      "libsupra-navigation-handoff-experimental.so"
+    ],
+    "foreign_fault_refused": true,
+    "vehicle_connected": false
+  },
+  "python_tests": 45,
+  "crash_collector_tests": 11,
+  "hud_collector_tests": 16,
+  "failures_retained": [
+    "native-receiver: late removal confirmation led to duplicate removal and unverified cleanup",
+    "host and target initial: superseded before installation; slow_call instrumentation incorrectly unreachable",
+    "final-unit-tests.log: wrong unittest module name; corrected command passed 45 tests"
+  ],
+  "limits": [
+    "Not a reproduction or repair of the physical iDrive reboot",
+    "Paired receiver uses modeled HU/DSI/admission boundaries",
+    "Host timing omits ECU acquisition and windshield scanout",
+    "Missing/malformed replies and ambiguous writes still inhibit unsafe recovery",
+    "Static QNX audit is not target execution"
+  ]
+}

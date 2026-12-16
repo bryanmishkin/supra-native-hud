@@ -14,7 +14,7 @@ CHECKS = (
     'repeated_fresh_boot',
 )
 TRIAL_PHASES = frozenset((
-    'preflight', 'collect', 'stage', 'freeze', 'switch', 'menu-stage',
+    'preflight', 'collect', 'collect-trial', 'stage', 'freeze', 'switch', 'menu-stage',
     'menu-activate', 'menu-rollback', 'activate-trial', 'rollback',
     'verify-candidate',
 ))

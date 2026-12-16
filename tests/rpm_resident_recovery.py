@@ -82,6 +82,8 @@ def run(a,case):
             assert server.injected and server.reply_at>=server.fault_at+.5
             notes=[r for r in critical() if r.get('display_io')]
             assert any(r['display_io']=='read_query_resynchronized' for r in notes),notes
+            if case=='display-removal':
+                assert any(r['display_io']=='resource_removal_confirmed_late' for r in notes),notes
         elif case=='frame-age':
             assert snap['stage']=='inactive_upload',snap
             assert snap['snapshot_ms']-snap['frame_sample_ms']>300
@@ -142,6 +144,8 @@ def run(a,case):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('resident','worker','profile','out'):p.add_argument('--'+k,type=lambda s:Path(s).resolve(),required=True)
-    p.add_argument('--style',type=int,choices=range(1,10));p.add_argument('--cases',nargs='+');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=False);result=[]
+    p.add_argument('--style',type=int,choices=range(1,10))
+    p.add_argument('--cases',nargs='+',choices=['lost-reply','blocked-send','frame-age','factory-during-retry','stop-during-retry','persistent-loss','uncertain-cleanup','display-header','display-body','display-removal','display-factory-during-retry','display-stop-during-retry'])
+    a=p.parse_args();a.out.mkdir(parents=True,exist_ok=False);result=[]
     for case in a.cases or ('lost-reply','blocked-send','frame-age','factory-during-retry','stop-during-retry','persistent-loss','uncertain-cleanup'):
         r=run(a,case);result.append(r);(a.out/'summary.json').write_text(json.dumps(result,indent=2)+'\n');print(case,'passed',flush=True)

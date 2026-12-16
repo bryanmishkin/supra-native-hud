@@ -15,12 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from dual_display_20261212.upgrade import PAIR, HELPER, HELPER_HASH, MENU
 from dual_display_20261212.trial_qualification import CHECKS
 
-HOST = {
-    'worker': '7098833143d863fac1376930dc8552175fdb02ec9796da116fda8cb922e1d7ea',
-    'producer': '3b03a2b648f99e08ff771e078d6e9944b993d94cf0ec17b1dbdce6836198b8d2',
-    'resident': '795d8e2094e41fe2e82e16a7d05a9d9c482a28d1a6cace9d686b29d170e3c886',
-}
-GUARDED_RESIDENT = '336c34ffaec9a9e30def28a9bbe5f8847405e4412722177404dff4f2d0966d77'
+HOST = {'worker': 'ca58db65b5f2c3fe712984f61ed27b5b7f5cfccad2a4c070348b3fc046924fdf', 'producer': '5bf37a2fb15e031f8034d17811e06c202a41a4f8806032f9592707cae7e45b75', 'resident': '7f2b68269361244edd7a3f4386d4864823e217c3384a2bd38976f0873fbd3f3d'}
+GUARDED_RESIDENT = 'd035100e5141fdae7d962ab7cb30e82bc0fd84fec2ea385df322b26f493bfc78'
 
 
 def qualify(run, baseline):
@@ -77,7 +73,7 @@ def qualify(run, baseline):
             row['hold'] = {k: v for k, v in hold.items() if k != 'samples'}
         else:
             assert r['normal_boot_guard'] is True and r['guard_deadline_test'] is True
-            guard = read(p/'retained/state/normal-boot-trial/result.json')
+            guard = read(p/'retained/release/dual-trial-evidence/result.json')
             assert guard['limit_seconds'] == 120 and guard['grace_ms'] == 8000
             assert 120000 <= guard['elapsed_ms'] < 128000 and guard['wait_status'] == 0
             assert all(guard[k] is True for k in ('owned_session', 'process_group_gone', 'native_cleanup_recorded', 'evidence_complete', 'request_consumed'))

@@ -31,7 +31,7 @@ int main(int argc,char**argv){
   unsigned long long start=tick();pid_t p=fork();if(p<0)return 6;
   if(!p){execl(argv[0],argv[0],root,state,"vlan73",(char*)0);_exit(127);}
   close(127);int status=0;if(waitpid(p,&status,0)!=p)return 7;
-  std::string report=read(std::string(state)+"/normal-boot-trial/result.json");bool expected=i==0;
+  std::string report=read(std::string(root)+"/dual-trial-evidence/result.json");bool expected=i==0;
   bool ok=WIFEXITED(status)&&((WEXITSTATUS(status)==0)==expected)&&report.find(expected?"\"native_cleanup_recorded\":true":"\"native_cleanup_recorded\":false")!=std::string::npos&&tick()-start<135000;
   if(i==2)ok=ok&&report.find("\"forced_exit\":true")!=std::string::npos;
   ok=ok&&!stat((std::string(root)+"/enabled").c_str(),&after)&&before.st_ino==after.st_ino&&before.st_mtime==after.st_mtime&&read(std::string(root)+"/enabled")=="SUPRA-PERSISTENT-1\n";

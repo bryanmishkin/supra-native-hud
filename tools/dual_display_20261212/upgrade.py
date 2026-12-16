@@ -8,7 +8,7 @@ import argparse,json,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from v2_upgrade import Upgrade as Previous, ROOT, STATE, NAMES, MARK, TOKENS, need,sha,sync_support
-from horizontal_upgrade_contract import installed_contract
+from recovery_records_upgrade_contract import installed_contract
 from horizontal_upgrade_settings import Settings
 from v22_menu_install import MenuTarget,DEST,FILES
 from v23_menu_upgrade import MenuUpgrade as PreviousMenu
@@ -16,10 +16,10 @@ from organized_menu_upgrade import CANDIDATE as MENU_BASELINE
 from run_v1_validation import Remote
 from dual_display_20261212.trial_qualification import require_execution_ready
 FORMAT='supra-dual-display-upgrade-1'
-PAIR={'supra-resident-qnx':'b2b87963093f61a741ecf2ac6e4aabfc805f01bf68b9d09553d5acdb185a9eb1',
-      'supra-standalone-parked-qnx':'6973786c55788afa37c364f4554e071b273aa1204458f660ea4f113a696a760a'}
+PAIR={'supra-resident-qnx':'22c663b9d272690962fa69e666fc3809adf57eb3d24e9cc51f6f4fa5277163ba',
+      'supra-standalone-parked-qnx':'8955aa21b2cb372a3f8f81fb37416952ddd67cfa898d43859c653bc42cede18d'}
 HELPER='supra-cluster-producer-qnx'
-HELPER_HASH='96ea16a2b3cdcdd992252b24e51bfa21171d20fa4f98f28c18574a619b04c5c8'
+HELPER_HASH='017f13dad0586979a678a12b49fe9522fe646a215855e885468a3359b2f20b78'
 TRIAL_TOKEN=b'SUPRA-DUAL-BOOT-TRIAL-1\n120\n'
 TRIAL_NAMES=('dual-trial-request','dual-trial-consumed','dual-trial-request.new')
 MENU={'libSupraV22Settings.so':'6de9f4b15f33a1e1cb9949e02a9a66d33f4f459c320d01a6c2658fa0656afb17',
@@ -29,7 +29,7 @@ MENU={'libSupraV22Settings.so':'6de9f4b15f33a1e1cb9949e02a9a66d33f4f459c320d01a6
       'SupraV22Settings.xml':'a48853eab10f7e3b06665ab1ceb9f38fdae22a5d233deed06d9749ffc601d034'}
 def load(kit):
  m=json.loads((kit/'manifest.json').read_text());h,p=installed_contract()
- need(m.get('format')==FORMAT and m.get('baseline_version')=='2.4.6-rpm-display','Wrong dual upgrade baseline')
+ need(m.get('format')==FORMAT and m.get('baseline_version')=='2.4.6-frame-stability','Wrong dual upgrade baseline')
  need(m.get('v1')==h and m.get('paths')==p and m.get('v2')==PAIR,'Changed pinned runtime contract')
  need(m.get('helper')=={'name':HELPER,'sha256':HELPER_HASH,'baseline':'absent'},'Changed helper ownership')
  for v,hashes in [('v1',{n:h[n] for n in NAMES}),('v2',dict(PAIR,**{HELPER:HELPER_HASH}))]:
@@ -46,6 +46,17 @@ class Upgrade(Previous):
    need(version=='v2' or mixed,'Unexpected helper on installed 2.2 baseline')
    need(sha(self.b.regular(p))==HELPER_HASH,'Unknown helper; preserve it')
   else:need(version=='v1' or mixed,'Missing cluster helper')
+ def collect(self,version='v2'):
+  super().collect(version)
+  retained=[]
+  names=['dashboard-mode','shift-mode','shift-rpm','shift-light-enabled','dashboard-style','tach-color','display-profile-v21','minimal-display','cluster-display','fault-first.json','last-resident.status']
+  names+=['fault-recent-%d.json'%i for i in range(4)]
+  names+=['dual-trial-evidence/'+n for n in ('events.jsonl','result.json','resident.jsonl','worker.jsonl','producer.jsonl')]
+  names+=list(TRIAL_NAMES)
+  names+=['trips-v22/index']+['trips-v22/trip-%d%s'%(i,s) for i in range(16) for s in ('.start.json','.previous.jsonl','.jsonl','.critical.previous.jsonl','.critical.jsonl')]
+  for n in names:
+   if self.b.exists(ROOT+'/'+n):self.b.regular(ROOT+'/'+n);retained.append(n)
+  return dict(version=version,retained=retained,missing_are_not_proof_of_clean_shutdown=True)
  def stage_files(self):
   self.preflight('v1')
   if self.b.exists(self.stage):self.staged();self.b.sync();return
@@ -93,7 +104,7 @@ class Upgrade(Previous):
   self.trial_markers()
   if not self.b.exists(ROOT+'/dual-trial-consumed'):return
   # A pre-upgrade STOPPED file cannot certify a later consumed trial.
-  path=STATE+'/normal-boot-trial/result.json'
+  path=ROOT+'/dual-trial-evidence/result.json'
   need(self.b.exists(path),'Consumed trial has no completion record; preserve state')
   try:r=json.loads(self.b.regular(path))
   except (ValueError,TypeError):raise ValueError('Invalid trial completion record; preserve state')
@@ -106,6 +117,7 @@ class Upgrade(Previous):
   # Establish the durable request before removing the transaction inhibition.
   self.staged();self.verify('v2');self.trial_markers()
   need(not self.b.exists(ROOT+'/dual-trial-consumed'),'A consumed trial cannot be repeated')
+  need(not self.b.exists(ROOT+'/dual-trial-evidence'),'Preserve prior trial evidence before a new trial')
   need(companion is not None and companion.u is self,'Exact dual menu companion required')
   companion.verify();companion.original(companion.backup)
   need(b'rdonly' in self.b.run('df -g /fs/sda0'),'Restore menu read-only protection first')
@@ -140,7 +152,7 @@ class MenuUpgrade(PreviousMenu):
   return m
 def main():
  p=argparse.ArgumentParser(description=__doc__)
- p.add_argument('phase',choices=('preflight','collect','stage','freeze','switch','menu-stage','menu-activate','menu-rollback','activate','activate-trial','rollback','verify-candidate'))
+ p.add_argument('phase',choices=('preflight','collect','collect-trial','stage','freeze','switch','menu-stage','menu-activate','menu-rollback','activate','activate-trial','rollback','verify-candidate'))
  p.add_argument('--kit',type=Path,required=True);p.add_argument('--execute',action='store_true');p.add_argument('--output',type=Path);p.add_argument('--ssh-socket',type=Path);p.add_argument('--head',default='169.254.199.119');p.add_argument('--writable-plugin-storage-reviewed',action='store_true')
  a=p.parse_args();hud=a.kit/'hud-upgrade';menu=a.kit/'menu-upgrade';m=load(hud)
  if not a.execute:print(json.dumps(dict(phase=a.phase,offline=True,normal_restart_required=True,permanent_enable_preserved=True,firmware_change=False,startup_configuration_change=False,installation_ready=m.get('installation_ready',False))));return
@@ -153,6 +165,7 @@ def main():
  u=Upgrade(b,hud);c=MenuUpgrade(b,menu,u)
  if a.phase=='preflight':r=u.preflight('v1');c.preflight()
  elif a.phase=='collect':r=u.collect('v1')
+ elif a.phase=='collect-trial':r=u.collect('v2')
  elif a.phase=='stage':r=u.stage_files()
  elif a.phase=='freeze':r=u.freeze()
  elif a.phase=='switch':r=u.switch('v2')

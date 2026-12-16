@@ -62,19 +62,25 @@ struct Resident {
   uint64_t stamp=now();WorkerOutcome observed=workerOutcome(recordTail(state+"/worker.result",16384));
   std::string key=std::string(event)+"|"+lease.reason()+"|"+observed.reason;
   if(!force&&lastEvidence&&key==lastEvidenceKey&&stamp-lastEvidence<30000)return;
-  std::ostringstream b;b<<"{\"schema\":1,\"event\":"<<jsonString(event)<<",\"wall_epoch\":"<<(long long)time(0)<<",\"monotonic_ms\":"<<(unsigned long long)stamp<<",\"worker_starts\":"<<starts<<",\"wait_status\":"<<lastWaitStatus<<",\"cleanup_proven\":"<<(cleanupProven?"true":"false")<<",\"fault\":"<<jsonString(lease.reason());
-  b<<",\"coverage_failure\":"<<jsonString(lease.coverageFailure)<<",\"uncovered_observed_bytes\":"<<lease.uncoveredObserved.size()<<",\"uncovered_presend_bytes\":"<<lease.uncoveredPresend.size();
+  std::string b="{\"schema\":1,\"event\":"+jsonString(event)+",\"wall_epoch\":"+boostSigned(time(0))+",\"monotonic_ms\":"+boostUnsigned(stamp)+",\"worker_starts\":"+boostUnsigned(starts)+",\"wait_status\":"+boostSigned(lastWaitStatus)+",\"cleanup_proven\":"+(cleanupProven?"true":"false")+",\"fault\":"+jsonString(lease.reason());
+  b+=",\"coverage_failure\":"+jsonString(lease.coverageFailure)+",\"uncovered_observed_bytes\":"+boostUnsigned(lease.uncoveredObserved.size())+",\"uncovered_presend_bytes\":"+boostUnsigned(lease.uncoveredPresend.size());
   const char* names[]={"worker.result","worker.stderr","active.jsonl","previous.jsonl","admission.json","acceptance.json"};
-  for(unsigned i=0;i<6;++i)b<<","<<jsonString(names[i])<<":"<<jsonString(recordTail(state+"/"+names[i],i<2?16384:65536));
-  b<<",\"failed_request_bytes\":"<<jsonString(std::string(lease.failedRequest.begin(),lease.failedRequest.end()))<<",\"failed_reply_bytes\":"<<jsonString(std::string(lease.failedReply.begin(),lease.failedReply.end()))<<"}\n";
+  for(unsigned i=0;i<6;++i)b+=","+jsonString(names[i])+":"+jsonString(recordTail(state+"/"+names[i],i<2?16384:65536));
+  b+=",\"failed_request_bytes\":"+jsonString(std::string(lease.failedRequest.begin(),lease.failedRequest.end()))+",\"failed_reply_bytes\":"+jsonString(std::string(lease.failedReply.begin(),lease.failedReply.end()))+"}\n";
   bool ok=true;std::string first=root+"/fault-first.json";
-  if(access(first.c_str(),F_OK))ok=durableRecord(first,b.str());
+  if(access(first.c_str(),F_OK))ok=durableRecord(first,b);
   char name[32];snprintf(name,sizeof(name),"/fault-recent-%u.json",evidenceSlot++%4);
-  if(!durableRecord(root+name,b.str()))ok=false;
+  if(!durableRecord(root+name,b))ok=false;
   if(!ok){fprintf(stderr,"persistent fault evidence write failed; automatic resume blocked\n");lease.fault("persistent fault evidence unavailable");retryAfter=~uint64_t(0);}
   lastEvidence=stamp;lastEvidenceKey=key;
  }
- void reap(){if(!child)return;int status=0;pid_t got=waitpid(child,&status,WNOHANG);if(got<=0)return;child=0;std::ifstream f((state+"/worker.result").c_str());std::string text((std::istreambuf_iterator<char>(f)),std::istreambuf_iterator<char>());
+ void reap(){if(!child)return;int status=0;pid_t got=waitpid(child,&status,WNOHANG);if(got<=0)return;child=0;std::string text;
+#ifdef SUPRA_DUAL_DISPLAY
+  if(!dualTrialEvent("resident","worker_reaped_before_result",got,status))lease.fault("trial evidence unavailable");
+#endif
+  // Missing/oversized/unreadable results remain invalid and cannot authorize
+  // recovery. Evidence collection may retain a tail, but admission may not.
+  if(!readRecord(state+"/worker.result",16384,false,text))fprintf(stderr,"worker result unavailable or exceeds bound; cleanup remains unverified\n");
   lastWaitStatus=status;WorkerOutcome outcome=workerOutcome(text);
 #ifdef SUPRA_V22
   trip.event(workerExitFields(outcome,text,recordTail(state+"/worker.stderr",1024),status,starts),now());
@@ -113,6 +119,9 @@ struct Resident {
   // Capture BEFORE another worker can truncate the RAM result/journal.
   if(diagnostic||retryable||busy||admissionRace||lease.failed())evidence("worker_exit",lease.failed());
   if(exited&&clean&&outcome.frames>0)busyRetries=0;
+#ifdef SUPRA_DUAL_DISPLAY
+  if(!dualTrialEvent("resident","worker_result_checked",got,cleanupProven?1:0))lease.fault("trial evidence unavailable");
+#endif
   saveText(state+"/last-result",text);
  }
  bool stop(){reap();if(!child||cleanAck)return true;if(!admitted){cleanAck=true;++cleanStops;return true;}bool ok=controlStop(state+"/active.jsonl.handoff");
@@ -135,6 +144,9 @@ struct Resident {
   rename((state+"/active.jsonl").c_str(),(state+"/previous.jsonl").c_str());
 #ifdef SUPRA_V2_RESIDENT
   rename((state+"/active.jsonl.pressure.jsonl").c_str(),(state+"/previous.jsonl.pressure.jsonl").c_str());
+#endif
+#ifdef SUPRA_DUAL_DISPLAY
+  if(!dualTrialEvent("resident","worker_spawn_requested")){lease.fault("trial evidence unavailable");return;}
 #endif
   pid_t p=fork();if(p<0){lease.fault("worker fork");return;}
   if(!p){close(server);int result=open((state+"/worker.result").c_str(),O_WRONLY|O_CREAT|O_TRUNC,0600);int error=open((state+"/worker.stderr").c_str(),O_WRONLY|O_CREAT|O_TRUNC,0600);if(result<0||error<0)_exit(126);dup2(result,1);dup2(error,2);close(result);close(error);
@@ -246,11 +258,18 @@ static int residentEntry(int argc,char** argv){
  signal(SIGPIPE,SIG_IGN);signal(SIGINT,stop);signal(SIGTERM,stop);umask(077);
  try{std::string root=argv[1],state=argv[2];if(!privateDir(root)||(!access((root+"/disabled").c_str(),F_OK)))fail("disabled/insecure release root");if(mkdir(state.c_str(),0700)&&errno!=EEXIST)fail("state directory");if(!privateDir(state))fail("insecure state directory");
   int lock=open((state+"/resident.lock").c_str(),O_WRONLY|O_CREAT|O_EXCL,0600);if(lock<0)fail("existing resident or unresolved state");close(lock);
+#ifdef SUPRA_DUAL_DISPLAY
+  if(!dualTrialEvent("resident","begin"))fail("trial evidence unavailable");
+#endif
   Resident r(argv[1],argv[2]);r.capture(argv[3]);r.bindServer();
 #ifdef SUPRA_V22
   r.beginTrip();
 #endif
-  r.heartbeat();saveText(state+"/ready","CAPTURE_READY\n");r.loop();return r.lease.failed()?2:0;
+  r.heartbeat();saveText(state+"/ready","CAPTURE_READY\n");r.loop();
+#ifdef SUPRA_DUAL_DISPLAY
+  if(!dualTrialEvent("resident","terminal",0,r.cleanupProven&&!r.lease.failed()?1:0))return 2;
+#endif
+  return r.lease.failed()?2:0;
  }catch(const std::exception& e){fprintf(stderr,"resident: %s\n",e.what());try{if(privateDir(argv[1]))saveText(std::string(argv[1])+"/last-resident.status",std::string("STARTUP_OR_RUNTIME_EXCEPTION: ")+e.what()+"\n");}catch(...){}return 2;}
 }
 #ifdef SUPRA_DUAL_DISPLAY

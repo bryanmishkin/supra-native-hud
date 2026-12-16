@@ -30,7 +30,9 @@ Sample latestFactoryRpm();
 bool waitFactoryRpm(uint64_t previous,unsigned timeoutMs);
 #endif
 // Explicit candidate opt-in; default RPM acquisition is unchanged.
-bool startFactorySport();
+bool startFactorySport(bool demanded=true);
+// Selected-view demand; does not cancel a native send already in progress.
+void setFactorySportDemand(bool demanded);
 FactorySportReadings latestFactorySport();
 Sample latestFactoryGear();
 }

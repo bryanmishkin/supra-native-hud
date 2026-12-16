@@ -86,18 +86,17 @@ struct BoostReader {
    if(failures<3)++failures;if(failures>=3)retryAt=now()+1000;
 #endif
    monitor.guard();}
-  uint64_t t=now();std::ostringstream fields;
-  fields<<"\"boost_event\":"<<jsonString(failed?"failure":previousFailures?"recovered":"sample")<<",\"worker_pid\":"<<boostSigned(getpid())<<",\"reader_start_ms\":"<<boostUnsigned(session)
-   <<",\"cycle\":"<<boostUnsigned(cycle)<<",\"cycle_start_ms\":"<<boostUnsigned(start)<<",\"cycle_elapsed_ms\":"<<boostUnsigned(t-start)
-   <<",\"consecutive_failures\":"<<boostUnsigned(failures)<<",\"previous_failures\":"<<boostUnsigned(previousFailures)<<",\"retry_at_ms\":"<<boostUnsigned(retryAt)
-   <<",\"absolute_obtained\":"<<(result.absolute.valid?"true":"false")<<",\"ambient_obtained\":"<<(result.ambient.valid?"true":"false")
-   <<",\"last_good_absolute_ms\":"<<boostUnsigned(lastGood.absolute.at)<<",\"last_good_ambient_ms\":"<<boostUnsigned(lastGood.ambient.at)
-   <<",\"persistent_write_errors\":"<<boostUnsigned(errors.errors())<<","<<trace.fields(t);
-  std::string timedFields="\"monotonic_ms\":"+boostUnsigned(t)+",\"wall_epoch\":"+boostSigned(time(0))+","+fields.str();
+  uint64_t t=now();std::string fields=std::string("\"boost_event\":"+jsonString(failed?"failure":previousFailures?"recovered":"sample")+",\"worker_pid\":"+boostSigned(getpid())+",\"reader_start_ms\":"+boostUnsigned(session)
+   +",\"cycle\":"+boostUnsigned(cycle)+",\"cycle_start_ms\":"+boostUnsigned(start)+",\"cycle_elapsed_ms\":"+boostUnsigned(t-start)
+   +",\"consecutive_failures\":"+boostUnsigned(failures)+",\"previous_failures\":"+boostUnsigned(previousFailures)+",\"retry_at_ms\":"+boostUnsigned(retryAt)
+   +",\"absolute_obtained\":"+(result.absolute.valid?"true":"false")+",\"ambient_obtained\":"+(result.ambient.valid?"true":"false")
+   +",\"last_good_absolute_ms\":"+boostUnsigned(lastGood.absolute.at)+",\"last_good_ambient_ms\":"+boostUnsigned(lastGood.ambient.at)
+   +",\"persistent_write_errors\":"+boostUnsigned(errors.errors())+","+trace.fields(t));
+  std::string timedFields="\"monotonic_ms\":"+boostUnsigned(t)+",\"wall_epoch\":"+boostSigned(time(0))+","+fields;
   if(failed||previousFailures){if(log)fprintf(log,"{%s}\n",timedFields.c_str());errors.event(timedFields,t,log);}
   #ifdef SUPRA_V22
-  if(failed){++totalFailures;if(t>=nextFailure||totalFailures==1){failureReported=true;trip.event(fields.str()+",\"coalesced_failures\":"+boostUnsigned(suppressedFailures),t);suppressedFailures=0;nextFailure=t+30000;}else ++suppressedFailures;}
-  if(!failed&&(failureReported||t>=nextSummary)){failureReported=false;trip.event(fields.str()+",\"coalesced_failures\":"+boostUnsigned(suppressedFailures)+",\"failures_total\":"+boostUnsigned(totalFailures),t);suppressedFailures=0;nextSummary=t+10000;}
+  if(failed){++totalFailures;if(t>=nextFailure||totalFailures==1){failureReported=true;trip.event(fields+",\"coalesced_failures\":"+boostUnsigned(suppressedFailures),t);suppressedFailures=0;nextFailure=t+30000;}else ++suppressedFailures;}
+  if(!failed&&(failureReported||t>=nextSummary)){failureReported=false;trip.event(fields+",\"coalesced_failures\":"+boostUnsigned(suppressedFailures)+",\"failures_total\":"+boostUnsigned(totalFailures),t);suppressedFailures=0;nextSummary=t+10000;}
   // Keep ONLY the previous complete accepted pair, with original timestamps.
   // HudCore still expires it at its original source-specific deadline. Protocol/sentinel rejection clears it.
   if(failed){if((!strcmp(trace.stage,"validate")||!strcmp(trace.stage,"factory_validate"))&&trace.reason!="response_late")lastGood=BoostCandidate();result=lastGood;}else lastGood=result;

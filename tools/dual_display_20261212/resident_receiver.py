@@ -207,7 +207,7 @@ try:
    factory(role,9,True);factory(role,4,True);shown('custom',f'guard-{role}-returned')
   deadline=time.monotonic()+a.trial_seconds+12
   progress=VisibleProgress(out/'guard-visible-progress.jsonl')
-  guard_dir=state/'normal-boot-trial' if a.normal_boot_trial else short/'guard'
+  guard_dir=release/'dual-trial-evidence' if a.normal_boot_trial else short/'guard'
   while proc.poll() is None and time.monotonic()<deadline:
    health()
    # At the guard deadline withdrawal is expected. Before it, prove visible
