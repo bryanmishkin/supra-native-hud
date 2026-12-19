@@ -8,6 +8,7 @@ p.add_argument('--plugin',type=Path)
 p.add_argument('--fp-plugin',type=Path)
 p.add_argument('--observe-link-edges',action='store_true')
 p.add_argument('--observe-gp-gpio',action='store_true',help='Read-only GPIO configuration trace; diagnostic only')
+p.add_argument('--observe-gp-gpio-reads',action='store_true',help='Include GPIO read accesses in diagnostic trace')
 p.add_argument('--observe-capture',action='store_true',help='Bounded IPU capture-register/frame observation; may perturb timing')
 p.add_argument('--observe-fp-ready',action='store_true',help='Bounded read-only external IRQ setup/delivery observation')
 p.add_argument('--observe-spi',action='store_true',help='Bounded peripheral SPI anomaly/reset observer; no native execution hook')
@@ -24,9 +25,9 @@ assert sum((a.adaptive_fp_clock,a.host_fp_clock,a.aligned_fp_clock))<=1, 'Choose
 assert not a.shared_clock or not any((a.adaptive_fp_clock,a.host_fp_clock,a.aligned_fp_clock,a.instruction_clock)),'Shared clock uses the original FP instruction clock'
 repo=Path(__file__).resolve().parents[2];qemu=a.qemu.resolve();plugin=a.plugin.resolve() if a.plugin else None
 extra=[]
-if a.observe_gp_gpio:
+if a.observe_gp_gpio or a.observe_gp_gpio_reads:
  events=out/'gpio-events.txt'
- events.write_text('imx_gpio_write\nimx_gpio_set\n')
+ events.write_text('imx_gpio_write\nimx_gpio_set\n'+('imx_gpio_read\n' if a.observe_gp_gpio_reads else ''))
  extra+=['-trace','events='+str(events)+',file='+str(out/'gpio-config.log')]
 if a.observe_timer_config:
  events=out/'timer-events.txt'

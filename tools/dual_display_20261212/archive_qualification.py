@@ -7,7 +7,7 @@ assert not a.output.exists();repo=Path(__file__).resolve().parents[2];e=a.eviden
 commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip();files={}
 files['source/source.tar']=subprocess.check_output(['git','archive','--format=tar',commit],cwd=repo)
 files['source/archive_qualification.py']=Path(__file__).read_bytes()
-boot_names=['identity.json','owned-processes.json','exit.json','boot-events.jsonl','boot-stderr.log','hmiemu-diff.patch','gdc.jsonl','mipi-link','link-edges.jsonl','link-requests.jsonl','spi-ready.jsonl','supra-mid/run/q_ser0.txt','supra-mid/run/q_ser1.txt','supra-mid/run/link.in','supra-mid/run/link.out','supra-mid/out/hud.png','supra-mid/out/cluster.png']
+boot_names=['identity.json','owned-processes.json','exit.json','boot-events.jsonl','boot-stderr.log','hmiemu-diff.patch','gdc.jsonl','mipi-link','link-edges.jsonl','link-requests.jsonl','spi-ready.jsonl','supra-mid/run/q_ser0.txt','supra-mid/run/q_ser1.txt','supra-mid/run/gss.txt','supra-mid/run/kss.txt','supra-mid/run/link.in','supra-mid/run/link.out','supra-mid/out/hud.png','supra-mid/out/cluster.png']
 def keep(f):
  if f.is_file() and not f.is_symlink() and f.name not in ('native-source.json','supra-profile.bin'):
   files['evidence/'+str(f.relative_to(e))]=f.read_bytes()

@@ -63,9 +63,36 @@ The first full untraced run with this correction reached native
 `KSS status received, IPC_COM_READY` and entered the application suite. Full
 completion and a second fresh boot remain required before enabling a trial kit.
 
+That first full run subsequently failed. Its first 23-state sustained phase and
+9-state 120-second guard phase passed with exact complete-display restoration.
+The restarted phase completed another 90-second hold, then failed capture start
+after a later factory handoff. The paired trace contains one
+`gh_VC_StartCapture() failed` and no native reset. Strict byte correlation found
+36,701 native D0/D0 acknowledgments after the initial idle exchange, followed by
+436 transfers over 12.003 seconds without another acknowledgment. This is a
+live-link failure after successful startup, not a full qualification pass.
+
+The next isolated model control preserves each request-pin record while that
+pin's native interrupt remains pending and enabled. It waits for the native
+interrupt acknowledgment; it does not clear it or generate a packet ACK.
+This explicitly models host scheduling backpressure, not physical wire timing.
+It is paired with independent request-wire delivery and the power-on snapshot,
+because GPIO history, live-wire delivery and pending-interrupt coalescing are
+separate boundaries. Generated-code controls reproduce the old lost-edge
+condition and verify pending hold, native-acknowledgment release, masked/unrelated
+pin behavior and unchanged SPI pacing. Full untraced receiver qualification is
+still required; isolated controls are not adoption evidence.
+
 Observer correction: the GP application is mapped at0x10000. Earlier diagnostic04/05
 user hooks used incorrect virtual/physical addresses and did not observe those
 user functions; their kernel hooks did execute. Diagnostic06 onward uses the
 correct application addresses. FP0x10605B8 increments diagnostic counters; its
 old observer label `event-dispatch` was corrected. Neither error was used to
 claim a working application route.
+
+The combined pending-edge model also failed its first full factory-baseline
+check before custom drawing. Diagnostic11 exposes an initial pending GPIO
+interrupt before the first live edge and later succeeds under observation;
+that success is not qualification. Read-only GPIO access observation is now
+correlating the initial interrupt and native driver decisions. The review kit
+remains disabled.

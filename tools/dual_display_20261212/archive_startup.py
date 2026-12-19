@@ -13,7 +13,7 @@ def put(f):
  if f.is_file() and not f.is_symlink():files['evidence/'+str(f.relative_to(e))]=f.read_bytes()
 def boot(d):
  assert (d/'exit.json').is_file(),'Refuse an unclosed emulator'
- for name in ('identity.json','owned-processes.json','exit.json','boot-events.jsonl','boot-stderr.log','hmiemu-diff.patch','supra-mid/run/q_ser0.txt','supra-mid/run/q_ser1.txt','supra-mid/run/link.in','supra-mid/run/link.out','supra-mid/out/hud.png','supra-mid/out/cluster.png'):put(d/name)
+ for name in ('identity.json','owned-processes.json','exit.json','boot-events.jsonl','boot-stderr.log','hmiemu-diff.patch','supra-mid/run/q_ser0.txt','supra-mid/run/q_ser1.txt','supra-mid/run/gss.txt','supra-mid/run/kss.txt','supra-mid/run/link.in','supra-mid/run/link.out','supra-mid/out/hud.png','supra-mid/out/cluster.png'):put(d/name)
 def walk(d):
  if d.name=='boot':boot(d);return
  if (d/'boot').is_dir():boot(d/'boot')
