@@ -167,3 +167,5 @@ authorization and starts with log collection. Whole-HU reboot cause, physical
 Screen routing and battery sleep are not resolved by this work.
 
 [Machine-readable results](evidence/dual-startup-20261219.json).
+
+[Verified GitHub/Drive recovery](DUAL-STARTUP-BACKUP-2026-12-19.md).
