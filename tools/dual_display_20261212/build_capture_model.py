@@ -24,6 +24,7 @@ p.add_argument('--fp-external-irq',action='store_true',help='Model native extern
 p.add_argument('--fp-ready-observer',action='store_true',help='Bounded read-only FP external interrupt configuration/delivery observer')
 p.add_argument('--link-receive-event',action='store_true',help='External SPI RX sets the same received-event latch as the existing local-device path; preserve deadline and mask')
 p.add_argument('--independent-request-wire',action='store_true',help='Deliver real request GPIO records without waiting for the response-ready edge; preserve SPI pacing')
+p.add_argument('--link-power-snapshot',action='store_true',help='Initialize the GP from current wire level; handle pre-power SPI with the disabled-controller response')
 p.add_argument('--startup-spi-observer',action='store_true',help='Bounded read-only SPI register/event observation; diagnostic runs only')
 p.add_argument('--csi-buffer-contract',action='store_true',help='CSI0 consumes only a ready buffer, writes its selected address before EOF, and honors GPR ready-clear controls; other DMA channels are unchanged')
 a=p.parse_args();root=a.workspace.resolve();out=a.output.resolve();out.mkdir(exist_ok=False)
@@ -175,6 +176,9 @@ if a.spi_lifecycle_observer:
 if a.independent_request_wire:
     from request_wire_delivery import transform as request_wire
     s=request_wire(s)
+if a.link_power_snapshot:
+    from link_power_snapshot import transform as power_snapshot
+    s=power_snapshot(s)
 if a.startup_spi_observer:
     from spi_progress_observer import gp
     s=gp(s)
@@ -286,5 +290,5 @@ subprocess.run(sign+[str(binary)],check=True,capture_output=True)
 assert all(sha(Path(f))==h for f,h in before.items())
 (out/'identity.json').write_text(json.dumps(dict(originals_unchanged=before,source_sha256=sha(source),
     sources={f.name:sha(f) for f in (source,ksource)},objects={f.name:sha(f) for f in (obj,kobj)},
-    qemu_sha256=sha(binary),host_binary_format=subprocess.check_output(['file',str(binary)],text=True).strip(),base_build=str(build),scope=__doc__,atomic_edge_hold=a.atomic_edge_hold,persistent_request_hold=a.persistent_request_hold,edge_only_ready=a.edge_only_ready,changed_pin_events=a.changed_pin_events,separate_link_completions=a.separate_link_completions,csi_buffer_contract=a.csi_buffer_contract,spi_reset_contract=a.spi_reset_contract,spi_disabled_transfer=a.spi_disabled_transfer,spi_lifecycle_observer=a.spi_lifecycle_observer,link_receive_event=a.link_receive_event,fp_ready_observer=a.fp_ready_observer,fp_external_irq=a.fp_external_irq,startup_spi_observer=a.startup_spi_observer,independent_request_wire=a.independent_request_wire,receiver_changes=False),indent=2)+'\n')
+    qemu_sha256=sha(binary),host_binary_format=subprocess.check_output(['file',str(binary)],text=True).strip(),base_build=str(build),scope=__doc__,atomic_edge_hold=a.atomic_edge_hold,persistent_request_hold=a.persistent_request_hold,edge_only_ready=a.edge_only_ready,changed_pin_events=a.changed_pin_events,separate_link_completions=a.separate_link_completions,csi_buffer_contract=a.csi_buffer_contract,spi_reset_contract=a.spi_reset_contract,spi_disabled_transfer=a.spi_disabled_transfer,spi_lifecycle_observer=a.spi_lifecycle_observer,link_receive_event=a.link_receive_event,fp_ready_observer=a.fp_ready_observer,fp_external_irq=a.fp_external_irq,link_power_snapshot=a.link_power_snapshot,startup_spi_observer=a.startup_spi_observer,independent_request_wire=a.independent_request_wire,receiver_changes=False),indent=2)+'\n')
 print(binary)

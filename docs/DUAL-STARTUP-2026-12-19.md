@@ -35,3 +35,37 @@ existing `/usr/local/bin/pkg-config` supplies headers for the native arm64 plugi
 
 Further work is focused on the native ready publications and SPI callback
 ordering. No new car trial is qualified by this checkpoint.
+
+## Power-on wire history correction
+
+Further observations distinguish packet reception from acknowledgment. The GP
+receives all four portions, but its request state machine receives event15
+(cancel) during the transfer. On failing starts, event13 follows the FP writing
+request0 and event15 follows request1. The native request-mode and enable calls
+both return0; no return was normalized. This inverted event sequence drops the
+state out of the packet/CRC/ACK path. Diagnostic05 happened to start successfully;
+it is retained as an observed timing control, not a complete qualification pass.
+
+The GP process starts four seconds after the FP in the retained run recipe. Its
+file-backed link previously replayed every earlier GPIO transition after power-on.
+`--link-power-snapshot` now snapshots the complete pre-power prefix once: it
+initializes the input to the last recorded level, answers earlier clocked SPI
+records through the existing disabled-controller behavior, and leaves all later
+records (including an incomplete boundary record) in the live stream. No native
+memory, event, timer, packet ACK or application instruction is supplied. The idle
+SPI response retains the existing model's zero bytes; it is not a measured
+physical undriven-MISO voltage or protocol acknowledgment.
+
+The actual generated reset helper passed five host controls: final-level
+initialization without historical pulses, empty history, incomplete record
+preservation, malformed level refusal and refusal if SPI is already enabled.
+The first full untraced run with this correction reached native
+`KSS status received, IPC_COM_READY` and entered the application suite. Full
+completion and a second fresh boot remain required before enabling a trial kit.
+
+Observer correction: the GP application is mapped at0x10000. Earlier diagnostic04/05
+user hooks used incorrect virtual/physical addresses and did not observe those
+user functions; their kernel hooks did execute. Diagnostic06 onward uses the
+correct application addresses. FP0x10605B8 increments diagnostic counters; its
+old observer label `event-dispatch` was corrected. Neither error was used to
+claim a working application route.
