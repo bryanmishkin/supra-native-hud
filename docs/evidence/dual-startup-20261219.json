@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "installed_unchanged": true,
+  "stationary_trial_ready": false,
+  "permanent_installation_ready": false,
+  "request_pin_candidate": "1.0",
+  "retained_request_pin": "1.4",
+  "receiver_application_modified": false,
+  "qualification_requires": "Two full fresh uninterrupted untraced boots with the same final application, emulator and telemetry fixture",
+  "runs": [
+    {
+      "run": "power-snapshot-run-01",
+      "passed": false,
+      "result_sha256": "fb94470683dcc34f46c7d7e8b6e7d90927678be5170ad48fbb8fe363a9944422",
+      "native_ready_messages": 4,
+      "native_reset_requests": 0,
+      "capture_start_failures": 1,
+      "phases": [
+        {
+          "name": "first-sustained",
+          "returncode": 0,
+          "result": {
+            "passed": true,
+            "events": 23,
+            "posts": 1017,
+            "errors": [],
+            "native_reset_requests": 0,
+            "guard_deadline_test": false,
+            "normal_boot_guard": false,
+            "originals_unchanged": true,
+            "scope": "Real resident, worker and producer with original paired receiver graphics.\n\nHost Screen and telemetry are explicit fixtures. Factory PRE/request/ACK events\nare injected into the existing SUPRA_TEST broker, not a vehicle or native factory\nproducer. Posted pixels alone feed the emulator video port. No receiver debugger.\n"
+          }
+        },
+        {
+          "name": "guarded",
+          "returncode": 0,
+          "result": {
+            "passed": true,
+            "events": 9,
+            "posts": 1077,
+            "errors": [],
+            "native_reset_requests": 0,
+            "guard_deadline_test": true,
+            "normal_boot_guard": true,
+            "originals_unchanged": true,
+            "scope": "Real resident, worker and producer with original paired receiver graphics.\n\nHost Screen and telemetry are explicit fixtures. Factory PRE/request/ACK events\nare injected into the existing SUPRA_TEST broker, not a vehicle or native factory\nproducer. Posted pixels alone feed the emulator video port. No receiver debugger.\n"
+          }
+        },
+        {
+          "name": "restart-sustained",
+          "returncode": 1,
+          "result": {
+            "passed": false,
+            "events": 19,
+            "posts": 1000,
+            "errors": [],
+            "native_reset_requests": 0,
+            "guard_deadline_test": false,
+            "normal_boot_guard": false,
+            "originals_unchanged": true,
+            "scope": "Real resident, worker and producer with original paired receiver graphics.\n\nHost Screen and telemetry are explicit fixtures. Factory PRE/request/ACK events\nare injected into the existing SUPRA_TEST broker, not a vehicle or native factory\nproducer. Posted pixels alone feed the emulator video port. No receiver debugger.\n"
+          }
+        }
+      ]
+    },
+    {
+      "run": "request-hold-run-01",
+      "passed": false,
+      "result_sha256": "fef86b5c11b0cb3a3687c7ef476956693074d1b9c53ff3de4315b6fe2a1b0271",
+      "native_ready_messages": 179,
+      "native_reset_requests": 0,
+      "capture_start_failures": 0,
+      "phases": [
+        {
+          "name": "first-sustained",
+          "returncode": 1,
+          "result": {
+            "passed": false,
+            "stage": "factory-baseline",
+            "error": "condition deadline",
+            "drawing_started": false,
+            "scope": "Real resident, worker and producer with original paired receiver graphics.\n\nHost Screen and telemetry are explicit fixtures. Factory PRE/request/ACK events\nare injected into the existing SUPRA_TEST broker, not a vehicle or native factory\nproducer. Posted pixels alone feed the emulator video port. No receiver debugger.\n"
+          }
+        }
+      ]
+    },
+    {
+      "run": "native-pin-run-01",
+      "passed": false,
+      "result_sha256": "18a28a2a99d4ee6887e44b26602626b681716eaaf43c3da12f16a5cdf3e8718c",
+      "native_ready_messages": 4,
+      "native_reset_requests": 0,
+      "capture_start_failures": 0,
+      "phases": [
+        {
+          "name": "first-sustained",
+          "returncode": 1,
+          "result": {
+            "passed": false,
+            "events": 11,
+            "posts": 940,
+            "errors": [],
+            "native_reset_requests": 0,
+            "guard_deadline_test": false,
+            "normal_boot_guard": false,
+            "originals_unchanged": true,
+            "scope": "Real resident, worker and producer with original paired receiver graphics.\n\nHost Screen and telemetry are explicit fixtures. Factory PRE/request/ACK events\nare injected into the existing SUPRA_TEST broker, not a vehicle or native factory\nproducer. Posted pixels alone feed the emulator video port. No receiver debugger.\n"
+          }
+        }
+      ]
+    },
+    {
+      "run": "native-pin-run-02",
+      "passed": false,
+      "result_sha256": "73aab94437a606b442bcc6e467e7d8bd10a4abd30ebbf10df273815bf994991a",
+      "native_ready_messages": 4,
+      "native_reset_requests": 0,
+      "capture_start_failures": 0,
+      "phases": [
+        {
+          "name": "first-sustained",
+          "returncode": 1,
+          "result": {
+            "passed": false,
+            "events": 3,
+            "posts": 37,
+            "errors": [],
+            "native_reset_requests": 0,
+            "guard_deadline_test": false,
+            "normal_boot_guard": false,
+            "originals_unchanged": true,
+            "scope": "Real resident, worker and producer with original paired receiver graphics.\n\nHost Screen and telemetry are explicit fixtures. Factory PRE/request/ACK events\nare injected into the existing SUPRA_TEST broker, not a vehicle or native factory\nproducer. Posted pixels alone feed the emulator video port. No receiver debugger.\n"
+          }
+        }
+      ]
+    },
+    {
+      "run": "native-pin-run-03",
+      "passed": false,
+      "result_sha256": "89f4d852ab9ac3fc86c5ae6c8168e0ed7102e0d7819ca37918e470b5d0fcc2df",
+      "native_ready_messages": 4,
+      "native_reset_requests": 0,
+      "capture_start_failures": 0,
+      "phases": [
+        {
+          "name": "first-sustained",
+          "returncode": 1,
+          "result": {
+            "passed": false,
+            "events": 4,
+            "posts": 95,
+            "errors": [],
+            "native_reset_requests": 0,
+            "guard_deadline_test": false,
+            "normal_boot_guard": false,
+            "originals_unchanged": true,
+            "scope": "Real resident, worker and producer with original paired receiver graphics.\n\nHost Screen and telemetry are explicit fixtures. Factory PRE/request/ACK events\nare injected into the existing SUPRA_TEST broker, not a vehicle or native factory\nproducer. Posted pixels alone feed the emulator video port. No receiver debugger.\n"
+          }
+        }
+      ],
+      "simulated_source": {
+        "samples": 124,
+        "maximum_sample_gap_ms": 40552,
+        "stop_observed": true,
+        "bounded_seconds": 900.0,
+        "period_seconds": 0.1,
+        "simulation": true
+      }
+    }
+  ],
+  "remaining": [
+    "Host must remain awake; observed clamshell sleep interrupts test clocks and telemetry",
+    "Complete both sustained/guard/restart sequences; no reuse of partial passes",
+    "Physical transport, whole-HU reboot and battery sleep remain unqualified"
+  ]
+}

@@ -49,7 +49,7 @@ if a.trial_guard:(out/'guard-identity.json').write_text(json.dumps(dict(path=str
 (out/'arguments.json').write_text(json.dumps(dict(argv=sys.argv,baseline_timeout=a.baseline_timeout,hold_seconds=a.hold_seconds),indent=2)+'\n')
 base={s:Image.open(a.baseline/('00-baseline-'+s+'.png')).convert('RGB') for s in ('hud','cluster')}
 refs={k:Image.open(a.reference/(k+'-09s-cluster.png')).convert('RGB').crop((960,132,1160,155)) for k in ('performance','health','custom')}
-events=[];errors=[];proc=None;state=None;stop=threading.Event();posts=[];seq=0;source=[];completed=False
+events=[];errors=[];proc=None;state=None;stop=threading.Event();posts=[];seq=0;source=[];completed=False;source_process=None
 def wait(fn,limit=10):
  end=time.monotonic()+limit
  while time.monotonic()<end:
@@ -59,6 +59,8 @@ def wait(fn,limit=10):
   time.sleep(.05)
  raise TimeoutError('condition deadline')
 def health():
+ if source_process is not None and not stop.is_set() and source_process.poll() is not None:
+  raise RuntimeError('Independent simulated telemetry publisher stopped')
  f=runtime.parent/'boot-events.jsonl'
  if f.exists():
   for line in f.read_text().splitlines():
@@ -196,7 +198,10 @@ source_command=[sys.executable,str(Path(__file__).with_name('telemetry_source.py
 with (out/'source.stdout').open('w') as so,(out/'source.stderr').open('w') as se:
  source_process=subprocess.Popen(source_command,stdout=so,stderr=se)
 (out/'source-owner.json').write_text(json.dumps(dict(pid=source_process.pid,argv=source_command))+'\n')
-wait(lambda:(short/'rpm.index').exists())
+try:wait(lambda:(short/'rpm.index').exists())
+except BaseException:
+ (short/'source.stop').touch();source_process.wait(timeout=3)
+ raise
 threads=[threading.Thread(target=video_loop)]
 for t in threads:t.start()
 try:

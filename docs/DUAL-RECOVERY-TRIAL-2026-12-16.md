@@ -1,5 +1,7 @@
 # Dual-display recovery integration — 16 December 2026
 
+**19 December update:** [Startup correction and qualification status](DUAL-STARTUP-2026-12-19.md). Native request-pin routing is corrected experimentally; full repeated runs remain incomplete after host sleep/source interruptions. This review kit remains disabled and cannot activate a car trial.
+
 This is a new, isolated combination of the dual-display application and the
 recovery-record correction. Installed 2.4.6-frame-stability, its settings,
 permanent enable, menus and the vehicle remain unchanged. Old upgrade-kit-09 is

@@ -1,6 +1,7 @@
 # Dual-display startup investigation — 19 December 2026
 
-Offline investigation in progress. Installed HUD, settings, permanent startup,
+Offline correction implemented; repeated full qualification remains incomplete.
+Installed HUD, settings, permanent startup,
 original receiver inputs and other worktrees are unchanged. The existing review
 kit remains disabled until fresh repeated qualification passes.
 
@@ -134,3 +135,35 @@ worker binaries. Real-process controls pass owned STOP, bounded expiry, atomic
 publishing, parent CPU contention and refusal to overwrite evidence. Complete
 qualification also checks every source generation and maximum publication gap.
 The failure is retained; no freshness rule or restart assertion was relaxed.
+
+## Current decision and exact continuation
+
+All three GPIO1.0 untraced boots reached native readiness and began visible
+dual-display tests without a logged receiver reset or capture-start failure.
+None completed the required whole sequence. Native-pin03 reached four states
+with the independent publisher, then host sleep caused a40,552ms source gap.
+The native startup evidence has improved; it does not yet qualify the complete
+emulator configuration or car trial. The review package remains disabled.
+
+The Mac must remain open and awake for two complete fresh runs. Its power log
+records clamshell sleep followed by repeated45-second network maintenance wakes;
+an idle-sleep assertion cannot prevent those system sleeps. No host power policy
+was changed. No more full runs should begin under that condition.
+
+Use the existing `qualify_restart.py` with the final `request-hold-clock` QEMU,
+`--request-pin 1.0 --fp-clock original --baseline-timeout 120`, retained hold,
+live-from-reset link and shared clock. Keep the Dec16 final/normal host binaries,
+original baseline/reference,90-second holds and120-second trial deadline. Invoke
+under a process-owned `caffeinate -i` assertion. Run twice serially into new
+directories, then require `qualify_stationary.py` to admit both complete results.
+The qualification now also checks actual simulated-source timestamps and
+publisher identity. It cannot accept a stale source or a partial successful run.
+
+Only after both runs pass may `prepare_upgrade.py --stationary-qualification`
+produce a bounded trial package. Preserve the Dec16 exact rollback, original
+eight settings and permanent startup; no target binary rebuild is needed for
+these emulator/host-fixture changes. A physical session still requires separate
+authorization and starts with log collection. Whole-HU reboot cause, physical
+Screen routing and battery sleep are not resolved by this work.
+
+[Machine-readable results](evidence/dual-startup-20261219.json).
