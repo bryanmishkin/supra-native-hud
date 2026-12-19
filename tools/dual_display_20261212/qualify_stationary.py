@@ -39,6 +39,8 @@ def qualify(run, baseline):
     configuration = {k: identity[k] for k in ('edge_hold_experiment', 'shared_clock',
                      'link_live_from_reset', 'link_initial_delay_ms', 'adaptive_fp_clock',
                      'aligned_fp_clock', 'host_fp_clock')}
+    configuration['request_pin'] = identity.get('request_pin', '1.4')
+    assert configuration['request_pin'] in ('1.4', '1.0')
     configuration['qemu_sha256'] = [v for k, v in identity['sha256'].items() if Path(k).name == 'qemu-system-arm']
     assert len(configuration['qemu_sha256']) == 1
     phases = ('first-sustained', 'guarded', 'restart-sustained')

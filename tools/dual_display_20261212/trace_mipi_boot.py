@@ -9,6 +9,7 @@ p.add_argument('--fp-plugin',type=Path)
 p.add_argument('--observe-link-edges',action='store_true')
 p.add_argument('--observe-gp-gpio',action='store_true',help='Read-only GPIO configuration trace; diagnostic only')
 p.add_argument('--observe-gp-gpio-reads',action='store_true',help='Include GPIO read accesses in diagnostic trace')
+p.add_argument('--request-pin',choices=('1.4','1.0'),default='1.4',help='Explicit GP request-wire control;1.4 is retained recipe,1.0 is the native application GPIO configuration candidate')
 p.add_argument('--observe-capture',action='store_true',help='Bounded IPU capture-register/frame observation; may perturb timing')
 p.add_argument('--observe-fp-ready',action='store_true',help='Bounded read-only external IRQ setup/delivery observation')
 p.add_argument('--observe-spi',action='store_true',help='Bounded peripheral SPI anomaly/reset observer; no native execution hook')
@@ -45,6 +46,9 @@ if a.shared_clock:
  source=w.read_text();needle='os.execv('
  assert source.count(needle)==1
  w.write_text(source.replace(needle,'if "minikss" in a or "minidig" in a:\n os.environ["SUPRA_SHARED_CLOCK"]='+repr(str(out/'virtual-clock'))+'\n os.environ["SUPRA_SHARED_CLOCK_ROLE"]="source" if "minikss" in a else "follower"\n'+needle))
+source=w.read_text();needle='os.execv('
+assert source.count(needle)==1
+w.write_text(source.replace(needle,'if "minidig" in a:\n os.environ["MINIDIG_REQ"]='+repr(a.request_pin)+'\n'+needle))
 env=dict(os.environ,SUPRA_MIPI_LINK=str(out/'mipi-link'),SUPRA_GDC_LOG=str(out/'gdc.jsonl'))
 if a.observe_fp_ready:env['SUPRA_FP_READY_LOG']=str(out/'fp-ready.jsonl')
 if a.observe_spi:env['SUPRA_SPI_LIFECYCLE_LOG']=str(out/'spi-lifecycle.jsonl')
@@ -58,7 +62,7 @@ if a.observe_link_edges:
  env['SUPRA_SPI_READY_LOG']=str(out/'spi-ready.jsonl')
 if a.hold_link_edges:env.update(MINIKSS_LINKEDGE='1',MINIKSS_LINKHOLD='1')
 cmd=[sys.executable,str(repo/'tools/cluster_hud_coexistence_008/boot.py'),'--prepared',str(root/'outputs/hud-full-emulator-008/supra-mid'),'--hmiemu',str(root/'work/hmiemu-reference'),'--qemu',str(w),'--lab',str(out/'boot'),'--seconds','900']
-(out/'identity.json').write_text(json.dumps(dict(scope=__doc__,argv=cmd,extra_graphics_arguments=extra,extra_function_processor_arguments=fp_extra,edge_observation=a.observe_link_edges,fp_ready_observation=a.observe_fp_ready,edge_hold_experiment=a.hold_link_edges,shared_clock=a.shared_clock,launch_sha256=hashlib.sha256(w.read_bytes()).hexdigest(),link_live_from_reset=a.link_live_from_reset,link_initial_delay_ms=0 if a.link_live_from_reset else 4000,adaptive_fp_clock=a.adaptive_fp_clock,aligned_fp_clock=a.aligned_fp_clock,host_fp_clock=a.host_fp_clock,sha256={str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in [Path(__file__),qemu]+([plugin] if plugin else [])+([a.fp_plugin.resolve()] if a.fp_plugin else [])},debugger=False,receiver_patch=False),indent=2)+'\n')
+(out/'identity.json').write_text(json.dumps(dict(scope=__doc__,argv=cmd,extra_graphics_arguments=extra,extra_function_processor_arguments=fp_extra,request_pin=a.request_pin,edge_observation=a.observe_link_edges,fp_ready_observation=a.observe_fp_ready,edge_hold_experiment=a.hold_link_edges,shared_clock=a.shared_clock,launch_sha256=hashlib.sha256(w.read_bytes()).hexdigest(),link_live_from_reset=a.link_live_from_reset,link_initial_delay_ms=0 if a.link_live_from_reset else 4000,adaptive_fp_clock=a.adaptive_fp_clock,aligned_fp_clock=a.aligned_fp_clock,host_fp_clock=a.host_fp_clock,sha256={str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in [Path(__file__),qemu]+([plugin] if plugin else [])+([a.fp_plugin.resolve()] if a.fp_plugin else [])},debugger=False,receiver_patch=False),indent=2)+'\n')
 with (out/'stdout').open('w') as stdout,(out/'stderr').open('w') as stderr:
  r=subprocess.run(cmd,env=env,stdout=stdout,stderr=stderr)
 serial=out/'boot/supra-mid/run/q_ser0.txt';text=serial.read_text(errors='replace') if serial.exists() else ''

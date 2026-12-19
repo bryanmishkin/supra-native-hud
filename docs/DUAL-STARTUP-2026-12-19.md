@@ -96,3 +96,28 @@ interrupt before the first live edge and later succeeds under observation;
 that success is not qualification. Read-only GPIO access observation is now
 correlating the initial interrupt and native driver decisions. The review kit
 remains disabled.
+
+## Native request-pin ownership
+
+Diagnostic12 adds bounded, read-only peripheral register observation. The
+application's request-mode call configures GPIO1 ICR1 bits0–1, clears EDGE_SEL
+bit0 and enables IMR bit0. The request owner therefore configures GPIO1.0.
+The inherited G30 High emulator recipe instead supplies `MINIDIG_REQ=1.4`.
+GPIO1.4 has a separate kernel SPI chip-select handler; that handler reads the
+inverse of its input level. The earlier description of an "inverted event
+sequence" is an observed cancellation sequence, not sufficient proof of absolute
+electrical polarity. These distinct native owners must not be conflated.
+
+The explicit `--request-pin 1.0` experiment routes the existing FP request wire
+to the pin configured by the native request owner. Receiver code and assertions
+are unchanged. Diagnostic13 starts and reaches455 native acknowledgments before
+its observation limit; this is a diagnostic control, not full qualification.
+
+The first untraced run with this wiring completed its90-second hold and11 states
+before the emulator's outer wall-clock limit expired. It recorded no receiver
+reset or capture-start failure. The Mac's power log records sleep/wake activity
+during the run; the process launched at10:51 and closed at11:43 Chicago time.
+This interrupted run is retained as incomplete, not accepted. The repeat uses a
+process-owned idle-sleep assertion, retaining the900-second emulator limit and
+all existing native supervision and test deadlines. Lid closure/system sleep
+still invalidates an interrupted run; no timeout was relaxed.

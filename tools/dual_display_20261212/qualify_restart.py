@@ -8,6 +8,7 @@ import argparse,hashlib,json,signal,subprocess,sys,time
 from pathlib import Path
 p=argparse.ArgumentParser(description=__doc__)
 for n in ('workspace','output','qemu','build','baseline','reference','guard'):p.add_argument('--'+n,type=Path,required=True)
+p.add_argument('--request-pin',choices=('1.4','1.0'),default='1.4')
 p.add_argument('--plugin',type=Path)
 p.add_argument('--fp-plugin',type=Path)
 p.add_argument('--normal-boot-build',type=Path,help='Use actual embedded120s guard in the middle phase; host paths remain explicitly substituted')
@@ -34,7 +35,7 @@ def execute(command,name,timeout):
    except subprocess.TimeoutExpired:
     save(name+'-cleanup-unknown.json',dict(pid=child.pid,reason='Harness did not finish graceful cleanup; no subsequent application run permitted'))
    raise RuntimeError('Harness exceeded its bounded window: '+name)
-boot=out/'paired';cmd=[sys.executable,str(repo/'tools/dual_display_20261212/trace_mipi_boot.py'),'--workspace',str(a.workspace.resolve()),'--qemu',str(a.qemu.resolve()),'--output',str(boot),'--observe-link-edges']
+boot=out/'paired';cmd=[sys.executable,str(repo/'tools/dual_display_20261212/trace_mipi_boot.py'),'--workspace',str(a.workspace.resolve()),'--qemu',str(a.qemu.resolve()),'--output',str(boot),'--observe-link-edges','--request-pin',a.request_pin]
 if a.ready_edge_policy=='retained-hold':cmd+=['--hold-link-edges']
 if a.fp_clock=='host':cmd+=['--host-fp-clock']
 if a.fp_clock=='adaptive':cmd+=['--adaptive-fp-clock']
