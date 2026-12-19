@@ -121,3 +121,16 @@ This interrupted run is retained as incomplete, not accepted. The repeat uses a
 process-owned idle-sleep assertion, retaining the900-second emulator limit and
 all existing native supervision and test deadlines. Lid closure/system sleep
 still invalidates an interrupted run; no timeout was relaxed.
+
+The next untraced boot reached both displays but failed the unchanged-worker-count
+check after Health selection. Retained logs show `rpm_transport:factory feed
+stale`, clean cleanup and automatic recovery. Its simulated source contains a
+374ms sample gap, beyond the unchanged300ms eligibility policy. This is an
+observed host-source starvation failure, not proof that changing layout restarted
+the worker. The source publisher previously shared the Python interpreter with
+video forwarding and screenshots. It now runs as a separate bounded process,
+retaining the100ms simulated cadence, original sample timestamps and unchanged
+worker binaries. Real-process controls pass owned STOP, bounded expiry, atomic
+publishing, parent CPU contention and refusal to overwrite evidence. Complete
+qualification also checks every source generation and maximum publication gap.
+The failure is retained; no freshness rule or restart assertion was relaxed.

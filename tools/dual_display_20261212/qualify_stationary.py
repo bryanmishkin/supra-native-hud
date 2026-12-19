@@ -69,6 +69,16 @@ def qualify(run, baseline):
         assert samples[-1]['source_index'] > samples[0]['source_index']
         row = dict(phase=name, posts=r['posts'], visible_samples=len(samples),
                    maximum_observed_unchanged_seconds=max(x['unchanged_seconds'] for x in samples))
+        source_result = read(p/'source-result.json')
+        source = [json.loads(line) for line in keep(p/'source.jsonl').decode().splitlines()]
+        source_hash = hashlib.sha256(keep(p/'telemetry_source.py')).hexdigest()
+        assert source_result['simulation'] is True and source_result['stop_observed'] is True
+        assert source_result['period_seconds'] == .1 and source_result['samples'] == len(source)
+        assert len(source) > 100 and source_result['maximum_sample_gap_ms'] < 300
+        assert [x['index'] for x in source] == list(range(len(source)))
+        assert all(0 <= x['published_ms']-x['at_ms'] < 300 for x in source)
+        assert configuration.setdefault('telemetry_source_sha256', source_hash) == source_hash
+        row['simulated_source'] = source_result
         if name != 'guarded':
             hold = read(p/'endurance.json')
             assert hold['requested_seconds'] == 90 and 90 <= hold['observed_seconds'] < 100 and hold['posts'] >= 700

@@ -26,6 +26,7 @@ guarded=bool(a.trial_guard or a.normal_boot_trial)
 if a.normal_boot_trial:a.trial_seconds=120
 shutil.copy2(__file__,out/Path(__file__).name)
 shutil.copy2(Path(__file__).with_name('visible_progress.py'),out/'visible_progress.py')
+shutil.copy2(Path(__file__).with_name('telemetry_source.py'),out/'telemetry_source.py')
 repo=Path(__file__).resolve().parents[2];runtime=a.lab.resolve()/'supra-mid'
 sys.path[:0]=[str(root/'work/hmiemu-reference'),str(repo/'tools')]
 from hmiemu.ports.pip_picture import pieces
@@ -154,11 +155,8 @@ def stop_resident(number):
  assert (state/'resident.status').read_text()=='STOPPED\n'
  for f in state.iterdir():
   if f.is_file():shutil.copy2(f,out/(f'resident-{number}-'+f.name))
-def source_loop():
- i=0
- while not stop.is_set():
-  stamp=time.clock_gettime_ns(time.CLOCK_MONOTONIC)//1000000;rpm=6300 if (i//5)%2==0 else 6600
-  f=short/'rpm.new';f.write_text(f'{rpm} {stamp}\n');f.replace(short/'rpm');source.append(dict(index=i,rpm=rpm,at_ms=stamp));i+=1;stop.wait(.1)
+def source_index():
+ return int((short/'rpm.index').read_text())
 def video_loop():
  sk=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);last=None
  try:
@@ -192,7 +190,14 @@ with socket.create_connection(('127.0.0.1',ports['someip']['tcp']['30502']),time
   h=exact(s,16);length=int.from_bytes(h[4:8],'big');assert 8<=length<=65544;reply=h+exact(s,length-8)
   if h[:4]==bytes.fromhex('b0060001'):break
  allocation(reply);(out/'native-create-response.bin').write_bytes(reply)
-threads=[threading.Thread(target=source_loop),threading.Thread(target=video_loop)]
+source_command=[sys.executable,str(Path(__file__).with_name('telemetry_source.py')),
+ '--path',str(short/'rpm'),'--log',str(out/'source.jsonl'),'--stop',str(short/'source.stop'),
+ '--result',str(out/'source-result.json'),'--seconds','900','--period','0.1']
+with (out/'source.stdout').open('w') as so,(out/'source.stderr').open('w') as se:
+ source_process=subprocess.Popen(source_command,stdout=so,stderr=se)
+(out/'source-owner.json').write_text(json.dumps(dict(pid=source_process.pid,argv=source_command))+'\n')
+wait(lambda:(short/'rpm.index').exists())
+threads=[threading.Thread(target=video_loop)]
 for t in threads:t.start()
 try:
  start_resident(1);wait(lambda:ImageChops.difference(img('hud'),base['hud']).getbbox() is not None)
@@ -216,7 +221,7 @@ try:
    stopping=guard_events.is_file() and 'graceful_stop_requested' in guard_events.read_text()
    if not stopping:
     assert title('custom'),'Cluster disappeared before the owned guard requested withdrawal'
-    progress.observe(time.monotonic(),img('cluster').crop((829,125,1243,344)).tobytes(),len(source)-1)
+    progress.observe(time.monotonic(),img('cluster').crop((829,125,1243,344)).tobytes(),source_index())
    time.sleep(.1)
   assert proc.poll()==0,'Guard deadline did not establish clean process completion'
   guard=json.loads((guard_dir/'result.json').read_text())
@@ -238,7 +243,7 @@ try:
     health();assert title('custom'),'Lost Custom title during sustained rendering'
     assert proc.poll() is None,'Resident exited during sustained rendering'
     elapsed=time.monotonic()-began
-    progress.observe(time.monotonic(),img('cluster').crop((829,125,1243,344)).tobytes(),len(source)-1)
+    progress.observe(time.monotonic(),img('cluster').crop((829,125,1243,344)).tobytes(),source_index())
     if elapsed>=next_image:
      entry=dict(elapsed_seconds=elapsed,posts=len(posts),images={})
      for display in base:
@@ -279,7 +284,9 @@ except BaseException as exc:
  raise
 finally:
  if proc and proc.poll() is None:proc.terminate();proc.wait(timeout=8)
- stop.set()
+ stop.set();(short/'source.stop').touch()
+ source_process.wait(timeout=3);assert source_process.returncode==0
+ source=[json.loads(line) for line in (out/'source.jsonl').read_text().splitlines()]
  for t in threads:t.join(5)
  assert not any(t.is_alive() for t in threads)
  (out/'posted-frames.json').write_text(json.dumps(posts,indent=2)+'\n');(out/'source.json').write_text(json.dumps(source,indent=2)+'\n')
