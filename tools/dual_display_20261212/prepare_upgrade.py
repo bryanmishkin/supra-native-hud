@@ -41,6 +41,9 @@ package_controller(hud)
 copy(Path(__file__).with_name('upgrade.py'),hud/'tools/dual_display_20261212/upgrade.py')
 copy(Path(__file__).with_name('trial_qualification.py'),hud/'tools/dual_display_20261212/trial_qualification.py')
 for dest in (out/'README.md',hud/'README.md'):copy(repo/'docs/DUAL-RECOVERY-TRIAL-2026-12-16.md',dest)
+for folder in (out,hud):
+ copy(repo/'docs/DUAL-STARTUP-2026-12-19.md',folder/'DUAL-STARTUP-2026-12-19.md')
+ copy(repo/'docs/evidence/dual-startup-20261219.json',folder/'evidence/dual-startup-20261219.json')
 proof=dict(source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip(),installation_ready=False,offline_phases=[])
 with tempfile.TemporaryDirectory() as cwd:
  for phase in ('preflight','collect','collect-trial','stage','freeze','switch','menu-stage','menu-activate','menu-rollback','activate','activate-trial','rollback','verify-candidate'):
