@@ -7,6 +7,8 @@
 
 ## Separate V3 research — 20 December 2026
 
+[Checkpoint recovery and receiver-owner follow-up](docs/V3-MOST82-RECEIVER-OWNER-2026-12-20.md): the missing Library artifacts are now recovered. Original stock paired-boot records newly execute through the exact native IPC framing, queue and fixed-owner dispatch: 686 cache-store boundaries / 446 owners, five framing controls and 512 GP/FP module lookups pass. This internal IPC path supplies no additional MOST drawing owner. No new stock endpoint or paired-render experiment is justified; classification E remains at the actual MOST82 → C05/C04 receiver binding. The modified bridge was not repeated. This separate research changes no production build.
+
 [Exact-008 OSS rendering experiment](docs/V3-NBTEVO-HUD-Sport-008-Render-Closure-2026-12-20.md) passed 24 distinct externally supplied full408×132 GPU frames through the disclosed modified-emulator adapter, including the captured refuel-warning return and full-display cleanup. The stock MOST82 receiving owner remains unestablished (decision E). This research changes no installed or prepared production build and supplies no physical deployment package.
 
 ## Installed and released identity

@@ -1,0 +1,432 @@
+{
+  "classification": "E",
+  "scope": "No actual MOST82 drawing owner; bounded native IPC adapter closure",
+  "checkpoint_recovery": [
+    {
+      "name": "V3-NBTEVO-HUD-Sport-008-Compatibility-2026-12-20.md",
+      "bytes": 5781,
+      "sha256": "3f1987f1264ead2fb8091114dbb55bba645b09d0ae80a9815506a0ec333fe2c7",
+      "source": "Authenticated browser Library download"
+    },
+    {
+      "name": "V3-NBTEVO-HUD-Sport-008-Evidence-2026-12-20.zip",
+      "bytes": 89191,
+      "sha256": "0f3b87c7209c9354647e9e6c4654973cc2d4f922617afaf93cd8a7f536d0d666",
+      "source": "Authenticated browser Library download"
+    },
+    {
+      "name": "V3-X58-HUD-Native-Scene-Selector-2026-12-19.md",
+      "bytes": 12753,
+      "sha256": "07915c5dd597430ce495f57d13c09b62d48740f886c6fdecd3d5a18cbce4a706",
+      "source": "Authenticated browser Library download"
+    },
+    {
+      "name": "V3-X58-HUD-Native-Scene-Verification-2026-12-19.zip",
+      "bytes": 16264,
+      "sha256": "1c95dc423926e166b77c30dfbe543d9122f0e262072a54ac38c7f2f004d748cc",
+      "source": "Authenticated browser Library download"
+    },
+    {
+      "name": "V3-X58-Vendor-Attribution-Ledger-2026-12-19.md",
+      "bytes": 8083,
+      "sha256": "55c3e1bc56ed8caeaebd119059fc1a02fed3b4525ad3fd583433f0cc9e48451e",
+      "source": "Authenticated browser Library download"
+    }
+  ],
+  "native": {
+    "frames": 500,
+    "excluded_physical_crc_frames": [
+      0,
+      1
+    ],
+    "dispatches": 686,
+    "store_boundaries": 686,
+    "owner_join": {
+      "every_store_matches": true,
+      "unique_descriptors": 446,
+      "unique_owners": 446,
+      "inventory_sha256": "ea1152481d1bc8db894dc2572c9773d998d568a3a377dea281c86b47d5de3dc6"
+    },
+    "lookup_cases": 512,
+    "framing_controls": [
+      [
+        "whole",
+        1
+      ],
+      [
+        "fragmented",
+        1
+      ],
+      [
+        "bad-payload-crc",
+        0
+      ],
+      [
+        "coalesced",
+        2
+      ],
+      [
+        "unknown-descriptor",
+        0
+      ]
+    ],
+    "instructions": 836157,
+    "failures": []
+  },
+  "gp_modules": [
+    {
+      "module": 1,
+      "address": "0x48b264",
+      "callback": "0x13d017",
+      "channels": [
+        {
+          "id": 1,
+          "capacity": 1,
+          "buffer": "0xd09fbc"
+        },
+        {
+          "id": 2,
+          "capacity": 12,
+          "buffer": "0xd09f14"
+        },
+        {
+          "id": 3,
+          "capacity": 34,
+          "buffer": "0xd09fc0"
+        },
+        {
+          "id": 4,
+          "capacity": 34,
+          "buffer": "0xd09fe4"
+        },
+        {
+          "id": 5,
+          "capacity": 5,
+          "buffer": "0xd09f24"
+        },
+        {
+          "id": 6,
+          "capacity": 2,
+          "buffer": "0xd0a008"
+        },
+        {
+          "id": 7,
+          "capacity": 1,
+          "buffer": "0xd0a00c"
+        },
+        {
+          "id": 8,
+          "capacity": 1,
+          "buffer": "0xd0a010"
+        },
+        {
+          "id": 9,
+          "capacity": 3,
+          "buffer": "0xd09f2c"
+        },
+        {
+          "id": 10,
+          "capacity": 3,
+          "buffer": "0xd09f34"
+        },
+        {
+          "id": 11,
+          "capacity": 1,
+          "buffer": "0xd0a014"
+        },
+        {
+          "id": 12,
+          "capacity": 1,
+          "buffer": "0xd0a018"
+        },
+        {
+          "id": 15,
+          "capacity": 2,
+          "buffer": "0xd0a01c"
+        },
+        {
+          "id": 16,
+          "capacity": 2,
+          "buffer": "0xd0a020"
+        }
+      ]
+    },
+    {
+      "module": 3,
+      "address": "0x48b270",
+      "callback": "0x10e6e3",
+      "channels": [
+        {
+          "id": 0,
+          "capacity": 1,
+          "buffer": "0xd0a024"
+        },
+        {
+          "id": 1,
+          "capacity": 1,
+          "buffer": "0xd0a028"
+        },
+        {
+          "id": 2,
+          "capacity": 3,
+          "buffer": "0xd0a02c"
+        },
+        {
+          "id": 3,
+          "capacity": 92,
+          "buffer": "0xd09f3c"
+        }
+      ]
+    },
+    {
+      "module": 5,
+      "address": "0x48b27c",
+      "callback": "0x13db01",
+      "channels": [
+        {
+          "id": 1,
+          "capacity": 192,
+          "buffer": "0xd0a030"
+        },
+        {
+          "id": 2,
+          "capacity": 258,
+          "buffer": "0xd0a0f4"
+        }
+      ]
+    },
+    {
+      "module": 6,
+      "address": "0x48b288",
+      "callback": "0x17c86b",
+      "channels": [
+        {
+          "id": 0,
+          "capacity": 3,
+          "buffer": "0xd09f9c"
+        }
+      ]
+    },
+    {
+      "module": 20,
+      "address": "0x48b294",
+      "callback": "0x13bc8b",
+      "channels": [
+        {
+          "id": 0,
+          "capacity": 236,
+          "buffer": "0xd0a1fc"
+        },
+        {
+          "id": 1,
+          "capacity": 236,
+          "buffer": "0xd0a2ec"
+        }
+      ]
+    },
+    {
+      "module": 9,
+      "address": "0x48b2a0",
+      "callback": "0x1428fd",
+      "channels": [
+        {
+          "id": 0,
+          "capacity": 1,
+          "buffer": "0xd0a1f8"
+        },
+        {
+          "id": 1,
+          "capacity": 4,
+          "buffer": "0xd09fa4"
+        },
+        {
+          "id": 2,
+          "capacity": 12,
+          "buffer": "0xd09fac"
+        }
+      ]
+    }
+  ],
+  "fp_modules": [
+    {
+      "module": 1,
+      "address": "0x1154dd8",
+      "callback": "0x10f20b3",
+      "channels": [
+        {
+          "id": 1,
+          "capacity": 1,
+          "buffer": "0xfc54"
+        },
+        {
+          "id": 2,
+          "capacity": 12,
+          "buffer": "0xfc94"
+        },
+        {
+          "id": 3,
+          "capacity": 34,
+          "buffer": "0xfd04"
+        },
+        {
+          "id": 4,
+          "capacity": 34,
+          "buffer": "0xfd28"
+        },
+        {
+          "id": 5,
+          "capacity": 5,
+          "buffer": "0xfc8c"
+        },
+        {
+          "id": 6,
+          "capacity": 2,
+          "buffer": "0xfc64"
+        },
+        {
+          "id": 7,
+          "capacity": 1,
+          "buffer": "0xfc57"
+        },
+        {
+          "id": 8,
+          "capacity": 1,
+          "buffer": "0xfc5a"
+        },
+        {
+          "id": 9,
+          "capacity": 3,
+          "buffer": "0xfc74"
+        },
+        {
+          "id": 10,
+          "capacity": 3,
+          "buffer": "0xfc7c"
+        },
+        {
+          "id": 11,
+          "capacity": 1,
+          "buffer": "0xfc5d"
+        },
+        {
+          "id": 12,
+          "capacity": 1,
+          "buffer": "0xfc60"
+        },
+        {
+          "id": 15,
+          "capacity": 2,
+          "buffer": "0xfc68"
+        },
+        {
+          "id": 16,
+          "capacity": 2,
+          "buffer": "0xfc6c"
+        }
+      ]
+    },
+    {
+      "module": 5,
+      "address": "0x1154de4",
+      "callback": "0x10f56dd",
+      "channels": [
+        {
+          "id": 1,
+          "capacity": 192,
+          "buffer": "0xfd4c"
+        },
+        {
+          "id": 2,
+          "capacity": 258,
+          "buffer": "0xfe10"
+        }
+      ]
+    },
+    {
+      "module": 6,
+      "address": "0x1154df0",
+      "callback": "0x111d269",
+      "channels": [
+        {
+          "id": 0,
+          "capacity": 3,
+          "buffer": "0xfc84"
+        }
+      ]
+    },
+    {
+      "module": 20,
+      "address": "0x1154dfc",
+      "callback": "0x1074119",
+      "channels": [
+        {
+          "id": 0,
+          "capacity": 236,
+          "buffer": "0xcbb4"
+        },
+        {
+          "id": 1,
+          "capacity": 236,
+          "buffer": "0xcca4"
+        }
+      ]
+    },
+    {
+      "module": 3,
+      "address": "0x1154e08",
+      "callback": "0x1050543",
+      "channels": [
+        {
+          "id": 0,
+          "capacity": 1,
+          "buffer": "0xfc50"
+        },
+        {
+          "id": 1,
+          "capacity": 1,
+          "buffer": "0xfc52"
+        },
+        {
+          "id": 2,
+          "capacity": 3,
+          "buffer": "0xfc70"
+        },
+        {
+          "id": 3,
+          "capacity": 92,
+          "buffer": "0xfca4"
+        }
+      ]
+    }
+  ],
+  "static_direct_callers": {
+    "0x1426f0": [
+      "0x13bc4c"
+    ],
+    "0x13bbd4": [
+      "0x13c28e"
+    ],
+    "0x142654": [
+      "0x14271c"
+    ]
+  },
+  "stock_endpoint_found": false,
+  "fresh_paired_render_run": false,
+  "modified_bridge_repeated": false,
+  "original_inputs_unchanged": true,
+  "source_baseline": "93dcf1835c91f48141588247f188dec4864276eb",
+  "source_files": [
+    {
+      "path": "tools/v3_nbtevo_render_20261220/audit_ipc_owner.py",
+      "sha256": "2200663b60452dd992a5449adc8345b6a5f76fba7815bc0fd3da836ba28ab971"
+    },
+    {
+      "path": "tools/v3_nbtevo_render_20261220/audit_ipc_static.py",
+      "sha256": "9889ccf8b76f507506aa1c87f43827a3e5c97b63c00264f5aad0fb46bc2eb394"
+    },
+    {
+      "path": "tools/v3_nbtevo_render_20261220/verify_recovered_checkpoints.py",
+      "sha256": "a3912b56f2b59007981ab46bfc4c73892240d1d40cc34680ee2f441aff7dc2da"
+    }
+  ]
+}

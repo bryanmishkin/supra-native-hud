@@ -1,5 +1,7 @@
 # Supra 008 / nbtevo-hud-sport render closure — 20 December 2026
 
+**Later same-day follow-up:** [the missing checkpoints are recovered and the native interprocessor owner is now traced](V3-MOST82-RECEIVER-OWNER-2026-12-20.md). The access-gap account below describes the original run. New native IPC execution supplies no actual MOST82/C05/C04 owner; classification E remains. The modified bridge was not rerun in that follow-up.
+
 **Externally supplied frames from the pinned open-source RLE32 encoder continuously drove the complete 408×132 HUD region in an explicitly modified paired emulator. A stock MOST HUDTerminal path is still not demonstrated.** The overall stock-path decision is **E**, at the receiving endpoint/owner binding; the positive renderer experiment is a **D-type modified-emulator bridge result**. This is not evidence that the stock route is universally absent, nor a deployable V3 package.
 
 The new experiment produced 24 distinct full-area images, 166 matching actual HUD captures, exact four-edge correspondence, the correct newest image after the captured refuel warning, and complete restoration of both displays. It reused the proven native adapter and replaced its external image encoder with the pinned repository's implementation. It did **not** relabel the repository's C05/MOST transport as B00E.
