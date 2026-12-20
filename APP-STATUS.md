@@ -5,6 +5,10 @@
 
 **Next prepared build: public 2.3.0-candidate / internal 2.4.7-horizontal.** Horizontal bar + gear is integrated on the installed 2.2.0 stability baseline, with the same supervisor, unchanged recovery sources, 406 identical approved previews, 128 interrupted transaction checks and exact 2.2.0 menu/worker rollback. It is prepared offline, **not installed or publicly released**. [Integration evidence](docs/HORIZONTAL-BAR-RELEASE-2026-12-11.md) · [Installation handoff](docs/NEXT-HORIZONTAL-UPGRADE-2026-12-11.md) · [Selected package](docs/NEXT-DEPLOYMENT.json). [Private recovery verified](docs/evidence/horizontal-private-recovery-20261211.json): 1,835 archive members matched after download; source integration `9aea580`.
 
+## Separate V3 research — 20 December 2026
+
+[Exact-008 OSS rendering experiment](docs/V3-NBTEVO-HUD-Sport-008-Render-Closure-2026-12-20.md) passed 24 distinct externally supplied full408×132 GPU frames through the disclosed modified-emulator adapter, including the captured refuel-warning return and full-display cleanup. The stock MOST82 receiving owner remains unestablished (decision E). This research changes no installed or prepared production build and supplies no physical deployment package.
+
 ## Installed and released identity
 
 | Item | Current evidence |

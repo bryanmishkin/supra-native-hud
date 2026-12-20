@@ -1,3 +1,9 @@
+## 20 December — pinned OSS RLE32 rendered through disclosed emulator adapter
+
+[Render closure](V3-NBTEVO-HUD-Sport-008-Render-Closure-2026-12-20.md): restored the retained Mac paired 008 runtime and connected pinned nbtevo-hud-sport RLE32 encoding to the existing modified application through B00E. Twenty-four distinct externally supplied 408×132 frames match complete fresh GPU crops and all four edges; the captured refuel warning yields and returns generation 53; complete HUD/cluster cleanup matches baseline. The host canvas limit and eleven emulated application modifications are disclosed. No per-frame debugger writes or focus/STOP cycling. This does **not** exercise stock C05 transport.
+
+**Stock decision E:** no actual MOST FBlock82 destination → C05/C04 owner → Supra consumer chain established. Existing initialized registry, 502-descriptor and side-queue evidence was reconciled without rerunning closed tests. The finite retained 112-row MOST snapshot contains no81/82; it does not establish universal absence. Three requested Library checkpoints were unavailable for independent attachment audit. The renderer proof is positive only for the modified emulator; navigation/all-warning coexistence and physical activation remain unqualified. No installed HUD, original input, V4 or car changes.
+
 ## 7 December — separate incident and gear session; MOST deferred
 
 [Car evidence](V2-1-SATURDAY-LOGS-2026-12-07.md) was preserved first. Owner then completed the separate [manual5940 check](V2-1-MANUAL-GEAR-VERIFIED-2026-12-07.md) and offered a [boost drive/cable observation](V2-1-BOOST-OBSERVATION-2026-12-07.md). No MOST startup recorder, service reconnect or startup change was executed. The rejected draft remains rejected; existing startup/provider evidence is unchanged. A correct manual-gear feed or working disconnected boost interval does not establish a MOST registration or full-area receiver path.
