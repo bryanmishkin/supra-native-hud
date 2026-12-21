@@ -36,5 +36,13 @@
     "Physical secondary Screen routing validation",
     "Proven whole-HU reboot or battery-sleep correction"
   ],
-  "supersedes": "December14 suspended trial and December19 disabled review package; preserve both as historical evidence."
+  "supersedes": "December14 suspended trial and December19 disabled review package; preserve both as historical evidence.",
+  "private_recovery": {
+    "report": "docs/DUAL-QUALIFICATION-BACKUP-2026-12-21.md",
+    "archive_url": "https://drive.google.com/file/d/1F88GDavAR6XM1pEODeaeBz3PNMz0i6yq/view",
+    "artifact_index_url": "https://drive.google.com/file/d/1mIJIQch2ud-gIAizM5U_rIgPa7rwVmle/view",
+    "downloaded_bytes_and_manifests_verified": true,
+    "package_sha256": "05a43ae6d02adf84d677e78784774cd82341e0c79873731ef1ca0df4ea4619bf",
+    "engineering_commit": "8fbd1d16523c0b4df46c56cb6ebff9deb7786d57"
+  }
 }
