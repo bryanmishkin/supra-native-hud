@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "scope": "offline-stationary-trial",
+  "checks": {
+    "closed_serial_receiver_run": true,
+    "three_complete_sequences": true,
+    "both_90_second_holds": true,
+    "continuous_visible_progress": true,
+    "actual_120_second_guard": true,
+    "exact_two_display_restoration": true,
+    "original_inputs_preserved": true,
+    "no_native_capture_or_supervision_failure": true,
+    "repeated_fresh_boot": true
+  },
+  "runtime": {
+    "supra-resident-qnx": "22c663b9d272690962fa69e666fc3809adf57eb3d24e9cc51f6f4fa5277163ba",
+    "supra-standalone-parked-qnx": "8955aa21b2cb372a3f8f81fb37416952ddd67cfa898d43859c653bc42cede18d",
+    "supra-cluster-producer-qnx": "017f13dad0586979a678a12b49fe9522fe646a215855e885468a3359b2f20b78"
+  },
+  "menu": {
+    "libSupraV22Settings.so": "6de9f4b15f33a1e1cb9949e02a9a66d33f4f459c320d01a6c2658fa0656afb17",
+    "SupraV22Settings_ALL_Texts.zip": "209db69617036b11fccdf577cdc176268114ccddb810cf525e4a7ced095346b3",
+    "SupraV22Settings_ALL_Images.zip": "fca5e0029a9c45253e3e0c175a93c35828e79a1e621829155264917421d277d3",
+    "SupraV22Settings.manifest": "97cc9e1a506de1d6ef768cf914e1a4efc2294a8326d43faf691e902a280d13a3",
+    "SupraV22Settings.xml": "a48853eab10f7e3b06665ab1ceb9f38fdae22a5d233deed06d9749ffc601d034"
+  },
+  "measurements": [
+    {
+      "phase": "first-sustained",
+      "posts": 1027,
+      "visible_samples": 273,
+      "maximum_observed_unchanged_seconds": 0.9819558749441057,
+      "simulated_source": {
+        "samples": 1209,
+        "maximum_sample_gap_ms": 115,
+        "stop_observed": true,
+        "bounded_seconds": 900.0,
+        "period_seconds": 0.1,
+        "simulation": true
+      },
+      "hold": {
+        "requested_seconds": 90,
+        "observed_seconds": 90.09347650001291,
+        "posts": 855
+      }
+    },
+    {
+      "phase": "guarded",
+      "posts": 1098,
+      "visible_samples": 325,
+      "maximum_observed_unchanged_seconds": 1.3540625419700518,
+      "simulated_source": {
+        "samples": 1175,
+        "maximum_sample_gap_ms": 114,
+        "stop_observed": true,
+        "bounded_seconds": 900.0,
+        "period_seconds": 0.1,
+        "simulation": true
+      },
+      "guard": {
+        "schema": 1,
+        "elapsed_ms": 120060,
+        "limit_seconds": 120,
+        "grace_ms": 8000,
+        "wait_status": 0,
+        "owned_session": true,
+        "forced_exit": false,
+        "process_group_gone": true,
+        "native_cleanup_recorded": true,
+        "evidence_complete": true,
+        "automatic_restore": false,
+        "physical_display_clear_verified": false,
+        "permanent_enable_modified": false,
+        "request_consumed": true
+      }
+    },
+    {
+      "phase": "restart-sustained",
+      "posts": 1020,
+      "visible_samples": 260,
+      "maximum_observed_unchanged_seconds": 0.3596605419879779,
+      "simulated_source": {
+        "samples": 1199,
+        "maximum_sample_gap_ms": 117,
+        "stop_observed": true,
+        "bounded_seconds": 900.0,
+        "period_seconds": 0.1,
+        "simulation": true
+      },
+      "hold": {
+        "requested_seconds": 90,
+        "observed_seconds": 90.01237570808735,
+        "posts": 854
+      }
+    }
+  ],
+  "replication": {
+    "run": "run-02",
+    "measurements": [
+      {
+        "phase": "first-sustained",
+        "posts": 1026,
+        "visible_samples": 272,
+        "maximum_observed_unchanged_seconds": 0.6691109579987824,
+        "simulated_source": {
+          "samples": 1211,
+          "maximum_sample_gap_ms": 109,
+          "stop_observed": true,
+          "bounded_seconds": 900.0,
+          "period_seconds": 0.1,
+          "simulation": true
+        },
+        "hold": {
+          "requested_seconds": 90,
+          "observed_seconds": 90.0351869170554,
+          "posts": 853
+        }
+      },
+      {
+        "phase": "guarded",
+        "posts": 1099,
+        "visible_samples": 325,
+        "maximum_observed_unchanged_seconds": 1.0083374999230728,
+        "simulated_source": {
+          "samples": 1175,
+          "maximum_sample_gap_ms": 106,
+          "stop_observed": true,
+          "bounded_seconds": 900.0,
+          "period_seconds": 0.1,
+          "simulation": true
+        },
+        "guard": {
+          "schema": 1,
+          "elapsed_ms": 120111,
+          "limit_seconds": 120,
+          "grace_ms": 8000,
+          "wait_status": 0,
+          "owned_session": true,
+          "forced_exit": false,
+          "process_group_gone": true,
+          "native_cleanup_recorded": true,
+          "evidence_complete": true,
+          "automatic_restore": false,
+          "physical_display_clear_verified": false,
+          "permanent_enable_modified": false,
+          "request_consumed": true
+        }
+      },
+      {
+        "phase": "restart-sustained",
+        "posts": 1020,
+        "visible_samples": 260,
+        "maximum_observed_unchanged_seconds": 1.0519935420015827,
+        "simulated_source": {
+          "samples": 1201,
+          "maximum_sample_gap_ms": 107,
+          "stop_observed": true,
+          "bounded_seconds": 900.0,
+          "period_seconds": 0.1,
+          "simulation": true
+        },
+        "hold": {
+          "requested_seconds": 90,
+          "observed_seconds": 90.05834858398885,
+          "posts": 855
+        }
+      }
+    ],
+    "spi_wait_209": 0
+  },
+  "physical_transport_verified": false,
+  "emulator_configuration": {
+    "edge_hold_experiment": true,
+    "shared_clock": true,
+    "link_live_from_reset": true,
+    "link_initial_delay_ms": 0,
+    "adaptive_fp_clock": false,
+    "aligned_fp_clock": false,
+    "host_fp_clock": false,
+    "request_pin": "1.0",
+    "qemu_sha256": [
+      "ac59ecee0b48896f5bb884c759db92fc3c5d3a7b81843ab12d429c16bfd514d5"
+    ],
+    "telemetry_source_sha256": "a1175412ea775001b81bc99784cfc9f4e037770b41b8b0d07fd80e4a941a5e37"
+  },
+  "permanent_install_qualified": false,
+  "limitations": "Require a closed, complete receiver run before preparing a bounded car trial.\n\nHost Screen, telemetry and factory-broker boundaries remain fixtures. This is\nnot physical transport, all-warning, optical-latency or permanent acceptance.\n",
+  "execution_source_commit": "41dc3b4f4e3a4055e5f12f5890f4130acb2fcdff",
+  "qualification_sha256": "09405de039a7d48b3a30637d9fb7f6443310d532e304befd9313f5bb164bf13e",
+  "evidence_files": 66,
+  "total_states": 110,
+  "total_posts": 6290,
+  "total_visible_samples": 1715,
+  "maximum_simulated_source_gap_ms": 117,
+  "installed_hud_unchanged": true,
+  "vehicle_access": false,
+  "package_rehearsal": {
+    "passed": true,
+    "interruption_cases": 110,
+    "refusals": 15,
+    "settings_preserved": true,
+    "permanent_enable_untouched": true,
+    "target_unchanged": true,
+    "scope": "Exact binary/menu transaction on host files; stop, health and mounts modeled.",
+    "manifest_sha256": "b09f7a7af6436eed6a9a0355623069f58c7e29561c385f5ad8c56b2237a16404"
+  },
+  "admission_test_cases": 5
+}

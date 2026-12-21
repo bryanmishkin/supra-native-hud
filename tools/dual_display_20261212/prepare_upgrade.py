@@ -40,10 +40,18 @@ repo=Path(__file__).resolve().parents[2];hud=out/'hud-upgrade'
 package_controller(hud)
 copy(Path(__file__).with_name('upgrade.py'),hud/'tools/dual_display_20261212/upgrade.py')
 copy(Path(__file__).with_name('trial_qualification.py'),hud/'tools/dual_display_20261212/trial_qualification.py')
-for dest in (out/'README.md',hud/'README.md'):copy(repo/'docs/DUAL-RECOVERY-TRIAL-2026-12-16.md',dest)
+for dest in (out/'README.md',hud/'README.md'):
+ text=(repo/'docs/DUAL-QUALIFICATION-2026-12-21.md').read_text()
+ if not a.stationary_qualification:
+  text='**This package copy is review-only: no qualifying receipt was supplied. Its manifest remains disabled.**\n\n'+text
+ dest.write_text(text)
 for folder in (out,hud):
+ copy(repo/'docs/DUAL-RECOVERY-TRIAL-2026-12-16.md',folder/'DUAL-RECOVERY-TRIAL-2026-12-16.md')
  copy(repo/'docs/DUAL-STARTUP-2026-12-19.md',folder/'DUAL-STARTUP-2026-12-19.md')
  copy(repo/'docs/evidence/dual-startup-20261219.json',folder/'evidence/dual-startup-20261219.json')
+ copy(repo/'docs/evidence/dual-qualification-20261221.json',folder/'evidence/dual-qualification-20261221.json')
+ for image in ('independent-cluster.png','independent-hud.png'):
+  copy(repo/'docs/images/dual-qualification-20261221'/image,folder/'images/dual-qualification-20261221'/image)
 proof=dict(source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip(),installation_ready=False,offline_phases=[])
 with tempfile.TemporaryDirectory() as cwd:
  for phase in ('preflight','collect','collect-trial','stage','freeze','switch','menu-stage','menu-activate','menu-rollback','activate','activate-trial','rollback','verify-candidate'):

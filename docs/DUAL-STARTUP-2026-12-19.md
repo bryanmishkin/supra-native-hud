@@ -1,3 +1,5 @@
+**21 December update:** [Both complete fresh-boot qualifications passed](DUAL-QUALIFICATION-2026-12-21.md). The new receipt enables the bounded stationary-trial package only. The failures and disabled packages described below remain historical evidence. Installed HUD unchanged.
+
 # Dual-display startup investigation — 19 December 2026
 
 Offline correction implemented; repeated full qualification remains incomplete.

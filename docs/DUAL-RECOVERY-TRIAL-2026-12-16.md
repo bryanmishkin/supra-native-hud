@@ -1,3 +1,5 @@
+**21 December update:** [Both complete fresh-boot qualifications passed](DUAL-QUALIFICATION-2026-12-21.md). The new receipt enables the bounded stationary-trial package only. The failures and disabled packages described below remain historical evidence. Installed HUD unchanged.
+
 # Dual-display recovery integration — 16 December 2026
 
 **19 December update:** [Startup correction and qualification status](DUAL-STARTUP-2026-12-19.md). Native request-pin routing is corrected experimentally; full repeated runs remain incomplete after host sleep/source interruptions. This review kit remains disabled and cannot activate a car trial.
